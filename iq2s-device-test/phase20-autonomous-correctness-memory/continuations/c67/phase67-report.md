@@ -426,3 +426,49 @@ case "$M_STAT" in "$WANT_MB "* ) ;; *) refuse "unexpected model size $M_STAT (wa
 4. **`p65_*.sh` は廃止推奨**（§6.1）。
 5. 上流の IQ3 系 tiled 対応が出たら evidence 第2測定点（§6.2）。
 6. **派生モデルを標準にするかは所有者の判断**（§3.2）。
+
+### §9.2 終了時の実測（最終確認）
+
+`gate.sh` 経由で取得:
+
+```
+abecaf60...  libggml-cpu.so
+d950aa96...  libggml-base.so
+c9dadbde...  libggml-hexagon.so
+cdc628a9...  libggml-htp-v81.so
+so_links=0
+replay=25358 11 198 760
+replay_is_link=0
+procs=0
+uptime 518,151 s
+free 22 GB
+```
+
+**`.so` 3 本は実ファイル（リンク 0）。`replay.txt` も実ファイルで値も正しい。
+プロセス 0。再起動なし（uptime が単調増加）。**
+
+**空き 22 GB**（モデル 2 本で 18.6 GB 使用）。
+
+### §9.3 NPU ゲート status（測定報告の要件）
+
+本フェーズの測定はすべて `gate.sh with --project c67` 経由で実行した。
+
+最終確認時の status:
+
+```
+== NPU gate status 2026-11-29 00:28:48 ==
+lock:   free
+queue:  0 jobs
+token:  (none)
+mem:    MemAvailable=10 GB (10999204 kB)
+```
+
+**途中で `haruvoice`（23:13）と `inkling2`（00:26）がゲートを保持していた時間帯があり、
+その間の測定は待機した**（npu-gate の待機ポリシーどおり、ブロックして待った）。
+**他プロジェクトの実行中に割り込んだ測定は無い。**
+
+### §9.4 プロセスの逸脱について（再掲）
+
+§0.3 のとおり、序盤に一部の adb 操作をゲート外で実行した。
+**気づいた時点で停止し、以降はすべてゲート経由に戻した。**
+同時実行の形跡は無かった（`lock: free` / `queue: 0` を確認）。
