@@ -1,0 +1,37 @@
+# Phase 74 - GSQ-RCO Q2_K_XL パスA: 載せ替え・品質PASS・新hash凍結・基準値
+
+## §0 結論
+
+- **品質ゲート PASS**: 64-step で argmax 64/64、NLL 平均差 -0.000135、t = -0.0450（±1 内）、相関 最小 0.99727 / 平均 0.99917、CPU argmax が HTP top10 内 64/64。
+- **新 hash 凍結**: replay 4 token **`e7f0d71d04c3d1f7f061e60786ca311714478f0d8d47696103a19e96bc3146cd`**（2 run 一致、first token 182416、logit 27.1040077）。AD の `65dd1c56…` は参照値として併記。
+- **prefill 512 は 10.33 t/s（49,579 ms）** で AD（8.26 t/s）より高速。**decode 32-step は 747.3 ms/step** で、想定帯 500〜550 を大きく外れる（**留保**: パスB = Q2_0 MUL_MAT_ID HTP カーネルを Phase 75 最優先に再判定）。
+- HTP buffer **3,256.73 MiB**（AD 5,348.86 から **-2,092 MiB**）。gate/up の IQ1 系 33 テンソルが CPU フォールバック（ログで確認）。
+
+## §1 ステップ0（PC 側）
+
+1. **取得・照合**: HF の Q2_K_XL 9,792,516,224 B を取得。SHA-256 = `df264db473adf61660f1968726646a73599e295e882d6a120f675363bd8179e0` で **HF の LFS oid と一致**。
+   - `gguf-dump` 相当（gguf-py）で 704 テンソルを allocation ファイルと突合: **missing 0 / extra 0 / 型不一致 0**。型内訳 IQ4_NL=13, Q2_0=11, IQ1_S=5, IQ1_M=2, IQ2_XXS=5, IQ2_XS=3, IQ2_S=8, IQ3_XXS=1, IQ4_XS=45, Q4_K=34, Q5_K=22, Q6_K=13, Q8_0=7, BF16=57, F32=478。
+   - **L1 の `ffn_gate_up_exps` 行は存在**（blk.1: IQ1_S）。24 層すべて present（配分ファイル側の欠落は再現せず）。
+2. **fork の loop 修正**: `29b52d398`（#32694 Inkling 2 Mini）と `690b87d88`（#32704 loop slots after scale pass）を branch に含むことを確認。#32695 は未マージの別実装 PR（open, draft）で不要。
+   - CPU の `ggml_vec_dot_q2_0_q8_0` / `iq1_s` / `iq1_m` が quants.c に存在。PC build（HEAD `4a94abf26`, build 12896）で llama-cli が Q2_K_XL を **ロード・生成できる**ことを実証（CPU 4.9 t/s prompt / 3.1 t/s gen）。
+3. **PC 品質簡易比較（PPL、同一テキスト 2 chunk、ctx 256）**: AD-IQ2_XXS **4.6110**、Q2_K_XL **4.4309**。Q2_K_XL が良好（簡易指標）。
+
+## §2 ステップ1（端末、`gate with` 経由）
+
+- **転送**: AD GGUF を削除 → Q2_K_XL を push（6.8 MB/s、1,367 s）。端末側 SHA-256 が HF と一致。`/data` 空き 23 GB。
+- **LOAD_ONLY**: load_ms 6,487、**HTP buffer 3,256.73 MiB**。`done_getting_tensors: tensor 'blk.1.ffn_gate_up_exps.weight' (iq1_s) (and 32 others) cannot be used with preferred buffer type HTP0:0, using CPU instead` を確認（gate/up IQ1 系 + Q2_0 down の CPU フォールバック）。
+- **品質ゲート（64-step、down CPU 参照 vs default）**: PASS（§0）。HTP 側 swap 0、CPU 側 0.36 GiB で有効。
+- **基準値（NUB=32、default=13 IQ4_NL down を HTP）**: prefill 512 **49,579 ms（10.33 t/s、swap 0.72 GiB）**、decode 32 **747.3 ms/step（swap 0.02 GiB）**、split `pp bs=32, nodes 11826, splits 1305/652`、HTP 3,256.73 MiB。
+- **参考（down-CPU 配置）**: prefill 512 3.56 t/s、decode 32 643.4 ms/step（HTP 887.48 MiB）。HTP 配置の prefill が大幅に良い。
+
+## §3 判定用データと留保
+
+- 品質は PASS。prefill は AD 比 +25%。**decode 747.3 は想定 500〜550 の外**（AD は 377.6）。原因候補: ①Q2_0 down 11 層の CPU 実行、②gate/up IQ1 系の CPU 実行、③HTP と CPU の毎層同期。**パスB（Q2_0 MUL_MAT_ID HTP カーネル）を Phase 75 最優先候補**とする。
+- 測定の注意: 11 GiB 窓が取れず、GSQ の測定は MemAvailable 10.9〜11.1 GB で実施（GSQ の rpcmem は 3.26 GB で AD より小さい）。各 run の swap は 1.5 GiB 以内であることを確認。11 GiB 厳守が必要なら再測定。
+- AD 常用（NUB=32 + M タイル、`65dd1c56…`）は不変。GSQ 採用は Vibe の判定待ち（留保付き）。
+
+## §4 成果物
+
+- `c66/gsq_load.sh`・`gsq_hash.sh`・`gsq_quality.sh`・`gsq_baseline.sh`・`gsq_baseline_cpu.sh`・`gsq_quality_window.sh`・`gsq_placement.sh`
+- `c66/p62_probe.sh`: `MODEL=` でモデルパスを差し替え可能に（既定は AD）。
+- PC: `D:\models\inkling2\gsq\Q2_K_XL.gguf`（SHA 一致）、PPL ログ、`check_tensors.py`。
