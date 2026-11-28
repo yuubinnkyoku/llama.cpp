@@ -90,3 +90,36 @@
 - 平均では batch 8 がやや良い（5.78 vs 4.77 t/s）が、**最初の run（a1）が高温で遅く、順序の影響が大きい**。Phase 74 の 6 threads 10.33 t/s も含め、熱状態で大きく変動するため **prefill の batch thread は確定できない**。
 - 現時点の推奨: **P44_NTHREADS=8（decode）、P44_NTHREADS_BATCH=8**（交互 A/B の平均が上、実装も単純）。冷却後に再測定して確定する。
 - decode 8/6 と 8/8 は同等（§7）。replay hash は全構成 `e7f0d71d…` 不変。
+
+## §9 追記（02:30）: パスC（Q4_0 requant）は decode で不採用、GSQ 既定 + 8 threads が最良
+
+### パスC 実装
+
+- `requant_q2_0_to_q4_0.py`（PC）: Q2_0 down 11 層（[1152,2304,128]）を dequant → Q4_0 で再量子化し、GGUF 全体を書き直す（KV コピー + 704 テンソル、`Q2_K_XL_q4down.gguf` **10,843,582,592 B**、SHA `a8b4751a…`）。新 GGUF の検証: 704 テンソル、down は IQ4_NL 13 + Q4_0 11、他は不変。
+- PC PPL: 元 GSQ 4.4309 → Q4_0 requant **4.4928**（AD 4.6110 よりは良い）。
+- 端末 LOAD_ONLY: **HTP buffer 5,079.23 MiB**（Q4_0 down 11 層が HTP へ。元 GSQ 3,256.73、AD 5,348.86）。IQ1 gate/up の CPU フォールバックは残る。
+
+### 同一セッション A/B（decode 32-step、8 threads、MemAvailable 11.08 GB）
+
+| run | モデル / 配置 | decode | HTP buffer | swap |
+| --- | --- | --- | --- | --- |
+| a1 | GSQ 元（13 IQ4_NL HTP + 11 Q2_0 CPU） | 273.5 ms | 3,256.73 | 0.19 GiB |
+| b1 | Q4_0 requant（24 down HTP） | 356.5 ms | 5,079.23 | 0.59 GiB |
+| b2 | Q4_0 requant | 342.7 ms | 5,079.23 | 0.20 GiB |
+| a2 | GSQ 元 | **229.6 ms** | 3,256.73 | 0.03 GiB |
+
+- **パスC は decode で悪化**（343〜357 vs 230〜273）。Q4_0 の 4.5 bpw で down 重みの帯域が増え、HTP の per-op オーバーヘッド（層数 24 vs 13）も増えるため。**不採用**。
+- **down 層数のスイープ**（override-down-6 vs default）: default 13 層 HTP が最速（223〜228 ms）、down-6 は 234 ms（HTP 3,803.48 MiB）。既定配置がほぼ最適。
+- **GSQ 既定 + 8 threads が最良: decode 223〜228 ms/step（4.4〜4.5 t/s）**。6 threads の 403〜555、AD（23 HTP down、6 threads）の 377.6 を大きく上回る。
+- パスB（Q2_0 MUL_MAT_ID HTP カーネル）も、この per-op オーバーヘッドの傾向から**効果は限定的**と予想（要検証）。
+
+### 端末の状態
+
+- モデル: GSQ 元（9.79 GB）と Q4_0 requant（10.84 GB）が同居。`/data` 空き 22 GB。
+- 追加再起動なし。gate は他プロジェクトと共有。
+
+### 次の最適化（自分で決めた順序）
+
+1. 冷却後の prefill 512 A/B（8 threads / 8-6 batch）で prefill 基準を確定。
+2. HTP の per-op オーバーヘッド削減（層あたりの ID op コスト）を調査。これが decode の支配要因なら、HTP 層数の最適化やバッチ化が効く。
+3. パスB は 2 の結果次第で判断（オーバーヘッドが支配的な場合は優先度を下げる）。
