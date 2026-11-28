@@ -264,9 +264,16 @@ int main(int argc, char ** argv) {
             n_threads = v;
         }
     }
-    std::printf("THREADS %d\n", n_threads);
+    int n_threads_batch = n_threads;
+    if (const char * s = std::getenv("P44_NTHREADS_BATCH")) {
+        const int v = std::atoi(s);
+        if (v > 0 && v <= 16) {
+            n_threads_batch = v;
+        }
+    }
+    std::printf("THREADS %d %d\n", n_threads, n_threads_batch);
     cp.n_threads = n_threads;
-    cp.n_threads_batch = n_threads;
+    cp.n_threads_batch = n_threads_batch;
     cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
     cp.offload_kqv = !cpu_only;
     cp.op_offload = !cpu_only;

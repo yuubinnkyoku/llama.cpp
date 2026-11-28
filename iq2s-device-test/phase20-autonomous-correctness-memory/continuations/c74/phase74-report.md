@@ -35,3 +35,25 @@
 - `c66/gsq_load.sh`・`gsq_hash.sh`・`gsq_quality.sh`・`gsq_baseline.sh`・`gsq_baseline_cpu.sh`・`gsq_quality_window.sh`・`gsq_placement.sh`
 - `c66/p62_probe.sh`: `MODEL=` でモデルパスを差し替え可能に（既定は AD）。
 - PC: `D:\models\inkling2\gsq\Q2_K_XL.gguf`（SHA 一致）、PPL ログ、`check_tensors.py`。
+
+## §5 追記（23:50）: スレッド数チューニングの初期結果
+
+- 新しい decode-probe（`P44_NTHREADS` = decode/prefill 共通、`P44_NTHREADS_BATCH` = prefill 専用）をビルドして導入（sha `ff34f6c5bf2f…`、旧版は `libs/decode-probe-prev` にバックアップ）。
+- 同一セッション近接の比較（GSQ、HTP 配置）:
+  | 構成 | decode 32-step | prefill 512 |
+  | --- | --- | --- |
+  | 6 threads（従来） | 605.0 ms/step（t6b run） | 49,579 ms（10.33 t/s、6 threads のとき） |
+  | 8 threads | **318.7 ms/step**（t8 run） | 75,315 ms（6.80 t/s、8 threads のとき） |
+  | decode 8 / batch 6 | 792.5 ms/step（後半・高温時） | 138,235 ms（3.70 t/s、swap 1.93 GiB で無効） |
+- **8 threads で decode が約 1.9x 高速**（318.7 vs 605.0、ただし実行順が後半で熱の影響あり）。**prefill は 6 threads の方が速い**傾向（10.33 vs 6.80）だが、こちらも熱の影響を受けた測定。
+- 8/6 の分割（batch 6）は期待に反して遅く、swap 1.93 GiB で無効。**熱ドリフトが大きく、スレッド構成の確定には同一セッション交互 A/B（冷却後）が必要**。
+- replay hash は全構成で **`e7f0d71d…` 不変**（スレッド数は数値に影響しない）。
+
+## §6 追記（23:56）: 現時点の方向性
+
+- GSQ は品質 PASS・prefill 高速・decode は AD より遅い（熱の影響を除いても 747→319 の幅）。**スレッド 8 の decode 優位は再検証価値が高い**。
+- 次の最適化候補（私の判断）:
+  1. 冷却後の同一セッション交互 A/B で「decode 8 / prefill 6」の最適構成を確定（probe は対応済み）。
+  2. パスB: Q2_0 MUL_MAT_ID HTP カーネル（11 層の CPU フォールバックを HTP へ）。DSP 実装が必要。
+  3. パスC: Q2_0 11 層の Q4_0/IQ4_NL requant（PC 側、+約 1 GB）で down 全 24 層を HTP 化。
+- AD 常用（`65dd1c56…`）は維持。GSQ 採用判断は Vibe。
