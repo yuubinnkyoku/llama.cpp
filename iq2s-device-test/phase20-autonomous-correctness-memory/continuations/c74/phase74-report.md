@@ -75,3 +75,18 @@
 - 推奨: **P44_NTHREADS=8 / P44_NTHREADS_BATCH=6**（decode 最速、prefill は 6 threads の実績を維持）。
 - replay hash は全構成で `e7f0d71d…` 不変。GSQ の decode 基準値を **262 ms/step（3.8 t/s、有効）** に更新（6 threads の 747 は高温時で無効）。
 - prefill の batch thread A/B は別途実施中（§8 で追記）。
+
+## §8 追記（00:40）: prefill の batch thread A/B（熱ドリフトで結論は留保）
+
+交互 4 run（GSQ、prefill 512、decode threads 8 固定、MemAvailable 11.04 GB 開始）:
+
+| run | batch threads | prefill 512 | swap |
+| --- | --- | --- | --- |
+| a1 | 6 | 136,525 ms（3.75 t/s） | 0.90 GiB |
+| b1 | 8 | 93,780 ms（5.46 t/s） | 0 GiB |
+| b2 | 8 | 84,009 ms（6.09 t/s） | 0.01 GiB |
+| a2 | 6 | 88,424 ms（5.79 t/s） | 0.15 GiB |
+
+- 平均では batch 8 がやや良い（5.78 vs 4.77 t/s）が、**最初の run（a1）が高温で遅く、順序の影響が大きい**。Phase 74 の 6 threads 10.33 t/s も含め、熱状態で大きく変動するため **prefill の batch thread は確定できない**。
+- 現時点の推奨: **P44_NTHREADS=8（decode）、P44_NTHREADS_BATCH=8**（交互 A/B の平均が上、実装も単純）。冷却後に再測定して確定する。
+- decode 8/6 と 8/8 は同等（§7）。replay hash は全構成 `e7f0d71d…` 不変。
