@@ -203,3 +203,10 @@
 1. 冷却後の up-6/up-12 A/B 再測定（交互、run 間 60 秒以上の間隔）。
 2. 部分D のカーネル実装（gate/up の IQ1/IQ2 系 MUL_MAT_ID HTP）— 上記の効果確認後。
 3. ホスト側の最適化（split 削減、PAD DMA64 のフラグ実装）。
+
+## §13 追記（02:25）: 部分D の前提をコードで確認
+
+- `ggml_hexagon_supported_mul_mat_id` の対応型は **Q4_0/Q4_1/Q8_0/IQ4_NL/MXFP4/Q4_K/Q5_K/Q6_K/Q3_K/Q2_K の 10 種のみ**。GSQ の gate/up である **IQ1_S/IQ1_M/IQ2_XXS/IQ2_XS/IQ2_S/IQ3_XXS は非対応**で、その MUL_MAT_ID は CPU 実行。
+- `override-up-6` で HTP buffer が +775 MiB になったのは、**テンソルのバッファだけが HTP に強制配置**され、対応チェックで op 自体は CPU のまま（HTP バッファは CPU から読める共有メモリ）である可能性が高い。この場合、up-6 の decode 改善（244〜247 vs 271）は**熱ノイズの疑い**が強く、部分D の効果とは言えない。
+- したがって **部分D は「ID カーネルの IQ1/IQ2 系対応」が必須**（Phase 75 候補の 3 カーネル: IQ2_XXS/IQ2_XS/IQ2_S。GSQ では IQ1_S/IQ1_M も追加が必要）。実装は DSP の ID カーネル群（matvec + レイアウト）の拡張で、相応の規模。
+- 当面の decode 上限は CPU gate/up に依存（現状 223〜228 ms/step）。次の現実的な改善候補は **prefill 側の F32 3D mix（n_tokens>1）の HTP 化**（prefill 11.8 t/s の短縮）と、**冷却後の up-6 再測定**（ノイズか実効果かの確定）。
