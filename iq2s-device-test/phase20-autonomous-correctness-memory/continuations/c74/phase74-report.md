@@ -271,3 +271,35 @@ run 間 60 秒の間隔を空けた冷却 A/B（GSQ、decode 32-step、8 threads
 - flag on は **DSP エラーなしで動作**する（4D F32 経路が使える）が、**prefill は遅くなる**（mix の 3D matmul は小さく、HTP の per-op オーバーヘッドが上回る）。off1 と on1 の近接比較でも 10.98 vs 6.48 t/s。
 - **F32 3D フラグは不採用**（既定 off のまま）。Phase 73 の F32 3D は本モデルの prefill には効かない。
 - 残る大規模レバーは ID カーネルの IQ1/IQ2 対応のみ（DSP 実装、次 Phase 向け）。
+
+## §17 追記（02:55）: IQ2 の ID カーネルを実装・実測（動作するが decode は大幅悪化）
+
+### 実装（`GGML_HEXAGON_ID_IQ2=1`、既定 off）
+
+- DSP: `hvx_mm_context` に `vec_dot_32x1_iq2f` を追加し、`hvx_mm_vec_dot_32x1` から `tiled_vec_dot_iq2f_32x1`（既存の IQ2F tiled カーネル）へ接続。`hvx_mm_init_vec_dot` の IQ2_XS/IQ2_XXS で設定。
+- host: `supported_mul_mat_id` の型リストに IQ2_XS/IQ2_XXS をフラグ付きで追加。
+- ビルド: skel `98480e26…`、host `822fbffc…`（変種として `variant-iq2` に配置、標準 lib は不変）。
+
+### 実測
+
+**replay（4 token、8 threads）**:
+
+| flag | rc | hash | HTP buffer | first token | logit |
+| --- | --- | --- | --- | --- | --- |
+| off | 0 | `e7f0d71d…`（基準） | 3,256.73 MiB | 182416 | 27.1040077 |
+| on | 0 | `eba4cebf…` | **5,200.73 MiB** | 182416 | 27.0907803 |
+
+- flag on は **DSP エラーなしで動作**。IQ2 gate/up が HTP に載り（+1,944 MiB）、logit 差は 0.013（同一量子化重み、異なるカーネル演算として妥当）。
+
+**decode A/B（32-step、8 threads、60 秒間隔、MemAvailable 11.23 GB）**:
+
+| run | flag | decode | HTP buffer | swap |
+| --- | --- | --- | --- | --- |
+| off1 | 0 | 269.2 ms | 3,256.73 | 0.51 GiB |
+| on1 | 1 | **936.3 ms** | 5,200.73 | 1.39 GiB |
+| on2 | 1 | guard 停止（RESULT なし） | 5,200.73 | 1.50 GiB |
+| off2 | 0 | 313.1 ms | 3,256.73 | 0.27 GiB |
+
+- **IQ2F の ID dot は decode では非常に遅い**（936 ms vs 269 ms）。rpcmem も +1.94 GB で swap が増え、2 本目は guard 停止。
+- 原因: IQ2F の tile unpack が M=8 の decode では重い（fork のコメント「IQ2 の HTP unpack は gather 無効時は CPU より遅い」と整合）。
+- **不採用**（既定 off のまま）。真の部分D は IQ2 の高速 ID カーネル（gather 併用など）が必要で、現状では効果なし。

@@ -7115,7 +7115,19 @@ static bool ggml_hexagon_supported_mul_mat_id(const struct ggml_hexagon_session 
         return false;
     }
 
+    // the IQ2 family can join the HTP mul_mat_id only when this flag is set
+    static const bool opt_id_iq2 = []() {
+        const char * e = getenv("GGML_HEXAGON_ID_IQ2");
+        return e ? atoi(e) != 0 : false;
+    }();
+
     switch (src0->type) {
+        case GGML_TYPE_IQ2_XS:
+        case GGML_TYPE_IQ2_XXS:
+            if (!opt_id_iq2) {
+                return false;
+            }
+            // fall through to the shared checks below
         case GGML_TYPE_Q4_0:
         case GGML_TYPE_Q4_1:
         case GGML_TYPE_Q8_0:

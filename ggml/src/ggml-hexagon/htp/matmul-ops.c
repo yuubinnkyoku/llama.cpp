@@ -98,6 +98,14 @@ struct htp_mm_context {
          const float * restrict sz,
          const uint64_t * grid, HVX_Vector * restrict scratch);
 
+    // IQ2_XS/XXS variant carries the codebook, the sign table and the scratch
+    void (*vec_dot_32x1_iq2f)(const uint32_t n, float * restrict s,
+         const void * restrict vx,
+         const void * restrict vy, uint32_t valid_rows,
+         const float * restrict sz,
+         const uint64_t * grid, uint32_t grid_bytes,
+         const uint64_t * signs, HVX_Vector * restrict scratch);
+
     // Precomputed values
     uint32_t src0_nrows_per_thread;
     uint32_t src0_row_start;
@@ -498,7 +506,14 @@ static inline HVX_Vector * htp_iq3s_scratch_of(const struct htp_ops_context * oc
 
 // vec_dot dispatch for the ID paths; the IQ2_S variant carries grid + scratch
 static inline void hvx_mm_vec_dot_32x1(struct htp_mm_context * mmctx, uint32_t ith, const uint32_t n, float * restrict s, const void * restrict vx, const void * restrict vy, uint32_t valid_rows) {
-    if (mmctx->vec_dot_32x1_iq2s) {
+    if (mmctx->vec_dot_32x1_iq2f) {
+        const struct htp_tensor * src0 = mmctx->octx->src[0];
+        mmctx->vec_dot_32x1_iq2f(n, s, vx, vy, valid_rows, NULL,
+                                 htp_iq2f_grid_of(mmctx->octx, src0->type),
+                                 htp_iq2f_grid_bytes(src0->type),
+                                 htp_iq2f_signs_of(mmctx->octx),
+                                 htp_iq2s_scratch_of(mmctx->octx, ith));
+    } else if (mmctx->vec_dot_32x1_iq2s) {
         mmctx->vec_dot_32x1_iq2s(n, s, vx, vy, valid_rows, NULL,
                                  htp_iq2s_grid_of(mmctx->octx), htp_iq2s_scratch_of(mmctx->octx, ith));
     } else {
@@ -2099,9 +2114,10 @@ static int hvx_mm_init_vec_dot(struct htp_mm_context * mmctx, enum htp_data_type
             return 0;
         case HTP_TYPE_IQ2_XS:
         case HTP_TYPE_IQ2_XXS:
-            // IQ2 family never reaches hvx_mm_vec_dot_32x1 (no MUL_MAT_ID
-            // support), so only the tracing name is needed here
+            // the IQ2 family uses the shared tiled IQ2F dot (MUL_MAT_ID support
+            // is gated by the host flag GGML_HEXAGON_ID_IQ2)
             mmctx->type = "iq2f_tiled-f32";
+            mmctx->vec_dot_32x1_iq2f = tiled_vec_dot_iq2f_32x1;
             return 0;
         case HTP_TYPE_IQ3_XXS:
             mmctx->type = "iq3_xxs_tiled-f32";
