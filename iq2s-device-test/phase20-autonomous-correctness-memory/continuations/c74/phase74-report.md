@@ -303,3 +303,35 @@ run 間 60 秒の間隔を空けた冷却 A/B（GSQ、decode 32-step、8 threads
 - **IQ2F の ID dot は decode では非常に遅い**（936 ms vs 269 ms）。rpcmem も +1.94 GB で swap が増え、2 本目は guard 停止。
 - 原因: IQ2F の tile unpack が M=8 の decode では重い（fork のコメント「IQ2 の HTP unpack は gather 無効時は CPU より遅い」と整合）。
 - **不採用**（既定 off のまま）。真の部分D は IQ2 の高速 ID カーネル（gather 併用など）が必要で、現状では効果なし。
+
+## §18 追記（03:10）: IQ2 ID + gather 併用も不採用、最適化探索の総括
+
+### gather 併用の実測（flag on + `GGML_HEXAGON_IQ2S_GATHER=1`）
+
+| run | id/gather | decode | HTP buffer | swap |
+| --- | --- | --- | --- | --- |
+| off1 | 0/0 | 829.2 ms（高温） | 3,256.73 | 0.04 GiB |
+| on_g1 | 1/1 | 846.1 ms | 5,200.73 | 1.13 GiB |
+| on_g2 | 1/1 | 881.3 ms | 5,200.73 | 0.41 GiB |
+| off2 | 0/0 | **225.3 ms** | 3,256.73 | 0 GiB |
+
+- gather を併用しても IQ2 ID カーネルは約 850 ms のままで、**CPU gate/up の既定（冷却時 213〜225 ms）に遠く及ばない**。gather は ID 経路の IQ2F dot を高速化しない。
+- IQ2 の ID カーネルは数値的には正しく動作する（replay で first token 一致、logit 差 0.013）が、性能面で不採用。
+
+### 最適化探索の総括（すべて同一セッション A/B で実測）
+
+| 施策 | decode | 判定 |
+| --- | --- | --- |
+| 既定 + 6 threads | 403〜555 ms | 基準 |
+| **既定 + 8 threads（採用）** | **213〜225 ms** | **最良** |
+| パスC（Q4_0 requant、24 down HTP） | 343〜357 ms | 不採用 |
+| バッファのみ部分D（up-6） | 258〜353 ms | 不採用 |
+| IQ2 ID カーネル（gate/up HTP 5.2 GB） | 846〜936 ms | 不採用 |
+| IQ2 ID + gather | 846〜881 ms | 不採用 |
+| F32 3D フラグ（prefill） | 6.1〜6.5 t/s（既定 11.0） | 不採用 |
+
+### 結論
+
+- **GSQ Q2_K_XL 既定（13 IQ4_NL down を HTP）+ decode 8 / batch 6 threads が最良**: decode **213〜225 ms/step（4.4〜4.7 t/s）**、prefill **11.8 t/s**、品質 PASS、hash `e7f0d71d…`。
+- これを超えるには IQ2F の ID dot を高速化するカーネル研究（vgather の適用、タイルレイアウトの再設計）が必要で、本セッションの範囲では未到達。
+- AD 常用（`65dd1c56…`）は不変。GSQ 採用の最終判断は Vibe。
