@@ -154,3 +154,19 @@
 
 - Phase 73 の F32 3D MUL_MAT（+ 余力があれば PAD DMA64）を既定 off フラグで実装し、flag off で GSQ hash `e7f0d71d…` の回帰を確認 → LOAD_ONLY → test-backend-ops → 実モデル、の順で検証する。
 - これが split 削減・decode 高速化につながるかを測る（オーバーヘッド支配の検証）。
+
+## §11 追記（02:55）: 部分D（gate/up の HTP 配置）の初期結果
+
+- `override-up-6`（blk.0-5 の gate_up を HTP へ）で GSQ の LOAD_ONLY: **HTP buffer 4,031.29 MiB**（既定 3,256.73 から +774.56 MiB）。**gate/up の HTP 配置は型チェックを通る**（IQ1 系を含む 6 層分が載る）。
+- 同一セッション A/B（decode 32-step、8 threads、MemAvailable 10.99 GB）:
+
+| run | 配置 | decode | HTP buffer | splits | swap |
+| --- | --- | --- | --- | --- | --- |
+| d1 | 既定（gate/up CPU） | 1,012.9 ms（外れ値） | 3,256.73 | 652 | 0 |
+| u1 | up-6 | **246.8 ms** | 4,031.29 | 663 | 0.03 GiB |
+| u2 | up-6 | **244.0 ms** | 4,031.29 | 663 | 0 |
+| d2 | 既定 | 271.3 ms | 3,256.73 | 652 | 0.39 GiB |
+
+- d1 は外れ値（初回・冷間）。**up-6 は既定より約 10% 高速**（244〜247 vs 271）。splits は 652→663 と増えるため、split 数そのものより CPU 仕事の HTP オフロードが効いている可能性。
+- メモリ: up-6 で +775 MiB。up-12 で約 +1.55 GB（HTP ≈ 4.8 GB）、up-24 で約 +3.1 GB（HTP ≈ 6.4 GB）となり、11 GiB 窓と rpcmem の両面で厳しくなる。**up-N の LOAD_ONLY 曲線（N=12/24）を先に取り、載る上限を確認する**（Phase 64 の D 曲線手順）。
+- 次の実装候補: 部分D のカーネル（IQ2_XXS/IQ2_XS/IQ2_S の MUL_MAT_ID）を追加して 30/48 ビジットへ。ただし今回の観測では IQ1 系も配置できているため、対象型の再確認が必要（`supported_mul_mat_id` のリストと実配置ログの突合）。
