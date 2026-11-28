@@ -255,3 +255,19 @@ run 間 60 秒の間隔を空けた冷却 A/B（GSQ、decode 32-step、8 threads
   1. ID カーネルの IQ1/IQ2 対応（真の部分D。up-12 で HTP 5.49 GB の曲線あり）
   2. prefill 側 F32 3D mix の HTP 化（prefill のみ）
 - AD 常用（`65dd1c56…`）は不変。GSQ 採用の最終判断は Vibe。
+
+## §16 追記（02:40）: F32 3D MUL_MAT フラグの実装と実測（不採用）
+
+- host に `GGML_HEXAGON_F32_3D_MM`（既定 off）を追加: `supported_mul_mat` の F32 分岐で 3D を許可する。DSP は既存の `hvx_mm_4d`（バッチ次元ループ）が使えるため変更不要（新 host `b6999967…`）。
+- 実測（GSQ、prefill 512、8 threads、MemAvailable 11.05 GB）:
+
+| run | flag | prefill 512 | swap | dsp-error |
+| --- | --- | --- | --- | --- |
+| off1 | 0 | 46,610 ms（10.98 t/s） | 0.89 GiB | 0 |
+| on1 | 1 | 79,054 ms（6.48 t/s） | 0.07 GiB | 0 |
+| on2 | 1 | 83,765 ms（6.11 t/s） | 0.36 GiB | 0 |
+| off2 | 0 | 160,222 ms（3.20 t/s、終盤の熱） | 0.15 GiB | 0 |
+
+- flag on は **DSP エラーなしで動作**する（4D F32 経路が使える）が、**prefill は遅くなる**（mix の 3D matmul は小さく、HTP の per-op オーバーヘッドが上回る）。off1 と on1 の近接比較でも 10.98 vs 6.48 t/s。
+- **F32 3D フラグは不採用**（既定 off のまま）。Phase 73 の F32 3D は本モデルの prefill には効かない。
+- 残る大規模レバーは ID カーネルの IQ1/IQ2 対応のみ（DSP 実装、次 Phase 向け）。

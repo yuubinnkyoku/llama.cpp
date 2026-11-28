@@ -7051,7 +7051,11 @@ static bool ggml_hexagon_supported_mul_mat(const struct ggml_hexagon_session * s
                 return false;
             }
             // the f32 kernel is 2D only; the looped mix matmuls are 3D batched
-            if (src0->ne[2] > 1 || src0->ne[3] > 1) {
+            static const bool opt_f32_3d = []() {
+                const char * e = getenv("GGML_HEXAGON_F32_3D_MM");
+                return e ? atoi(e) != 0 : false;
+            }();
+            if (!opt_f32_3d && (src0->ne[2] > 1 || src0->ne[3] > 1)) {
                 return false;
             }
             if (src1->ne[2] < src0->ne[2] || src1->ne[3] < src0->ne[3]) {
