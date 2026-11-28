@@ -49,14 +49,16 @@ p66_replay_set() {
     return 1
 }
 
-# Run dir from the probe's own stdout line. No fallback.
-# $1 = p53 log path
+# Run dir from the probe line, rc 0 only. No fallback. A refused run still
+# prints "SPLIT_RUN rc 2 dir <last run>" with a stale directory, and accepting
+# that is how Phase 65 and 66 were fooled three times.
 p66_rundir() {
-    sed -n 's/.*SPLIT_RUN rc [0-9][0-9]* dir \(.*\)$/\1/p' "$1" 2>/dev/null | tail -1
+    rc=$(sed -n "s/.*SPLIT_RUN rc \([0-9][0-9]*\) dir .*/\1/p" "$1" 2>/dev/null | tail -1)
+    [ "${rc:-x}" = "0" ] || { echo "P66_RC_NONZERO ${rc:-none} in $1" >&2; return 1; }
+    sed -n "s/.*SPLIT_RUN rc 0 dir \(.*\)$/\1/p" "$1" 2>/dev/null | tail -1
 }
 
-# Returns 0 and echoes the value, or returns 1 with a reason on stderr.
-# $1 = log, $2 = run dir, $3 = grep pattern, $4 = awk field, $5 = label
+# Returns 0 and echoes the value, or returns 1 with a reason. $1 log, $2 dir, $3 pattern, $4 field, $5 label
 p66_field() {
     dir=$(p66_rundir "$1")
     [ -n "$dir" ] || { echo "P66_ABORT $5 no SPLIT_RUN line in $1"; return 1; }
@@ -74,4 +76,36 @@ p66_dup() {
     esac
     P66_SEEN="$P66_SEEN $1"
     return 1
+}
+
+# Phase 67 - model presence gate.
+#
+# Phase 66 lost about forty minutes diagnosing a "missing model" that the owner
+# had deleted on purpose for capacity. Two rules come out of that:
+#   1. the gate checks that the model is there, by size and sha256, before any
+#      measurement runs
+#   2. when something is missing, suspect a deliberate removal first and ask,
+#      rather than starting a recovery hunt
+#
+# Usage, before a measurement:
+#   p66_model_check <path> <expected-bytes> <expected-sha256-prefix>
+p66_model_check() {
+    mp=$1; want_len=$2; want_sha=$3
+    if [ ! -f "$mp" ]; then
+        echo "P67_MODEL_MISSING $mp"
+        echo "P67_MODEL_HINT a missing file is usually a deliberate removal; ask the owner before restoring"
+        return 1
+    fi
+    got_len=$(stat -c %s "$mp" 2>/dev/null || echo 0)
+    if [ "$got_len" != "$want_len" ]; then
+        echo "P67_MODEL_SIZE_MISMATCH $mp got $got_len want $want_len"
+        return 1
+    fi
+    got_sha=$(sha256sum "$mp" | cut -d' ' -f1)
+    case "$got_sha" in
+        "$want_sha"*) ;;
+        *) echo "P67_MODEL_SHA_MISMATCH $mp got $got_sha want $want_sha..."; return 1 ;;
+    esac
+    echo "P67_MODEL_OK $mp $got_len ${got_sha%"${got_sha#????????}"}..."
+    return 0
 }
