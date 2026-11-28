@@ -57,3 +57,21 @@
   2. パスB: Q2_0 MUL_MAT_ID HTP カーネル（11 層の CPU フォールバックを HTP へ）。DSP 実装が必要。
   3. パスC: Q2_0 11 層の Q4_0/IQ4_NL requant（PC 側、+約 1 GB）で down 全 24 層を HTP 化。
 - AD 常用（`65dd1c56…`）は維持。GSQ 採用判断は Vibe。
+
+## §7 追記（00:29）: 交互 A/B でスレッド構成を確定
+
+同一セッション・交互 6 run（GSQ、HTP 配置、decode 32-step、MemAvailable 11.29 GB で開始、全 run swap 0.15 GiB 以内で有効）:
+
+| run | decode/batch threads | decode 32-step | swap |
+| --- | --- | --- | --- |
+| a1 | 6 / 6 | 402.8 ms/step | 0.15 GiB |
+| b1 | 8 / 8 | 273.7 ms/step | 0.07 GiB |
+| c1 | 8 / 6 | **262.9 ms/step** | 0.02 GiB |
+| c2 | 8 / 6 | **260.6 ms/step** | 0.02 GiB |
+| b2 | 8 / 8 | 263.0 ms/step | 0.03 GiB |
+| a2 | 6 / 6 | 555.4 ms/step | 0.04 GiB |
+
+- **decode は 8 threads が明確に高速**（262〜268 vs 403〜555、約 1.8x）。8/6 と 8/8 はほぼ同等（decode は n_threads のみ使用のため）。
+- 推奨: **P44_NTHREADS=8 / P44_NTHREADS_BATCH=6**（decode 最速、prefill は 6 threads の実績を維持）。
+- replay hash は全構成で `e7f0d71d…` 不変。GSQ の decode 基準値を **262 ms/step（3.8 t/s、有効）** に更新（6 threads の 747 は高温時で無効）。
+- prefill の batch thread A/B は別途実施中（§8 で追記）。
