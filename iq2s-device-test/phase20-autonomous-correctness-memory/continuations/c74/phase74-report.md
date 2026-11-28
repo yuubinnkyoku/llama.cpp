@@ -123,3 +123,34 @@
 1. 冷却後の prefill 512 A/B（8 threads / 8-6 batch）で prefill 基準を確定。
 2. HTP の per-op オーバーヘッド削減（層あたりの ID op コスト）を調査。これが decode の支配要因なら、HTP 層数の最適化やバッチ化が効く。
 3. パスB は 2 の結果次第で判断（オーバーヘッドが支配的な場合は優先度を下げる）。
+
+## §10 追記（02:15）: prefill A/B 再測定と split 分析
+
+### prefill 512 の batch thread A/B（再測定、MemAvailable 11.13 GB）
+
+| run | batch | prefill 512 | swap |
+| --- | --- | --- | --- |
+| a1 | 6 | **43,504 ms（11.77 t/s）** | 0.42 GiB |
+| b1 | 8 | 54,796 ms（9.34 t/s） | 0 GiB |
+| b2 | 8 | 99,859 ms（5.13 t/s） | 0 GiB |
+| a2 | 6 | 97,470 ms（5.25 t/s） | 0 GiB |
+
+- 後半 2 run は熱で約 2 倍遅くなり、**同一構成でも 2 倍の変動**。熱の影響が少ない前半の比較（a1 11.77 vs b1 9.34）では **batch 6 が優位**。
+- 推奨: **decode threads 8 / batch threads 6（8/6）**。prefill は冷却状態で 11.8 t/s、decode は 8 threads で 223〜228 ms/step。
+
+### graph split の比較
+
+| 構成 | tg splits | HTP buffer |
+| --- | --- | --- |
+| GSQ default（13 HTP down） | 652 | 3,256.73 |
+| GSQ down-CPU | 652 | 887.48 |
+| Q4_0 requant（24 HTP down） | 652 | 5,079.23 |
+| GSQ down-6 override | 663 | 3,803.48 |
+
+- splits は配置によらずほぼ一定（652）。decode 223 ms / 652 split ≈ 0.34 ms/split で、**CPU-HTP のセグメント境界コストが decode の支配要因**である可能性が高い。
+- split を減らすには CPU セグメントを減らす（例: 現在 CPU にある F32 3D の mixer 系 MUL_MAT を HTP へ）。これは **Phase 73 で承認済みの F32 3D MUL_MAT 実装**（既定 off フラグ `GGML_HEXAGON_F32_3D_MM`）と一致する。
+
+### 次の実装
+
+- Phase 73 の F32 3D MUL_MAT（+ 余力があれば PAD DMA64）を既定 off フラグで実装し、flag off で GSQ hash `e7f0d71d…` の回帰を確認 → LOAD_ONLY → test-backend-ops → 実モデル、の順で検証する。
+- これが split 削減・decode 高速化につながるかを測る（オーバーヘッド支配の検証）。
