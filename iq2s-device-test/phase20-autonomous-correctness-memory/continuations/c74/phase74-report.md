@@ -241,3 +241,17 @@ run 間 60 秒の間隔を空けた冷却 A/B（GSQ、decode 32-step、8 threads
 - 真の部分D（ID カーネルの IQ1/IQ2 対応）は DSP の大規模実装。着手する場合は Phase 75 の計画（up-N 曲線は取得済み、up-12 で 5.49 GB）に沿って段階的に。
 - 代替: prefill 側の F32 3D mix HTP 化（prefill 11.8 t/s の短縮）。decode には効かない。
 - 現状の到達点（AD 比 decode 1.7 倍、品質 PASS）で一度区切り、Vibe の判定を待つ選択肢もある。
+
+## §15 追記（02:45）: クリーンアップと Phase 74 最終状態
+
+- 不採用の Q4_0 requant モデル（10.84 GB）を端末から削除。`/data` 空き **22 GB**、モデルは GSQ 元（9.79 GB）のみ。
+- Phase 74 の確定状態:
+  - モデル: **GSQ Q2_K_XL**（SHA `df264db4…`、704 テンソル一致、品質ゲート PASS、hash `e7f0d71d…`）
+  - 最良構成: **既定配置（13 IQ4_NL down を HTP）+ decode 8 threads / batch 6**
+  - decode **213〜216 ms/step（4.6〜4.7 t/s）**、prefill 512 **11.8 t/s**（冷却時）、HTP buffer **3,256.73 MiB**
+  - 品質: argmax 64/64、NLL 差 -0.000135、t -0.045、相関 平均 0.99917
+  - 不採用: Q4_0 requant（decode 悪化）、バッファのみの部分D（decode 悪化）
+- 次の大きなレバー（実装待ち）:
+  1. ID カーネルの IQ1/IQ2 対応（真の部分D。up-12 で HTP 5.49 GB の曲線あり）
+  2. prefill 側 F32 3D mix の HTP 化（prefill のみ）
+- AD 常用（`65dd1c56…`）は不変。GSQ 採用の最終判断は Vibe。
