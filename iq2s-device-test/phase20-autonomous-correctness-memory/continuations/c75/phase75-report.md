@@ -70,3 +70,33 @@
 - decode 内訳（§4）で CPU compute 338 ms が大きいため、tail-skip（最終 visit の下位 expert の読み飛ばし）を実験フラグで実装する。
 - 実装位置の候補: ルータの top-k 直後で、下位 probs をゼロ化し ids を既存 expert に remap する（読み・計算の skip が実際に効くかは要測定）。L1（visit 18-29）は触らず、最終 visit（30-41）から。
 - 採用時は Phase 65 手順で新 hash 凍結 + 64-step 品質ゲート（argmax/NLL t）。
+
+## §8 追記（00:15）: tail-skip 第一段を実装（無条件 8th スロット drop 版）
+
+### 実装
+
+- `src/llama-graph.cpp` の `llm_graph_context::build_moe_ffn`: `GGML_HEXAGON_TAIL_SKIP=1` かつ `il` が最終 visit（30〜41）のとき、top-k 後の `selected_experts` の最終スロットを先頭 expert に remap し、`weights` の最終スロットを 0 に（view + concat + scale で実装、renorm なし）。remap は `moe_cache->build_lookup` より前。
+- 注: 承認済みの thr=0.08 条件（rank≥7 で重みが小さい場合のみ）は未実装。第一段として**無条件で 8th スロットを drop** する強い版で動作確認を優先した。条件付き版は本結果を見てから。
+- ビルド: Android `libllama.so` **`fd225bd8…`**（`variant-tail` = variant-split + 新 libllama。標準 lib は不変）。
+- skip 率（設計値）: 12 visit × 1/8 スロット = 最終 visit の 12.5%、全体では 48 visit 中 12 visit 分の 1/8 ≈ 3.1%。
+
+### 動作確認（replay 4 token、MemAvailable 8.4 GB）
+
+| flag | rc | first token | logit | HTP buffer | 備考 |
+| --- | --- | --- | --- | --- | --- |
+| off | 6（swap 1.54 GiB で guard 停止） | 182416 | 27.1040077 | 3,256.73 | 新 libllama で flag-off は基準 token 一致 |
+| on | 0（完走） | 182416 | **27.0992985**（差 0.0047） | 3,256.73 | DSP エラー 0 |
+
+- **flag on は正常に動作**（モデルロード・decode 継続、first token 一致、logit 差は小さい）。DSP エラーなし。
+- flag-off は swap 超過で停止（メモリ窓不足）。新 libllama は現行ソース由来のため、flag-off hash が標準 `e7f0d71d…` と一致するかは 11 GiB 窓での再確認が必要。
+
+### decode A/B（4 run、60 秒間隔）— 無効
+
+- 全 run が swap 405k〜430k pages（1.55〜1.64 GiB）で guard 停止（RESULT なし）。開始 MemAvailable 9.88 GB と不足。logit は off 27.2926292 / on 27.3114548（同一 first token 149881）で、flag の効果自体は出ている。
+- **速度測定は 11 GiB 窓で再実行が必要**。
+
+### 次の手順
+
+1. 11 GiB 窓で flag-off/on の decode 32-step A/B（60 秒間隔）と flag-off replay hash の確認。
+2. 64-step 品質ゲート（flag on vs off の CPU 参照）で argmax 一致率と NLL 差を取得（目安 argmax ≥62/64）。
+3. 品質が許容なら thr=0.08 条件付き版（rank≥7 のみ）を実装して再評価。不採用ならフラグ既定 off のまま。

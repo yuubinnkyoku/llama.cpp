@@ -2543,6 +2543,29 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
         cb(weights, "ffn_moe_weights_scaled", il);
     }
 
+    // tail-skip (experimental, default off): for the final visits only, point
+    // the last ranked expert slot at the first expert and zero its weight so
+    // the expert weights are read once per distinct expert. The first pass
+    // (visits 0 to 29) is never touched.
+    static const bool opt_tail_skip = []() {
+        const char * e = getenv("GGML_HEXAGON_TAIL_SKIP");
+        return e ? atoi(e) != 0 : false;
+    }();
+    if (opt_tail_skip && n_expert_used > 1 && il >= 30 && il <= 41) {
+        ggml_tensor * ids_rest = ggml_view_2d(ctx0, selected_experts, n_expert_used - 1, n_tokens, selected_experts->nb[1], 0);
+        ggml_tensor * ids_one  = ggml_view_2d(ctx0, selected_experts, 1, n_tokens, selected_experts->nb[1], 0);
+        selected_experts = ggml_concat(ctx0, ids_rest, ids_one, 0);
+        cb(selected_experts, "ffn_moe_topk_tail_skip", il);
+
+        if (weights->ne[1] == n_expert_used) {
+            ggml_tensor * w_rest = ggml_view_3d(ctx0, weights, 1, n_expert_used - 1, n_tokens, weights->nb[1], weights->nb[2], 0);
+            ggml_tensor * w_last = ggml_view_3d(ctx0, weights, 1, 1, n_tokens, weights->nb[1], weights->nb[2], (n_expert_used - 1) * weights->nb[1]);
+            ggml_tensor * w_zero = ggml_scale(ctx0, w_last, 0.0f);
+            weights = ggml_concat(ctx0, w_rest, w_zero, 1);
+            cb(weights, "ffn_moe_weights_tail_skip", il);
+        }
+    }
+
     //call early so that topk-moe can be used
     ggml_build_forward_expand(gf, weights);
 
