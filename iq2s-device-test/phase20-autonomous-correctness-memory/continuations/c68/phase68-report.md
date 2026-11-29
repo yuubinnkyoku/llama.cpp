@@ -393,3 +393,38 @@ mem:    MemAvailable=6 GB (6985280 kB)
 4. **MTP**: draft head 付きモデルの入手判断（所有者）。
 5. **prefill の残る余地**: decode は打ち止め気味だが、prefill 512 が
    105-143 s（3.6-4.8 t/s）で、こちらは未探索。
+
+### §6.2 終了時の実測（最終確認、ゲート経由）
+
+```
+abecaf60...  libggml-cpu.so
+d950aa96...  libggml-base.so
+c9dadbde...  libggml-hexagon.so
+cdc628a9...  libggml-htp-v81.so
+so_links=0
+replay=25358 11 198 760
+replay_is_link=0
+procs=0
+uptime 586,421 s
+free 29 GB
+models: Qwen3.8-27B-GSQ-RCO-IQ2_S.gguf 9,259,510,912 B のみ
+```
+
+**4 本のライブラリは Phase 66 の標準のまま。`.so` は実ファイル（リンク 0）。
+`replay.txt` も実ファイルで値も正しい。プロセス 0。再起動なし。
+モデルは標準 1 本のみ（実験用は削除済み）。空き 29 GB。**
+
+### §6.3 ゲート status（測定報告の要件）
+
+開始時は `inkling2` がロックを保持していたため**待機ポリシーどおりブロックして待ち**、
+取得後に実行した。最終確認後は `lock: free`。
+
+```
+== NPU gate status 2026-11-29 19:26:38 ==
+lock:   free
+queue:  0 jobs
+token:  (none)
+mem:    MemAvailable=8 GB (8845520 kB)
+```
+
+**本フェーズの端末操作はすべてゲート経由。Phase 67 の逸脱は繰り返していない。**
