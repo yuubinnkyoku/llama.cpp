@@ -1737,7 +1737,7 @@ static void ggml_compute_forward_mul_mat_id(
 
 /////////////////////////////////
 
-static void ggml_compute_forward(struct ggml_compute_params * params, struct ggml_tensor * tensor) {
+static void ggml_compute_forward_impl(struct ggml_compute_params * params, struct ggml_tensor * tensor) {
     GGML_ASSERT(params);
 
     if (tensor->op == GGML_OP_NONE || ggml_is_empty(tensor)) {
@@ -3096,6 +3096,82 @@ static int ggml_cpu_try_fuse_ops(
     }
 
     return 0;
+}
+
+// ---- Phase 69: per-op CPU time accounting -------------------------------
+//
+// Off unless GGML_CPU_OP_TIMING=1. Accumulates the wall time each op spends
+// inside ggml_compute_forward across all threads, so this is CPU time per op
+// rather than one thread's view of it. That is what is needed to say how much of
+// a decode step is MUL_MAT and how much is everything else.
+//
+// MUL_MAT is also split by src0 type, because a quantized GEMV and an F32
+// MUL_MAT are entirely different propositions.
+static int g_op_timing_on = -1;
+static long long g_op_us[GGML_OP_COUNT];
+static long long g_op_calls[GGML_OP_COUNT];
+static long long g_mm_us[GGML_TYPE_COUNT];
+static long long g_mm_calls[GGML_TYPE_COUNT];
+
+static int ggml_cpu_op_timing_enabled(void) {
+    if (g_op_timing_on < 0) {
+        const char * e = getenv("GGML_CPU_OP_TIMING");
+        g_op_timing_on = (e && *e && strcmp(e, "0") != 0) ? 1 : 0;
+    }
+    return g_op_timing_on;
+}
+
+static void ggml_cpu_op_timing_report(void) {
+    if (!ggml_cpu_op_timing_enabled()) {
+        return;
+    }
+    long long total = 0;
+    for (int i = 0; i < GGML_OP_COUNT; i++) {
+        total += g_op_us[i];
+    }
+    fprintf(stderr, "ggml-op-timing: total_us %lld\n", total);
+    for (int i = 0; i < GGML_OP_COUNT; i++) {
+        if (g_op_calls[i] == 0) {
+            continue;
+        }
+        fprintf(stderr, "ggml-op-timing: op %s calls %lld us %lld pct %.1f\n",
+                ggml_op_name((enum ggml_op) i), g_op_calls[i], g_op_us[i],
+                total > 0 ? 100.0 * (double) g_op_us[i] / (double) total : 0.0);
+    }
+    for (int t = 0; t < GGML_TYPE_COUNT; t++) {
+        if (g_mm_calls[t] == 0) {
+            continue;
+        }
+        fprintf(stderr, "ggml-op-timing: mulmat type %s calls %lld us %lld pct %.1f\n",
+                ggml_type_name((enum ggml_type) t), g_mm_calls[t], g_mm_us[t],
+                total > 0 ? 100.0 * (double) g_mm_us[t] / (double) total : 0.0);
+    }
+    fflush(stderr);
+}
+
+
+static void ggml_compute_forward(struct ggml_compute_params * params, struct ggml_tensor * tensor) {
+    if (!ggml_cpu_op_timing_enabled()) {
+        ggml_compute_forward_impl(params, tensor);
+        return;
+    }
+    static int registered = 0;
+    if (!registered) {
+        registered = 1;
+        atexit(ggml_cpu_op_timing_report);
+    }
+    const int64_t t0 = ggml_time_us();
+    ggml_compute_forward_impl(params, tensor);
+    const int64_t dt = ggml_time_us() - t0;
+    __atomic_fetch_add(&g_op_us[tensor->op], dt, __ATOMIC_RELAXED);
+    __atomic_fetch_add(&g_op_calls[tensor->op], 1, __ATOMIC_RELAXED);
+    if (tensor->op == GGML_OP_MUL_MAT && tensor->src[0] != NULL) {
+        const int ty = (int) tensor->src[0]->type;
+        if (ty >= 0 && ty < GGML_TYPE_COUNT) {
+            __atomic_fetch_add(&g_mm_us[ty], dt, __ATOMIC_RELAXED);
+            __atomic_fetch_add(&g_mm_calls[ty], 1, __ATOMIC_RELAXED);
+        }
+    }
 }
 
 static thread_ret_t ggml_graph_compute_thread(void * data) {
