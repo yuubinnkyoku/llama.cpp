@@ -23,3 +23,29 @@
 
 - 端末が実質アイドル（前面が軽い・他プロジェクト run なし）になった時点で §1 の手順を実行。
 - 窓が取れない場合は Phase 75 の他タスク（prefill batch 6/8 の冷却 A/B、軽作業）を先に進める。
+
+## §4 追記（18:55）: split timing の実測（新常用構成、variant-split）
+
+- 実行: `SPLIT_TIMING=1`（probe script の変数。`GGML_SCHED_SPLIT_TIMING` はスクリプトが上書きするため）、`LIBDIR=variant-split`、8 step、MemAvailable 10.92 GB、swap 0.45 GiB、decode 317.0 ms/step。
+- `ggml-sched-split` 行 6,520（5 グラフ対 × 1,304）と `ggml-sched-wait` 行 18 を取得。
+- 最終グラフ（decode 相当）の集計:
+
+| 項目 | 値 |
+| --- | --- |
+| CPU compute | **338.3 ms** |
+| CPU sync（split 境界） | **327.5 ms**（652 split × 約 0.50 ms） |
+| HTP compute | 18.9 ms |
+| 上位 CPU split | id 0（178 nodes）**131.3 ms**、13-node の MoE ブロックが 3.5〜4.7 ms で約 48 個（合計 ~170 ms） |
+
+- 参考（最初のグラフ = prefill 相当）: CPU compute 1,820 ms、CPU sync 322 ms、HTP 95 ms。
+
+### 解釈
+
+- **CPU compute（gate/up 読み + Q2_0 down + router）と split sync が同程度**（338 vs 328 ms の nominal）。壁時計 317 ms を下回る合計は、sync が compute とオーバーラップしていることを示す。
+- Phase 63（旧構成）は compute 1.484 s vs sync 0.150 s で compute 支配だったが、**新構成では split 境界コストの相対比が大幅に上昇**。down を HTP に移したことで CPU セグメントが細かく分割され、境界同期が増えたと解釈できる。
+- 判定: **「split 境界」説が優勢**（少なくとも無視できない）。Phase 75 の分岐規則に従い、次は split 同期の削減策を検討する。候補: ①fork の `GGML_HEXAGON_SPLIT_NOSYNC` 等の split オプションの効果測定（実装不要・即試行可）、②PAD DMA64 の見積り、③tail-skip は CPU compute 側の削減として並行候補。
+
+## §5 次の一手
+
+1. `GGML_HEXAGON_SPLIT_NOSYNC`（および SPLIT/SPLIT_ALIAS）の効果を同一セッション A/B で測定（冷却・60 秒間隔）。
+2. 効果が小さければ PAD DMA64 の見積り、tail-skip の順で判断。
