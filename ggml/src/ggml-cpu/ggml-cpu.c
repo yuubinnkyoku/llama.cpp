@@ -3098,15 +3098,7 @@ static int ggml_cpu_try_fuse_ops(
     return 0;
 }
 
-// ---- Phase 69: per-op CPU time accounting -------------------------------
-//
-// Off unless GGML_CPU_OP_TIMING=1. Accumulates the wall time each op spends
-// inside ggml_compute_forward across all threads, so this is CPU time per op
-// rather than one thread's view of it. That is what is needed to say how much of
-// a decode step is MUL_MAT and how much is everything else.
-//
-// MUL_MAT is also split by src0 type, because a quantized GEMV and an F32
-// MUL_MAT are entirely different propositions.
+// Per op CPU time, off unless GGML_CPU_OP_TIMING=1. MUL_MAT is also split by src0 type, since a quantized GEMV and an F32 MUL_MAT are different problems.
 static int g_op_timing_on = -1;
 static long long g_op_us[GGML_OP_COUNT];
 static long long g_op_calls[GGML_OP_COUNT];
@@ -3148,7 +3140,6 @@ static void ggml_cpu_op_timing_report(void) {
     }
     fflush(stderr);
 }
-
 
 static void ggml_compute_forward(struct ggml_compute_params * params, struct ggml_tensor * tensor) {
     if (!ggml_cpu_op_timing_enabled()) {

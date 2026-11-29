@@ -19,7 +19,7 @@ TAG=${1:-op}
 SKEL=cdc628a9849b9f211c50bd7f2dca4c54e846b24034afaf189c2a1d2621c8abe2
 MODEL=/data/local/tmp/llama.cpp/models/Qwen3.8-27B-GSQ-RCO-IQ2_S.gguf
 STD_CPU=abecaf609042e0921b1dcd651a5982e3882ed0dbbc673026bf9bec3cd36d8c51
-OP_CPU=9fb44376a77697768addeddb55046fd6e16392d4b6d5730791f5cd4b33b0808d
+OP_CPU=9ff80ee0d3f22e22f79c2d644a5f11eadc1ca1166403d687f925c2410bed546b
 
 [ -f $L/libggml-cpu.so.c69op ] || { echo "P69O_ABORT instrument not installed"; exit 1; }
 p66_model_check $MODEL 9259510912 16c9802111aa9ef3 || exit 1
