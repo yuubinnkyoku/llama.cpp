@@ -100,3 +100,10 @@
 1. 11 GiB 窓で flag-off/on の decode 32-step A/B（60 秒間隔）と flag-off replay hash の確認。
 2. 64-step 品質ゲート（flag on vs off の CPU 参照）で argmax 一致率と NLL 差を取得（目安 argmax ≥62/64）。
 3. 品質が許容なら thr=0.08 条件付き版（rank≥7 のみ）を実装して再評価。不採用ならフラグ既定 off のまま。
+
+## §9 追記（00:50）: tail-skip A/B・品質はナイトキューへ
+
+- 00:26〜00:49 に cleanup → tail-skip A/B → 64-step 品質の連鎖を `gate with --min-mem 11` で試行したが、cleanup 後の MemAvailable 9.58 GB から待機中に 7.6 GB まで低下し、11 GiB 窓に届かず。無駄な待機を避けるため連鎖を停止し、保持者プロセスの死亡を確認して `gate release --yes` でロックを解放した（.lock.released に退避）。
+- 対策として **ナイトキューに投入**: `D:\npu-gate\jobs\02-inkling-tailskip.job`（`# npu-mem=11`、`# project=inkling2`）。内容は tail-skip decode A/B（ts_ab.sh）と 64-step 品質（ts_quality.sh）。
+- runner は未起動。就寝前に `bash /d/npu-gate/npu-queue-runner.sh --watch > /d/npu-gate/runner.out 2>&1 &` を起動すれば、11 GiB 窓ができ次第 A/B と品質が実行され、`done/` と `summary.log` に結果が出る。
+- 現在の端末: MemAvailable 7.6 GB（アプリ占有）、`/data` 空き 29 GB、uptime 7 日 0 分（追加再起動なし）。
