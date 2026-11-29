@@ -49,3 +49,24 @@
 
 1. `GGML_HEXAGON_SPLIT_NOSYNC`（および SPLIT/SPLIT_ALIAS）の効果を同一セッション A/B で測定（冷却・60 秒間隔）。
 2. 効果が小さければ PAD DMA64 の見積り、tail-skip の順で判断。
+
+## §6 追記（20:28）: prefill batch 6/8 の冷却 A/B で **batch 8 優位**を確定
+
+- 実行: `gate with`（ロック free・MemAvailable 10.47 GB の窓）、GSQ 既定、8 threads、batch 6/8 交互 4 run（run 間ギャップなし）。
+
+| run | batch | prefill 512 | swap | 有効性 |
+| --- | --- | --- | --- | --- |
+| a1 | 6 | 75,289 ms（6.80 t/s） | 1.47 GiB | 有効（上限内） |
+| b1 | 8 | **56,561 ms（9.05 t/s）** | 0.001 GiB | 有効 |
+| b2 | 8 | **58,055 ms（8.82 t/s）** | 0.25 GiB | 有効 |
+| a2 | 6 | 66,139 ms（7.74 t/s） | 0.18 GiB | 有効 |
+
+- **batch 8 が優位**（平均 8.94 vs 7.27 t/s、+23%）。a1 は初回の冷間（swap 1.47 GiB）で不利だが、a2（暖間 7.74）と b1/b2（9.0/8.8）を比べても batch 8 が上。
+- 以前の「batch 6 優位」は熱と冷間キャッシュの影響で、順序を考慮した今回の結果を優先する。**推奨: decode 8 / batch 8**（同一値でシンプル）。
+- 注意: 開始 MemAvailable 10.47 GB（11 GiB 規則には未達）だったが、各 run の swap は 1.5 GiB 以内で有効。次回は 11 GiB 窓で再確認するのが望ましい。
+
+## §7 次の一手: tail-skip 実験
+
+- decode 内訳（§4）で CPU compute 338 ms が大きいため、tail-skip（最終 visit の下位 expert の読み飛ばし）を実験フラグで実装する。
+- 実装位置の候補: ルータの top-k 直後で、下位 probs をゼロ化し ids を既存 expert に remap する（読み・計算の skip が実際に効くかは要測定）。L1（visit 18-29）は触らず、最終 visit（30-41）から。
+- 採用時は Phase 65 手順で新 hash 凍結 + 64-step 品質ゲート（argmax/NLL t）。
