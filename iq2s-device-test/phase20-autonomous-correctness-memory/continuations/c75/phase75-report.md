@@ -107,3 +107,39 @@
 - 対策として **ナイトキューに投入**: `D:\npu-gate\jobs\02-inkling-tailskip.job`（`# npu-mem=11`、`# project=inkling2`）。内容は tail-skip decode A/B（ts_ab.sh）と 64-step 品質（ts_quality.sh）。
 - runner は未起動。就寝前に `bash /d/npu-gate/npu-queue-runner.sh --watch > /d/npu-gate/runner.out 2>&1 &` を起動すれば、11 GiB 窓ができ次第 A/B と品質が実行され、`done/` と `summary.log` に結果が出る。
 - 現在の端末: MemAvailable 7.6 GB（アプリ占有）、`/data` 空き 29 GB、uptime 7 日 0 分（追加再起動なし）。
+
+## §10 追記（01:30）: tail-skip 第一段（無条件版）を実測 → **不採用**
+
+### 経緯
+
+- ナイトキューのジョブ `02-inkling-tailskip` は runner の `--min-mem 11`（11 GiB = 11,534,336 kB）に届かず **rc=76 で失敗**（2,079 秒待機、last 8.6 GB）。端末のアイドル時上限は約 10.5 GB（9.8 GiB）で、11 GiB はこの構成では到達不能。
+- 代替として cleanup（MemAvailable 10.54 GB）直後に `gate with` で tail-skip A/B と 64-step 品質を実行した（開始 10.47 GB、各 run の swap を記録）。
+
+### decode A/B（32-step、60 秒間隔、variant-tail）
+
+| run | flag | decode | swap | 有効性 |
+| --- | --- | --- | --- | --- |
+| off1 | 0 | guard 停止 | 1.61 GiB | 無効 |
+| on1 | 1 | 385.98 ms | 0.24 GiB | 有効 |
+| on2 | 1 | 416.99 ms | 0 GiB | 有効 |
+| off2 | 0 | **315.44 ms** | 0.59 GiB | 有効 |
+
+- 同一セッションの有効 run 比較で **tail-skip はむしろ遅い**（386〜417 vs 315 ms）。remap の graph op 追加と、重複 expert の vec_dot が無駄打ちされるため。**帯域律速ではなく計算律速**という裁定。
+
+### 64-step 品質（flag off vs on、variant-tail）
+
+| 指標 | 値 | 基準 | 判定 |
+| --- | --- | --- | --- |
+| argmax 一致 | **16 / 64** | ≥62/64 | **FAIL** |
+| NLL 平均差（on - off） | **+7.9859** | 有意差なし | **FAIL**（t=9.29） |
+| logit 差 mean_abs / max_abs | 3.474 / 39.958 | - | 大きい |
+| 相関 最小 / 平均 | 0.0056 / 0.7126 | - | 低い |
+| off argmax が on top10 内 | 27 / 64 | - | 低い |
+
+- **品質は大幅悪化**（NLL +7.99、argmax 16/64）。最終 visit の 8th expert を無条件に落とすのは強すぎる。
+
+### 結論と判定
+
+- tail-skip（無条件 8th スロット drop）は **速度・品質の両面で不採用**。`GGML_HEXAGON_TAIL_SKIP` は既定 off のまま保持する。
+- thr=0.08 条件付き版は、無条件版の速度が既に負けているため**優先度を下げる**（実装する場合も品質改善と引き換えに速度利得は見込み薄）。
+- 11 GiB 窓は本構成の端末上限（約 10.5 GB）では達成不能。以後の「11 GB」判定は 10.5 GB 級の窓 + swap 1.5 GiB 有効性で読み替える運用が現実的（Vibe の判断を仰ぐ）。
