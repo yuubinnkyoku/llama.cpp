@@ -60,3 +60,16 @@
 1. 端末 consolidation の再実行（hash 2 run・decode 4 run 中央値・prefill 512・split timing・64-step 品質）。メモリ窓（10.5 GB 級）が取れる時間帯に `gate with` 1 回で実施。
 2. Ora は見送り記録として確定。Phase 77 の載せ替え候補からは外す。
 3. 大規模レバー（IQ2F ID dot 再設計・drafting 系）は所有者判断待ち。
+
+## §5 追記（01:55）: consolidation はナイトキューへ
+
+- 2 回目の `gate with --min-mem 10`（10 GiB = 10,485,760 kB）も **GATE_MEM_LOW（exit 76）**。待機中に MemAvailable は 3.48 GB まで低下し、他プロジェクト（haruvoice / hexatrain-d8-diag5）が端末を連続使用していた。
+- 対策として **ナイトキューに投入**（新規則の `--min-mem 10`）:
+  - `D:\npu-gate\jobs\03-inkling-consolidation.job` → `p76_consolidate.sh`（hash 2 run・decode 4 run・prefill 512・split timing・端末状態）
+  - `D:\npu-gate\jobs\04-inkling-quality.job` → `gsq_quality.sh`（64-step 品質ゲート、CPU 参照 vs HTP）
+- runner は起動済み（01:52:29）。ジョブ 03 が開始され、メモリ窓待ちの状態。
+- 結果は `summary.log`・`done/`・`failed/`・`logs/` で確認できる。
+
+### 注意（GATE_LOST の再発防止）
+
+- 先の consolidation は **GATE_LOST（exit 74）**で無効になった。原因は実行中のロック回収。以後は runner 経由（runner が `--timeout 3600` でロック待ちし、実行中は自身が保持）で行う方が安全。
