@@ -73,3 +73,39 @@
 ### 注意（GATE_LOST の再発防止）
 
 - 先の consolidation は **GATE_LOST（exit 74）**で無効になった。原因は実行中のロック回収。以後は runner 経由（runner が `--timeout 3600` でロック待ちし、実行中は自身が保持）で行う方が安全。
+
+## §6 追記（22:10）: 夜間ジョブの結果と現在のブロッカー
+
+### 夜間キューの結果（すべて rc=76）
+
+| ジョブ | 結果 | 待機 |
+| --- | --- | --- |
+| 03-inkling-consolidation（`# npu-mem=10`） | **rc=76 GATE_MEM_LOW** | 3,179 秒 |
+| 04-inkling-quality（`# npu-mem=10`） | **rc=76 GATE_MEM_LOW** | 1,823 秒 |
+
+`summary.log`:
+```
+[2026-12-02 02:45:31] 03-inkling-consolidation  project=inkling2  rc=76  3179s failed(rc=76)
+[2026-12-02 03:15:56] 04-inkling-quality        project=inkling2  rc=76  1823s failed(rc=76)
+```
+
+### 原因（他プロジェクトの常駐プロセス）
+
+- 02:00〜07:00 の時点で **haruvoice の音声 CLI が 5.97 GB RSS** を保持（PID 5284、`libspeech-cli.so worker ... Haru-4B-Q8_0.gguf`、稼働 5 時間 31 分）。MemTotal 15.6 GB のうち約 6 GB を占有し、10 GiB（10,485,760 kB）の閾値に到達できなかった。
+- 22:08 時点では **`libqemu.so` が 3.97 GB RSS**（別プロジェクト、稼働中）。MemAvailable 2.59 GB、SwapFree 6.44 GB まで減少。
+- これらは他プロジェクトの正規プロセスであり、**触らず記録のみ**（規則どおり）。
+
+### 22:00 時点の端末・ゲート状態
+
+- adb: 一時的に全エンドポイント消失（`adb devices` 空）。`adb connect 192.168.55.15:5555` で復帰。
+- ゲート: 07:04 の当方 run が残したロックが **54,040 秒無応答で自動回収**された（gate.sh の STALE_AUTO 動作、audit.log 記録）。以後の取得は正常。
+- 端末: uptime 9 日 21 時間（再起動なし）、`/data` 空き 28 GB、load average 11〜15。
+
+### 補足: Windows 側のリソース枯渇
+
+- 07:00 頃の「正しさのみの consolidation」（relaxed swap guard）は、**Windows 側の `fork: Resource temporarily unavailable`（0xC000026B）と adb デーモン停止**で中断。端末側の失敗ではない。以後、重い連鎖実行は控える。
+
+### 残作業
+
+- consolidation の速度基準（decode 4 run 中央値・prefill 512・split timing）は、端末が 10 GB 級の窓になるまで実施不可。
+- hash 再現と 64-step 品質の再確認は、**速度を伴わない正しさ指標**のため relaxed guard で実施可能だが、現在の空き 2.6 GB では HTP 5 GB 級の run は swap 過多で危険。窓待ち。
