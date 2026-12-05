@@ -15,9 +15,10 @@ B=/data/local/tmp/c46-27b
 bash "$HERE/../c75/p75_push.sh" "$BUILD" "$SET" || { echo "P76P PUSH_FAIL"; exit 2; }
 
 for T in iq2_xs iq2_xxs; do
-    adb shell "cd $B && LD_LIBRARY_PATH=$L ADSP_LIBRARY_PATH=$L GGML_HEXAGON_DEVICES=HTP0:0 GGML_HEXAGON_NHVX=8 ./tbo75/test-backend-ops test -o MUL_MAT -p $T --output console" > "$B/pr76_tbo_$T.log" 2>&1
+    LOG="$HERE/p76_pr_tbo_$T.log"
+    adb shell "cd $B && LD_LIBRARY_PATH=$L ADSP_LIBRARY_PATH=$L GGML_HEXAGON_DEVICES=HTP0:0 GGML_HEXAGON_NHVX=8 ./tbo75/test-backend-ops test -o MUL_MAT -p $T --output console" > "$LOG" 2>&1
     RC=$?
-    echo "P76P TBO $T rc=$RC cases=$(grep -cE '^\s+MUL_MAT' "$B/pr76_tbo_$T.log") fail=$(grep -c 'FAIL' "$B/pr76_tbo_$T.log")"
+    echo "P76P TBO $T rc=$RC cases=$(grep -cE '^\s+MUL_MAT' "$LOG") fail=$(grep -c 'FAIL' "$LOG")"
 done
 
 EV="$HERE/p76_evid_lf.sh"
