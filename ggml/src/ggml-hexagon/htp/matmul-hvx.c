@@ -1688,6 +1688,11 @@ static int hvx_mm_init_tiled_vec_dot(struct htp_mm_context * mmctx, enum htp_dat
             mmctx->vec_dot_32x1 = tiled_vec_dot_iq2xxs_32x1;
             mmctx->vec_dot_32x2 = tiled_vec_dot_iq2xxs_32x2;
             return 0;
+        case HTP_TYPE_IQ2_XS:
+            mmctx->type         = "iq2xs_tiled-f32";
+            mmctx->vec_dot_32x1 = tiled_vec_dot_iq2xs_32x1;
+            mmctx->vec_dot_32x2 = tiled_vec_dot_iq2xs_32x2;
+            return 0;
         case HTP_TYPE_MXFP4:
             mmctx->type         = "mxfp4_tiled-f32";
             mmctx->vec_dot_32x1 = tiled_vec_dot_mxfp4_32x1;
@@ -1893,7 +1898,7 @@ int hvx_mm_matmul(struct htp_ops_context * octx) {
     mmctx->vtcm_scale    = VTCM_LAYOUT_PTR_OPTIONAL(float, base, L.off_scale, scale != NULL);
     mmctx->vtcm_dst      = VTCM_LAYOUT_PTR(uint8_t, base, L.off_dst);
     mmctx->vtcm_act_raw  = VTCM_LAYOUT_PTR(uint8_t, base, L.off_act_raw);
-    hvx_mm_iq2xxs_lut_init(base, &L);
+    hvx_mm_lut_init(base, &L, src0->type);
 
     if (scale) {
         const uint32_t smode = htp_mm_scale_mode_get(kparams->scale_mode, 0);
@@ -2046,7 +2051,7 @@ static int hvx_mm_matmul_id_impl(
     mmctx->vtcm_scale    = VTCM_LAYOUT_PTR_OPTIONAL(float, base, L.off_scale, scale != NULL);
     mmctx->vtcm_dst      = VTCM_LAYOUT_PTR(uint8_t, base, L.off_dst);
     mmctx->vtcm_act_raw  = VTCM_LAYOUT_PTR(uint8_t, base, L.off_act_raw);
-    hvx_mm_iq2xxs_lut_init(base, &L);
+    hvx_mm_lut_init(base, &L, src0->type);
 
     if (scale) {
         const uint32_t smode = htp_mm_scale_mode_get(kparams->scale_mode, 0);
@@ -2216,7 +2221,7 @@ static int hvx_mm_matmul_id_nx_impl(
     mmctx->vtcm_act      = VTCM_LAYOUT_PTR(uint8_t, base, L.off_act);
     mmctx->vtcm_dst      = VTCM_LAYOUT_PTR(uint8_t, base, L.off_dst);
     mmctx->vtcm_act_raw  = VTCM_LAYOUT_PTR(uint8_t, base, L.off_act_raw);
-    hvx_mm_iq2xxs_lut_init(base, &L);
+    hvx_mm_lut_init(base, &L, src0->type);
 
     if (kparams->scale_mask != 0) {
         size_t scale_off = L.off_scale;
@@ -2393,7 +2398,7 @@ int hvx_mm_matmul_nx(struct htp_ops_context * octx) {
     mmctx->vtcm_act      = VTCM_LAYOUT_PTR(uint8_t, base, L.off_act);
     mmctx->vtcm_dst      = VTCM_LAYOUT_PTR(uint8_t, base, L.off_dst);
     mmctx->vtcm_act_raw  = VTCM_LAYOUT_PTR_OPTIONAL(uint8_t, base, L.off_act_raw, quant_task_func != NULL);
-    hvx_mm_iq2xxs_lut_init(base, &L);
+    hvx_mm_lut_init(base, &L, src0->type);
 
     if (kparams->scale_mask != 0) {
         size_t scale_off = L.off_scale;
