@@ -277,3 +277,17 @@ Part 1 of #33828. IQ2_S, IQ3_XXS and IQ3_S follow in separate PRs.
 3. `MUL_MAT_ID` 経路の tiled 対応（型対応だけでは閉じない。§6）。
 4. 速度 A/B（冷機・cap 一致・3 反復）。今夜の swap は 1 GB/run を超えており、比較に使える run を
    取るには常駐アプリを落とす必要がある。
+
+---
+
+## §11 安全確認（終了時）
+
+- 標準 4 lib: base `d950aa96` / cpu `abecaf60` / hex `c9dadbde` / skel `cdc628a9`。3 つの測定
+  スクリプトは各 run の後にスナップショットと突き合わせて復元を検証しており、最後に独立に
+  取り直しても同じ値だった。
+- 端末の残留プロセス: 0（`ps -A` で llama / test-backend の一致なし）。
+- メイン worktree `llama.cpp` は 2717a9293 のまま未コミット 9 ファイル、変更なし。
+- 作業ブランチ `codex/c76-3types` と PR ブランチ `hexagon-iq2-tiled` はどちらも push 済み。
+- 今回はビルドの取り回しで 1 度失敗した: 中断したビルドの cmake/ninja が 3 時間残り、
+  `build.ninja` を掴んで `failed recompaction: Permission denied` を出した。プロセスを止めて
+  ビルドディレクトリを作り直したら通った。次回はビルド前に孤児プロセスを確認する。
