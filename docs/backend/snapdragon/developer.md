@@ -207,8 +207,8 @@ Byte ordering: `Q2_K`, `Q3_K`, and `Q6_K` use `vrmpy` byte order within each 128
 
 - **IQ2_XS** (296 bytes per tile, `HTP_TENSOR_TILE_SIZE_IQ2_XS`):
   - `bytes   0..255`: `qs[4*kt .. 4*kt+3]` (9-bit grid index and 7-bit sign index of one 32-element group) of row `r` at `8*r`.
-  - `bytes 256..287`: `scales[kt]` of row `r` at `r` (two 4-bit scales, low nibble for k 0..15, high nibble for k 16..31).
-  - `bytes 288..295`: 4 FP16 `d` in tile `j` (0..7) of super-block: rows `4*j..4*j+3`.
+  - `bytes 256..263`: 4 FP16 `d` in tile `j` (0..7) of super-block: rows `4*j..4*j+3`.
+  - `bytes 264..295`: `scales[kt]` of row `r` at `264 + r` (two 4-bit scales, low nibble for k 0..15, high nibble for k 16..31).
 
 - **Q3_K** (512 bytes per tile, `HTP_TENSOR_TILE_SIZE_Q3_K`):
   - `bytes   0..255` (vec 0..1): low 2 bits; vec `m` holds groups `4m..4m+3` at bit offsets 0, 2, 4, 6.
