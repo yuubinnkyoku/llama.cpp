@@ -461,6 +461,7 @@ static void dequantize_tiled_weight_to_fp16_task_q6_k(
 }
 
 #define IQ2XXS_D_SCALE_F16         0x3000  // 0.125 as fp16 bits
+#define IQ3XXS_D_SCALE_F16         0x3400  // 0.25 as fp16 bits
 
 // NVFP4 tiles are MXFP4 quants with one UE4M3 scale per 16 k (sub-block 0: k 0..15, sub-block 1: k 16..31)
 static void dequantize_tiled_weight_to_fp16_task_nvfp4(
@@ -690,7 +691,7 @@ static void dequantize_tiled_weight_to_fp16_task_iq2_xs(
     for (uint32_t t = start_tile; t < end_tile; t++) {
         // rows hold all k tiles and n_k_tiles is a multiple of 8, so t % 8 is the tile within its super-block
         if (t == start_tile || (t & (IQ2XS_TILES_PER_SB - 1)) == 0) {
-            v_d = iq2xs_gather_d(tile - (size_t) (t & (IQ2XS_TILES_PER_SB - 1)) * tile_stride);
+            v_d = iq_gather_d(tile - (size_t) (t & (IQ2XS_TILES_PER_SB - 1)) * tile_stride, tile_stride, IQ2XS_D_OFF);
         }
 
         HVX_Vector v_c[2], v_w[2 * IQ2XS_GROUPS], v_ls_unused;
@@ -702,7 +703,7 @@ static void dequantize_tiled_weight_to_fp16_task_iq2_xs(
         iq2xxs_decode_expand(v_c, v_sgn_cur, v_w, &v_ls_unused, iq2xs_vtcm_lut);
 
         HVX_Vector v_ls0, v_ls1;
-        iq2xs_load_scales(tile, &v_ls0, &v_ls1);
+        iq_load_nibble_scales(tile, &v_ls0, &v_ls1);
 
         #pragma unroll
         for (int g = 0; g < 2 * IQ2XS_GROUPS; g++) {
@@ -720,6 +721,154 @@ static void dequantize_tiled_weight_to_fp16_task_iq2_xs(
             HVX_Vector v_hi = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(Q6_Vhf_equals_Vh(Q6_V_hi_W(vp_k)), v_scale));
             hvx_vmem(dst_ptr + (2 * g + 0) * 64) = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_lo, v_eighth));
             hvx_vmem(dst_ptr + (2 * g + 1) * 64) = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_hi, v_eighth));
+        }
+        tile    += tile_stride;
+        dst_ptr += HTP_MM_HMX_TILE_N_ELMS;
+    }
+}
+
+// IQ2_S: int8 grid weights from the VTCM LUT, scaled by d / 8 * (2 * scale + 1) per row
+static void dequantize_tiled_weight_to_fp16_task_iq2_s(
+        const tiled_dequantize_state_t *state,
+        uint32_t start_tile, uint32_t end_tile) {
+
+    const size_t          tile_stride = htp_tensor_get_tile_padded_size(HTP_TYPE_IQ2_S);
+    HVX_Vector            v_d         = Q6_V_vzero();
+    const HVX_Vector      v_eighth    = Q6_Vh_vsplat_R(IQ2XXS_D_SCALE_F16);
+    const uint8_t * restrict tile     = state->src + (size_t) start_tile * tile_stride;
+    __fp16 * restrict        dst_ptr  = state->dst + (size_t) start_tile * HTP_MM_HMX_TILE_N_ELMS;
+
+    if (start_tile < end_tile) {
+        iq2s_gather_issue(tile);
+    }
+
+    for (uint32_t t = start_tile; t < end_tile; t++) {
+        // rows hold all k tiles and n_k_tiles is a multiple of 8, so t % 8 is the tile within its super-block
+        if (t == start_tile || (t & (IQ2S_TILES_PER_SB - 1)) == 0) {
+            v_d = iq_gather_d(tile - (size_t) (t & (IQ2S_TILES_PER_SB - 1)) * tile_stride, tile_stride, IQ2S_D_OFF);
+        }
+
+        HVX_Vector v_c[2], v_w[2 * IQ2S_GROUPS];
+        iq2s_gather_wait(tile, v_c);
+        if (t + 1 < end_tile) {
+            iq2s_gather_issue(tile + tile_stride);
+        }
+        iq2s_decode_expand(v_c, hvx_vmem(tile + IQ2S_SIGN_OFF), v_w, iq2s_vtcm_lut);
+
+        HVX_Vector v_ls0, v_ls1;
+        iq_load_nibble_scales(tile, &v_ls0, &v_ls1);
+
+        #pragma unroll
+        for (int g = 0; g < 2 * IQ2S_GROUPS; g++) {
+            // groups 0,1 hold k 0..15 (low scale nibble), groups 2,3 hold k 16..31
+            const HVX_Vector v_ls   = (g < IQ2S_GROUPS) ? v_ls0 : v_ls1;
+            HVX_Vector v_ls_h       = Q6_Vhf_equals_Vh(Q6_Vh_vpacke_VwVw(v_ls, v_ls));
+            HVX_Vector v_sc         = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_d, v_ls_h));
+            HVX_Vector v_scale      = Q6_V_lo_W(Q6_W_vshuff_VVR(v_sc, v_sc, -2));
+
+            HVX_VectorPair vp16 = Q6_Wh_vunpack_Vb(v_w[g]);
+            HVX_VectorPair vp_k = Q6_W_vdeal_VVR(Q6_V_hi_W(vp16), Q6_V_lo_W(vp16), -4);
+
+            // d / 8 is subnormal in fp16 for real weights, so apply the 1/8 after the multiply by d * ls
+            HVX_Vector v_lo = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(Q6_Vhf_equals_Vh(Q6_V_lo_W(vp_k)), v_scale));
+            HVX_Vector v_hi = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(Q6_Vhf_equals_Vh(Q6_V_hi_W(vp_k)), v_scale));
+            hvx_vmem(dst_ptr + (2 * g + 0) * 64) = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_lo, v_eighth));
+            hvx_vmem(dst_ptr + (2 * g + 1) * 64) = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_hi, v_eighth));
+        }
+        tile    += tile_stride;
+        dst_ptr += HTP_MM_HMX_TILE_N_ELMS;
+    }
+}
+
+// IQ3_XXS: 4 magnitude bytes per grid entry from the VTCM grid, scaled by d / 4 * (2 * scale + 1) per row
+static void dequantize_tiled_weight_to_fp16_task_iq3_xxs(
+        const tiled_dequantize_state_t *state,
+        uint32_t start_tile, uint32_t end_tile) {
+
+    const size_t          tile_stride = htp_tensor_get_tile_padded_size(HTP_TYPE_IQ3_XXS);
+    HVX_Vector            v_d         = Q6_V_vzero();
+    const HVX_Vector      v_quarter   = Q6_Vh_vsplat_R(IQ3XXS_D_SCALE_F16);
+    const uint8_t * restrict tile     = state->src + (size_t) start_tile * tile_stride;
+    __fp16 * restrict        dst_ptr  = state->dst + (size_t) start_tile * HTP_MM_HMX_TILE_N_ELMS;
+
+    if (start_tile < end_tile) {
+        iq3xxs_gather_issue(tile);
+    }
+
+    for (uint32_t t = start_tile; t < end_tile; t++) {
+        // rows hold all k tiles and n_k_tiles is a multiple of 8, so t % 8 is the tile within its super-block
+        if (t == start_tile || (t & (IQ3_TILES_PER_SB - 1)) == 0) {
+            v_d = iq_gather_d(tile - (size_t) (t & (IQ3_TILES_PER_SB - 1)) * tile_stride, tile_stride, IQ3XXS_D_OFF);
+        }
+
+        HVX_Vector v_g[IQ3_ENTRIES], v_w[IQ3_ENTRIES];
+        iq3xxs_gather_wait(tile, v_g);
+        if (t + 1 < end_tile) {
+            iq3xxs_gather_issue(tile + tile_stride);
+        }
+        iq3xxs_decode_expand(v_g, hvx_vmem(tile + IQ3XXS_AUX_OFF), v_w);
+
+        HVX_Vector v_ls   = iq3xxs_load_scales(tile);
+        HVX_Vector v_ls_h = Q6_Vhf_equals_Vh(Q6_Vh_vpacke_VwVw(v_ls, v_ls));
+        HVX_Vector v_sc   = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_d, v_ls_h));
+        HVX_Vector v_scale = Q6_V_lo_W(Q6_W_vshuff_VVR(v_sc, v_sc, -2));
+
+        #pragma unroll
+        for (int g = 0; g < IQ3_ENTRIES; g++) {
+            HVX_VectorPair vp16 = Q6_Wh_vunpack_Vb(v_w[g]);
+            HVX_VectorPair vp_k = Q6_W_vdeal_VVR(Q6_V_hi_W(vp16), Q6_V_lo_W(vp16), -4);
+
+            HVX_Vector v_lo = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(Q6_Vhf_equals_Vh(Q6_V_lo_W(vp_k)), v_scale));
+            HVX_Vector v_hi = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(Q6_Vhf_equals_Vh(Q6_V_hi_W(vp_k)), v_scale));
+            hvx_vmem(dst_ptr + (2 * g + 0) * 64) = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_lo, v_quarter));
+            hvx_vmem(dst_ptr + (2 * g + 1) * 64) = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_hi, v_quarter));
+        }
+        tile    += tile_stride;
+        dst_ptr += HTP_MM_HMX_TILE_N_ELMS;
+    }
+}
+
+// IQ3_S: 4 magnitude bytes per grid entry from the VTCM grid, scaled by d * (2 * scale + 1) per row
+static void dequantize_tiled_weight_to_fp16_task_iq3_s(
+        const tiled_dequantize_state_t *state,
+        uint32_t start_tile, uint32_t end_tile) {
+
+    const size_t          tile_stride = htp_tensor_get_tile_padded_size(HTP_TYPE_IQ3_S);
+    HVX_Vector            v_d         = Q6_V_vzero();
+    const uint8_t * restrict tile     = state->src + (size_t) start_tile * tile_stride;
+    __fp16 * restrict        dst_ptr  = state->dst + (size_t) start_tile * HTP_MM_HMX_TILE_N_ELMS;
+
+    if (start_tile < end_tile) {
+        iq3s_gather_issue(tile);
+    }
+
+    for (uint32_t t = start_tile; t < end_tile; t++) {
+        // rows hold all k tiles and n_k_tiles is a multiple of 8, so t % 8 is the tile within its super-block
+        if (t == start_tile || (t & (IQ3_TILES_PER_SB - 1)) == 0) {
+            v_d = iq_gather_d(tile - (size_t) (t & (IQ3_TILES_PER_SB - 1)) * tile_stride, tile_stride, IQ3S_D_OFF);
+        }
+
+        HVX_Vector v_g[IQ3_ENTRIES], v_w[IQ3_ENTRIES];
+        iq3s_gather_wait(tile, v_g);
+        if (t + 1 < end_tile) {
+            iq3s_gather_issue(tile + tile_stride);
+        }
+        iq3s_decode_expand(v_g, hvx_vmem(tile + IQ3S_SIGN_OFF), v_w);
+
+        HVX_Vector v_ls   = iq3s_load_scales(tile);
+        HVX_Vector v_ls_h = Q6_Vhf_equals_Vh(Q6_Vh_vpacke_VwVw(v_ls, v_ls));
+        HVX_Vector v_sc   = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_d, v_ls_h));
+        HVX_Vector v_scale = Q6_V_lo_W(Q6_W_vshuff_VVR(v_sc, v_sc, -2));
+
+        #pragma unroll
+        for (int g = 0; g < IQ3_ENTRIES; g++) {
+            HVX_VectorPair vp16 = Q6_Wh_vunpack_Vb(v_w[g]);
+            HVX_VectorPair vp_k = Q6_W_vdeal_VVR(Q6_V_hi_W(vp16), Q6_V_lo_W(vp16), -4);
+
+            HVX_Vector v_lo = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(Q6_Vhf_equals_Vh(Q6_V_lo_W(vp_k)), v_scale));
+            HVX_Vector v_hi = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(Q6_Vhf_equals_Vh(Q6_V_hi_W(vp_k)), v_scale));
+            hvx_vmem(dst_ptr + (2 * g + 0) * 64) = v_lo;
+            hvx_vmem(dst_ptr + (2 * g + 1) * 64) = v_hi;
         }
         tile    += tile_stride;
         dst_ptr += HTP_MM_HMX_TILE_N_ELMS;

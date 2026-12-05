@@ -404,6 +404,9 @@ static inline tiled_dequant_task_fn_t hmx_f16_get_dequant_worker_fn(int weight_t
         case HTP_TYPE_F8_E4M3: return dequantize_tiled_weight_to_fp16_task_f8_e4m3;
         case HTP_TYPE_IQ2_XXS: return dequantize_tiled_weight_to_fp16_task_iq2_xxs;
         case HTP_TYPE_IQ2_XS:  return dequantize_tiled_weight_to_fp16_task_iq2_xs;
+        case HTP_TYPE_IQ2_S:   return dequantize_tiled_weight_to_fp16_task_iq2_s;
+        case HTP_TYPE_IQ3_XXS: return dequantize_tiled_weight_to_fp16_task_iq3_xxs;
+        case HTP_TYPE_IQ3_S:   return dequantize_tiled_weight_to_fp16_task_iq3_s;
         case HTP_TYPE_Q8_0:    return dequantize_tiled_weight_to_fp16_task_q8_0;
         case HTP_TYPE_Q5_0:    return dequantize_tiled_weight_to_fp16_task_q5_0;
         case HTP_TYPE_Q5_1:

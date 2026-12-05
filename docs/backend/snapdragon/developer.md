@@ -210,6 +210,25 @@ Byte ordering: `Q2_K`, `Q3_K`, and `Q6_K` use `vrmpy` byte order within each 128
   - `bytes 256..263`: 4 FP16 `d` in tile `j` (0..7) of super-block: rows `4*j..4*j+3`.
   - `bytes 264..295`: `scales[kt]` of row `r` at `264 + r` (two 4-bit scales, low nibble for k 0..15, high nibble for k 16..31).
 
+- **IQ2_S** (328 bytes per tile, `HTP_TENSOR_TILE_SIZE_IQ2_S`, lossless tiling with same size as `block_iq2_s`):
+  - `bytes   0..127`: sign byte of group `l` of row `r` at `4*r + l` (8 sign bits, one per element).
+  - `bytes 128..255`: low 8 bits of grid index `l` of row `r` at `4*r + l`; the 2 high bits are in the next region.
+  - `bytes 256..263`: 4 FP16 `d` in tile `j` (0..7) of super-block: rows `4*j..4*j+3`.
+  - `bytes 264..295`: `scales[kt]` of row `r` at `264 + r` (low nibble for k 0..15, high nibble for k 16..31).
+  - `bytes 296..327`: `qh[kt]` of row `r` at `296 + r`, 2 high bits per index (index `l` uses bits `2l..2l+1`).
+
+- **IQ3_XXS** (392 bytes per tile, `HTP_TENSOR_TILE_SIZE_IQ3_XXS`):
+  - `bytes   0..255`: 8 planes of 32 B; `tile[32*j + r]` is grid entry `j` of row `r` (one index byte each).
+  - `bytes 256..383`: `scales_and_signs[4*kt .. 4*kt+3]` of row `r` at `256 + 4*r` (scale at bits 28..31, 4 sign indices of 7 bits).
+  - `bytes 384..391`: 4 FP16 `d` in tile `j` (0..7) of super-block: rows `4*j..4*j+3`.
+
+- **IQ3_S** (456 bytes per tile, `HTP_TENSOR_TILE_SIZE_IQ3_S`):
+  - `bytes   0..255`: 8 planes of 32 B; `tile[32*j + r]` is the low 8 bits of grid entry `j` of row `r`.
+  - `bytes 256..383`: 4 sign bytes of row `r` at `256 + 4*r` (one per 8-element group, 8 sign bits each).
+  - `bytes 384..391`: 4 FP16 `d` in tile `j` (0..7) of super-block: rows `4*j..4*j+3`.
+  - `bytes 392..423`: `qh[kt]` of row `r` at `392 + r`; bit `j` is the 9th index bit of entry `j`.
+  - `bytes 424..455`: the 4-bit scale of this 32 k of row `r` at `424 + r`, in the low nibble.
+
 - **Q3_K** (512 bytes per tile, `HTP_TENSOR_TILE_SIZE_Q3_K`):
   - `bytes   0..255` (vec 0..1): low 2 bits; vec `m` holds groups `4m..4m+3` at bit offsets 0, 2, 4, 6.
   - `bytes 256..383` (vec 2): sign mask, bit `g` set when `hmask` is 0 (quant = `low2 - 4`).
