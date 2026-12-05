@@ -158,6 +158,9 @@ TBO_RC=0
 `bs=[3,2], nr=[2,1]` の 5 ケースだけ `not supported`（ブロードキャスト形状）。これは IQ2_XXS と同じ扱いで、
 27B の経路には現れない。修正前は同じコマンドが 53 ケース中 48 行 FAIL、NaN 多数だった。
 
+姉妹型の回帰確認: 同じ lib セットで `-p iq2_xxs` を回すと **56/56 PASS**。
+`iq2xxs_decode_expand` の引数追加と LUT 初期化の型分岐は IQ2_XXS を壊していない。
+
 ---
 
 ## §5 実機測定（27B、NGL 44、128 prompt tokens、4 forwards）
