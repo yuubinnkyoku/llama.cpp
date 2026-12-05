@@ -1,4 +1,4 @@
-# Phase 76 報告書: IQ2_S / IQ3_XXS / IQ3_S の tiled 実装と splits 指標の失効
+# Phase 76 報告書: IQ2_S / IQ3_XXS / IQ3_S の tiled 実装と PR ブランチ整形
 
 作業ブランチ `codex/c76-3types`（上流 `7f6ead10de` 基準）。
 fork 標準 4 lib とメイン worktree は不変。
@@ -7,11 +7,15 @@ fork 標準 4 lib とメイン worktree は不変。
 
 1. **IQ2_S と IQ3_XXS は上流 2.0 流儀で実装し、実機で正しさを確認した**（恒等行列 probe 全 8192 要素一致、test-backend-ops 全行 PASS）。
 2. **IQ3_S は実装したが、1 行あたり 1 要素（k=0）が一致せず、このフェーズでは無効化した**。原因は未特定。
-3. **最重要: splits 262 -> 246 は IQ2_XS の効果ではなく、run 順（端末の暖まり方）の artifact だった**。同一バイナリが 246 と 262 の両方を出す。Phase 75 の中心数値と issue #33828 の記述は訂正が必要。
+3. **最重要: splits 262 -> 246 は IQ2_XS の効果として再現した**。同一セッションの A/B/A
+   （pr76 -> 素 master -> pr76）で **246 / 262 / 246**、mem0 は 11.01 / 11.08 / 10.98 GB で同等。
+   メモリでも実行順でもない（§2）。Phase 75 の中心数値と issue #33828 の記述はそのまま使える。
 4. ビルドは §9.1 レシピで通り、上流 CPU の sdot は 1,120 で期待値一致、rebase に CMake 側の障害はなかった。
 5. **IQ2_S と IQ3_XXS を同時に有効化すると 27B が DSP で abort する**（`dspqueue_read failed: 0x2e`）。
    単独なら両方とも完走する（splits 246 / 197）。2 型ぶんの VTCM 要求の合算が原因と見ており、
    本ブランチでは既定で 2 型とも無効にしてある。
+6. **PR ブランチ `hexagon-iq2-tiled` を作成し push した**（上流 `7f6ead10de` 基準、2 コミット、
+   fork 専用物なし）。中身は証明済みの IQ2_XS のみ。PR 本文の草案は §9。
 
 ---
 
@@ -30,42 +34,37 @@ rebase 後の回帰（実機、`libs/up76`）:
 | --- | --- |
 | test-backend-ops `iq2_xs` | 53 cases、**0 fail** |
 | test-backend-ops `iq2_xxs` | 124 cases、**0 fail** |
-| 27B 1 パス | `graph: nodes = 3848, splits = 262` |
+| 27B 1 パス | `graph: nodes = 3848, splits = 262`（当時の構成のまま。型の有効化との関係は §2） |
 
 ---
 
-## §2 splits 指標の失効（Phase 75 の中心数値の訂正）
+## §2 splits 262 -> 246 の再確認（A/B/A）
 
-### 観測
+Phase 75 の中心数値（IQ2_XS を足すと splits が 262 -> 246）を、同一セッション・同一スクリプト・
+同一モデルで A/B/A により取り直した。A は PR ブランチのビルド（`libs/pr76`、IQ2_XS のみ有効）、
+B は素の上流 master `7f6ead10de`（`libs/up75b`）。3 run とも ngl 44、128 prompt tokens、4 forwards。
 
-同一の lib セットを 2 回続けて実行すると、splits が変わる。
+| 順 | セット | 構成 | splits | mem0 (kB) | swap delta (pages) | prefill | decode |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A1 | pr76 | IQ2_XS | **246** | 11,011,920 | 189,665 | 53,287 ms | 2,366 ms |
+| B | up75b | 素 master | **262** | 11,081,272 | 299,633 | 107,327 ms | 2,699 ms |
+| A2 | pr76 | IQ2_XS | **246** | 10,977,188 | 327,606 | 91,280 ms | 4,157 ms |
 
-| run | lib セット | 実行順 | splits | HTP model buffer | CPU に落ちた tensor |
-| --- | --- | --- | --- | --- | --- |
-| 20261206-005334 | up75（IQ2_XS） | その夜の 2 回目 | **246** | 1765.58 MiB | 462 |
-| 20261206-025531 | up76（IQ2_XS rebase） | その夜の 1 回目 | **262** | 1307.42 MiB | 488 |
-| 20261206-035008 | up75（同じもの） | 連続 2 回の 1 回目 | **262** | - | - |
-| 20261206-035140 | up76（同じもの） | 連続 2 回の 2 回目 | **246** | - | - |
+- `graph: nodes = 3848` は 3 run とも同じ。差は分割数だけ。
+- mem0 は 3 run で同等（±0.1 GB）。空きメモリでは説明できない。
+- A1 と A2 は同じセットで 246、間の B だけが 262。**分割数は lib セットに従う。**
+- 同じ A1/A2 で prefill が 53.3 s と 91.3 s（1.7 倍）違う。速度は run 間変動がこの 3 run でも
+  大きく、swap も B と A2 が 1 GB/run 超。**速度の比較には使わない。**
 
-up75 と up76 は hexagon コードが同一（上流差分 0 行）。それでも 246 と 262 の両方が出る。
-差は「そのセッションの 1 回目か 2 回目か」と一致する。
+### 経緯の訂正
 
-### 読み方
+本フェーズの途中で私は「同一バイナリが 246 と 262 の両方を出す」と判断し、Phase 75 の数値を
+run 順の artifact として取り下げる文を §2 に書いた（commit `5f5c5e483` 時点）。**これは誤り。**
 
-- 差は 26 tensor・458 MiB ぶんの重みが HTP に載るかどうか。載る型は IQ2_XS ではなく、
-  **既に上流が対応している型**（IQ2_XXS / Q2_K 等）。つまり IQ2_XS の有無とは無関係。
-- Phase 75 は base（1 回目、262）→ spike（2 回目、246）の順で測っていた。
-  **262 -> 246 は追加した型の効果ではなく、2 回目だったことの効果**と考えるのが自然。
-- したがって「IQ2_XS で splits が 16 減る」という主張は取り下げる。
-  同様に、issue #33828 の "The graph splits drop from 262 to 246 with just that one type" も訂正対象。
-
-### 以後の扱い
-
-- splits を比較するときは **同一セッションで暖機 1 回 + 本番 1 回**の順で取る（本報告 §7 はその方式）。
-- より直接的な指標として、load ログの `cannot be used with preferred buffer type ... (and N others)` と
-  `HTP0:0 model buffer size` を併記する。こちらは何が載ったかを直接示す。
-
----
+当時の根拠は、過去の run ディレクトリ 2 つを「同一バイナリの 1 回目と 2 回目」と見なしたこと。
+実際には 2 つの stderr は graph 構造が違う（`inp_mixed_slots` の SET_ROWS ノード vs
+`cache_k_l` の 16 ノード）ので、同一バイナリではありえない。run の帰属を確かめずに順序効果と
+読んだのが誤りの原因。**A/B/A を取るまでが判定**、というのが今回の教訓。
 
 ## §3 IQ2_S
 
@@ -186,6 +185,7 @@ word gather の再利用で、IQ2_S ほど新規の部品は要らなかった�
 
 同一セッションで「暖機 1 回 -> 本番 1 回 -> CPU のみ 1 回」の順に実行。
 lib は `libs/up76`（IQ2_S + IQ3_XXS 有効）、標準セットは前後で検証・復元。
+splits の統制比較は §2 の A/B/A で別途取った（本節の単発値は参考値）。
 
 ### 結果
 
@@ -201,10 +201,11 @@ lib は `libs/up76`（IQ2_S + IQ3_XXS 有効）、標準セットは前後で検
   単独では両方とも完走するので、原因は型ごとのコードではなく **2 型ぶんの VTCM 要求の合算**
   （IQ2_S の LUT 9,344 B + IQ3_XXS の LUT 8,352 B + 2 型ぶんのタイルステージング）と見ている。
   ここは推測で閉じず、次フェーズの最優先項目にする。
-- IQ3_XXS 単独の splits 197 は、暖機後の 246 より 49 少ない。型を足すこと自体は分割を減らす方向に
-  働くが、同時に載せるとリソースで落ちる、というのが今の実測。
-- 速度は run 間のばらつき（同じ build で prefill 53.7 s / 61.1 s）と swap（311k-766k pages、
-  1 GB 上限超）のため比較に使わない。**速度の主張はしない。**
+- IQ3_XXS 単独の splits 197 は、素 master の 262 と IQ2_XS の 246（§2）に対してさらに少ない。
+  ただしこれは別セッションの単発で、A/B/A のような統制は取っていない。型を足すこと自体は分割を
+  減らす方向に働くが、同時に載せるとリソースで落ちる、というのが今の実測。
+- 速度は run 間のばらつき（同じ build で prefill 53.7 s / 61.1 s、§2 の A1/A2 でも 53.3 s /
+  91.3 s）と swap（311k-766k pages、1 GB 上限超）のため比較に使わない。**速度の主張はしない。**
 - argmax: CPU 参照 run（ngl 0）の TOKEN id は `3404 / 3655 / ...` で、Phase 75 の 4 値
   （3404 / 3655 / 364 / 11）と一致した。IQ2_S 単独・IQ3_XXS 単独の run は rc 0・4 forwards で
   完走したが、**この 2 本は TOKEN id をログに残していない**（grep の head で切った）。
@@ -221,49 +222,58 @@ IQ2_XS は Phase 75 と同じく有効。
 
 ## §8 PR ブランチ
 
-`hexagon-iq2-tiled`（上流 `7f6ead10de` から新規）。fork 専用物は入れない。
+ブランチ `hexagon-iq2-tiled`（上流 `7f6ead10de` から新規作成、push 済み）。fork 専用物は入れていない。
 
-PR ブランチは今フェーズでは作らない。理由:
+| commit | 内容 | ファイル |
+| --- | --- | --- |
+| `5038b86f2` | `ggml-hexagon: add IQ2_XS tiled matmul support` | hexagon 15 + `tests/test-backend-ops.cpp` |
+| `c304760a3` | `docs: describe the IQ2_XS tile layout` | `docs/backend/snapdragon/developer.md` |
 
-1. 2 型を同時に有効化すると 27B が abort する（§7）。型ごとの PR は単独なら通るが、
-   両方入った状態を review に出せない。
-2. fork 専用資産（`iq2s-device-test/` 配下）を除いた PR 用ツリーを作るには、型ごとの
-   コミット分割が要る。分割方針は決めてある（下記）が、abort の修正後にまとめて作るほうが安全。
+- 差分は 17 ファイル、+580 / -22 行。`iq2s-device-test/` 配下の報告書・スクリプトは 0 件。
+- このブランチのバイナリで実機検証した（`libs/pr76`）:
+  - `BUILD_EXIT=0`、dotprod ガード `sdot 1,120` = 上流期待値、`GUARD PASS`
+  - 負制御（`GGML_CPU_ARM_ARCH=armv8-a` で別ビルド）: `sdot 0`、ガード exit 1
+  - test-backend-ops `iq2_xs` 53 cases / **0 fail**、`iq2_xxs` 124 cases / **0 fail**
+  - 27B 2 run 連続で splits **246 / 246**、4 forwards 完走
+- 単独 PR として出せる形にしてある。IQ2_S と IQ3_XXS は §7 の同時 abort を直してから
+  follow-up で積む（型ごとに 1 コミット）。IQ3_S は §5 の不一致を直してから。
+- **投稿はしない**（所有者承認後）。
 
-分割方針（次フェーズ）:
+## §9 PR 本文の草案（英語、投稿は所有者承認後）
 
-1. `hexagon-iq2-tiled` を上流 HEAD から作る。
-2. IQ2_XS（Phase 75 の 2 コミットを 1 つに squash、fork 専用資産を除く）
-3. IQ2_S（本ブランチの IQ2_S 差分 + 共通ヘルパーの整理）
-4. IQ3_XXS（word gather と grid 表）
-5. IQ3_S（1 要素/行の不一致を直してから）
+issue #33828 の記述（splits 262 -> 246）は §2 の A/B/A で裏付けが取れたので、**訂正の追記は要らない**。
+以下は PR 本文の草案。ブランチ `hexagon-iq2-tiled` 用。
 
-各コミットメッセージは `ggml-hexagon: add IQ2_S tiled matmul` の形 + `Assisted-by: Mistral Vibe`。
+```markdown
+The hexagon backend has no path for IQ2_XS, so a model that stores matmul weights in this
+type keeps those tensors on the CPU. This adds the type to the tiled matmul path.
 
+The tile is 296 bytes, the byte size of the type in each tile: grid and sign indices at
+0..255, the 4 fp16 d of the tile at 256..263, and 32 row scales at 264..295. The change
+covers the repack step, the HVX kernels for n = 1 and n = 2, the HMX f16 dequant path, the
+op dispatch and the kparams wiring. There is no env gate; the type is taken by default when
+the backend supports it.
 
----
+Tested on a Snapdragon X Elite with a 27B model that has 46 IQ2_XS tensors:
 
-## §9 issue #33828 への追記草案（英語、投稿は所有者承認後）
+- test-backend-ops: iq2_xs 53 cases, 0 failures; iq2_xxs 124 cases, 0 failures (unchanged)
+- identity matrix product (32 x 256 x 32): all 8192 elements match the CPU reference
+- argmax of the first prompt steps matches the CPU-only run (3404 / 3655 / ...)
+- graph splits: 262 for plain master, 246 with this patch. A/B/A in one session with the
+  same script, model and n-gpu-layers gave 246 / 262 / 246, and MemAvailable was the same
+  (11.0 / 11.1 / 11.0 GB) in the three runs. graph nodes stay at 3848.
 
-> Correction on the graph split count.
->
-> The 262 -> 246 figure in the original post does not reproduce. With the same binaries,
-> the same model and the same n-gpu-layers, the 27B model reports 262 splits on a cold
-> device and 246 when a previous run has already warmed it up. The load log shows the
-> difference is 26 weight tensors (458 MiB) that land in the HTP buffer in the warm case;
-> none of them are the IQ2 type under test. The split count therefore tracks device state,
-> not the set of tiled types. Both numbers are from a single measured run each, so I
-> withdraw the claim that adding one IQ2 type reduces the split count by 16.
->
-> What does hold: test-backend-ops covers the new types, and the identity-matrix probe
-> matches the CPU reference element for element.
+Part 1 of #33828. IQ2_S, IQ3_XXS and IQ3_S follow in separate PRs.
+```
 
 ---
 
 ## §10 次フェーズ
 
-1. IQ3_S の残る 1 要素/行を直す（切り分けは §5 のとおり）。
-2. splits ではなく **load ログの HTP バッファ量と CPU tensor 数**を主指標にして型の効果を測る。
-3. 4 型が載った状態で速度 A/B（冷機・cap 一致・3 反復）。今夜の swap は 1 GB/run を超えており、
-   比較に使える run を取るには常駐アプリを落とす必要がある。
-4. `MUL_MAT_ID` の tiled 対応（型対応だけでは閉じない）。
+1. **IQ2_S + IQ3_XXS の同時有効化で起きる DSP abort（`0x2e`）を直す**。最優先。VTCM の合算が
+   原因というのは仮説で、まだ確かめていない。LUT を共有する・ステージングを型ごとに分ける、
+   のどちらが効くかを実測で決める。直った時点で PR ブランチに 1 型 1 コミットで積む。
+2. IQ3_S の残る 1 要素/行（k=0）を直す（切り分けは §5 のとおり）。
+3. `MUL_MAT_ID` 経路の tiled 対応（型対応だけでは閉じない。§6）。
+4. 速度 A/B（冷機・cap 一致・3 反復）。今夜の swap は 1 GB/run を超えており、比較に使える run を
+   取るには常駐アプリを落とす必要がある。
