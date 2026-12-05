@@ -22,7 +22,7 @@ static void fill_block(uint8_t * blk, uint16_t d_bits, const uint16_t qs[32], co
 }
 
 static void run_case(ggml_backend_t backend, const char * name, int index, int sign, int scale_lo, int scale_hi,
-                     uint16_t d_bits, bool vary_index, float b_val = 1.0f, bool vary_scale = false) {
+                     uint16_t d_bits, bool vary_index, float b_val = 1.0f, bool vary_scale = false, int cal = 0) {
     ggml_init_params ip = { 64 * 1024 * 1024, nullptr, true };
     ggml_context * ctx = ggml_init(ip);
 
@@ -43,6 +43,8 @@ static void run_case(ggml_backend_t backend, const char * name, int index, int s
             }
             scales[g] = vary_scale ? (uint8_t) ((r & 0x7) | ((((r + 1) & 0x7)) << 4))
                                  : (uint8_t) ((scale_lo & 0xF) | ((scale_hi & 0xF) << 4));
+            if (cal == 1) scales[g] = (uint8_t) (r & 0xF);        // low nibble only
+            if (cal == 2) scales[g] = (uint8_t) ((r & 0xF) << 4); // high nibble only
         }
         fill_block(a_data.data() + (size_t) r * 74, d_bits, qs, scales);
     }
@@ -130,6 +132,8 @@ int main() {
     run_case(backend, "rowscale", 0, 0, 0, 0, d_one, false, 1.0f, true);
     run_case(backend, "d_zero", 0, 0, 0, 0, 0x0000, false);
     run_case(backend, "d_half", 0, 0, 0, 0, 0x3800, false);
+    run_case(backend, "cal_lo", 0, 0, 0, 0, d_one, false, 1.0f, false, 1);
+    run_case(backend, "cal_hi", 0, 0, 0, 0, d_one, false, 1.0f, false, 2);
     run_case(backend, "act2_d_small", 0, 0, 0, 0, 0x2E66, false, 2.0f);
 
     ggml_backend_free(backend);

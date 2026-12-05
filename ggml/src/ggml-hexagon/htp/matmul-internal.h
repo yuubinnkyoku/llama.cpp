@@ -324,15 +324,13 @@ static inline HVX_Vector iq2xs_gather_issue(const uint8_t * restrict tile) {
 }
 
 // IQ2_XS: (2 * scale + 1) of the 32 rows, low nibble for k 0..15 and high nibble
-// for k 16..31. The d slice and the scales are read with one 128 B aligned load.
+// for k 16..31. The 8 B d slice sits in front of the 32 scale bytes, so rotate it
+// out before the byte -> halfword -> word unpack puts row r in word lane r.
 static inline void iq2xs_load_scales(const uint8_t * restrict tile, HVX_Vector * restrict v_ls0, HVX_Vector * restrict v_ls1) {
-    const HVX_Vector v_one   = Q6_V_vsplat_R(1);
-    const HVX_Vector v_nib   = Q6_V_vsplat_R(0x0F);
-    const HVX_Vector v_ds    = hvx_vmem(tile + IQ2XS_D_OFF);
-    // unpack leaves the bytes interleaved, so shuffle halfwords the way the Q2_K scale
-    // helper does before the word lanes line up with the rows
-    const HVX_Vector v_uh    = Q6_Vh_vshuff_Vh(Q6_V_lo_W(Q6_Wuh_vunpack_Vub(v_ds)));
-    const HVX_Vector v_sc    = Q6_V_lo_W(Q6_Wuw_vunpack_Vuh(Q6_V_vror_VR(v_uh, 4 * IQ2XS_D_SLICE_BYTES)));
+    const HVX_Vector v_one = Q6_V_vsplat_R(1);
+    const HVX_Vector v_nib = Q6_V_vsplat_R(0x0F);
+    const HVX_Vector v_ds  = Q6_V_vror_VR(hvx_vmem(tile + IQ2XS_D_OFF), IQ2XS_D_SLICE_BYTES);
+    const HVX_Vector v_sc  = Q6_V_lo_W(Q6_Wuw_vunpack_Vuh(Q6_V_lo_W(Q6_Wuh_vunpack_Vub(v_ds))));
 
     *v_ls0 = Q6_Vw_vadd_VwVw(Q6_Vw_vasl_VwR(Q6_V_vand_VV(v_sc, v_nib), 1), v_one);
     *v_ls1 = Q6_Vw_vadd_VwVw(Q6_Vw_vasl_VwR(Q6_V_vand_VV(Q6_Vuw_vlsr_VuwR(v_sc, 4), v_nib), 1), v_one);

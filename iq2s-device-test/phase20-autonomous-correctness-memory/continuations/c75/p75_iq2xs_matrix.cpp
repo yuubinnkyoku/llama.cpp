@@ -1,0 +1,161 @@
+// Phase 75 debug probe: dump the whole dequantized weight matrix through the
+// hexagon backend. A is 32 x 256 IQ2_XS with controlled blocks, B is the 256 x 256
+// identity, so out[r][n] must equal the dequantized w[r][n]. Prints the per row
+// mismatch count and, for the first wrong columns, where the value did come from.
+#include "ggml.h"
+#include "ggml-backend.h"
+
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <vector>
+
+static const int K = 256;
+static const int M = 32;
+static const int N = 256;
+
+static void fill_block(uint8_t * blk, uint16_t d_bits, const uint16_t qs[32], const uint8_t scales[8]) {
+    memcpy(blk, &d_bits, 2);
+    memcpy(blk + 2, qs, 64);
+    memcpy(blk + 66, scales, 8);
+}
+
+static uint32_t fp32_to_fp16_bits(float f) {
+    uint32_t x;
+    memcpy(&x, &f, 4);
+    uint32_t sign = (x >> 31) & 1;
+    int32_t  exp  = (int32_t) ((x >> 23) & 0xFF) - 127 + 15;
+    uint32_t mant = x & 0x7FFFFF;
+    if (exp <= 0) {
+        return sign << 15;
+    }
+    if (exp >= 31) {
+        return (sign << 15) | (31 << 10);
+    }
+    // round to nearest even on the 13 dropped bits
+    uint32_t keep = mant >> 13;
+    uint32_t rest = mant & 0x1FFF;
+    if (rest > 0x1000 || (rest == 0x1000 && (keep & 1))) {
+        keep++;
+        if (keep == 0x400) {
+            keep = 0;
+            exp++;
+            if (exp >= 31) {
+                return (sign << 15) | (31 << 10);
+            }
+        }
+    }
+    return (sign << 15) | ((uint32_t) exp << 10) | keep;
+}
+
+static void run_case(ggml_backend_t backend, const char * name, bool uniform) {
+    ggml_init_params ip = { 256 * 1024 * 1024, nullptr, true };
+    ggml_context * ctx = ggml_init(ip);
+
+    ggml_tensor * a = ggml_new_tensor_2d(ctx, GGML_TYPE_IQ2_XS, K, M);
+    ggml_tensor * b = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, K, N);
+    ggml_tensor * out = ggml_mul_mat(ctx, a, b);
+
+    std::vector<uint8_t> a_data((size_t) ggml_nbytes(a));
+    for (int r = 0; r < M; r++) {
+        uint16_t qs[32];
+        uint8_t scales[8];
+        for (int g = 0; g < 8; g++) {
+            for (int l = 0; l < 4; l++) {
+                uint32_t idx  = uniform ? 0 : (uint32_t) ((r * 73 + g * 29 + l * 11) * 7) & 511;
+                uint32_t sign = uniform ? 0 : (uint32_t) ((r * 5 + g * 3 + l) & 0x7F);
+                qs[g * 4 + l] = (uint16_t) (idx | (sign << 9));
+            }
+            scales[g] = uniform ? 0 : (uint8_t) ((r & 0x0F) | (((r * 3 + g) & 0x0F) << 4));
+        }
+        uint16_t d_bits = fp32_to_fp16_bits(1.0f + 0.03125f * (float) r);
+        fill_block(a_data.data() + (size_t) r * 74, d_bits, qs, scales);
+    }
+
+    std::vector<float> b_data((size_t) K * N, 0.0f);
+    for (int n = 0; n < N; n++) {
+        b_data[(size_t) n * K + n] = 1.0f;
+    }
+
+    ggml_backend_buffer_t buf = ggml_backend_alloc_ctx_tensors(ctx, backend);
+    if (!buf) { printf("%-10s ALLOC_FAIL\n", name); ggml_free(ctx); return; }
+    ggml_backend_tensor_set(a, a_data.data(), 0, a_data.size());
+    ggml_backend_tensor_set(b, b_data.data(), 0, b_data.size() * sizeof(float));
+
+    ggml_cgraph * gf = ggml_new_graph(ctx);
+    ggml_build_forward_expand(gf, out);
+    ggml_backend_graph_compute(backend, gf);
+
+    std::vector<float> got((size_t) M * N, 0.0f);
+    ggml_backend_tensor_get(out, got.data(), 0, got.size() * sizeof(float));
+
+    const ggml_type_traits * tt = ggml_get_type_traits(GGML_TYPE_IQ2_XS);
+    std::vector<float> w((size_t) K * M);
+    tt->to_float(a_data.data(), w.data(), K * M);
+
+    printf("== %s ==\n", name);
+    int total_bad = 0;
+    for (int r = 0; r < M; r++) {
+        int bad = 0;
+        int shown = 0;
+        for (int n = 0; n < N; n++) {
+            const float ref = w[(size_t) r * K + n];
+            const float g   = got[(size_t) n * M + r];
+            if (fabsf(g - ref) <= 1e-3f * fabsf(ref) + 1e-4f) {
+                continue;
+            }
+            bad++;
+            if (shown < 3) {
+                int best = -1;
+                float best_diff = 1e30f;
+                for (int n2 = 0; n2 < N; n2++) {
+                    const float d2 = fabsf(g - w[(size_t) r * K + n2]);
+                    if (d2 < best_diff) { best_diff = d2; best = n2; }
+                }
+                printf("  r=%2d n=%3d got=%9.4f ref=%9.4f  closest n=%3d (%9.4f, diff %g)\n",
+                       r, n, g, ref, best, w[(size_t) r * K + best], best_diff);
+                shown++;
+            }
+        }
+        total_bad += bad;
+        if (bad) {
+            printf("  r=%2d bad=%3d d=%9.5f\n", r, bad, w[(size_t) r * K]);
+        }
+    }
+    printf("  total_bad=%d of %d\n", total_bad, M * N);
+    if (!uniform) {
+        for (int r : { 0, 5, 7 }) {
+            printf("  ref row %d:", r);
+            for (int n = 0; n < 24; n++) printf(" %6.2f", w[(size_t) r * K + n]);
+            printf("\n  got row %d:", r);
+            for (int n = 0; n < 24; n++) printf(" %6.2f", got[(size_t) n * M + r]);
+            printf("\n");
+        }
+    }
+
+    ggml_backend_buffer_free(buf);
+    ggml_free(ctx);
+}
+
+int main() {
+    ggml_backend_load_all();
+
+    ggml_backend_dev_t dev = nullptr;
+    for (size_t i = 0; i < ggml_backend_dev_count(); i++) {
+        ggml_backend_dev_t d = ggml_backend_dev_get(i);
+        printf("dev %zu: %s (%s)\n", i, ggml_backend_dev_name(d), ggml_backend_dev_description(d));
+        if (strstr(ggml_backend_dev_name(d), "HTP") != nullptr) {
+            dev = d;
+        }
+    }
+    if (!dev) { printf("no HTP device\n"); return 1; }
+
+    ggml_backend_t backend = ggml_backend_dev_init(dev, nullptr);
+    if (!backend) { printf("backend init failed\n"); return 1; }
+
+    run_case(backend, "uniform", true);
+    run_case(backend, "vary", false);
+
+    ggml_backend_free(backend);
+    return 0;
+}
