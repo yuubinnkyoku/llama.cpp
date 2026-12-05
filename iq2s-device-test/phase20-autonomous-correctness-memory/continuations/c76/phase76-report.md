@@ -205,8 +205,10 @@ lib は `libs/up76`（IQ2_S + IQ3_XXS 有効）、標準セットは前後で検
   働くが、同時に載せるとリソースで落ちる、というのが今の実測。
 - 速度は run 間のばらつき（同じ build で prefill 53.7 s / 61.1 s）と swap（311k-766k pages、
   1 GB 上限超）のため比較に使わない。**速度の主張はしない。**
-- argmax: CPU 参照 run の TOKEN id は 4 つとも取得できた（`P75E_OUT`）。HTP 単独 run の TOKEN id も
-  同一なので、IQ3_XXS 単独・IQ2_S 単独のどちらでも CPU と一致している。
+- argmax: CPU 参照 run（ngl 0）の TOKEN id は `3404 / 3655 / ...` で、Phase 75 の 4 値
+  （3404 / 3655 / 364 / 11）と一致した。IQ2_S 単独・IQ3_XXS 単独の run は rc 0・4 forwards で
+  完走したが、**この 2 本は TOKEN id をログに残していない**（grep の head で切った）。
+  次の測定では `P75E_OUT` を必ず保存する。
 
 ### 既定の有効化状態（本ブランチ）
 
