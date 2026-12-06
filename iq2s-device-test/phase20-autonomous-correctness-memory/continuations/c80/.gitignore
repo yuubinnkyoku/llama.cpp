@@ -1,0 +1,4 @@
+logs/
+p80_evid_lf.sh
+p80_cleanup_lf.sh
+*.log
