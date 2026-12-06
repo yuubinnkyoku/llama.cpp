@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the HVX grid table for IQ3_XXS from the ggml grid table.
+"""Generate the HVX grid tables for IQ3_XXS and IQ3_S from the ggml grid tables.
 
 The 2.0 hexagon kernels read the 4 magnitude bytes of a grid entry with one word
-gather, so the VTCM table holds the raw iq3xxs_grid bytes.
+gather, so the VTCM table holds the raw iq3xxs_grid / iq3s_grid bytes.
 
-Run with --check to compare the table generated here against the checked-in
+Run with --check to compare the tables generated here against the checked-in
 headers.
 """
 import re
@@ -13,6 +13,7 @@ import sys
 # type name, ggml grid table, element type, header, C table name, tile header
 TABLES = [
     ("iq3xxs", "IQ3_XXS", "iq3xxs_grid", "uint32_t", "iq3xxs-tables.h", "htp_iq3xxs_grid", "HTP_IQ3XXS_GRID_BYTES"),
+    ("iq3s",   "IQ3_S",   "iq3s_grid",   "uint32_t", "iq3s-tables.h",   "htp_iq3s_grid",   "HTP_IQ3S_GRID_BYTES"),
 ]
 
 

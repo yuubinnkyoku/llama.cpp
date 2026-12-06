@@ -39,6 +39,7 @@ const uint8_t __attribute__((aligned(VLEN))) kvalues_mxfp4_lut[] = {
 #include "iq2xs-tables.h"
 #include "iq2s-tables.h"
 #include "iq3xxs-tables.h"
+#include "iq3s-tables.h"
 
 const uint8_t * iq2xxs_vtcm_lut;
 
@@ -150,9 +151,30 @@ void iq3xxs_grid_copy(uint8_t * restrict lut) {
     iq3xxs_vtcm_grid = lut;
 }
 
-// skewed copies of the 256-entry grid
+const uint8_t * iq3s_vtcm_grid;
 
+// VTCM layout: the per-lane copy offsets (32 words), then HTP_IQ3S_GRID_COPIES
 // skewed copies of the 512-entry grid
+void iq3s_grid_copy(uint8_t * restrict lut) {
+    uint32_t __attribute__((aligned(VLEN))) lane_off[32];
+    for (uint32_t h = 0; h < 32; h++) {
+        lane_off[h] = (h & (HTP_IQ3S_GRID_COPIES - 1)) * HTP_IQ3S_GRID_STRIDE;
+    }
+
+    hvx_vmem(lut) = hvx_vmem(lane_off);
+
+    HVX_Vector v_grid[HTP_IQ3S_GRID_BYTES / VLEN];
+    for (uint32_t i = 0; i < HTP_IQ3S_GRID_BYTES / VLEN; i++) {
+        v_grid[i] = hvx_vmem(htp_iq3s_grid + i * VLEN);
+    }
+    for (uint32_t c = 0; c < HTP_IQ3S_GRID_COPIES; c++) {
+        for (uint32_t i = 0; i < HTP_IQ3S_GRID_BYTES / VLEN; i++) {
+            hvx_vmemu(lut + HTP_IQ3S_GRID_OFF + c * HTP_IQ3S_GRID_STRIDE + i * VLEN) = v_grid[i];
+        }
+    }
+
+    iq3s_vtcm_grid = lut;
+}
 
 // --- Shared Fused RMSNorm Helpers ---
 
