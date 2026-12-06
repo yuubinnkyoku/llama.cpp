@@ -178,3 +178,15 @@ Phase 77 の「k=0 の d」説はここで消える。`zero` で NaN = 入力デ
 - ビルド lib は `build/c78` に隔離。メイン worktree の未コミット 9 ファイルは未変更。
 - デバッグ用の実験フック（FARF、サボタージュ、定数上書き）は全て revert 済み。
   `git diff` はスクリプト追加のみ。
+
+## §11 gate status（測定時の記録）
+
+```
+== NPU gate status 2026-12-06 18:12:55 ==
+lock:   free
+token:  (none)
+mem:    MemAvailable=9 GB (10340296 kB)
+```
+
+p78r1 の生値: `rc 0 exit 0 wall_s 132 prefill_ms 80100.362365 decode_ms 7700.797172
+swap_delta_pages 1485742 mem0 7818268 mem1 10862924 cap0 3628800-1785600`。
