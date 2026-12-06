@@ -37,6 +37,7 @@ const uint8_t __attribute__((aligned(VLEN))) kvalues_mxfp4_lut[] = {
 
 #include "iq2xxs-tables.h"
 #include "iq2xs-tables.h"
+#include "iq2s-tables.h"
 
 const uint8_t * iq2xxs_vtcm_lut;
 
@@ -94,6 +95,38 @@ void iq2xs_lut_copy(uint8_t * restrict lut) {
 
     iq2xs_vtcm_lut = lut;
 }
+
+const uint8_t * iq2s_vtcm_lut;
+
+// VTCM layout: the same nibble table and per-lane copies as IQ2_XS, with the
+// 1024-entry grid (2048 B) replicated HTP_IQ2S_GRID_COPIES times
+void iq2s_lut_copy(uint8_t * restrict lut) {
+    uint16_t __attribute__((aligned(VLEN))) lane_off[HTP_IQ2S_LANE_OFF_BYTES / sizeof(uint16_t)];
+    for (uint32_t h = 0; h < HTP_IQ2S_LANE_OFF_BYTES / sizeof(uint16_t); h++) {
+        lane_off[h] = (h & (HTP_IQ2S_GRID_COPIES - 1)) * HTP_IQ2S_GRID_STRIDE;
+    }
+
+    for (uint32_t i = 0; i < HTP_IQ2S_NIBBLE_BYTES / VLEN; i++) {
+        hvx_vmem(lut + i * VLEN) = hvx_vmem(htp_iq2s_lut + i * VLEN);
+    }
+    hvx_vmem(lut + HTP_IQ2S_NIBBLE_BYTES) = hvx_vmem(lane_off);
+
+    HVX_Vector v_grid[HTP_IQ2S_GRID_BYTES / VLEN];
+    for (uint32_t i = 0; i < HTP_IQ2S_GRID_BYTES / VLEN; i++) {
+        v_grid[i] = hvx_vmem(htp_iq2s_lut + HTP_IQ2S_NIBBLE_BYTES + i * VLEN);
+    }
+    for (uint32_t c = 0; c < HTP_IQ2S_GRID_COPIES; c++) {
+        for (uint32_t i = 0; i < HTP_IQ2S_GRID_BYTES / VLEN; i++) {
+            hvx_vmemu(lut + HTP_IQ2S_GRID_OFF + c * HTP_IQ2S_GRID_STRIDE + i * VLEN) = v_grid[i];
+        }
+    }
+
+    iq2s_vtcm_lut = lut;
+}
+
+// skewed copies of the 256-entry grid
+
+// skewed copies of the 512-entry grid
 
 // --- Shared Fused RMSNorm Helpers ---
 
