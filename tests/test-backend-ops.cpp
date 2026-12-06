@@ -14347,8 +14347,8 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_eval() {
         test_cases.emplace_back(new test_mul_mat(type_a, GGML_TYPE_F32, 16, 10, 256, {1, 1}, {1, 1}));
     }
 
-    // Tile-aligned shapes for NVFP4, IQ2_XXS and IQ2_XS across GEMV (n=1, 2) and HMX (n=16, 64) paths
-    for (ggml_type type_a : {GGML_TYPE_NVFP4, GGML_TYPE_IQ2_XXS, GGML_TYPE_IQ2_XS}) {
+    // Tile-aligned shapes for NVFP4 and the IQ2 types across GEMV (n=1, 2) and HMX (n=16, 64) paths
+    for (ggml_type type_a : {GGML_TYPE_NVFP4, GGML_TYPE_IQ2_XXS, GGML_TYPE_IQ2_XS, GGML_TYPE_IQ2_S}) {
         for (int n : {1, 2, 16, 64}) {
             test_cases.emplace_back(new test_mul_mat(type_a, GGML_TYPE_F32, 64, n, 256, {1, 1}, {1, 1}));
         }

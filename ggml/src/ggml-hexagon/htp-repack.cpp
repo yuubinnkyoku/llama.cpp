@@ -1534,6 +1534,50 @@ static void repack_tiled_iq2_xs(void * data, const ggml_tensor * t, size_t offse
         });
 }
 
+// --- IQ2_S (328 B tile: 32 rows x 4 B of index bits, 32 rows x 4 B of signs, 4 FP16 d
+// for rows 4*kt_local..4*kt_local+3, 32 scale bytes, 32 rows x 1 B of index high bits) ---
+
+#define IQ2_S_IDX_PER_KT    4
+#define IQ2_S_IDX_OFF       128
+#define IQ2_S_D_OFF         256
+#define IQ2_S_SCALE_OFF     264
+#define IQ2_S_QH_OFF        296
+#define IQ2_S_D_PER_KT      4
+
+static void repack_iq2_s_tiled(ggml_tensor * t, const void * data, size_t offset, size_t size) {
+    repack_kquant_to_tiled_grid<block_iq2_s>(t, data, offset, size, HTP_TENSOR_TILE_SIZE_IQ2_S,
+        [](uint8_t * tile, const block_iq2_s * b, int row, int kt_local) {
+            ggml_half * dd_pl = (ggml_half *) (tile + IQ2_S_D_OFF);
+            const uint8_t * signs = b->qs + QK_K/8;
+            memcpy(tile + row * IQ2_S_IDX_PER_KT, &signs[kt_local * IQ2_S_IDX_PER_KT], IQ2_S_IDX_PER_KT);
+            memcpy(tile + IQ2_S_IDX_OFF + row * IQ2_S_IDX_PER_KT, &b->qs[kt_local * IQ2_S_IDX_PER_KT], IQ2_S_IDX_PER_KT);
+            tile[IQ2_S_SCALE_OFF + row] = b->scales[kt_local];
+            tile[IQ2_S_QH_OFF + row] = b->qh[kt_local];
+            if (row / IQ2_S_D_PER_KT == kt_local) {
+                dd_pl[row % IQ2_S_D_PER_KT] = b->d;
+            }
+        });
+}
+
+static void repack_tiled_iq2_s(void * data, const ggml_tensor * t, size_t offset, size_t size) {
+    unpack_kquant_from_tiled_grid<block_iq2_s>(data, t, offset, size, HTP_TENSOR_TILE_SIZE_IQ2_S,
+        [](block_iq2_s * b, const uint8_t * sb_tiles, size_t tile_size, int row) {
+            uint8_t * signs = b->qs + QK_K/8;
+            for (int kt_local = 0; kt_local < QK_K / 32; kt_local++) {
+                const uint8_t * tile = sb_tiles + kt_local * tile_size;
+                const ggml_half * dd_pl = (const ggml_half *) (tile + IQ2_S_D_OFF);
+                memcpy(&signs[kt_local * IQ2_S_IDX_PER_KT], tile + row * IQ2_S_IDX_PER_KT, IQ2_S_IDX_PER_KT);
+                memcpy(&b->qs[kt_local * IQ2_S_IDX_PER_KT], tile + IQ2_S_IDX_OFF + row * IQ2_S_IDX_PER_KT, IQ2_S_IDX_PER_KT);
+                b->scales[kt_local] = tile[IQ2_S_SCALE_OFF + row];
+                b->qh[kt_local] = tile[IQ2_S_QH_OFF + row];
+                if (row / IQ2_S_D_PER_KT == kt_local) {
+                    b->d = dd_pl[row % IQ2_S_D_PER_KT];
+                }
+            }
+        });
+}
+
+
 // --- NVFP4 (576 B tile: 4-K-grouped wb nibbles + 2 UE4M3 scales per row, one block-64 = 2 k-tiles) ---
 
 #define NVFP4_TILE_NIBBLE_BYTES 512
@@ -1726,6 +1770,9 @@ void htp_repack_tensor_tiled(ggml_tensor * tensor, const void * data, size_t siz
         case GGML_TYPE_IQ2_XS:
             repack_iq2_xs_tiled(tensor, data, 0, size);
             break;
+        case GGML_TYPE_IQ2_S:
+            repack_iq2_s_tiled(tensor, data, 0, size);
+            break;
         case GGML_TYPE_Q2_0:
             repack_q2_0_tiled(tensor, data, 0, size);
             break;
@@ -1798,6 +1845,9 @@ void htp_unpack_tensor_tiled(void * data, const ggml_tensor * tensor, size_t off
             break;
         case GGML_TYPE_IQ2_XS:
             repack_tiled_iq2_xs(data, tensor, offset, size);
+            break;
+        case GGML_TYPE_IQ2_S:
+            repack_tiled_iq2_s(data, tensor, offset, size);
             break;
         case GGML_TYPE_Q2_0:
             repack_tiled_q2_0(data, tensor, offset, size);
