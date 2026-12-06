@@ -828,6 +828,52 @@ static void dequantize_tiled_weight_to_fp16_task_iq3_xxs(
     }
 }
 
+// IQ3_S: 4 magnitude bytes per grid entry from the VTCM grid, scaled by d * (2 * scale + 1) per row
+static void dequantize_tiled_weight_to_fp16_task_iq3_s(
+        const tiled_dequantize_state_t *state,
+        uint32_t start_tile, uint32_t end_tile) {
+
+    const size_t          tile_stride = htp_tensor_get_tile_padded_size(HTP_TYPE_IQ3_S);
+    HVX_Vector            v_d         = Q6_V_vzero();
+    const uint8_t * restrict tile     = state->src + (size_t) start_tile * tile_stride;
+    __fp16 * restrict        dst_ptr  = state->dst + (size_t) start_tile * HTP_MM_HMX_TILE_N_ELMS;
+
+    if (start_tile < end_tile) {
+        iq3s_gather_issue(tile);
+    }
+
+    for (uint32_t t = start_tile; t < end_tile; t++) {
+        // rows hold all k tiles and n_k_tiles is a multiple of 8, so t % 8 is the tile within its super-block
+        if (t == start_tile || (t & (IQ3_TILES_PER_SB - 1)) == 0) {
+            v_d = iq_gather_d(tile - (size_t) (t & (IQ3_TILES_PER_SB - 1)) * tile_stride, tile_stride, IQ3S_D_OFF);
+        }
+
+        HVX_Vector v_g[IQ3_ENTRIES], v_w[IQ3_ENTRIES];
+        iq3s_gather_wait(tile, v_g);
+        if (t + 1 < end_tile) {
+            iq3s_gather_issue(tile + tile_stride);
+        }
+        iq3s_decode_expand(v_g, hvx_vmem(tile + IQ3S_SIGN_OFF), v_w);
+
+        HVX_Vector v_ls   = iq3s_load_scales(tile);
+        HVX_Vector v_ls_h = Q6_Vhf_equals_Vh(Q6_Vh_vpacke_VwVw(v_ls, v_ls));
+        HVX_Vector v_sc   = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(v_d, v_ls_h));
+        HVX_Vector v_scale = Q6_V_lo_W(Q6_W_vshuff_VVR(v_sc, v_sc, -2));
+
+        #pragma unroll
+        for (int g = 0; g < IQ3_ENTRIES; g++) {
+            HVX_VectorPair vp16 = Q6_Wh_vunpack_Vb(v_w[g]);
+            HVX_VectorPair vp_k = Q6_W_vdeal_VVR(Q6_V_hi_W(vp16), Q6_V_lo_W(vp16), -4);
+
+            HVX_Vector v_lo = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(Q6_Vhf_equals_Vh(Q6_V_lo_W(vp_k)), v_scale));
+            HVX_Vector v_hi = Q6_Vhf_equals_Vqf16(Q6_Vqf16_vmpy_VhfVhf(Q6_Vhf_equals_Vh(Q6_V_hi_W(vp_k)), v_scale));
+            hvx_vmem(dst_ptr + (2 * g + 0) * 64) = v_lo;
+            hvx_vmem(dst_ptr + (2 * g + 1) * 64) = v_hi;
+        }
+        tile    += tile_stride;
+        dst_ptr += HTP_MM_HMX_TILE_N_ELMS;
+    }
+}
 
 // Q3_K stores 3-bit weights and one fp16 scale per 16 k, see HTP_TENSOR_TILE_SIZE_Q3_K.
 static void dequantize_tiled_weight_to_fp16_task_q3_k(

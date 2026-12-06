@@ -1617,10 +1617,55 @@ static void repack_tiled_iq3_xxs(void * data, const ggml_tensor * t, size_t offs
         });
 }
 
+// --- IQ3_S (456 B tile: 8 planes of 32 B of grid indices, 32 rows x 4 B of signs,
 // 32 rows x 1 B of index high bits, 32 scale bytes, 4 FP16 d) ---
 
+#define IQ3_S_SIGN_OFF      256
+#define IQ3_S_D_OFF         384
+#define IQ3_S_QH_OFF        392
+#define IQ3_S_SCALE_OFF     424
+#define IQ3_S_D_PER_KT      4
 
+static void repack_iq3_s_tiled(ggml_tensor * t, const void * data, size_t offset, size_t size) {
+    repack_kquant_to_tiled_grid<block_iq3_s>(t, data, offset, size, HTP_TENSOR_TILE_SIZE_IQ3_S,
+        [](uint8_t * tile, const block_iq3_s * b, int row, int kt_local) {
+            ggml_half * dd_pl = (ggml_half *) (tile + IQ3_S_D_OFF);
+            for (int j = 0; j < 8; j++) {
+                tile[32 * j + row] = b->qs[8 * kt_local + j];
+            }
+            memcpy(tile + IQ3_S_SIGN_OFF + row * 4, b->signs + 4 * kt_local, 4);
+            tile[IQ3_S_QH_OFF + row] = b->qh[kt_local];
+            // one tile holds one 32 k of the 64 k that share a scale byte
+            tile[IQ3_S_SCALE_OFF + row] = (uint8_t) ((kt_local & 1) ? (b->scales[kt_local >> 1] >> 4) :
+                                                                     (b->scales[kt_local >> 1] & 0x0F));
+            if (row / IQ3_S_D_PER_KT == kt_local) {
+                dd_pl[row % IQ3_S_D_PER_KT] = b->d;
+            }
+        });
+}
 
+static void repack_tiled_iq3_s(void * data, const ggml_tensor * t, size_t offset, size_t size) {
+    unpack_kquant_from_tiled_grid<block_iq3_s>(data, t, offset, size, HTP_TENSOR_TILE_SIZE_IQ3_S,
+        [](block_iq3_s * b, const uint8_t * sb_tiles, size_t tile_size, int row) {
+            for (int kt_local = 0; kt_local < QK_K / 32; kt_local++) {
+                const uint8_t * tile = sb_tiles + kt_local * tile_size;
+                const ggml_half * dd_pl = (const ggml_half *) (tile + IQ3_S_D_OFF);
+                for (int j = 0; j < 8; j++) {
+                    b->qs[8 * kt_local + j] = tile[32 * j + row];
+                }
+                memcpy(b->signs + 4 * kt_local, tile + IQ3_S_SIGN_OFF + row * 4, 4);
+                b->qh[kt_local] = tile[IQ3_S_QH_OFF + row];
+                if ((kt_local & 1) == 0) {
+                    const uint8_t lo = tile[IQ3_S_SCALE_OFF + row] & 0x0F;
+                    const uint8_t hi = (sb_tiles + (kt_local + 1) * tile_size)[IQ3_S_SCALE_OFF + row] & 0x0F;
+                    b->scales[kt_local >> 1] = (uint8_t) (lo | (hi << 4));
+                }
+                if (row / IQ3_S_D_PER_KT == kt_local) {
+                    b->d = dd_pl[row % IQ3_S_D_PER_KT];
+                }
+            }
+        });
+}
 
 // --- NVFP4 (576 B tile: 4-K-grouped wb nibbles + 2 UE4M3 scales per row, one block-64 = 2 k-tiles) ---
 
@@ -1820,6 +1865,9 @@ void htp_repack_tensor_tiled(ggml_tensor * tensor, const void * data, size_t siz
         case GGML_TYPE_IQ3_XXS:
             repack_iq3_xxs_tiled(tensor, data, 0, size);
             break;
+        case GGML_TYPE_IQ3_S:
+            repack_iq3_s_tiled(tensor, data, 0, size);
+            break;
         case GGML_TYPE_Q2_0:
             repack_q2_0_tiled(tensor, data, 0, size);
             break;
@@ -1842,7 +1890,6 @@ void htp_repack_tensor_tiled(ggml_tensor * tensor, const void * data, size_t siz
             repack_float_to_f16_tiled<uint16_t>(tensor, data, 0, size,
                 [](uint16_t v) { return v; });
             break;
-
         case GGML_TYPE_F32:
             repack_float_to_f16_tiled<float>(tensor, data, 0, size,
                 [](float v) { return (uint16_t) GGML_FP32_TO_FP16(v); });
@@ -1900,7 +1947,9 @@ void htp_unpack_tensor_tiled(void * data, const ggml_tensor * tensor, size_t off
         case GGML_TYPE_IQ3_XXS:
             repack_tiled_iq3_xxs(data, tensor, offset, size);
             break;
-
+        case GGML_TYPE_IQ3_S:
+            repack_tiled_iq3_s(data, tensor, offset, size);
+            break;
         case GGML_TYPE_Q2_0:
             repack_tiled_q2_0(data, tensor, offset, size);
             break;
