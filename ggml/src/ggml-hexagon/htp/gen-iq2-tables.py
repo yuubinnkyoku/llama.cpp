@@ -32,12 +32,14 @@ def parse_grid(path, name):
         raise SystemExit("table %s: got %d values, want %d" % (name, len(values), count))
     return values
 
+
 def code_word(grid):
     code = 0
     for j in range(8):
         b = (grid >> (8 * j)) & 0xFF
         code |= GRID_VALUE_TO_CODE[b] << (2 * j)
     return code
+
 
 def nibble_table():
     # nibble = c0 | c1 << 2, low byte = value(c0), high byte = value(c1)
@@ -50,11 +52,13 @@ def nibble_table():
     data += bytes(64)  # pad the 64 B table to the 128 B nibble region
     return bytes(data)
 
+
 def emit_bytes(data):
     out = []
     for i in range(0, len(data), 16):
         out.append("    " + ", ".join("0x%02x" % b for b in data[i:i + 16]) + ",")
     return "\n".join(out)
+
 
 def build(common, grid_name, entries):
     grids = parse_grid(common, grid_name)
@@ -62,6 +66,7 @@ def build(common, grid_name, entries):
         raise SystemExit("table %s: got %d entries, want %d" % (grid_name, len(grids), entries))
     codes = b"".join(code_word(g).to_bytes(2, "little") for g in grids)
     return nibble_table() + codes
+
 
 def header_text(name, display, cname, size_macro, body):
     return """#ifndef HTP_%s_TABLES_H
@@ -81,6 +86,7 @@ static const uint8_t __attribute__((aligned(128))) %s[%s] = {
 #endif // HTP_%s_TABLES_H
 """ % (name.upper(), name.upper(), display, name, len(body) // 2 - 64, cname, size_macro,
        emit_bytes(body), name.upper())
+
 
 def main():
     common = "ggml/src/ggml-common.h"
@@ -110,6 +116,7 @@ def main():
         if raw[:128] != nibble_table():
             raise SystemExit("iq2xxs nibble table mismatch")
         print("iq2xxs nibble table matches")
+
 
 if __name__ == "__main__":
     main()
