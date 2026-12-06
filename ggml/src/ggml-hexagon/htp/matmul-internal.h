@@ -71,19 +71,21 @@ extern const uint8_t kvalues_mxfp4_lut[];
 extern const uint8_t * iq2xxs_vtcm_lut;
 extern const uint8_t * iq2xs_vtcm_lut;
 extern const uint8_t * iq2s_vtcm_lut;
+extern const uint8_t * iq3xxs_vtcm_grid;
 
 void iq2xxs_lut_copy(uint8_t * restrict lut);
 void iq2xs_lut_copy(uint8_t * restrict lut);
 void iq2s_lut_copy(uint8_t * restrict lut);
+void iq3xxs_grid_copy(uint8_t * restrict lut);
 
 static inline void htp_mm_lut_copy(uint8_t * restrict lut, int wtype) {
     switch (wtype) {
-        case HTP_TYPE_IQ2_XS: iq2xs_lut_copy(lut); break;
-        case HTP_TYPE_IQ2_S:   iq2s_lut_copy(lut);   break;
-        default:               iq2xxs_lut_copy(lut); break;
+        case HTP_TYPE_IQ2_XS:  iq2xs_lut_copy(lut);   break;
+        case HTP_TYPE_IQ2_S:   iq2s_lut_copy(lut);    break;
+        case HTP_TYPE_IQ3_XXS: iq3xxs_grid_copy(lut); break;
+        default:               iq2xxs_lut_copy(lut);  break;
     }
 }
-
 static inline void hvx_mm_lut_init(uint8_t * restrict base, const struct htp_mm_hvx_vtcm_layout * restrict L, int wtype) {
     if (L->lut_bytes == 0) {
         return;
@@ -457,6 +459,77 @@ static inline void iq_sign_predicates(HVX_Vector v_s, HVX_VectorPred * restrict 
     *q_lo = Q6_Q_vand_VR(v_rep, IQ2XXS_SIGN_PRED_LO);
     *q_hi = Q6_Q_vand_VR(v_rep, IQ2XXS_SIGN_PRED_HI);
 }
+
+// IQ3_XXS: 8 grid entries of 4 elements per 32 k, one entry index per byte, the
+// scale and the 4 sign indices in one word per row, d / 4 * (2 * scale + 1) per row
+#define IQ3_ENTRIES          8
+#define IQ3_TILES_PER_SB     8
+#define IQ3XXS_AUX_OFF       256         // 32 rows x 4 B: 4 x 7-bit sign index, 4-bit scale at bits 28..31
+#define IQ3XXS_D_OFF         384         // 4 fp16 d of the tile
+#define IQ3XXS_D_SCALE       0.25f       // db = d * (2 * scale + 1) / 4
+
+static inline HVX_Vector * iq3xxs_tile_scratch(const uint8_t * tile) {
+    return (HVX_Vector *) (tile + htp_tensor_get_tile_padded_size(HTP_TYPE_IQ3_XXS) - HTP_TENSOR_TILE_SCRATCH_IQ3);
+}
+
+// IQ3_XXS: start the 8 word gathers of the grid entries of a tile into its scratch
+static inline void iq3xxs_gather_issue(const uint8_t * restrict tile) {
+    HVX_Vector * restrict v_scr = iq3xxs_tile_scratch(tile);
+    const uint8_t *  grid   = iq3xxs_vtcm_grid + HTP_IQ3XXS_GRID_OFF;
+    const HVX_Vector v_lane = hvx_vmem(iq3xxs_vtcm_grid);
+
+    #pragma unroll
+    for (int j = 0; j < IQ3_ENTRIES; j++) {
+        // 4 B per grid entry; the 32 B plane holds entry j of every row
+        HVX_Vector v_off = Q6_Vw_vasl_VwR(iq_row_word(tile + 32 * j), 2);
+        v_off = Q6_Vw_vadd_VwVw(v_off, v_lane);
+        Q6_vgather_ARMVw(&v_scr[j], (size_t) grid, HTP_IQ3XXS_GRID_REGION - 1, v_off);
+    }
+}
+
+static inline void iq3xxs_gather_wait(const uint8_t * restrict tile, HVX_Vector * restrict v_g) {
+    HVX_Vector * restrict v_scr = iq3xxs_tile_scratch(tile);
+    hvx_gather_sync(&v_scr[IQ3_ENTRIES - 1]);
+    #pragma unroll
+    for (int j = 0; j < IQ3_ENTRIES; j++) {
+        v_g[j] = v_scr[j];
+    }
+}
+
+// IQ3_XXS: (2 * scale + 1) of the 32 rows of a tile, one scale for all 8 entries
+static inline HVX_Vector iq3xxs_load_scales(const uint8_t * restrict tile) {
+    const HVX_Vector v_one = Q6_V_vsplat_R(1);
+    const HVX_Vector v_aux = hvx_vmem(tile + IQ3XXS_AUX_OFF);
+    return Q6_Vw_vadd_VwVw(Q6_Vw_vasl_VwR(Q6_Vuw_vlsr_VuwR(v_aux, IQ2XXS_SCALE_SHIFT), 1), v_one);
+}
+
+// IQ3_XXS: 8 int8 weight words (k = 4g..4g+3 per row lane) of a 32x32 tile
+static inline void iq3xxs_decode_expand(const HVX_Vector * restrict v_g, HVX_Vector v_aux, HVX_Vector * restrict v_w) {
+    const HVX_Vector v_zero = Q6_V_vzero();
+    const HVX_Vector v_one  = Q6_V_vsplat_R(1);
+    const HVX_Vector v_mask = Q6_V_vsplat_R(IQ2XXS_SIGN_MASK);
+
+    #pragma unroll
+    for (int l = 0; l < IQ3_TILES_PER_SB / 2; l++) {
+        // 7 stored sign bits + even-parity bit, one field per 8-element group
+        HVX_Vector v_s7 = Q6_V_vand_VV(Q6_Vuw_vlsr_VuwR(v_aux, IQ2XXS_SIGN_BITS * l), v_mask);
+        HVX_Vector v_t  = Q6_Vh_vpopcount_Vh(v_s7);
+        HVX_Vector v_s  = Q6_V_vor_VV(v_s7, Q6_Vw_vasl_VwR(Q6_V_vand_VV(v_t, v_one), IQ2XXS_PARITY_SHIFT));
+
+        HVX_VectorPred q_lo, q_hi;
+        iq_sign_predicates(v_s, &q_lo, &q_hi);
+        const HVX_Vector g0 = v_g[2 * l + 0];
+        const HVX_Vector g1 = v_g[2 * l + 1];
+        v_w[2 * l + 0] = Q6_V_vmux_QVV(q_lo, Q6_Vb_vsub_VbVb(v_zero, g0), g0);
+        v_w[2 * l + 1] = Q6_V_vmux_QVV(q_hi, Q6_Vb_vsub_VbVb(v_zero, g1), g1);
+    }
+}
+
+// in qh per entry), one sign byte per 8-element group and one 4-bit scale per tile
+
+
+
+
 
 
 #define NVFP4_SCALE_OFF           512         // UE4M3 scales after the 32 rows x 16 B of quants
