@@ -403,6 +403,7 @@ static inline tiled_dequant_task_fn_t hmx_f16_get_dequant_worker_fn(int weight_t
         case HTP_TYPE_NVFP4:   return dequantize_tiled_weight_to_fp16_task_nvfp4;
         case HTP_TYPE_F8_E4M3: return dequantize_tiled_weight_to_fp16_task_f8_e4m3;
         case HTP_TYPE_IQ2_XXS: return dequantize_tiled_weight_to_fp16_task_iq2_xxs;
+        case HTP_TYPE_IQ2_XS:  return dequantize_tiled_weight_to_fp16_task_iq2_xs;
         case HTP_TYPE_Q8_0:    return dequantize_tiled_weight_to_fp16_task_q8_0;
         case HTP_TYPE_Q5_0:    return dequantize_tiled_weight_to_fp16_task_q5_0;
         case HTP_TYPE_Q5_1:
@@ -1326,7 +1327,7 @@ int hmx_f16_mm_2d(
 
     hmx_init_column_scales(vtcm_scales, Q6_V_vsplat_R(0x3c00)); // scale: 1.0, bias: 0.0 in FP16
     if (L.lut_bytes > 0) {
-        iq2xxs_lut_copy(base + L.off_lut);
+        htp_mm_lut_copy(base + L.off_lut, weight_type);
     }
 
     void * vtcm_bias = VTCM_LAYOUT_PTR_OPTIONAL(void, base, L.off_bias, has_bias);
@@ -2045,7 +2046,7 @@ int hmx_f16_mm_nx_glu_2d(struct htp_ops_context * octx, const struct htp_mm_kern
 
     hmx_init_column_scales(vtcm_scales, Q6_V_vsplat_R(0x3c00));
     if (L.lut_bytes > 0) {
-        iq2xxs_lut_copy(base + L.off_lut);
+        htp_mm_lut_copy(base + L.off_lut, weight_type);
     }
 
     int m_start = 0;
@@ -2593,7 +2594,7 @@ int hmx_f16_mm_nx_2d(struct htp_ops_context * octx, const struct htp_mm_kernel_p
 
     hmx_init_column_scales(vtcm_scales, Q6_V_vsplat_R(0x3c00));
     if (L.lut_bytes > 0) {
-        iq2xxs_lut_copy(base + L.off_lut);
+        htp_mm_lut_copy(base + L.off_lut, vtcm_wtype);
     }
 
     int m_start = 0;
@@ -2771,7 +2772,7 @@ int hmx_f16_mm_id_2d(
     const uint32_t scale_ct_stride   = scale_per_channel ? 32u : 0u;
     const uint32_t scale_c_mask      = scale_per_channel ? ~0u : 0u;
     if (L.lut_bytes > 0) {
-        iq2xxs_lut_copy(vtcm_lut);
+        htp_mm_lut_copy(vtcm_lut, weight_type);
     }
 
     htp_trace_event_stop(tr, HTP_TRACE_EVT_INIT, 0);
