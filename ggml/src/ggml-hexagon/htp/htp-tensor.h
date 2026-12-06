@@ -46,6 +46,17 @@
 #define HTP_IQ2XS_GRID_REGION           (HTP_IQ2XS_GRID_COPIES * HTP_IQ2XS_GRID_STRIDE)
 #define HTP_IQ2XS_GRID_OFF              (HTP_IQ2XS_NIBBLE_BYTES + HTP_IQ2XS_LANE_OFF_BYTES)
 #define HTP_IQ2XS_LUT_BYTES             ((HTP_IQ2XS_GRID_OFF + HTP_IQ2XS_GRID_REGION + 127) & ~127)
+#define HTP_TENSOR_TILE_SIZE_IQ2_S      328   // 128 B of index bytes, 128 B of signs, 8 B of d, 32 B of scales, 32 B of index high bits
+#define HTP_IQ2S_NIBBLE_BYTES           128   // same 16-entry vlut16 table as IQ2_XXS
+#define HTP_IQ2S_GRID_BYTES             2048  // 1024 entries x 8 elements x 2-bit magnitude code
+#define HTP_IQ2S_TABLE_BYTES            (HTP_IQ2S_NIBBLE_BYTES + HTP_IQ2S_GRID_BYTES)
+#define HTP_IQ2S_LANE_OFF_BYTES         128
+#define HTP_IQ2S_GRID_COPIES            8
+#define HTP_IQ2S_GRID_SKEW              4
+#define HTP_IQ2S_GRID_STRIDE            (HTP_IQ2S_GRID_BYTES + HTP_IQ2S_GRID_SKEW)
+#define HTP_IQ2S_GRID_REGION            (HTP_IQ2S_GRID_COPIES * HTP_IQ2S_GRID_STRIDE)
+#define HTP_IQ2S_GRID_OFF               (HTP_IQ2S_NIBBLE_BYTES + HTP_IQ2S_LANE_OFF_BYTES)
+#define HTP_IQ2S_LUT_BYTES              ((HTP_IQ2S_GRID_OFF + HTP_IQ2S_GRID_REGION + 127) & ~127)
 #define HTP_TENSOR_TILE_SIZE_Q4_K   640
 #define HTP_TENSOR_TILE_SIZE_Q5_K   768
 #define HTP_TENSOR_TILE_SIZE_Q6_K   896
@@ -136,6 +147,7 @@ static inline uint32_t htp_tensor_get_tile_size(int type) {
         case HTP_TYPE_NVFP4:  return HTP_TENSOR_TILE_SIZE_NVFP4;
         case HTP_TYPE_IQ2_XXS: return HTP_TENSOR_TILE_SIZE_IQ2_XXS;
         case HTP_TYPE_IQ2_XS: return HTP_TENSOR_TILE_SIZE_IQ2_XS;
+        case HTP_TYPE_IQ2_S:  return HTP_TENSOR_TILE_SIZE_IQ2_S;
         case HTP_TYPE_F16:     return HTP_TENSOR_TILE_SIZE_F16;
         case HTP_TYPE_F8_E4M3: return HTP_TENSOR_TILE_SIZE_F8_E4M3;
         default:               return 0;
@@ -152,7 +164,8 @@ static inline uint32_t htp_tensor_get_tile_k(int type) {
 
 static inline uint32_t htp_tensor_get_tile_padded_size(int type) {
     // IQ2: the last 256 B of the padded tile are the vgather scratch of its vec-dot
-    const uint32_t scratch = (type == HTP_TYPE_IQ2_XXS || type == HTP_TYPE_IQ2_XS) ? HTP_TENSOR_TILE_SCRATCH_IQ2_XXS : 0u;
+    const uint32_t scratch = (type == HTP_TYPE_IQ2_XXS || type == HTP_TYPE_IQ2_XS || type == HTP_TYPE_IQ2_S) ?
+        HTP_TENSOR_TILE_SCRATCH_IQ2_XXS : 0u;
     return (htp_tensor_get_tile_size(type) + scratch + 127u) & ~127u;
 }
 
@@ -176,6 +189,7 @@ static inline uint32_t htp_tensor_get_row_size(int type, uint32_t ne00) {
         case HTP_TYPE_NVFP4:  return (ne00 / 64) * 36;
         case HTP_TYPE_IQ2_XXS: return (ne00 / 256) * 66;
         case HTP_TYPE_IQ2_XS:  return (ne00 / 256) * 74;
+        case HTP_TYPE_IQ2_S:   return (ne00 / 256) * 82;
         case HTP_TYPE_Q2_K:   return (ne00 / 256) * 84;
         case HTP_TYPE_Q2_0:   return (ne00 / 64) * 18;
         case HTP_TYPE_Q3_K:   return (ne00 / 256) * 110;

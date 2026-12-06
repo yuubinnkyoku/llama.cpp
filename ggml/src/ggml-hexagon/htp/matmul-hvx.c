@@ -11,7 +11,6 @@
     uint32_t __attribute__((unused)) src0_nrows_per_hvx = mmctx->src0_nrows_per_hvx; \
     htp_matmul_tensors_preamble;
 
-
 struct htp_mm_context {
     const char * type;
     struct htp_ops_context * octx;
@@ -920,7 +919,6 @@ static void hvx_mm_2d_flat(const htp_thread_t * th, unsigned int nth, unsigned i
 
     const dma_addr_t src0_row = src0->data;
 
-
     if (src0_start_row >= src0_end_row) {
         return;
     }
@@ -1041,7 +1039,6 @@ static void hvx_mv_2d_flat(const htp_thread_t * th, unsigned int nth, unsigned i
         }
     }
 
-
     if (src0_start_row >= src0_end_row) {
         return;
     }
@@ -1123,7 +1120,6 @@ static void hvx_mm_4d_flat(const htp_thread_t * th, unsigned int nth, unsigned i
 
     uint8_t * restrict vtcm_src0_ptr = mmctx->vtcm_src0 + mmctx->vtcm_src0_size_per_hvx * ith;
     uint8_t * restrict act_data      = mmctx->vtcm_act;
-
 
     if (src0_start_row >= src0_end_row || cur_m_rows == 0) {
         return;
@@ -1257,7 +1253,6 @@ static void hvx_mm_id_tiled(const htp_thread_t * th, unsigned int nth, unsigned 
     const uint32_t src0_start_row  = mmctx->src0_row_start + src0_nrows_per_hvx * ith;
     const uint32_t src0_end_row    = MIN(src0_start_row + src0_nrows_per_hvx, mmctx->src0_row_end);
 
-
     if (src0_start_row >= src0_end_row) {
         return;
     }
@@ -1348,7 +1343,6 @@ static void hvx_mv_id_tiled(const htp_thread_t * th, unsigned int nth, unsigned 
     const uint32_t src0_start_row  = mmctx->src0_row_start + src0_nrows_per_hvx * ith;
     const uint32_t src0_end_row    = MIN(src0_start_row + src0_nrows_per_hvx, mmctx->src0_row_end);
 
-
     if (src0_start_row >= src0_end_row) {
         return;
     }
@@ -1431,7 +1425,6 @@ static void hvx_mv_id_nx_tiled(const htp_thread_t * th, unsigned int nth, unsign
     const struct htp_tensor * restrict src0 = octx->src[0];
     const struct htp_tensor * restrict act  = octx->src[n_weights];
     const struct htp_tensor * restrict ids  = octx->src[n_weights + 1];
-
 
     struct htp_thread_trace * tr = th->trace;
 
@@ -1529,7 +1522,6 @@ static void hvx_mm_id_nx_tiled(const htp_thread_t * th, unsigned int nth, unsign
     const uint32_t n_weights      = kparams->n_weights;
     const struct htp_tensor * restrict src0 = octx->src[0];
     const struct htp_tensor * restrict act  = octx->src[n_weights];
-
 
     struct htp_thread_trace * tr = th->trace;
 
@@ -1695,6 +1687,13 @@ static int hvx_mm_init_tiled_vec_dot(struct htp_mm_context * mmctx, enum htp_dat
             mmctx->type         = "iq2xs_tiled-f32";
             mmctx->vec_dot_32x1 = tiled_vec_dot_iq2xs_32x1;
             mmctx->vec_dot_32x2 = tiled_vec_dot_iq2xs_32x2;
+            return 0;
+        case HTP_TYPE_IQ2_S:
+            mmctx->type         = "iq2s_tiled-f32";
+            mmctx->vec_dot_32x1 = tiled_vec_dot_iq2s_32x1;
+            mmctx->vec_dot_32x2 = tiled_vec_dot_iq2s_32x2;
+            return 0;
+            return 0;
             return 0;
         case HTP_TYPE_MXFP4:
             mmctx->type         = "mxfp4_tiled-f32";
@@ -2105,7 +2104,6 @@ static int hvx_mm_matmul_id_impl(
     return HTP_STATUS_OK;
 }
 
-
 int hvx_mm_matmul_id(struct htp_ops_context * octx, const struct htp_mmid_mapping * map) {
     htp_matmul_tensors_preamble;
     const struct htp_mm_kernel_params * kparams = (const struct htp_mm_kernel_params *) octx->kernel_params;
@@ -2297,7 +2295,6 @@ static int hvx_mm_matmul_id_nx_impl(
     return HTP_STATUS_OK;
 }
 
-
 int hvx_mm_matmul_id_nx(struct htp_ops_context * octx, const struct htp_mmid_mapping * map) {
     const struct htp_mm_kernel_params * kparams = (const struct htp_mm_kernel_params *) octx->kernel_params;
     const uint32_t n_weights = kparams->n_weights;
@@ -2452,4 +2449,3 @@ int hvx_mm_matmul_nx(struct htp_ops_context * octx) {
 
     return HTP_STATUS_OK;
 }
-
