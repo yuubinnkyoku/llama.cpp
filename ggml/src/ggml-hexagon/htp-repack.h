@@ -13,6 +13,7 @@ static inline bool htp_is_tiled_weight_type(enum ggml_type type) {
            type == GGML_TYPE_Q5_0  || type == GGML_TYPE_Q5_1   ||
            type == GGML_TYPE_MXFP4 || type == GGML_TYPE_IQ4_NL ||
            type == GGML_TYPE_NVFP4 || type == GGML_TYPE_IQ2_XXS ||
+           type == GGML_TYPE_IQ2_XS ||
            type == GGML_TYPE_Q8_0  || type == GGML_TYPE_Q6_K   ||
            type == GGML_TYPE_Q2_K  || type == GGML_TYPE_Q3_K   ||
            type == GGML_TYPE_Q4_K  || type == GGML_TYPE_Q5_K   ||
@@ -60,6 +61,9 @@ static inline size_t htp_tiled_row_size(enum ggml_type type, int64_t ne0) {
     }
     if (type == GGML_TYPE_Q3_K) {
         return (size_t) (ne0 / 32) * (HTP_TENSOR_TILE_SIZE_Q3_K / 32);
+    }
+    if (type == GGML_TYPE_IQ2_XS) {
+        return (size_t) (ne0 / 256) * (HTP_TENSOR_TILE_SIZE_IQ2_XS / 4);
     }
     return ggml_row_size(type, ne0);
 }
