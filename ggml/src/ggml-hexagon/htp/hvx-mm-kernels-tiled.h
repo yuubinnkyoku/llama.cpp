@@ -1907,7 +1907,7 @@ static void tiled_vec_dot_iq2xxs_32x1(const uint32_t n, void * restrict s, const
             if (kt + 1 < n_k_tiles) {
                 v_sgn = iq2xxs_gather_issue(tile_ptr + (kt + 1) * padded);
             }
-            iq2xxs_decode_expand(v_c, v_sgn_cur, v_w, &v_ls);
+            iq2xxs_decode_expand(v_c, v_sgn_cur, v_w, &v_ls, iq2xxs_vtcm_lut);
 
             HVX_Vector v_sum = Q6_V_vzero();
             #pragma unroll
@@ -1948,7 +1948,7 @@ static void tiled_vec_dot_iq2xxs_32x2(const uint32_t n, void * restrict s0, void
             if (kt + 1 < n_k_tiles) {
                 v_sgn = iq2xxs_gather_issue(tile_ptr + (kt + 1) * padded);
             }
-            iq2xxs_decode_expand(v_c, v_sgn_cur, v_w, &v_ls);
+            iq2xxs_decode_expand(v_c, v_sgn_cur, v_w, &v_ls, iq2xxs_vtcm_lut);
 
             HVX_Vector v_sum0 = Q6_V_vzero();
             HVX_Vector v_sum1 = Q6_V_vzero();
@@ -1963,6 +1963,113 @@ static void tiled_vec_dot_iq2xxs_32x2(const uint32_t n, void * restrict s0, void
             HVX_Vector v_da1   = hvx_vec_mul_f32_f32(v_d, Q6_V_lo_W(hvx_vec_f16_to_f32(v_act1[8])));
             HVX_Vector v_t0    = hvx_vec_mul_f32_f32(Q6_Vsf_equals_Vw(v_sum0), v_ls_sf);
             HVX_Vector v_t1    = hvx_vec_mul_f32_f32(Q6_Vsf_equals_Vw(v_sum1), v_ls_sf);
+            v_sum_float_c0 = hvx_vec_add_f32_f32(v_sum_float_c0, hvx_vec_mul_f32_f32(v_t0, v_da0));
+            v_sum_float_c1 = hvx_vec_add_f32_f32(v_sum_float_c1, hvx_vec_mul_f32_f32(v_t1, v_da1));
+        }
+    }
+
+    store_row(s0, valid_rows, v_sum_float_c0, sz0);
+    store_row(s1, valid_rows, v_sum_float_c1, sz1);
+}
+
+static void tiled_vec_dot_iq2xs_32x1(const uint32_t n, void * restrict s, const void * restrict vx, const void * restrict vy, uint32_t valid_rows, const void * restrict sz, hvx_tiled_store_row_fn_t store_row) {
+    const uint8_t * restrict tile_ptr = vx;
+    const uint8_t * restrict y_q = vy;
+    const uint32_t padded = htp_tensor_get_tile_padded_size(HTP_TYPE_IQ2_XS);
+
+    HVX_Vector v_sum_float = Q6_V_vzero();
+
+    uint32_t n_k_tiles = n / 32;
+    HVX_Vector v_sgn = iq2xs_gather_issue(tile_ptr);
+    for (uint32_t kb = 0; kb < n_k_tiles; kb += IQ2XS_TILES_PER_SB) {
+        HVX_Vector v_d = iq2xs_load_d(tile_ptr + kb * padded);
+
+        for (uint32_t kt = kb; kt < kb + IQ2XS_TILES_PER_SB; kt++) {
+            const HVX_Vector * restrict v_act = (const HVX_Vector *) (y_q + kt * 1152);
+
+            HVX_Vector v_c[2], v_w[8], v_ls;
+            iq2xs_gather_wait(tile_ptr + kt * padded, v_c);
+            HVX_Vector v_sgn_cur = v_sgn;
+            if (kt + 1 < n_k_tiles) {
+                v_sgn = iq2xs_gather_issue(tile_ptr + (kt + 1) * padded);
+            }
+            iq2xxs_decode_expand(v_c, v_sgn_cur, v_w, &v_ls, iq2xs_vtcm_lut);
+
+            HVX_Vector v_sum0 = Q6_V_vzero();
+            HVX_Vector v_sum1 = Q6_V_vzero();
+            #pragma unroll
+            for (int g = 0; g < 4; g++) {
+                v_sum0 = Q6_Vw_vrmpyacc_VwVbVb(v_sum0, v_w[g], v_act[g]);
+            }
+            #pragma unroll
+            for (int g = 4; g < 8; g++) {
+                v_sum1 = Q6_Vw_vrmpyacc_VwVbVb(v_sum1, v_w[g], v_act[g]);
+            }
+
+            HVX_Vector v_ls0, v_ls1;
+            iq2xs_load_scales(tile_ptr + kt * padded, &v_ls0, &v_ls1);
+            HVX_Vector v_da  = hvx_vec_mul_f32_f32(v_d, Q6_V_lo_W(hvx_vec_f16_to_f32(v_act[8])));
+            HVX_Vector v_t0  = hvx_vec_mul_f32_f32(Q6_Vsf_equals_Vw(v_sum0), Q6_Vsf_equals_Vw(v_ls0));
+            HVX_Vector v_t1  = hvx_vec_mul_f32_f32(Q6_Vsf_equals_Vw(v_sum1), Q6_Vsf_equals_Vw(v_ls1));
+            HVX_Vector v_t   = hvx_vec_add_f32_f32(v_t0, v_t1);
+            v_sum_float = hvx_vec_add_f32_f32(v_sum_float, hvx_vec_mul_f32_f32(v_t, v_da));
+        }
+    }
+
+    store_row(s, valid_rows, v_sum_float, sz);
+}
+
+static void tiled_vec_dot_iq2xs_32x2(const uint32_t n, void * restrict s0, void * restrict s1, const void * restrict vx, const void * restrict vy0, const void * restrict vy1, uint32_t valid_rows, const void * restrict sz0, const void * restrict sz1, hvx_tiled_store_row_fn_t store_row) {
+    const uint8_t * restrict tile_ptr = vx;
+    const uint8_t * restrict y0_q = vy0;
+    const uint8_t * restrict y1_q = vy1;
+    const uint32_t padded = htp_tensor_get_tile_padded_size(HTP_TYPE_IQ2_XS);
+
+    HVX_Vector v_sum_float_c0 = Q6_V_vzero();
+    HVX_Vector v_sum_float_c1 = Q6_V_vzero();
+
+    uint32_t n_k_tiles = n / 32;
+    HVX_Vector v_sgn = iq2xs_gather_issue(tile_ptr);
+    for (uint32_t kb = 0; kb < n_k_tiles; kb += IQ2XS_TILES_PER_SB) {
+        HVX_Vector v_d = iq2xs_load_d(tile_ptr + kb * padded);
+
+        for (uint32_t kt = kb; kt < kb + IQ2XS_TILES_PER_SB; kt++) {
+            const HVX_Vector * restrict v_act0 = (const HVX_Vector *) (y0_q + kt * 1152);
+            const HVX_Vector * restrict v_act1 = (const HVX_Vector *) (y1_q + kt * 1152);
+
+            HVX_Vector v_c[2], v_w[8], v_ls;
+            iq2xs_gather_wait(tile_ptr + kt * padded, v_c);
+            HVX_Vector v_sgn_cur = v_sgn;
+            if (kt + 1 < n_k_tiles) {
+                v_sgn = iq2xs_gather_issue(tile_ptr + (kt + 1) * padded);
+            }
+            iq2xxs_decode_expand(v_c, v_sgn_cur, v_w, &v_ls, iq2xs_vtcm_lut);
+
+            HVX_Vector v_sa0 = Q6_V_vzero();
+            HVX_Vector v_sa1 = Q6_V_vzero();
+            HVX_Vector v_sb0 = Q6_V_vzero();
+            HVX_Vector v_sb1 = Q6_V_vzero();
+            #pragma unroll
+            for (int g = 0; g < 4; g++) {
+                v_sa0 = Q6_Vw_vrmpyacc_VwVbVb(v_sa0, v_w[g], v_act0[g]);
+                v_sa1 = Q6_Vw_vrmpyacc_VwVbVb(v_sa1, v_w[g], v_act1[g]);
+            }
+            #pragma unroll
+            for (int g = 4; g < 8; g++) {
+                v_sb0 = Q6_Vw_vrmpyacc_VwVbVb(v_sb0, v_w[g], v_act0[g]);
+                v_sb1 = Q6_Vw_vrmpyacc_VwVbVb(v_sb1, v_w[g], v_act1[g]);
+            }
+
+            HVX_Vector v_ls0, v_ls1;
+            iq2xs_load_scales(tile_ptr + kt * padded, &v_ls0, &v_ls1);
+            HVX_Vector v_ls0_sf = Q6_Vsf_equals_Vw(v_ls0);
+            HVX_Vector v_ls1_sf = Q6_Vsf_equals_Vw(v_ls1);
+            HVX_Vector v_da0    = hvx_vec_mul_f32_f32(v_d, Q6_V_lo_W(hvx_vec_f16_to_f32(v_act0[8])));
+            HVX_Vector v_da1    = hvx_vec_mul_f32_f32(v_d, Q6_V_lo_W(hvx_vec_f16_to_f32(v_act1[8])));
+            HVX_Vector v_t0     = hvx_vec_add_f32_f32(hvx_vec_mul_f32_f32(Q6_Vsf_equals_Vw(v_sa0), v_ls0_sf),
+                                                      hvx_vec_mul_f32_f32(Q6_Vsf_equals_Vw(v_sb0), v_ls1_sf));
+            HVX_Vector v_t1     = hvx_vec_add_f32_f32(hvx_vec_mul_f32_f32(Q6_Vsf_equals_Vw(v_sa1), v_ls0_sf),
+                                                      hvx_vec_mul_f32_f32(Q6_Vsf_equals_Vw(v_sb1), v_ls1_sf));
             v_sum_float_c0 = hvx_vec_add_f32_f32(v_sum_float_c0, hvx_vec_mul_f32_f32(v_t0, v_da0));
             v_sum_float_c1 = hvx_vec_add_f32_f32(v_sum_float_c1, hvx_vec_mul_f32_f32(v_t1, v_da1));
         }
