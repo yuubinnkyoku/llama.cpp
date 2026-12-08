@@ -1,0 +1,151 @@
+{
+  "torch": "2.15.0+cpu",
+  "dit": {
+    "name": "DiT-S/2",
+    "total": 607943792,
+    "by_top": {
+      "blocks": 604372992,
+      "final_layer": 2164800,
+      "t_embedder": 1312768,
+      "x_embedder": 66560,
+      "external_cond": 26624,
+      "temporal_rotary_emb": 32,
+      "spatial_rotary_emb": 16
+    }
+  },
+  "vae": {
+    "name": "vit-l-20-shallow-encoder",
+    "total": 229246160,
+    "by_top": {
+      "decoder": 151154688,
+      "encoder": 75577344,
+      "predictor": 1230000,
+      "patch_embed": 1229824,
+      "quant_conv": 32800,
+      "post_quant_conv": 17408,
+      "enc_norm": 2048,
+      "dec_norm": 2048
+    }
+  },
+  "dit_config": {
+    "in_channels": 16,
+    "patch_size": 2,
+    "grid": [
+      9,
+      16
+    ],
+    "tokens_per_frame": 144,
+    "hidden": 1024,
+    "depth": 16,
+    "heads": 16,
+    "head_dim": 64,
+    "mlp": 4096,
+    "max_frames": 32,
+    "external_cond_dim": 25,
+    "freq_embed": 256,
+    "spatial_rotary_freqs": [
+      3.1415927410125732,
+      29.74040985107422,
+      56.33922576904297,
+      82.93804168701172,
+      109.53685760498047,
+      136.13568115234375,
+      162.7344970703125,
+      189.33331298828125,
+      215.93215942382812,
+      242.53097534179688,
+      269.1297912597656,
+      295.72857666015625,
+      322.3274230957031,
+      348.9262390136719,
+      375.5250549316406,
+      402.1238708496094
+    ],
+    "temporal_rotary_freqs_head8": [
+      1.0,
+      0.7498942017555237,
+      0.5623413324356079,
+      0.4216965138912201,
+      0.3162277638912201,
+      0.23713736236095428,
+      0.17782793939113617,
+      0.1333521455526352
+    ],
+    "spatial_axial_table_shape": [
+      9,
+      16,
+      64
+    ]
+  },
+  "vae_config": {
+    "input_hw": [
+      360,
+      640
+    ],
+    "patch_size": 20,
+    "seq": [
+      18,
+      32
+    ],
+    "seq_len": 576,
+    "patch_dim": 1200,
+    "latent_dim": 16,
+    "enc_dim": 1024,
+    "enc_depth": 6,
+    "dec_dim": 1024,
+    "dec_depth": 12,
+    "heads": 16,
+    "quant_conv_out": 32
+  },
+  "dit_modules": {
+    "Linear": 165,
+    "LayerNorm": 65,
+    "SiLU": 34,
+    "Mlp": 32,
+    "GELU": 32,
+    "SpatioTemporalDiTBlock": 16,
+    "SpatialAxialAttention": 16,
+    "TemporalAxialAttention": 16,
+    "RotaryEmbedding": 2,
+    "DiT": 1,
+    "PatchEmbed": 1,
+    "Conv2d": 1,
+    "TimestepEmbedder": 1,
+    "FinalLayer": 1
+  },
+  "vae_modules": {
+    "Linear": 75,
+    "LayerNorm": 38,
+    "AttentionBlock": 18,
+    "Attention": 18,
+    "Mlp": 18,
+    "GELU": 18,
+    "AutoencoderKL": 1,
+    "PatchEmbed": 1,
+    "Conv2d": 1
+  },
+  "dit_forward": {
+    "out_shape": [
+      1,
+      3,
+      16,
+      18,
+      32
+    ],
+    "sec_T3_fp32_cpu": 2.734
+  },
+  "vae_forward": {
+    "latent": [
+      1,
+      576,
+      16
+    ],
+    "recon": [
+      1,
+      3,
+      360,
+      640
+    ],
+    "sec_fp32_cpu": 1.91
+  }
+}

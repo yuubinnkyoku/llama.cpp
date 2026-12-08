@@ -1,0 +1,92 @@
+{
+  "purpose": "Validate reference_run.py mechanics before the gated checkpoint exists. Random weights, 2 frames, 2 steps. Proves the noise stream, rollout math and artifact hashing are deterministic; it does NOT validate model quality.",
+  "config": {
+    "torch": "2.15.0+cpu",
+    "frames": 2,
+    "steps": 2,
+    "seed": 1234,
+    "noise": {
+      "generator": "splitmix64 + Box-Muller, float32",
+      "chunk_seed": "seed + 1000 * (frame_index + 1)",
+      "ctx_seed": "seed + 2000 * (frame_index + 1) + step_index",
+      "clamp": 20.0
+    },
+    "weights": {
+      "dit": {
+        "source": "random-init + dumped"
+      },
+      "vae": {
+        "source": "random-init + dumped"
+      }
+    },
+    "prompt": "synthetic gradient + low-pass noise, 360x640, [0,1]",
+    "actions": "synthetic: keys from |N(0,1)| > 1, camera in {-1,0,1}",
+    "random_weights": true,
+    "weights_note": "random init from torch.manual_seed(1234); dumped as fp32 safetensors outside the repo"
+  },
+  "run_a": {
+    "step_x_pred_sha256": [
+      {
+        "frame": 1,
+        "step": 0,
+        "sha256": "cbec5e622433f5f7753135222bb66a5e45fdbe041d995129d792c11687076929"
+      },
+      {
+        "frame": 1,
+        "step": 1,
+        "sha256": "6a7d12b3bb98eb9c2686d3cc677a5b8b532f47c699d4509ad85344ecd7430c8e"
+      }
+    ],
+    "files": {
+      "prompt.bin": "928da08c17185d8db8990e35ceec0d1fd658824e3d51bd53eae543ef8eed3ddd",
+      "actions.bin": "e5f0bbc560c2c1aa8a92c311d501d905edd1994fe6ebbb6355270d54caa083c7",
+      "latent_f00.bin": "305f9e5711e8b47d607a78bafd4e71612c837619a1b57833d1b366792fd49515",
+      "latent_f01.bin": "6a7d12b3bb98eb9c2686d3cc677a5b8b532f47c699d4509ad85344ecd7430c8e"
+    },
+    "weights_sha256": {
+      "random-dit.safetensors": "4f0d6a65a05c13b337e32a6c579b7601c3833c13909a50b5b9f60d68e5197bba",
+      "random-vae.safetensors": "40c7109070805ff93c271d04a3c501fd6e766f91981ac1dd6128d66102cd3d34"
+    }
+  },
+  "run_b": {
+    "step_x_pred_sha256": [
+      {
+        "frame": 1,
+        "step": 0,
+        "sha256": "cbec5e622433f5f7753135222bb66a5e45fdbe041d995129d792c11687076929"
+      },
+      {
+        "frame": 1,
+        "step": 1,
+        "sha256": "6a7d12b3bb98eb9c2686d3cc677a5b8b532f47c699d4509ad85344ecd7430c8e"
+      }
+    ],
+    "files": {
+      "prompt.bin": "928da08c17185d8db8990e35ceec0d1fd658824e3d51bd53eae543ef8eed3ddd",
+      "actions.bin": "e5f0bbc560c2c1aa8a92c311d501d905edd1994fe6ebbb6355270d54caa083c7",
+      "latent_f00.bin": "305f9e5711e8b47d607a78bafd4e71612c837619a1b57833d1b366792fd49515",
+      "latent_f01.bin": "6a7d12b3bb98eb9c2686d3cc677a5b8b532f47c699d4509ad85344ecd7430c8e"
+    },
+    "weights_sha256": {
+      "random-dit.safetensors": "4f0d6a65a05c13b337e32a6c579b7601c3833c13909a50b5b9f60d68e5197bba",
+      "random-vae.safetensors": "40c7109070805ff93c271d04a3c501fd6e766f91981ac1dd6128d66102cd3d34"
+    }
+  },
+  "result": {
+    "step_hashes_identical": true,
+    "artifact_hashes_identical": true,
+    "random_init_identical": true
+  },
+  "not_done": [
+    "full 100-step rollout",
+    "32-frame window",
+    "VAE decode hashes at all frames",
+    "gated checkpoint keys"
+  ],
+  "env": {
+    "python": "3.12.13",
+    "torch": "2.15.0+cpu",
+    "torch_threads": 8,
+    "cpu": "PC, Windows"
+  }
+}

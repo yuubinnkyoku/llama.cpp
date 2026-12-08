@@ -1,0 +1,3 @@
+*.safetensors
+phase*/artifacts/*.bin
+phase*/artifacts/*/*.bin
