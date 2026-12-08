@@ -23,6 +23,7 @@ import json
 import math
 import os
 import sys
+import zlib
 
 import numpy as np
 import torch
@@ -62,6 +63,40 @@ NOISE_ABS_MAX = 20.0
 SCALING_FACTOR = 0.07843137255
 CHUNK_SEED_STRIDE = 1000
 CTX_SEED_STRIDE = 2000
+LATENT_C, LATENT_H, LATENT_W = 16, 18, 32
+LATENT_ELEMS = LATENT_C * LATENT_H * LATENT_W
+
+
+def randomize_model(model, seed, tag):
+    """Overwrite every dumped parameter with fan-in scaled normals from the splitmix stream.
+
+    The vendor initializer zeroes adaLN modulation and the final layer, so a model built
+    with its own init returns exactly zero and hides every op error. Parity needs nonzero
+    weights everywhere.
+
+    Only tensors that state_dict() carries are touched. Non-persistent buffers such as the
+    VAE rotary_freqs are derived state and must be recomputed by the port, so randomizing
+    them here would make the dump an incomplete description of the model.
+
+    Returns (count, names of derived tensors that were skipped).
+    """
+    dumped = set(model.state_dict().keys())
+    count = 0
+    skipped = []
+    with torch.no_grad():
+        for name, p in list(model.named_parameters()) + list(model.named_buffers()):
+            if name not in dumped:
+                skipped.append(name)
+                continue
+            if not p.is_floating_point():
+                continue
+            fan_in = int(np.prod(p.shape[1:], dtype=np.int64)) if p.dim() > 1 else 1
+            key = zlib.crc32(f"{tag}.{name}".encode("utf-8"))
+            vals = normal_stream(seed * 1000003 + key, p.numel()) / math.sqrt(max(fan_in, 1))
+            p.copy_(torch.from_numpy(vals.reshape(p.shape)))
+            count += 1
+    print(f"{tag}: randomized {count} tensors, derived state {skipped}", flush=True)
+    return count, skipped
 
 
 def sha256_bytes(b):
@@ -70,6 +105,11 @@ def sha256_bytes(b):
 
 def tensor_hash(t):
     return sha256_bytes(t.detach().float().contiguous().numpy().tobytes())
+
+
+def tensor_stats(t):
+    t = t.detach().float()
+    return {"abs_max": float(t.abs().max()), "mean": float(t.mean()), "std": float(t.std())}
 
 
 def log(msg):
@@ -159,6 +199,11 @@ def main():
     ap.add_argument("--decode", choices=["none", "last", "all"], default="last")
     ap.add_argument("--dump-v-frame", type=int, default=0,
                     help="dump v tensors for this frame (-1 disables)")
+    ap.add_argument("--actions", default="",
+                    help="vendor .actions.pt from open_oasis_master/sample_data;"
+                         " default is a synthetic sequence")
+    ap.add_argument("--prompt-bin", default="",
+                    help="raw float32 3x360x640 frame in [0,1]; default is synthetic")
     ap.add_argument("--random-weights", action="store_true")
     ap.add_argument("--weights-dir", default="",
                     help="where to write random weights (default: the artifact dir);"
@@ -179,6 +224,12 @@ def main():
         weights = vae_weights = None
     dit, vae, load_report = build(args.seed, args.ref_dir, weights, vae_weights,
                                  args.allow_missing)
+    if args.random_weights:
+        _, dit_derived = randomize_model(dit, args.seed, "dit")
+        _, vae_derived = randomize_model(vae, args.seed, "vae")
+        derived = {"dit": dit_derived, "vae": vae_derived}
+    else:
+        derived = {}
 
     files = {}
     if args.random_weights:
@@ -191,7 +242,8 @@ def main():
             files[os.path.basename(path)] = sha256_bytes(open(path, "rb").read())
         weights = os.path.join(wdir, "random-dit.safetensors")
         vae_weights = os.path.join(wdir, "random-vae.safetensors")
-        load_report = {"dit": {"source": "random-init + dumped"}, "vae": {"source": "random-init + dumped"}}
+        load_report = {"dit": {"source": "deterministic random, fan-in scaled, dumped"},
+                       "vae": {"source": "deterministic random, fan-in scaled, dumped"}}
 
     capture_frame, capture_step = (int(v) for v in args.capture.split(","))
     cap = Capture()
@@ -202,8 +254,27 @@ def main():
     cap.watch("block15", dit.blocks[-1])
     cap.watch("final_layer", dit.final_layer)
 
-    prompt = synth_prompt(args.seed)
-    actions = synth_actions(frames, args.seed)
+    if args.prompt_bin:
+        prompt = torch.from_numpy(
+            np.fromfile(args.prompt_bin, dtype=np.float32).reshape(3, 360, 640))
+        prompt = prompt.unsqueeze(0)
+        prompt_src = os.path.basename(args.prompt_bin)
+    else:
+        prompt = synth_prompt(args.seed)
+        prompt_src = "synthetic gradient + low-pass noise, 360x640, [0,1]"
+
+    if args.actions:
+        from utils import one_hot_actions
+        raw = torch.load(args.actions, map_location="cpu", weights_only=False)
+        seq = one_hot_actions(raw[:frames])
+        while seq.shape[0] < frames:
+            seq = torch.cat([seq, seq[-1:]], dim=0)
+        actions = seq.unsqueeze(0)
+        actions_src = os.path.basename(args.actions)
+    else:
+        actions = synth_actions(frames, args.seed)
+        actions_src = "synthetic: keys from |N(0,1)| > 1, camera in {-1,0,1}"
+
     files["prompt.bin"] = sha256_bytes(prompt.numpy().tobytes())
     prompt.numpy().tofile(os.path.join(args.out, "prompt.bin"))
     actions.numpy().tofile(os.path.join(args.out, "actions.bin"))
@@ -227,23 +298,27 @@ def main():
             "clamp": NOISE_ABS_MAX,
         },
         "weights": load_report,
-        "prompt": "synthetic gradient + low-pass noise, 360x640, [0,1]",
-        "actions": "synthetic: keys from |N(0,1)| > 1, camera in {-1,0,1}",
+        "derived_state": derived,
+        "prompt": prompt_src,
+        "actions": actions_src,
         "step_x_pred_sha256": [],
         "step_v_sha256": [],
+        "step_v_stats": [],
         "files": {},
     }
 
     with torch.no_grad():
         z = vae.encode(prompt * 2 - 1).mean * SCALING_FACTOR
-        x = z.reshape(1, 1, 16, 18, 32)
+        # encode returns (b, h*w, c) with c innermost; latents are channel first
+        x = z.reshape(1, LATENT_H, LATENT_W, LATENT_C).permute(0, 3, 1, 2).unsqueeze(1)
+        manifest["latent_f00_stats"] = tensor_stats(x)
         files["latent_f00.bin"] = sha256_bytes(x.numpy().tobytes())
         x.numpy().tofile(os.path.join(args.out, "latent_f00.bin"))
 
         for i in range(1, frames):
-            chunk = normal_stream(args.seed + CHUNK_SEED_STRIDE * (i + 1), 16 * 18 * 32)
+            chunk = normal_stream(args.seed + CHUNK_SEED_STRIDE * (i + 1), LATENT_ELEMS)
             chunk = np.clip(chunk, -NOISE_ABS_MAX, NOISE_ABS_MAX)
-            chunk = torch.from_numpy(chunk).reshape(1, 1, 16, 18, 32)
+            chunk = torch.from_numpy(chunk).reshape(1, 1, LATENT_C, LATENT_H, LATENT_W)
             x = torch.cat([x, chunk], dim=1)
             start = max(0, i + 1 - 32)
             for step in range(steps):
@@ -264,9 +339,9 @@ def main():
 
                 if n_ctx > 0:
                     cn = normal_stream(args.seed + CTX_SEED_STRIDE * (i + 1) + step,
-                                       n_ctx * 16 * 18 * 32)
+                                       n_ctx * LATENT_ELEMS)
                     cn = np.clip(cn, -NOISE_ABS_MAX, NOISE_ABS_MAX)
-                    cn = torch.from_numpy(cn).reshape(1, n_ctx, 16, 18, 32)
+                    cn = torch.from_numpy(cn).reshape(1, n_ctx, LATENT_C, LATENT_H, LATENT_W)
                     a = ac[torch.clamp(t_ctx.long(), 0, 999)].reshape(1, n_ctx, 1, 1, 1)
                     x_curr[:, :-1] = a.sqrt() * x_curr[:, :-1] + (1 - a).sqrt() * cn
 
@@ -294,6 +369,8 @@ def main():
 
                 manifest["step_x_pred_sha256"].append(
                     {"frame": i, "step": step, "sha256": tensor_hash(x[:, -1:])})
+                manifest["step_v_stats"].append(
+                    {"frame": i, "step": step, **tensor_stats(v)})
                 if i == args.dump_v_frame:
                     manifest["step_v_sha256"].append({"step": step, "sha256": tensor_hash(v)})
                     fn = f"v_f{i:02d}_s{step:03d}.bin"

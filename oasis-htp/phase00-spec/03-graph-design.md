@@ -104,3 +104,24 @@ Two artifact sets, both fixed-seed:
 
 The first set is enough to validate a graph layer by layer. The second is the acceptance
 gate. Both must reproduce twice with identical hashes before the gate is frozen.
+
+The weights used for a synthetic target must be nonzero everywhere. The vendor initializer
+zeroes the adaLN modulation and the final layer, so a model built with its own init returns
+`v == 0` exactly and a hash comparison against it accepts any graph error. The harness
+overwrites every dumped tensor with a fan-in scaled deterministic stream and records v
+statistics in the manifest; a target whose recorded `v.abs().max()` is zero is invalid.
+
+## D11. Non-persistent buffers are derived state, never loaded
+
+The VAE registers `rotary_freqs` per attention block with `persistent=False`, and the DiT
+rotary modules cache `cached_freqs` the same way. These tensors are not in `state_dict()`.
+The GGUF carries only persistent tensors; the port must recompute the rotary tables from the
+grid shape and the schedule constants.
+
+Why this is a decision and not a detail: treating a derived buffer as a weight made two
+models with an identical state dict produce different output (measured: 3.4e-3 max on the
+prompt latent). The harness now randomizes only dumped tensors and lists the derived names
+in the manifest, so an incomplete dump cannot pass silently.
+
+Consequence for W1: the convert script must assert that every non-persistent buffer is
+reproducible by a function of shape and constants. `arch-facts.json` records the list.

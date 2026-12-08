@@ -124,6 +124,36 @@
     "PatchEmbed": 1,
     "Conv2d": 1
   },
+  "derived_state": {
+    "dit": [
+      "spatial_rotary_emb.cached_freqs",
+      "spatial_rotary_emb.cached_freqs_seq_len",
+      "spatial_rotary_emb.dummy",
+      "temporal_rotary_emb.cached_freqs",
+      "temporal_rotary_emb.cached_freqs_seq_len",
+      "temporal_rotary_emb.dummy"
+    ],
+    "vae": [
+      "decoder.0.attn.rotary_freqs",
+      "decoder.1.attn.rotary_freqs",
+      "decoder.10.attn.rotary_freqs",
+      "decoder.11.attn.rotary_freqs",
+      "decoder.2.attn.rotary_freqs",
+      "decoder.3.attn.rotary_freqs",
+      "decoder.4.attn.rotary_freqs",
+      "decoder.5.attn.rotary_freqs",
+      "decoder.6.attn.rotary_freqs",
+      "decoder.7.attn.rotary_freqs",
+      "decoder.8.attn.rotary_freqs",
+      "decoder.9.attn.rotary_freqs",
+      "encoder.0.attn.rotary_freqs",
+      "encoder.1.attn.rotary_freqs",
+      "encoder.2.attn.rotary_freqs",
+      "encoder.3.attn.rotary_freqs",
+      "encoder.4.attn.rotary_freqs",
+      "encoder.5.attn.rotary_freqs"
+    ]
+  },
   "dit_forward": {
     "out_shape": [
       1,
@@ -132,7 +162,7 @@
       18,
       32
     ],
-    "sec_T3_fp32_cpu": 2.734
+    "sec_T3_fp32_cpu": 2.783
   },
   "vae_forward": {
     "latent": [
@@ -146,6 +176,6 @@
       360,
       640
     ],
-    "sec_fp32_cpu": 1.91
+    "sec_fp32_cpu": 1.867
   }
 }

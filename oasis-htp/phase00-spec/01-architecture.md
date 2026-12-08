@@ -58,7 +58,9 @@ fp16 weight footprint is 1.559 GiB. The "500M" name understates the DiT by 22%.
 - 25 action dims (`utils.py::ACTION_KEYS`): inventory, ESC, hotbar.1-9, forward, back,
   left, right, cameraX, cameraY, jump, sneak, sprint, swapHands, attack, use, pickItem, drop.
   Keys are 0/1. Camera values are integers 0..80, mapped to [-1, 1] by `(v - 40) / 40`;
-  the sample data confirms 0..79 in practice.
+  the sample data confirms 0..79 in practice. The vendor sample file
+  `snippy-...actions.pt` holds 1200 entries of 24 keys plus a 2-element camera array, and
+  every key is strictly 0 or 1 (checked).
 - Because t and c are per frame, every frame of the window has its own modulation. The two
   context and target frames in one step can carry different noise levels.
 

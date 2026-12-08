@@ -1,0 +1,267 @@
+{
+  "purpose": "W0 reference target evidence. Random-weight mode only: the gated checkpoint is not on this host. The weights are deterministic and nonzero, which is what makes the comparison meaningful. This validates the harness against the vendor rollout loop and validates reproducibility. It does NOT validate the released model.",
+  "config": {
+    "torch": "2.15.0+cpu",
+    "frames": 4,
+    "steps_per_frame": 4,
+    "seed": 1234,
+    "actions": "snippy.actions.pt",
+    "prompt": "synthetic gradient + low-pass noise, 360x640, [0,1]",
+    "noise": {
+      "generator": "splitmix64 + Box-Muller, float32",
+      "chunk_seed": "seed + 1000 * (frame_index + 1)",
+      "ctx_seed": "seed + 2000 * (frame_index + 1) + step_index",
+      "clamp": 20.0
+    },
+    "schedule": "100-step sigmoid schedule, truncated to the first steps, ctx noise index capped at 30",
+    "window": "start = max(0, i + 1 - 32), so the context grows to 31 frames"
+  },
+  "run_a": {
+    "frames": 4,
+    "steps": 4,
+    "seed": 1234,
+    "noise": {
+      "generator": "splitmix64 + Box-Muller, float32",
+      "chunk_seed": "seed + 1000 * (frame_index + 1)",
+      "ctx_seed": "seed + 2000 * (frame_index + 1) + step_index",
+      "clamp": 20.0
+    },
+    "weights": {
+      "dit": {
+        "source": "deterministic random, fan-in scaled, dumped"
+      },
+      "vae": {
+        "source": "deterministic random, fan-in scaled, dumped"
+      }
+    },
+    "derived_state_counts": {
+      "dit": 6,
+      "vae": 18
+    },
+    "latent_f00_stats": {
+      "abs_max": 0.24713128805160522,
+      "mean": 0.01880238763988018,
+      "std": 0.15037494897842407
+    },
+    "v_stats_range": {
+      "abs_max_min": 8.2188081741333,
+      "abs_max_max": 9.54224967956543,
+      "std_min": 2.5265448093414307
+    },
+    "step_x_pred_sha256": [
+      "808433098aa66422a9b777b214ef04dda1bfc7a01714fce42791d44649d328ad",
+      "f6d7c6e77204beb4a823ea23e47fb195aae69dcb2ec680d0ed5e0800f4d315e3",
+      "eac6edbe2d7d6fbbaccfdc3ea0c54c8856320956eaa52e387b6d935613fa7db0",
+      "282a1e06395dcf2eaa1948983a78f1aeef85e2fa946f44dd4864f8a5f3856b5a",
+      "95352a0478444cef399470f11faa705f168411c39fbd6e750e385c3effca6c3f",
+      "fb8f489b6e32d4190d97bbc44966101a8dad114513ece9746dc8e9c83c44ec39",
+      "e8a6ae71364e2e138be05027d4061cd852487245a2ca749867a2c61c49eb4c14",
+      "2d2d969d26765c1fe2f0e69d0922e694e2a3f8419075e1c83b78409b0fc6a5f7",
+      "c078a08600d434d586296488548e460c7417fc67ae94d536caf013eaa5af6643",
+      "9d1ba5e4934fdbe4f5492d95a508d443dac36c89403f202edd48a3a38e4823fe",
+      "52066a8a034d6f1a53c9e1410831f43334818ed971a3f0d690a328f002cc2bc7",
+      "d6bf1ef57b4b326d5736c357d7f61f63cd17c4b2b4b4c7c27ea61bc49ef506a8"
+    ],
+    "step_x_pred_index": [
+      "1:0",
+      "1:1",
+      "1:2",
+      "1:3",
+      "2:0",
+      "2:1",
+      "2:2",
+      "2:3",
+      "3:0",
+      "3:1",
+      "3:2",
+      "3:3"
+    ],
+    "files": {
+      "random-dit.safetensors": "2214af2457469bde1712fb006c155aedb864bb5ceddab6ea714300b697b58229",
+      "random-vae.safetensors": "fb9125b43ac2fd816161a7e24b953bde1c53d3c29724db8754ed28fce13ea082",
+      "prompt.bin": "928da08c17185d8db8990e35ceec0d1fd658824e3d51bd53eae543ef8eed3ddd",
+      "actions.bin": "739491bdd07e9ee69083964818fda065d08009cf393723853da57c694c86e6f4",
+      "latent_f00.bin": "9687d28c5784d4d6a513016e4cdcc5480832b94e3ca56b24e7c9ea508d572574",
+      "latent_f01.bin": "282a1e06395dcf2eaa1948983a78f1aeef85e2fa946f44dd4864f8a5f3856b5a",
+      "latent_f02.bin": "2d2d969d26765c1fe2f0e69d0922e694e2a3f8419075e1c83b78409b0fc6a5f7",
+      "latent_f03.bin": "d6bf1ef57b4b326d5736c357d7f61f63cd17c4b2b4b4c7c27ea61bc49ef506a8",
+      "frame_f00.bin": "fa66cd44409514cbdc217e4a557689cf7635d69a4473fafe80cd87516b1508f5",
+      "frame_f01.bin": "7ab2676e93e725de96b03b27a35bcd373b1faafac2682b5d6efff0facb445f03",
+      "frame_f02.bin": "5696b021293466a514d640f419ac4165b51a783e903d09640889de3bcde84b83",
+      "frame_f03.bin": "e11feb3a5acb8ce2c9b329e25aca1c38fa720a47a6603f65d2b84db6d1c56ab9"
+    },
+    "frame_sha256": {
+      "f00": "fa66cd44409514cbdc217e4a557689cf7635d69a4473fafe80cd87516b1508f5",
+      "f01": "7ab2676e93e725de96b03b27a35bcd373b1faafac2682b5d6efff0facb445f03",
+      "f02": "5696b021293466a514d640f419ac4165b51a783e903d09640889de3bcde84b83",
+      "f03": "e11feb3a5acb8ce2c9b329e25aca1c38fa720a47a6603f65d2b84db6d1c56ab9"
+    },
+    "weights_sha256": {
+      "random-dit.safetensors": "2214af2457469bde1712fb006c155aedb864bb5ceddab6ea714300b697b58229",
+      "random-vae.safetensors": "fb9125b43ac2fd816161a7e24b953bde1c53d3c29724db8754ed28fce13ea082"
+    }
+  },
+  "run_b": {
+    "frames": 4,
+    "steps": 4,
+    "seed": 1234,
+    "noise": {
+      "generator": "splitmix64 + Box-Muller, float32",
+      "chunk_seed": "seed + 1000 * (frame_index + 1)",
+      "ctx_seed": "seed + 2000 * (frame_index + 1) + step_index",
+      "clamp": 20.0
+    },
+    "weights": {
+      "dit": {
+        "source": "deterministic random, fan-in scaled, dumped"
+      },
+      "vae": {
+        "source": "deterministic random, fan-in scaled, dumped"
+      }
+    },
+    "derived_state_counts": {
+      "dit": 6,
+      "vae": 18
+    },
+    "latent_f00_stats": {
+      "abs_max": 0.24713128805160522,
+      "mean": 0.01880238763988018,
+      "std": 0.15037494897842407
+    },
+    "v_stats_range": {
+      "abs_max_min": 8.2188081741333,
+      "abs_max_max": 9.54224967956543,
+      "std_min": 2.5265448093414307
+    },
+    "step_x_pred_sha256": [
+      "808433098aa66422a9b777b214ef04dda1bfc7a01714fce42791d44649d328ad",
+      "f6d7c6e77204beb4a823ea23e47fb195aae69dcb2ec680d0ed5e0800f4d315e3",
+      "eac6edbe2d7d6fbbaccfdc3ea0c54c8856320956eaa52e387b6d935613fa7db0",
+      "282a1e06395dcf2eaa1948983a78f1aeef85e2fa946f44dd4864f8a5f3856b5a",
+      "95352a0478444cef399470f11faa705f168411c39fbd6e750e385c3effca6c3f",
+      "fb8f489b6e32d4190d97bbc44966101a8dad114513ece9746dc8e9c83c44ec39",
+      "e8a6ae71364e2e138be05027d4061cd852487245a2ca749867a2c61c49eb4c14",
+      "2d2d969d26765c1fe2f0e69d0922e694e2a3f8419075e1c83b78409b0fc6a5f7",
+      "c078a08600d434d586296488548e460c7417fc67ae94d536caf013eaa5af6643",
+      "9d1ba5e4934fdbe4f5492d95a508d443dac36c89403f202edd48a3a38e4823fe",
+      "52066a8a034d6f1a53c9e1410831f43334818ed971a3f0d690a328f002cc2bc7",
+      "d6bf1ef57b4b326d5736c357d7f61f63cd17c4b2b4b4c7c27ea61bc49ef506a8"
+    ],
+    "step_x_pred_index": [
+      "1:0",
+      "1:1",
+      "1:2",
+      "1:3",
+      "2:0",
+      "2:1",
+      "2:2",
+      "2:3",
+      "3:0",
+      "3:1",
+      "3:2",
+      "3:3"
+    ],
+    "files": {
+      "random-dit.safetensors": "2214af2457469bde1712fb006c155aedb864bb5ceddab6ea714300b697b58229",
+      "random-vae.safetensors": "fb9125b43ac2fd816161a7e24b953bde1c53d3c29724db8754ed28fce13ea082",
+      "prompt.bin": "928da08c17185d8db8990e35ceec0d1fd658824e3d51bd53eae543ef8eed3ddd",
+      "actions.bin": "739491bdd07e9ee69083964818fda065d08009cf393723853da57c694c86e6f4",
+      "latent_f00.bin": "9687d28c5784d4d6a513016e4cdcc5480832b94e3ca56b24e7c9ea508d572574",
+      "latent_f01.bin": "282a1e06395dcf2eaa1948983a78f1aeef85e2fa946f44dd4864f8a5f3856b5a",
+      "latent_f02.bin": "2d2d969d26765c1fe2f0e69d0922e694e2a3f8419075e1c83b78409b0fc6a5f7",
+      "latent_f03.bin": "d6bf1ef57b4b326d5736c357d7f61f63cd17c4b2b4b4c7c27ea61bc49ef506a8",
+      "frame_f00.bin": "fa66cd44409514cbdc217e4a557689cf7635d69a4473fafe80cd87516b1508f5",
+      "frame_f01.bin": "7ab2676e93e725de96b03b27a35bcd373b1faafac2682b5d6efff0facb445f03",
+      "frame_f02.bin": "5696b021293466a514d640f419ac4165b51a783e903d09640889de3bcde84b83",
+      "frame_f03.bin": "e11feb3a5acb8ce2c9b329e25aca1c38fa720a47a6603f65d2b84db6d1c56ab9"
+    },
+    "frame_sha256": {
+      "f00": "fa66cd44409514cbdc217e4a557689cf7635d69a4473fafe80cd87516b1508f5",
+      "f01": "7ab2676e93e725de96b03b27a35bcd373b1faafac2682b5d6efff0facb445f03",
+      "f02": "5696b021293466a514d640f419ac4165b51a783e903d09640889de3bcde84b83",
+      "f03": "e11feb3a5acb8ce2c9b329e25aca1c38fa720a47a6603f65d2b84db6d1c56ab9"
+    },
+    "weights_sha256": {
+      "random-dit.safetensors": "2214af2457469bde1712fb006c155aedb864bb5ceddab6ea714300b697b58229",
+      "random-vae.safetensors": "fb9125b43ac2fd816161a7e24b953bde1c53d3c29724db8754ed28fce13ea082"
+    }
+  },
+  "two_run_result": {
+    "files_identical": true,
+    "step_hashes_identical": true,
+    "v_stats_identical": true,
+    "frame_hashes_identical": true
+  },
+  "vendor_loop_parity": {
+    "what": "generate.py executed from source with only the input plumbing, the frame count, the step truncation and the noise source replaced; autocast disabled so both sides are fp32",
+    "generate_py_sha256": "7fb35b4e488e2e35a1717a45687758494548054462423b57035adc785e892cb0",
+    "replacements": [
+      {
+        "old": "total_frames = 32",
+        "new": "total_frames = FRAMES"
+      },
+      {
+        "old": "for noise_idx in reversed(range(1, ddim_noise_steps + 1)):",
+        "new": "for noise_idx in list(reversed(range(1, ddim_noise_steps + 1)))[:STEPS]:"
+      },
+      {
+        "old": "video_id = \"snippy-chartreuse-mastiff-f79998db196d-20220401-224517.chunk_001\"",
+        "new": "video = INJECT[\"video\"]"
+      },
+      {
+        "old": "x = rearrange(x, \"b t c h w -> (b t) (h w) c\")",
+        "new": "DUMP[\"latent\"] = x.clone()"
+      },
+      {
+        "old": "x = rearrange(x, \"(b t) (h w) c -> b t c h w\", t=n_prompt_frames, h=H//vae.patch_size, w=W//vae.patch_size)",
+        "new": "DUMP[\"x0\"] = x.clone()"
+      }
+    ],
+    "noise_calls": 15,
+    "noise_calls_all_consumed": true,
+    "prompt_latent": {
+      "equal": true,
+      "max_abs_diff": 0.0
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "equal": true,
+        "max_abs_diff": 0.0
+      },
+      {
+        "frame": 1,
+        "equal": true,
+        "max_abs_diff": 0.0
+      },
+      {
+        "frame": 2,
+        "equal": true,
+        "max_abs_diff": 0.0
+      },
+      {
+        "frame": 3,
+        "equal": true,
+        "max_abs_diff": 0.0
+      }
+    ],
+    "result": {
+      "all_frames_bit_equal": true
+    }
+  },
+  "bugs_found_by_this_check": [
+    "vendor init zeroes final_layer.linear.weight and the adaLN modulation weights, so a model built with its own init returns v == 0 and any graph error would pass. Fixed by randomizing every dumped tensor; v.abs().max() is now 8.2 to 9.5.",
+    "the harness scrambled the encoder latent with reshape(1, 1, 16, 18, 32) instead of a channel-last transpose. Fixed.",
+    "non-persistent buffers (vae rotary_freqs, dit rotary caches) are not in state_dict(). Randomizing them made the dump an incomplete model. Fixed; the list is in arch-facts.json derived_state."
+  ],
+  "not_done": [
+    "real checkpoint (gated): the reference hashes that W0 requires are still missing",
+    "full 100-step schedule at 32 frames",
+    "fp16 autocast path of the vendor loop"
+  ],
+  "reproduce": [
+    "python oasis-htp/tools/reference_run.py --ref-dir <open_oasis_master> --out <d1> --random-weights --weights-dir <wd> --actions <snippy.actions.pt> --frames 4 --steps 4 --seed 1234 --decode all",
+    "same with --out <d2>, then compare manifest files and step hashes",
+    "python oasis-htp/tools/vendor_loop_parity.py --ref-dir <open_oasis_master> --harness-dir <d1> --out <d3> --frames 4 --steps 4 --seed 1234"
+  ]
+}

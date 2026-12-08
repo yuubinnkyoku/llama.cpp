@@ -38,6 +38,13 @@ def census(m):
     return dict(sorted(c.items(), key=lambda kv: -kv[1]))
 
 
+def derived(m):
+    """Tensors that are not in state_dict() and must be recomputed by the port."""
+    dumped = set(m.state_dict().keys())
+    return sorted(n for n, _ in list(m.named_parameters()) + list(m.named_buffers())
+                  if n not in dumped)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref-dir", default=os.environ.get("OASIS_REF", ""),
@@ -92,6 +99,7 @@ def main():
     }
     out["dit_modules"] = census(dit)
     out["vae_modules"] = census(vae)
+    out["derived_state"] = {"dit": derived(dit), "vae": derived(vae)}
 
     B, T = 1, 3
     x = torch.randn(B, T, 16, 18, 32)
