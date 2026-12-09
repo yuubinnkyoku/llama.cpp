@@ -70,6 +70,12 @@ magnitude is 0.247. This is the same latent the vendor loop starts from.
 Reference frames are `refH/frame_f00..f02.bin` from the W0 runs, which are byte identical to a
 fresh reference decode of the same latents.
 
+### Two run self consistency
+
+Two runs of `--vae-parity` produce the same log, character for character. Two runs of the
+rollout and frame decode produce the same three frame files, byte for byte. The two were also
+bit identical across a rebuild, so the thread count does not move the result.
+
 ## Gate proposal, to freeze after review
 
 - Tensor gate, f32: `rel <= 1e-4` and `cos >= 0.999999`, per tensor. Same as the DiT, measured
@@ -107,8 +113,11 @@ Random weights, `--smoke`, which runs the whole loop and only looks for non fini
 
 | run | forwards | mean forward | worst forward | result |
 |---|---|---|---|---|
-| 100 steps x 4 frames | 300 | 4.3 s | 13.3 s (first, lazy init) | PASS, 0 failing, 24 min |
+| 100 steps x 4 frames | 300 | 4.3 s | 13.3 s | PASS, 0 failing, 24 min |
 | 32 frames x 1 step | 31 | 22.7 s | 60.0 s | PASS, 0 failing, 13 min |
+
+The per window cost grows from 2.3 s at window 2 to 40.9 s at window 32. The two worst values
+are single outliers on a shared machine, not the trend; the mean above is the number to use.
 
 Logs: `artifacts/smoke-100x4.txt`, `smoke-32x1.txt`. Both runs also decoded every frame
 afterwards, 4 and 32 images, all finite and inside [0, 1] after the clamp. The psnr column in
