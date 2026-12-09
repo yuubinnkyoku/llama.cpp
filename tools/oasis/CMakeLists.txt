@@ -1,0 +1,10 @@
+set(TARGET oasis)
+add_library(${TARGET} STATIC oasis-model.cpp oasis-dit.cpp)
+target_link_libraries(${TARGET} PUBLIC ggml ${CMAKE_THREAD_LIBS_INIT})
+target_compile_features(${TARGET} PUBLIC cxx_std_17)
+
+set(TARGET llama-oasis)
+add_executable(${TARGET} oasis-cli.cpp)
+install(TARGETS ${TARGET} RUNTIME)
+target_link_libraries(${TARGET} PRIVATE oasis)
+target_compile_features(${TARGET} PRIVATE cxx_std_17)

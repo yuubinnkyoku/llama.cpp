@@ -199,6 +199,8 @@ def main():
     ap.add_argument("--decode", choices=["none", "last", "all"], default="last")
     ap.add_argument("--dump-v-frame", type=int, default=0,
                     help="dump v tensors for this frame (-1 disables)")
+    ap.add_argument("--dump-steps", action="store_true",
+                    help="dump per-step v and x_pred and the noise streams")
     ap.add_argument("--actions", default="",
                     help="vendor .actions.pt from open_oasis_master/sample_data;"
                          " default is a synthetic sequence")
@@ -319,6 +321,10 @@ def main():
             chunk = normal_stream(args.seed + CHUNK_SEED_STRIDE * (i + 1), LATENT_ELEMS)
             chunk = np.clip(chunk, -NOISE_ABS_MAX, NOISE_ABS_MAX)
             chunk = torch.from_numpy(chunk).reshape(1, 1, LATENT_C, LATENT_H, LATENT_W)
+            if args.dump_steps:
+                fn = f"noise_chunk_f{i:02d}.bin"
+                chunk.float().contiguous().numpy().tofile(os.path.join(args.out, fn))
+                files[fn] = sha256_bytes(open(os.path.join(args.out, fn), "rb").read())
             x = torch.cat([x, chunk], dim=1)
             start = max(0, i + 1 - 32)
             for step in range(steps):
@@ -342,6 +348,10 @@ def main():
                                        n_ctx * LATENT_ELEMS)
                     cn = np.clip(cn, -NOISE_ABS_MAX, NOISE_ABS_MAX)
                     cn = torch.from_numpy(cn).reshape(1, n_ctx, LATENT_C, LATENT_H, LATENT_W)
+                    if args.dump_steps:
+                        fn = f"noise_ctx_f{i:02d}_s{step:03d}.bin"
+                        cn.float().contiguous().numpy().tofile(os.path.join(args.out, fn))
+                        files[fn] = sha256_bytes(open(os.path.join(args.out, fn), "rb").read())
                     a = ac[torch.clamp(t_ctx.long(), 0, 999)].reshape(1, n_ctx, 1, 1, 1)
                     x_curr[:, :-1] = a.sqrt() * x_curr[:, :-1] + (1 - a).sqrt() * cn
 
@@ -351,6 +361,10 @@ def main():
                     cap.clear()
                 v = dit(x_curr, t, actions[:, start:i + 1])
                 cap.on = False
+                if args.dump_steps:
+                    fn = f"v_f{i:02d}_s{step:03d}.bin"
+                    v.float().contiguous().numpy().tofile(os.path.join(args.out, fn))
+                    files[fn] = sha256_bytes(open(os.path.join(args.out, fn), "rb").read())
                 if capturing:
                     shapes = {}
                     for cname, cten in cap.tensors.items():
@@ -366,6 +380,10 @@ def main():
                 x_noise = ((1 / a_t).sqrt() * x_curr - x_start) / (1 / a_t - 1).sqrt()
                 x_pred = a_n.sqrt() * x_start + x_noise * (1 - a_n).sqrt()
                 x[:, -1:] = x_pred[:, -1:]
+                if args.dump_steps:
+                    fn = f"x_f{i:02d}_s{step:03d}.bin"
+                    x_pred.float().contiguous().numpy().tofile(os.path.join(args.out, fn))
+                    files[fn] = sha256_bytes(open(os.path.join(args.out, fn), "rb").read())
 
                 manifest["step_x_pred_sha256"].append(
                     {"frame": i, "step": step, "sha256": tensor_hash(x[:, -1:])})
