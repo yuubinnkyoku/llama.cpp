@@ -1,0 +1,7 @@
+note: 1 reference only, 0 ours only, skipped
+frame             max_abs        rms      psnr       ssim
+frame_f00.bin   1.609e-06  2.120e-07   133.472  1.0000000
+frame_f01.bin   4.381e-06  4.656e-07   126.640  1.0000000
+frame_f02.bin   4.143e-06  4.589e-07   126.766  1.0000000
+
+worst psnr 126.640 dB, worst ssim 1.0000000, frames 3

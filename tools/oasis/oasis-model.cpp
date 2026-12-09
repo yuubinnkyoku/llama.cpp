@@ -1,6 +1,9 @@
 #include "oasis.h"
 
 #include "gguf.h"
+#include "ggml-cpu.h"
+
+#include <thread>
 
 #include <algorithm>
 #include <cmath>
@@ -33,6 +36,20 @@ static std::string meta_str(const gguf_context * g, const char * key) {
     return gguf_get_val_str(g, id);
 }
 
+// ggml-cpu starts with one thread. The port runs whole graphs, so use the machine.
+static void set_cpu_threads(ggml_backend_t backend) {
+    const char * env = getenv("OASIS_THREADS");
+    int n = 0;
+    if (env != nullptr) {
+        n = atoi(env);
+    }
+    if (n <= 0) {
+        const unsigned hw = std::thread::hardware_concurrency();
+        n = (int) std::max(1u, std::min(hw == 0 ? 1u : hw, 16u));
+    }
+    ggml_backend_cpu_set_n_threads(backend, n);
+}
+
 static void read_hparams(oasis_model * m, const gguf_context * g) {
     oasis_hparams & hp = m->hp;
     hp.n_block         = meta_u32(g, "oasis.dit.block_count");
@@ -62,7 +79,7 @@ static void read_hparams(oasis_model * m, const gguf_context * g) {
     }
 }
 
-static void load_tensor_data(oasis_model * m, const char * path, const gguf_context * g) {
+static void load_tensor_map(const std::map<std::string, ggml_tensor *> & w, const char * path, const gguf_context * g) {
     std::ifstream fin(path, std::ios::binary);
     if (!fin) {
         throw std::runtime_error(std::string("oasis: cannot open ") + path);
@@ -73,8 +90,8 @@ static void load_tensor_data(oasis_model * m, const char * path, const gguf_cont
     const int64_t n_tensor = gguf_get_n_tensors(g);
     for (int64_t i = 0; i < n_tensor; ++i) {
         const char * name = gguf_get_tensor_name(g, i);
-        auto it = m->w.find(name);
-        if (it == m->w.end()) {
+        auto it = w.find(name);
+        if (it == w.end()) {
             throw std::runtime_error(std::string("oasis: tensor not created: ") + name);
         }
         ggml_tensor * t = it->second;
@@ -94,6 +111,10 @@ static void load_tensor_data(oasis_model * m, const char * path, const gguf_cont
             done += chunk;
         }
     }
+}
+
+static void load_tensor_data(oasis_model * m, const char * path, const gguf_context * g) {
+    load_tensor_map(m->w, path, g);
 }
 
 static void read_rope_freqs(oasis_model * m) {
@@ -229,6 +250,7 @@ oasis_model * oasis_model_load(const char * path) {
         if (m->backend_cpu == nullptr) {
             throw std::runtime_error("oasis: failed to init the CPU backend");
         }
+        set_cpu_threads(m->backend_cpu);
         m->buf_w = ggml_backend_alloc_ctx_tensors(ctx_w, m->backend_cpu);
         if (m->buf_w == nullptr) {
             throw std::runtime_error("oasis: failed to allocate the weight buffer");
@@ -329,4 +351,191 @@ void oasis_dit_unpatchify(const oasis_hparams & hp, const std::vector<float> & v
             }
         }
     }
+}
+
+// ---------------------------------------------------------------------------
+// ViT autoencoder
+
+static void read_vae_hparams(oasis_vae * v, const gguf_context * g) {
+    oasis_vae_hparams & hp = v->hp;
+    hp.n_enc_block   = meta_u32(g, "oasis.vae.encoder_block_count");
+    hp.n_dec_block   = meta_u32(g, "oasis.vae.decoder_block_count");
+    hp.n_embd        = meta_u32(g, "oasis.vae.embedding_length");
+    hp.n_ff          = meta_u32(g, "oasis.vae.feed_forward_length");
+    hp.n_head        = meta_u32(g, "oasis.vae.attention.head_count");
+    hp.head_dim      = meta_u32(g, "oasis.vae.attention.head_dim");
+    hp.patch_size    = meta_u32(g, "oasis.vae.patch_size");
+    hp.n_in_ch       = meta_u32(g, "oasis.vae.in_channels");
+    hp.image_h       = meta_u32(g, "oasis.vae.image_height");
+    hp.image_w       = meta_u32(g, "oasis.vae.image_width");
+    hp.latent_dim    = meta_u32(g, "oasis.vae.latent_dim");
+    hp.n_rope_freq   = meta_u32(g, "oasis.vae.rope.freq_count");
+    hp.rope_max_freq = meta_u32(g, "oasis.vae.rope.max_freq");
+    hp.norm_eps      = meta_f32(g, "oasis.vae.layer_norm_epsilon");
+    hp.scaling_factor = meta_f32(g, "oasis.vae.scaling_factor");
+
+    if (hp.n_head * hp.head_dim != hp.n_embd) {
+        throw std::runtime_error("oasis: vae head_count * head_dim != embedding_length");
+    }
+    if (hp.patch_size == 0 || hp.image_h % hp.patch_size != 0 || hp.image_w % hp.patch_size != 0) {
+        throw std::runtime_error("oasis: vae patch size does not divide the image");
+    }
+    if (hp.n_rope_freq * 4 != hp.head_dim / 2) {
+        throw std::runtime_error("oasis: vae rope frequency count does not match head_dim");
+    }
+    if (hp.rope_max_freq != hp.seq_h() * hp.seq_w()) {
+        throw std::runtime_error("oasis: vae rope max_freq does not match the token grid");
+    }
+}
+
+// The reference builds this table from RotaryEmbedding(freqs_for="pixel", dim=head_dim/4,
+// max_freq=seq_len).get_axial_freqs(seq_h, seq_w). Positions are linspace(-1, 1), base
+// frequencies are linspace(1, max_freq/2, dim/2) * pi, and the two axes are concatenated.
+// Only the first head_dim/2 channels turn, so the remaining pairs get an identity entry.
+static void build_vae_rope_table(oasis_vae * v) {
+    const oasis_vae_hparams & hp = v->hp;
+    const uint32_t sh    = hp.seq_h();
+    const uint32_t sw    = hp.seq_w();
+    const uint32_t hd    = hp.head_dim;
+    const uint32_t nt    = hp.n_tokens();
+    const uint32_t nfreq = hp.n_rope_freq;
+    const double   pi    = 3.14159265358979323846;
+
+    // torch builds linspace in float then multiplies by pi in float, so round the same way
+    std::vector<float> base(nfreq);
+    for (uint32_t i = 0; i < nfreq; ++i) {
+        const float lin = (float) (1.0 + (0.5 * (double) hp.rope_max_freq - 1.0) * (double) i / (double) (nfreq - 1));
+        base[i] = lin * (float) pi;
+    }
+
+    v->rope_cos.assign((size_t) hd * nt, 1.0f);
+    v->rope_sin.assign((size_t) hd * nt, 0.0f);
+    for (uint32_t tok = 0; tok < nt; ++tok) {
+        const uint32_t iy = tok / sw;
+        const uint32_t ix = tok % sw;
+        // torch builds the positions in double and rounds once
+        const float pos_y = sh > 1 ? (float) (-1.0 + 2.0 * (double) iy / (double) (sh - 1)) : -1.0f;
+        const float pos_x = sw > 1 ? (float) (-1.0 + 2.0 * (double) ix / (double) (sw - 1)) : -1.0f;
+        for (uint32_t pair = 0; pair < 2 * nfreq; ++pair) {
+            const bool  use_y = pair < nfreq;
+            const float angle = use_y ? pos_y * base[pair] : pos_x * base[pair - nfreq];
+            const size_t off  = (size_t) 2 * pair + (size_t) hd * tok;
+            v->rope_cos[off + 0] = v->rope_cos[off + 1] = cosf(angle);
+            v->rope_sin[off + 0] = v->rope_sin[off + 1] = sinf(angle);
+        }
+    }
+}
+
+static void build_vae_constants(oasis_vae * v) {
+    ggml_init_params p = { 16 * ggml_tensor_overhead(), nullptr, true };
+    v->ctx_c = ggml_init(p);
+    if (v->ctx_c == nullptr) {
+        throw std::runtime_error("oasis: failed to create the vae constants context");
+    }
+
+    const int64_t hd = v->hp.head_dim;
+    const int64_t nt = v->hp.n_tokens();
+    struct { const char * name; ggml_tensor * t; } defs[] = {
+        { "oasis.const.rot2",         ggml_new_tensor_2d(v->ctx_c, GGML_TYPE_F32, 2, 2) },
+        { "oasis.const.vae_rope_cos", ggml_new_tensor_2d(v->ctx_c, GGML_TYPE_F32, hd, nt) },
+        { "oasis.const.vae_rope_sin", ggml_new_tensor_2d(v->ctx_c, GGML_TYPE_F32, hd, nt) },
+    };
+    for (auto & d : defs) {
+        ggml_set_name(d.t, d.name);
+        v->c[d.name] = d.t;
+    }
+
+    v->buf_c = ggml_backend_alloc_ctx_tensors(v->ctx_c, v->backend_cpu);
+    if (v->buf_c == nullptr) {
+        throw std::runtime_error("oasis: failed to allocate the vae constants buffer");
+    }
+    const float rot2[4] = { 0.0f, -1.0f, 1.0f, 0.0f };
+    ggml_backend_tensor_set(v->c["oasis.const.rot2"], rot2, 0, sizeof(rot2));
+
+    build_vae_rope_table(v);
+    ggml_backend_tensor_set(v->c["oasis.const.vae_rope_cos"], v->rope_cos.data(), 0, v->rope_cos.size() * sizeof(float));
+    ggml_backend_tensor_set(v->c["oasis.const.vae_rope_sin"], v->rope_sin.data(), 0, v->rope_sin.size() * sizeof(float));
+}
+
+oasis_vae * oasis_vae_load(const char * path) {
+    ggml_backend_load_all();
+
+    auto * v = new oasis_vae();
+
+    ggml_context * ctx_w = nullptr;
+    gguf_init_params params;
+    params.no_alloc = true;
+    params.ctx      = &ctx_w;
+    gguf_context * g = gguf_init_from_file(path, params);
+    if (g == nullptr) {
+        delete v;
+        throw std::runtime_error(std::string("oasis: failed to read gguf ") + path);
+    }
+
+    try {
+        v->ctx_w   = ctx_w;
+        v->name    = meta_str(g, "general.name");
+        v->variant = meta_str(g, "oasis.variant");
+        read_vae_hparams(v, g);
+
+        for (ggml_tensor * t = ggml_get_first_tensor(ctx_w); t != nullptr; t = ggml_get_next_tensor(ctx_w, t)) {
+            v->w[t->name] = t;
+        }
+
+        v->backend_cpu = ggml_backend_init_by_type(GGML_BACKEND_DEVICE_TYPE_CPU, nullptr);
+        if (v->backend_cpu == nullptr) {
+            throw std::runtime_error("oasis: failed to init the CPU backend for the vae");
+        }
+        set_cpu_threads(v->backend_cpu);
+        v->buf_w = ggml_backend_alloc_ctx_tensors(ctx_w, v->backend_cpu);
+        if (v->buf_w == nullptr) {
+            throw std::runtime_error("oasis: failed to allocate the vae weight buffer");
+        }
+        ggml_backend_buffer_set_usage(v->buf_w, GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
+        load_tensor_map(v->w, path, g);
+
+        std::vector<ggml_backend_t>             backends = { v->backend_cpu };
+        std::vector<ggml_backend_buffer_type_t> bufts;
+        for (auto * b : backends) {
+            bufts.push_back(ggml_backend_get_default_buffer_type(b));
+        }
+        v->sched = ggml_backend_sched_new(backends.data(), bufts.data(), (int) backends.size(), 8192, false, false);
+        if (v->sched == nullptr) {
+            throw std::runtime_error("oasis: failed to create the vae scheduler");
+        }
+
+        build_vae_constants(v);
+    } catch (...) {
+        gguf_free(g);
+        oasis_vae_free(v);
+        throw;
+    }
+
+    gguf_free(g);
+    return v;
+}
+
+void oasis_vae_free(oasis_vae * v) {
+    if (v == nullptr) {
+        return;
+    }
+    if (v->sched != nullptr) {
+        ggml_backend_sched_free(v->sched);
+    }
+    if (v->buf_c != nullptr) {
+        ggml_backend_buffer_free(v->buf_c);
+    }
+    if (v->ctx_c != nullptr) {
+        ggml_free(v->ctx_c);
+    }
+    if (v->buf_w != nullptr) {
+        ggml_backend_buffer_free(v->buf_w);
+    }
+    if (v->ctx_w != nullptr) {
+        ggml_free(v->ctx_w);
+    }
+    if (v->backend_cpu != nullptr) {
+        ggml_backend_free(v->backend_cpu);
+    }
+    delete v;
 }

@@ -1,5 +1,7 @@
 #include "oasis.h"
 
+#include <chrono>
+#include <filesystem>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -201,6 +203,16 @@ struct options {
     int32_t     seed    = 1234;
     double      rel     = 1e-4;
     double      cos_min = 0.999999;
+
+    std::string vae_model;
+    std::string vae_parity;
+    std::string vae_encode_in;
+    std::string vae_decode_in;
+    std::string vae_out;
+    std::string frame_dir;
+    std::string frame_ref;
+    bool        layout_selftest = false;
+    bool        smoke = false;
 };
 
 std::vector<std::string> split(const std::string & s, char sep) {
@@ -425,6 +437,8 @@ void noise_stream(uint64_t seed, size_t n, std::vector<float> & out) {
     }
 }
 
+void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, const options & opt);
+
 // Full rollout over the fixed action sequence, compared against the reference dumps.
 int run_rollout(const options & opt) {
     oasis_model * m = oasis_model_load(opt.model.c_str());
@@ -437,15 +451,27 @@ int run_rollout(const options & opt) {
 
     std::vector<float> ac;
     schedule_alphas_cumprod(1000, ac);
-    std::vector<float> actions = read_bin(dir + "/actions.bin");
-    if ((int64_t) actions.size() < frames * hp.n_ext_cond) {
-        throw std::runtime_error("oasis: actions size mismatch");
-    }
-
+    std::vector<float> actions;
     std::vector<std::vector<float>> x((size_t) frames);
-    x[0] = read_bin(dir + "/latent_f00.bin");
-    if ((int64_t) x[0].size() != E) {
-        throw std::runtime_error("oasis: latent_f00 size mismatch");
+    if (opt.smoke) {
+        // no reference data: one hot actions that cycle, and a noise prompt latent
+        actions.assign((size_t) frames * hp.n_ext_cond, 0.0f);
+        for (int64_t k = 0; k < frames; ++k) {
+            actions[(size_t) (k * hp.n_ext_cond + (k * 7) % hp.n_ext_cond)] = 1.0f;
+        }
+        noise_stream((uint64_t) opt.seed + 999u, (size_t) E, x[0]);
+        for (float & c : x[0]) {
+            c = std::min(std::max(c, -20.0f), 20.0f);
+        }
+    } else {
+        actions = read_bin(dir + "/actions.bin");
+        if ((int64_t) actions.size() < frames * hp.n_ext_cond) {
+            throw std::runtime_error("oasis: actions size mismatch");
+        }
+        x[0] = read_bin(dir + "/latent_f00.bin");
+        if ((int64_t) x[0].size() != E) {
+            throw std::runtime_error("oasis: latent_f00 size mismatch");
+        }
     }
 
     const double rel_gate = opt.rel;
@@ -521,7 +547,13 @@ int run_rollout(const options & opt) {
             }
 
             oasis_dit_set_inputs(m, w, xc_g, tfreq, act);
+            const auto t0 = std::chrono::steady_clock::now();
             oasis_dit_forward(m, w);
+            const auto t1 = std::chrono::steady_clock::now();
+            if (opt.smoke) {
+                const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+                printf("forward T=%02d %8.1f ms\n", (int) T, ms);
+            }
 
             std::vector<float> raw;
             oasis_tensor_get(w->out_v, raw);
@@ -541,13 +573,24 @@ int run_rollout(const options & opt) {
             }
 
             char fn[64];
-            snprintf(fn, sizeof(fn), "v_f%02d_s%03d.bin", (int) i, (int) step);
-            const cmp_result rv = compare_flat(read_bin(dir + "/" + fn), v);
-            const bool ok_v = rv.rel() <= rel_gate && rv.cos >= cos_gate;
-            printf("v f%02d s%03d        %10.3e %10.3e %10.3e %12.8f %s\n",
-                    (int) i, (int) step, rv.max_abs, rv.rel(), rv.rms, rv.cos, ok_v ? "ok" : "FAIL");
-            if (!ok_v) {
-                ++n_fail;
+            if (opt.smoke) {
+                double vmax = 0.0;
+                for (float e : v) {
+                    if (!std::isfinite(e)) {
+                        ++n_fail;
+                    }
+                    vmax = std::max(vmax, (double) std::fabs(e));
+                }
+                printf("v f%02d s%03d        max %.6f\n", (int) i, (int) step, vmax);
+            } else {
+                snprintf(fn, sizeof(fn), "v_f%02d_s%03d.bin", (int) i, (int) step);
+                const cmp_result rv = compare_flat(read_bin(dir + "/" + fn), v);
+                const bool ok_v = rv.rel() <= rel_gate && rv.cos >= cos_gate;
+                printf("v f%02d s%03d        %10.3e %10.3e %10.3e %12.8f %s\n",
+                        (int) i, (int) step, rv.max_abs, rv.rel(), rv.rms, rv.cos, ok_v ? "ok" : "FAIL");
+                if (!ok_v) {
+                    ++n_fail;
+                }
             }
 
             const float a_n = ac[(size_t) std::min<int64_t>(std::max<int64_t>((int64_t) t_next_val, 0), 999)];
@@ -566,13 +609,24 @@ int run_rollout(const options & opt) {
                     x_pred[idx] = san * x_start + snn * x_noise;
                 }
             }
-            snprintf(fn, sizeof(fn), "x_f%02d_s%03d.bin", (int) i, (int) step);
-            const cmp_result rx = compare_flat(read_bin(dir + "/" + fn), x_pred);
-            const bool ok_x = rx.rel() <= rel_gate && rx.cos >= cos_gate;
-            printf("x f%02d s%03d        %10.3e %10.3e %10.3e %12.8f %s\n",
-                    (int) i, (int) step, rx.max_abs, rx.rel(), rx.rms, rx.cos, ok_x ? "ok" : "FAIL");
-            if (!ok_x) {
-                ++n_fail;
+            if (opt.smoke) {
+                double xmax = 0.0;
+                for (float e : x_pred) {
+                    if (!std::isfinite(e)) {
+                        ++n_fail;
+                    }
+                    xmax = std::max(xmax, (double) std::fabs(e));
+                }
+                printf("x f%02d s%03d        max %.6f\n", (int) i, (int) step, xmax);
+            } else {
+                snprintf(fn, sizeof(fn), "x_f%02d_s%03d.bin", (int) i, (int) step);
+                const cmp_result rx = compare_flat(read_bin(dir + "/" + fn), x_pred);
+                const bool ok_x = rx.rel() <= rel_gate && rx.cos >= cos_gate;
+                printf("x f%02d s%03d        %10.3e %10.3e %10.3e %12.8f %s\n",
+                        (int) i, (int) step, rx.max_abs, rx.rel(), rx.rms, rx.cos, ok_x ? "ok" : "FAIL");
+                if (!ok_x) {
+                    ++n_fail;
+                }
             }
 
             std::memcpy(x[(size_t) i].data(), &x_pred[(size_t) E * (T - 1)], (size_t) E * sizeof(float));
@@ -580,9 +634,224 @@ int run_rollout(const options & opt) {
         oasis_dit_window_free(w);
     }
 
+    if (!opt.frame_dir.empty()) {
+        if (opt.vae_model.empty()) {
+            throw std::runtime_error("oasis: --frame-dir needs --vae");
+        }
+        oasis_vae * v = oasis_vae_load(opt.vae_model.c_str());
+        decode_frames(v, x, opt);
+        oasis_vae_free(v);
+    }
+
     oasis_model_free(m);
     printf("\n%s: %d failing steps\n", n_fail == 0 ? "PASS" : "FAIL", n_fail);
     return n_fail == 0 ? 0 : 1;
+}
+
+
+// The reference stores token major tensors as (1, tokens, channels), which is the same
+// flat order as the graph (channels, tokens), so those compare element by element.
+int run_vae_parity(const options & opt) {
+    oasis_vae * v = oasis_vae_load(opt.vae_model.c_str());
+    const oasis_vae_hparams & hp = v->hp;
+
+    std::string err;
+    if (!oasis_vae_layout_selftest(hp, err)) {
+        printf("layout selftest FAIL: %s\n", err.c_str());
+        oasis_vae_free(v);
+        return 1;
+    }
+    printf("layout selftest ok\n");
+
+    int n_fail = 0;
+    if (file_exists(opt.vae_parity + "/rotary.bin")) {
+        double max_abs = 0.0;
+        int64_t n_bad = 0;
+        oasis_vae_check_rope(v, read_bin(opt.vae_parity + "/rotary.bin"), max_abs, n_bad);
+        printf("rotary table vs reference: max_abs %.3e, %lld bad pairs\n",
+                max_abs, (long long) n_bad);
+        if (n_bad != 0) {
+            ++n_fail;
+        }
+    }
+    auto compare_set = [&](oasis_vae_graph * g, const std::string & dir) {
+        printf("%-22s %10s %10s %10s %12s\n", "tensor", "max_abs", "rel", "rms", "cos");
+        for (const auto & kv : g->capture) {
+            const std::string path = dir + "/" + kv.first + ".bin";
+            if (!file_exists(path)) {
+                continue;
+            }
+            std::vector<float> ref = read_bin(path);
+            std::vector<float> our;
+            oasis_tensor_get(kv.second, our);
+            const cmp_result r = compare_flat(ref, our);
+            const bool ok = r.rel() <= opt.rel && r.cos >= opt.cos_min;
+            printf("%-22s %10.3e %10.3e %10.3e %12.8f %s\n",
+                    kv.first.c_str(), r.max_abs, r.rel(), r.rms, r.cos, ok ? "ok" : "FAIL");
+            if (!ok) {
+                ++n_fail;
+            }
+        }
+    };
+
+    const std::string enc_dir = opt.vae_parity + "/encode";
+    if (file_exists(enc_dir + "/in/x.bin")) {
+        std::vector<float> img = read_bin(enc_dir + "/in/x.bin");
+        std::vector<float> gimg;
+        oasis_vae_image_to_graph(hp, img, gimg);
+        oasis_vae_graph * g = oasis_vae_encode_new(v, true);
+        ggml_backend_tensor_set(g->in, gimg.data(), 0, gimg.size() * sizeof(float));
+        oasis_vae_forward(v, g);
+        printf("\n=== vae encode (image to mean) ===\n");
+        compare_set(g, enc_dir);
+        oasis_vae_graph_free(g);
+    }
+
+    const std::string dec_dir = opt.vae_parity + "/decode";
+    if (file_exists(dec_dir + "/in/z.bin")) {
+        std::vector<float> z = read_bin(dec_dir + "/in/z.bin");
+        if (z.size() != (size_t) hp.latent_dim * hp.n_tokens()) {
+            throw std::runtime_error("oasis: vae latent size mismatch");
+        }
+        oasis_vae_graph * g = oasis_vae_decode_new(v, true);
+        ggml_backend_tensor_set(g->in, z.data(), 0, z.size() * sizeof(float));
+        oasis_vae_forward(v, g);
+        printf("\n=== vae decode (latent to image) ===\n");
+        compare_set(g, dec_dir);
+        if (file_exists(dec_dir + "/img.bin")) {
+            std::vector<float> pred;
+            std::vector<float> img;
+            oasis_tensor_get(g->out, pred);
+            oasis_vae_unpatchify(hp, pred, img);
+            const cmp_result r = compare_flat(read_bin(dec_dir + "/img.bin"), img);
+            const bool ok = r.rel() <= opt.rel && r.cos >= opt.cos_min;
+            printf("%-22s %10.3e %10.3e %10.3e %12.8f %s\n",
+                    "img (unpatchified)", r.max_abs, r.rel(), r.rms, r.cos, ok ? "ok" : "FAIL");
+            if (!ok) {
+                ++n_fail;
+            }
+        }
+        oasis_vae_graph_free(g);
+    }
+
+    oasis_vae_free(v);
+    printf("\n%s: %d failing tensors\n", n_fail == 0 ? "PASS" : "FAIL", n_fail);
+    return n_fail == 0 ? 0 : 1;
+}
+
+int run_vae_encode(const options & opt) {
+    oasis_vae * v = oasis_vae_load(opt.vae_model.c_str());
+    const oasis_vae_hparams & hp = v->hp;
+    std::vector<float> img = read_bin(opt.vae_encode_in);
+    std::vector<float> gimg;
+    oasis_vae_image_to_graph(hp, img, gimg);
+    oasis_vae_graph * g = oasis_vae_encode_new(v, false);
+    ggml_backend_tensor_set(g->in, gimg.data(), 0, gimg.size() * sizeof(float));
+    oasis_vae_forward(v, g);
+    std::vector<float> mean;
+    oasis_tensor_get(g->out, mean);
+    if (!opt.vae_out.empty()) {
+        write_bin(opt.vae_out, mean);
+    }
+    double lo = 1e30, hi = -1e30;
+    for (float f : mean) {
+        lo = std::min(lo, (double) f);
+        hi = std::max(hi, (double) f);
+    }
+    printf("vae encode: %zu values, min %.6f max %.6f\n", mean.size(), lo, hi);
+    oasis_vae_graph_free(g);
+    oasis_vae_free(v);
+    return 0;
+}
+
+int run_vae_decode(const options & opt) {
+    oasis_vae * v = oasis_vae_load(opt.vae_model.c_str());
+    const oasis_vae_hparams & hp = v->hp;
+    std::vector<float> z = read_bin(opt.vae_decode_in);
+    if (z.size() != (size_t) hp.latent_dim * hp.n_tokens()) {
+        throw std::runtime_error("oasis: vae latent size mismatch");
+    }
+    oasis_vae_graph * g = oasis_vae_decode_new(v, false);
+    ggml_backend_tensor_set(g->in, z.data(), 0, z.size() * sizeof(float));
+    oasis_vae_forward(v, g);
+    std::vector<float> pred;
+    std::vector<float> img;
+    oasis_tensor_get(g->out, pred);
+    oasis_vae_unpatchify(hp, pred, img);
+    if (!opt.vae_out.empty()) {
+        write_bin(opt.vae_out, img);
+    }
+    double lo = 1e30, hi = -1e30;
+    for (float f : img) {
+        lo = std::min(lo, (double) f);
+        hi = std::max(hi, (double) f);
+    }
+    printf("vae decode: %zu values, min %.6f max %.6f\n", img.size(), lo, hi);
+    oasis_vae_graph_free(g);
+    oasis_vae_free(v);
+    return 0;
+}
+
+int run_layout_selftest(const options & opt) {
+    oasis_vae * v = oasis_vae_load(opt.vae_model.c_str());
+    std::string err;
+    const bool ok = oasis_vae_layout_selftest(v->hp, err);
+    printf("%s%s\n", ok ? "layout selftest ok" : "layout selftest FAIL: ", ok ? "" : err.c_str());
+    oasis_vae_free(v);
+    return ok ? 0 : 1;
+}
+
+// Decode the rollout latents and write frame images as float32 in (C, H, W) order. The
+// reference applies (decode + 1) / 2 and clamps to [0, 1].
+void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, const options & opt) {
+    const oasis_vae_hparams & hp = v->hp;
+    const int64_t L  = hp.latent_dim;
+    const int64_t SH = hp.seq_h();
+    const int64_t SW = hp.seq_w();
+
+    std::filesystem::create_directories(opt.frame_dir);
+    oasis_vae_graph * g = oasis_vae_decode_new(v, false);
+    printf("\n%-14s %10s %10s %10s\n", "frame", "min", "max", "psnr");
+    for (size_t f = 0; f < lat.size(); ++f) {
+        if ((int64_t) lat[f].size() != L * SH * SW) {
+            throw std::runtime_error("oasis: frame latent size mismatch");
+        }
+        std::vector<float> z((size_t) L * hp.n_tokens(), 0.0f);
+        for (int64_t h = 0; h < SH; ++h) {
+            for (int64_t w = 0; w < SW; ++w) {
+                for (int64_t c = 0; c < L; ++c) {
+                    // the rollout holds scaled latents, decode expects them divided back
+                    z[(size_t) (c + L * (h * SW + w))] = lat[f][(size_t) ((c * SH + h) * SW + w)] / hp.scaling_factor;
+                }
+            }
+        }
+        ggml_backend_tensor_set(g->in, z.data(), 0, z.size() * sizeof(float));
+        oasis_vae_forward(v, g);
+        std::vector<float> pred;
+        std::vector<float> img;
+        oasis_tensor_get(g->out, pred);
+        oasis_vae_unpatchify(hp, pred, img);
+        double lo = 1e30, hi = -1e30;
+        for (float & x : img) {
+            x = std::min(std::max((x + 1.0f) * 0.5f, 0.0f), 1.0f);
+            lo = std::min(lo, (double) x);
+            hi = std::max(hi, (double) x);
+        }
+        char fn[64];
+        snprintf(fn, sizeof(fn), "frame_f%02d.bin", (int) f);
+        write_bin(opt.frame_dir + "/" + fn, img);
+        double psnr = 0.0;
+        if (!opt.frame_ref.empty()) {
+            const std::string ref_path = opt.frame_ref + "/" + fn;
+            if (file_exists(ref_path)) {
+                const cmp_result r = compare_flat(read_bin(ref_path), img);
+                const double mse = r.rms * r.rms;
+                psnr = mse > 0.0 ? -10.0 * std::log10(mse) : 99.0;
+            }
+        }
+        printf("f%02d            %10.6f %10.6f %10.3f\n", (int) f, lo, hi, psnr);
+    }
+    oasis_vae_graph_free(g);
 }
 
 } // namespace
@@ -619,6 +888,24 @@ int main(int argc, char ** argv) {
             opt.rel = std::stod(next());
         } else if (arg == "--cos") {
             opt.cos_min = std::stod(next());
+        } else if (arg == "--vae") {
+            opt.vae_model = next();
+        } else if (arg == "--vae-parity") {
+            opt.vae_parity = next();
+        } else if (arg == "--vae-encode") {
+            opt.vae_encode_in = next();
+        } else if (arg == "--vae-decode") {
+            opt.vae_decode_in = next();
+        } else if (arg == "--vae-out") {
+            opt.vae_out = next();
+        } else if (arg == "--frame-dir") {
+            opt.frame_dir = next();
+        } else if (arg == "--frame-ref") {
+            opt.frame_ref = next();
+        } else if (arg == "--layout-selftest") {
+            opt.layout_selftest = true;
+        } else if (arg == "--smoke") {
+            opt.smoke = true;
         } else if (arg == "--help" || arg == "-h") {
             printf("usage: llama-oasis --model <gguf> --dit-parity <dir> [--cases T2,T4,T8]\n"
                    "                   [--rel R] [--cos C]\n");
@@ -627,6 +914,34 @@ int main(int argc, char ** argv) {
             fprintf(stderr, "oasis: unknown argument %s\n", arg.c_str());
             return 2;
         }
+    }
+    if (opt.layout_selftest) {
+        if (opt.vae_model.empty()) {
+            fprintf(stderr, "oasis: --layout-selftest needs --vae\n");
+            return 2;
+        }
+        return run_layout_selftest(opt);
+    }
+    if (!opt.vae_parity.empty()) {
+        if (opt.vae_model.empty()) {
+            fprintf(stderr, "oasis: --vae-parity needs --vae\n");
+            return 2;
+        }
+        return run_vae_parity(opt);
+    }
+    if (!opt.vae_encode_in.empty()) {
+        if (opt.vae_model.empty()) {
+            fprintf(stderr, "oasis: --vae-encode needs --vae\n");
+            return 2;
+        }
+        return run_vae_encode(opt);
+    }
+    if (!opt.vae_decode_in.empty()) {
+        if (opt.vae_model.empty()) {
+            fprintf(stderr, "oasis: --vae-decode needs --vae\n");
+            return 2;
+        }
+        return run_vae_decode(opt);
     }
     if (opt.model.empty() || opt.parity_dir.empty()) {
         fprintf(stderr, "oasis: --model and --dit-parity are required\n");

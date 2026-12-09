@@ -1,0 +1,36 @@
+layout selftest ok
+rotary table vs reference: max_abs 3.048e-05, 0 bad pairs
+
+=== vae encode (image to mean) ===
+tensor                    max_abs        rel        rms          cos
+enc_norm                8.106e-06  1.446e-06  5.238e-07   1.00000000 ok
+encoder.0               1.097e-05  1.138e-06  1.679e-06   1.00000000 ok
+encoder.1               1.526e-05  8.922e-07  2.141e-06   1.00000000 ok
+encoder.2               1.621e-05  1.068e-06  2.466e-06   1.00000000 ok
+encoder.3               1.717e-05  9.601e-07  2.765e-06   1.00000000 ok
+encoder.4               1.717e-05  9.355e-07  3.027e-06   1.00000000 ok
+encoder.5               1.931e-05  8.861e-07  3.273e-06   1.00000000 ok
+mean                    3.219e-06  1.021e-06  6.831e-07   1.00000000 ok
+moments                 3.219e-06  1.021e-06  6.800e-07   1.00000000 ok
+patch_embed             9.537e-06  2.788e-06  8.637e-07   1.00000000 ok
+
+=== vae decode (latent to image) ===
+tensor                    max_abs        rel        rms          cos
+dec_norm                5.722e-06  7.581e-07  4.587e-07   1.00000000 ok
+decoder.0               6.199e-06  5.898e-07  1.153e-06   1.00000000 ok
+decoder.1               8.106e-06  6.882e-07  1.669e-06   1.00000000 ok
+decoder.10              2.098e-05  7.074e-07  4.038e-06   1.00000000 ok
+decoder.11              2.193e-05  7.958e-07  4.227e-06   1.00000000 ok
+decoder.2               1.001e-05  6.738e-07  2.064e-06   1.00000000 ok
+decoder.3               1.144e-05  6.716e-07  2.382e-06   1.00000000 ok
+decoder.4               1.240e-05  6.729e-07  2.668e-06   1.00000000 ok
+decoder.5               1.407e-05  7.671e-07  2.940e-06   1.00000000 ok
+decoder.6               1.431e-05  7.108e-07  3.172e-06   1.00000000 ok
+decoder.7               1.526e-05  6.279e-07  3.397e-06   1.00000000 ok
+decoder.8               1.717e-05  6.416e-07  3.614e-06   1.00000000 ok
+decoder.9               1.907e-05  6.916e-07  3.835e-06   1.00000000 ok
+post_quant              1.907e-06  2.576e-07  1.883e-07   1.00000000 ok
+predictor               3.338e-06  4.769e-07  6.437e-07   1.00000000 ok
+img (unpatchified)      3.338e-06  4.769e-07  6.437e-07   1.00000000 ok
+
+PASS: 0 failing tensors

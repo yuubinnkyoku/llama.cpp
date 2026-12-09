@@ -107,3 +107,93 @@ void oasis_timestep_freq(const oasis_hparams & hp, const float * t, int32_t n, s
 
 // Unpatchify the raw DiT output [out_dim, tokens, T] into (in_ch, latent_h, latent_w, T).
 void oasis_dit_unpatchify(const oasis_hparams & hp, const std::vector<float> & v, int32_t T, std::vector<float> & out);
+
+// ViT autoencoder. The reference is vit-l-20-shallow-encoder: 6 encoder blocks, 12 decoder
+// blocks, patch 20, 16 latent channels.
+struct oasis_vae_hparams {
+    uint32_t n_enc_block = 0;
+    uint32_t n_dec_block = 0;
+    uint32_t n_embd      = 0;
+    uint32_t n_ff        = 0;
+    uint32_t n_head      = 0;
+    uint32_t head_dim    = 0;
+    uint32_t patch_size  = 0;
+    uint32_t n_in_ch     = 0;
+    uint32_t image_h     = 0;
+    uint32_t image_w     = 0;
+    uint32_t latent_dim  = 0;
+    uint32_t n_rope_freq = 0;
+    uint32_t rope_max_freq = 0;
+    float    norm_eps    = 1e-6f;
+    float    scaling_factor = 0.07843137255f;
+
+    uint32_t seq_h() const { return image_h / patch_size; }
+    uint32_t seq_w() const { return image_w / patch_size; }
+    uint32_t n_tokens() const { return seq_h() * seq_w(); }
+    uint32_t patch_dim() const { return n_in_ch * patch_size * patch_size; }
+    // pairs of the head that the axial rotary table actually turns
+    uint32_t n_rope_pairs() const { return head_dim / 4; }
+};
+
+struct oasis_vae {
+    oasis_vae_hparams hp;
+    std::string       name;
+    std::string       variant;
+
+    ggml_context *        ctx_w = nullptr;
+    ggml_backend_buffer_t buf_w = nullptr;
+    std::map<std::string, ggml_tensor *> w;
+
+    ggml_context *        ctx_c = nullptr;
+    ggml_backend_buffer_t buf_c = nullptr;
+    std::map<std::string, ggml_tensor *> c;
+
+    ggml_backend_t       backend_cpu = nullptr;
+    ggml_backend_sched_t sched       = nullptr;
+
+    // axial rotary table, [head_dim, n_tokens], two copies per turn pair and identity
+    // entries for the untouched half of the head
+    std::vector<float> rope_cos;
+    std::vector<float> rope_sin;
+};
+
+oasis_vae * oasis_vae_load(const char * path);
+void        oasis_vae_free(oasis_vae * v);
+
+// One graph per direction. Encode takes an image and returns the posterior mean.
+// Decode takes a latent and returns the raw predictor output in patch layout.
+struct oasis_vae_graph {
+    ggml_context * ctx = nullptr;
+    ggml_cgraph *  gf  = nullptr;
+
+    ggml_tensor * in  = nullptr;  // encode [in_ch, image_h, image_w]; decode [latent_dim, tokens]
+    ggml_tensor * out = nullptr;  // encode [latent_dim, tokens];        decode [patch_dim, tokens]
+
+    std::map<std::string, ggml_tensor *> capture;
+};
+
+oasis_vae_graph * oasis_vae_encode_new(oasis_vae * v, bool capture);
+oasis_vae_graph * oasis_vae_decode_new(oasis_vae * v, bool capture);
+void              oasis_vae_graph_free(oasis_vae_graph * g);
+void              oasis_vae_forward(oasis_vae * v, oasis_vae_graph * g);
+
+// Image copies. numpy order is (in_ch, image_h, image_w); the graph order is
+// c + in_ch * (h + image_h * w), which is channel innermost.
+void oasis_vae_image_to_graph(const oasis_vae_hparams & hp, const std::vector<float> & in, std::vector<float> & out);
+void oasis_vae_image_from_graph(const oasis_vae_hparams & hp, const std::vector<float> & in, std::vector<float> & out);
+
+// Latent copies between the graph order c + latent_dim * (h + seq_h * w) and the
+// reference order token * latent_dim + c with token = h * seq_w + w.
+void oasis_vae_latent_to_tokens(const oasis_vae_hparams & hp, const std::vector<float> & in, std::vector<float> & out);
+void oasis_vae_latent_from_tokens(const oasis_vae_hparams & hp, const std::vector<float> & in, std::vector<float> & out);
+
+// predictor output [patch_dim, tokens] -> (in_ch, image_h, image_w) in numpy order.
+void oasis_vae_unpatchify(const oasis_vae_hparams & hp, const std::vector<float> & pred, std::vector<float> & out);
+
+// Compare the recomputed axial table with the reference angle buffer [seq_h, seq_w, head_dim/2].
+void oasis_vae_check_rope(const oasis_vae * v, const std::vector<float> & ref_angle,
+                          double & max_abs, int64_t & n_bad);
+
+// Round trip every copy above on a ramp and on an index identity. Returns false and fills
+// err on the first mismatch.
+bool oasis_vae_layout_selftest(const oasis_vae_hparams & hp, std::string & err);

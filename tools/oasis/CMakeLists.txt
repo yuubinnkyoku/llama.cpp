@@ -1,5 +1,5 @@
 set(TARGET oasis)
-add_library(${TARGET} STATIC oasis-model.cpp oasis-dit.cpp)
+add_library(${TARGET} STATIC oasis-model.cpp oasis-dit.cpp oasis-vae.cpp)
 target_link_libraries(${TARGET} PUBLIC ggml ${CMAKE_THREAD_LIBS_INIT})
 target_compile_features(${TARGET} PUBLIC cxx_std_17)
 

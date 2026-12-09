@@ -28,16 +28,16 @@ Phase ごとの指示書は差分のみを Canvas 化する。測定規約と端
 | Phase | 内容 | ブランチ | 状態 |
 |---|---|---|---|
 | 0 | 仕様確定 + 参照値設計 (PC のみ) | `codex/w0-spec` | 仕様/op 表/graph 判断は完了。参照 harness はベンダーループと bit 一致で再現性確認済み。実重みの参照 hash のみゲート待ち |
-| 1 | GGUF 化 + ggml graph 実装 (PC) | `codex/w1-ggml` | DiT の GGUF 化と graph は完了。単発 forward と 3 frame x 4 step の rollout が参照と一致 (f32 1.4e-06 / f16 7.7e-04)。VAE とフレーム比較が残り |
+| 1 | GGUF 化 + ggml graph 実装 (PC) | `codex/w1-ggml` | DiT と VAE (encode/decode) が参照一致 (f32 DiT 1.4e-06 / VAE 2.8e-06)。rollout -> フレームも PSNR 126 dB / SSIM 1.0000000。残りは実重みとライセンス、ゲートの再凍結 |
 | 2 | 端末 CPU 動作 + 1 フレーム基準値 | `codex/w2-device-cpu` | 未着手 |
 | 3 | HTP オフロード (matmul -> attention) | `codex/w3-htp` | 未着手 |
 | 4 | VAE と残り op | `codex/w4-vae` | 未着手 |
 | 5 | fps 実測と次の一手 | `codex/w5-measure` | 未着手 |
 
-現在地: **Phase 1 のうち DiT とサンプリングループが参照一致 (PC)**。詳細は
-`phase01-ggml/01-dit-and-rollout-parity.md`、証拠ログは `phase01-ggml/artifacts/`。
-残りは ViT VAE とフレーム (画素) 比較、そして実重みとライセンスのゲート (Phase 2 の前提)。
-Phase 0 の harness は `tools/reference_run.py`、証拠は `phase00-spec/artifacts/parity-evidence.json`。
+現在地: **Phase 1 のうち DiT と VAE が参照一致、rollout の出力もフレームまで到達 (PC)**。
+詳細は `phase01-ggml/01-dit-and-rollout-parity.md` と `02-vae-parity.md`、証拠ログは
+`phase01-ggml/artifacts/`。残りは実重みとライセンスのゲート (Phase 2 の前提) と、実重みでの
+ゲート再凍結。Phase 0 の harness は `tools/reference_run.py`、証拠は `phase00-spec/artifacts/parity-evidence.json`。
 
 ## Phase 0: 仕様確定と参照値設計 (PC のみ)
 

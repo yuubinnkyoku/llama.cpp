@@ -1,0 +1,910 @@
+step                  max_abs        rel        rms          cos 
+forward T=02   2354.3 ms
+v f01 s000        max 7.225786
+x f01 s000        max 6.585162
+forward T=02   2343.8 ms
+v f01 s001        max 8.748406
+x f01 s001        max 6.514385
+forward T=02   2384.8 ms
+v f01 s002        max 8.364536
+x f01 s002        max 6.482557
+forward T=02   2502.7 ms
+v f01 s003        max 8.232948
+x f01 s003        max 6.777107
+forward T=02   2373.4 ms
+v f01 s004        max 7.498765
+x f01 s004        max 6.557596
+forward T=02   2266.4 ms
+v f01 s005        max 7.648727
+x f01 s005        max 6.526235
+forward T=02   2317.3 ms
+v f01 s006        max 6.824509
+x f01 s006        max 6.473787
+forward T=02   2382.6 ms
+v f01 s007        max 7.484944
+x f01 s007        max 6.576582
+forward T=02   2338.0 ms
+v f01 s008        max 7.263795
+x f01 s008        max 6.472930
+forward T=02   2293.2 ms
+v f01 s009        max 7.179471
+x f01 s009        max 6.928843
+forward T=02   2282.0 ms
+v f01 s010        max 6.896818
+x f01 s010        max 6.588859
+forward T=02   2301.1 ms
+v f01 s011        max 7.755043
+x f01 s011        max 6.639614
+forward T=02   2290.1 ms
+v f01 s012        max 6.786689
+x f01 s012        max 6.342184
+forward T=02   2278.5 ms
+v f01 s013        max 7.048556
+x f01 s013        max 6.142247
+forward T=02   2273.5 ms
+v f01 s014        max 7.264382
+x f01 s014        max 6.442305
+forward T=02   2344.9 ms
+v f01 s015        max 7.174451
+x f01 s015        max 6.254311
+forward T=02   2282.1 ms
+v f01 s016        max 6.634624
+x f01 s016        max 6.540829
+forward T=02   2303.8 ms
+v f01 s017        max 7.510587
+x f01 s017        max 6.247068
+forward T=02   2346.1 ms
+v f01 s018        max 7.113248
+x f01 s018        max 5.732994
+forward T=02   2566.2 ms
+v f01 s019        max 7.024142
+x f01 s019        max 6.558207
+forward T=02   2260.3 ms
+v f01 s020        max 7.235747
+x f01 s020        max 5.723870
+forward T=02   2276.1 ms
+v f01 s021        max 6.908336
+x f01 s021        max 6.159515
+forward T=02   2266.3 ms
+v f01 s022        max 6.627954
+x f01 s022        max 6.456951
+forward T=02   2317.1 ms
+v f01 s023        max 7.228220
+x f01 s023        max 6.936483
+forward T=02   2290.2 ms
+v f01 s024        max 7.155657
+x f01 s024        max 6.214057
+forward T=02   2433.7 ms
+v f01 s025        max 7.489496
+x f01 s025        max 5.976329
+forward T=02   2417.6 ms
+v f01 s026        max 7.166360
+x f01 s026        max 5.974856
+forward T=02   2336.2 ms
+v f01 s027        max 7.096753
+x f01 s027        max 5.796298
+forward T=02   2646.2 ms
+v f01 s028        max 7.394497
+x f01 s028        max 5.570498
+forward T=02   2284.6 ms
+v f01 s029        max 7.247401
+x f01 s029        max 5.786458
+forward T=02   2276.7 ms
+v f01 s030        max 7.120303
+x f01 s030        max 5.745848
+forward T=02   2269.6 ms
+v f01 s031        max 6.689442
+x f01 s031        max 5.831326
+forward T=02   2260.2 ms
+v f01 s032        max 8.050627
+x f01 s032        max 5.919761
+forward T=02   2334.2 ms
+v f01 s033        max 7.115010
+x f01 s033        max 6.008696
+forward T=02   2588.3 ms
+v f01 s034        max 7.195756
+x f01 s034        max 6.100250
+forward T=02   2549.0 ms
+v f01 s035        max 7.057970
+x f01 s035        max 6.193848
+forward T=02   2524.5 ms
+v f01 s036        max 7.626117
+x f01 s036        max 6.285982
+forward T=02   2512.9 ms
+v f01 s037        max 7.985441
+x f01 s037        max 6.384604
+forward T=02   2548.0 ms
+v f01 s038        max 8.143370
+x f01 s038        max 6.493890
+forward T=02   2641.3 ms
+v f01 s039        max 7.977692
+x f01 s039        max 6.590133
+forward T=02   2597.2 ms
+v f01 s040        max 6.887874
+x f01 s040        max 6.686425
+forward T=02   2445.5 ms
+v f01 s041        max 6.970240
+x f01 s041        max 6.794056
+forward T=02   2459.9 ms
+v f01 s042        max 7.830024
+x f01 s042        max 6.909344
+forward T=02   2594.1 ms
+v f01 s043        max 7.010147
+x f01 s043        max 7.014332
+forward T=02   2576.8 ms
+v f01 s044        max 7.831399
+x f01 s044        max 7.135161
+forward T=02   2494.3 ms
+v f01 s045        max 6.839286
+x f01 s045        max 7.238282
+forward T=02   2399.8 ms
+v f01 s046        max 7.132659
+x f01 s046        max 7.343844
+forward T=02   2891.6 ms
+v f01 s047        max 7.524469
+x f01 s047        max 7.457692
+forward T=02   2411.8 ms
+v f01 s048        max 6.928900
+x f01 s048        max 7.559502
+forward T=02   2822.1 ms
+v f01 s049        max 7.337551
+x f01 s049        max 7.671910
+forward T=02   2412.0 ms
+v f01 s050        max 8.144424
+x f01 s050        max 7.796175
+forward T=02   2411.5 ms
+v f01 s051        max 8.241587
+x f01 s051        max 7.923805
+forward T=02   2557.4 ms
+v f01 s052        max 7.821714
+x f01 s052        max 8.043163
+forward T=02   2419.1 ms
+v f01 s053        max 8.025606
+x f01 s053        max 8.169865
+forward T=02   2425.8 ms
+v f01 s054        max 8.688473
+x f01 s054        max 8.303111
+forward T=02   2415.1 ms
+v f01 s055        max 7.559267
+x f01 s055        max 8.412657
+forward T=02   2555.1 ms
+v f01 s056        max 7.329208
+x f01 s056        max 8.526896
+forward T=02   2810.3 ms
+v f01 s057        max 7.804593
+x f01 s057        max 8.642208
+forward T=02   2608.6 ms
+v f01 s058        max 7.019095
+x f01 s058        max 8.743225
+forward T=02   2391.0 ms
+v f01 s059        max 7.058491
+x f01 s059        max 8.849431
+forward T=02   2387.1 ms
+v f01 s060        max 7.335872
+x f01 s060        max 8.953343
+forward T=02   2378.3 ms
+v f01 s061        max 6.751863
+x f01 s061        max 9.044561
+forward T=02   2402.8 ms
+v f01 s062        max 6.807975
+x f01 s062        max 9.141835
+forward T=02   2423.8 ms
+v f01 s063        max 7.186751
+x f01 s063        max 9.246424
+forward T=02   2518.9 ms
+v f01 s064        max 7.081931
+x f01 s064        max 9.344430
+forward T=02   2452.4 ms
+v f01 s065        max 7.085664
+x f01 s065        max 9.444521
+forward T=02   2418.1 ms
+v f01 s066        max 6.914008
+x f01 s066        max 9.540021
+forward T=02   2448.5 ms
+v f01 s067        max 7.437051
+x f01 s067        max 9.644688
+forward T=02   2582.1 ms
+v f01 s068        max 7.877073
+x f01 s068        max 9.751600
+forward T=02   2373.2 ms
+v f01 s069        max 6.762074
+x f01 s069        max 9.842867
+forward T=02   2396.1 ms
+v f01 s070        max 6.797724
+x f01 s070        max 9.928788
+forward T=02   2390.9 ms
+v f01 s071        max 7.365268
+x f01 s071        max 10.017606
+forward T=02   2419.0 ms
+v f01 s072        max 7.355146
+x f01 s072        max 10.113811
+forward T=02   2459.8 ms
+v f01 s073        max 6.894546
+x f01 s073        max 10.201769
+forward T=02   2462.7 ms
+v f01 s074        max 7.349274
+x f01 s074        max 10.290685
+forward T=02   2577.5 ms
+v f01 s075        max 8.004324
+x f01 s075        max 10.390043
+forward T=02   2738.5 ms
+v f01 s076        max 7.419124
+x f01 s076        max 10.483496
+forward T=02   2488.6 ms
+v f01 s077        max 7.716540
+x f01 s077        max 10.576658
+forward T=02   2489.7 ms
+v f01 s078        max 7.386744
+x f01 s078        max 10.664755
+forward T=02   2607.8 ms
+v f01 s079        max 7.502231
+x f01 s079        max 10.754706
+forward T=02   2565.9 ms
+v f01 s080        max 7.067042
+x f01 s080        max 10.838392
+forward T=02   2742.0 ms
+v f01 s081        max 7.032247
+x f01 s081        max 10.918505
+forward T=02   2576.7 ms
+v f01 s082        max 7.385561
+x f01 s082        max 11.002024
+forward T=02   2584.5 ms
+v f01 s083        max 7.090756
+x f01 s083        max 11.085122
+forward T=02   2538.2 ms
+v f01 s084        max 8.202889
+x f01 s084        max 11.182723
+forward T=02   2540.9 ms
+v f01 s085        max 7.867226
+x f01 s085        max 11.275363
+forward T=02   2551.7 ms
+v f01 s086        max 8.521834
+x f01 s086        max 11.380177
+forward T=02   2579.3 ms
+v f01 s087        max 8.032420
+x f01 s087        max 11.479251
+forward T=02   2595.3 ms
+v f01 s088        max 8.284028
+x f01 s088        max 11.574903
+forward T=02   2491.9 ms
+v f01 s089        max 8.140150
+x f01 s089        max 11.671992
+forward T=02   2487.2 ms
+v f01 s090        max 8.356695
+x f01 s090        max 11.773124
+forward T=02   2564.2 ms
+v f01 s091        max 6.971219
+x f01 s091        max 11.850555
+forward T=02   2778.4 ms
+v f01 s092        max 7.843246
+x f01 s092        max 11.952262
+forward T=02   2639.3 ms
+v f01 s093        max 7.430573
+x f01 s093        max 12.040369
+forward T=02   2570.2 ms
+v f01 s094        max 8.036741
+x f01 s094        max 12.149579
+forward T=02   2897.0 ms
+v f01 s095        max 8.255147
+x f01 s095        max 12.245184
+forward T=02   2527.4 ms
+v f01 s096        max 7.883903
+x f01 s096        max 12.361446
+forward T=02   2937.2 ms
+v f01 s097        max 7.176232
+x f01 s097        max 12.487730
+forward T=02   2855.3 ms
+v f01 s098        max 7.026245
+x f01 s098        max 12.638181
+forward T=02   3135.0 ms
+v f01 s099        max 7.616494
+x f01 s099        max 12.638182
+forward T=03   7003.2 ms
+v f02 s000        max 7.191553
+x f02 s000        max 7.169282
+forward T=03   3969.6 ms
+v f02 s001        max 8.490085
+x f02 s001        max 7.185163
+forward T=03   3868.7 ms
+v f02 s002        max 8.654677
+x f02 s002        max 6.732552
+forward T=03   4053.5 ms
+v f02 s003        max 8.458735
+x f02 s003        max 6.641447
+forward T=03   3825.0 ms
+v f02 s004        max 7.295703
+x f02 s004        max 6.374212
+forward T=03   4015.8 ms
+v f02 s005        max 7.971405
+x f02 s005        max 6.864458
+forward T=03   7311.1 ms
+v f02 s006        max 6.914419
+x f02 s006        max 6.872156
+forward T=03   4972.7 ms
+v f02 s007        max 7.972477
+x f02 s007        max 6.374049
+forward T=03   3732.3 ms
+v f02 s008        max 7.470716
+x f02 s008        max 6.642597
+forward T=03   4516.3 ms
+v f02 s009        max 7.438604
+x f02 s009        max 6.060108
+forward T=03   5466.1 ms
+v f02 s010        max 7.262829
+x f02 s010        max 6.612479
+forward T=03   6042.2 ms
+v f02 s011        max 8.078437
+x f02 s011        max 6.552608
+forward T=03   4473.9 ms
+v f02 s012        max 6.667636
+x f02 s012        max 6.416865
+forward T=03   5038.0 ms
+v f02 s013        max 7.457644
+x f02 s013        max 6.291771
+forward T=03   4459.3 ms
+v f02 s014        max 7.327638
+x f02 s014        max 6.075215
+forward T=03   5645.3 ms
+v f02 s015        max 7.253420
+x f02 s015        max 6.017112
+forward T=03   4749.4 ms
+v f02 s016        max 7.204301
+x f02 s016        max 6.080661
+forward T=03   6575.1 ms
+v f02 s017        max 8.074338
+x f02 s017        max 6.253539
+forward T=03   5787.5 ms
+v f02 s018        max 7.444173
+x f02 s018        max 6.620024
+forward T=03   4356.3 ms
+v f02 s019        max 6.937705
+x f02 s019        max 6.377077
+forward T=03   4590.3 ms
+v f02 s020        max 7.359642
+x f02 s020        max 5.952991
+forward T=03   7147.2 ms
+v f02 s021        max 6.651997
+x f02 s021        max 5.999544
+forward T=03   6176.4 ms
+v f02 s022        max 6.703538
+x f02 s022        max 6.427656
+forward T=03   4901.1 ms
+v f02 s023        max 7.476788
+x f02 s023        max 5.593554
+forward T=03   4892.1 ms
+v f02 s024        max 6.745197
+x f02 s024        max 5.828342
+forward T=03   5278.6 ms
+v f02 s025        max 7.448244
+x f02 s025        max 5.496817
+forward T=03   4549.6 ms
+v f02 s026        max 7.326967
+x f02 s026        max 5.952122
+forward T=03   4569.2 ms
+v f02 s027        max 7.086745
+x f02 s027        max 5.574460
+forward T=03   4377.8 ms
+v f02 s028        max 7.573180
+x f02 s028        max 5.754744
+forward T=03   5023.5 ms
+v f02 s029        max 7.775486
+x f02 s029        max 5.724275
+forward T=03   3831.2 ms
+v f02 s030        max 7.023660
+x f02 s030        max 5.810649
+forward T=03   4100.1 ms
+v f02 s031        max 7.092149
+x f02 s031        max 5.930819
+forward T=03   4379.8 ms
+v f02 s032        max 8.107990
+x f02 s032        max 6.081795
+forward T=03   5310.6 ms
+v f02 s033        max 7.166215
+x f02 s033        max 6.540674
+forward T=03  11642.5 ms
+v f02 s034        max 7.290581
+x f02 s034        max 6.507909
+forward T=03   5518.6 ms
+v f02 s035        max 7.244952
+x f02 s035        max 6.528748
+forward T=03   6284.1 ms
+v f02 s036        max 8.022999
+x f02 s036        max 7.305209
+forward T=03   7843.6 ms
+v f02 s037        max 8.001900
+x f02 s037        max 7.099840
+forward T=03   7007.3 ms
+v f02 s038        max 8.086912
+x f02 s038        max 7.039735
+forward T=03   8971.7 ms
+v f02 s039        max 8.099908
+x f02 s039        max 7.327957
+forward T=03  13324.3 ms
+v f02 s040        max 7.141320
+x f02 s040        max 7.224981
+forward T=03   8551.2 ms
+v f02 s041        max 7.330080
+x f02 s041        max 8.133083
+forward T=03   5896.2 ms
+v f02 s042        max 8.027329
+x f02 s042        max 7.738760
+forward T=03   4326.5 ms
+v f02 s043        max 7.029585
+x f02 s043        max 7.673754
+forward T=03   4395.7 ms
+v f02 s044        max 7.835474
+x f02 s044        max 8.326811
+forward T=03   3977.5 ms
+v f02 s045        max 7.469192
+x f02 s045        max 8.278233
+forward T=03   3889.3 ms
+v f02 s046        max 7.432042
+x f02 s046        max 8.592189
+forward T=03   3748.0 ms
+v f02 s047        max 8.218491
+x f02 s047        max 8.753912
+forward T=03   3775.3 ms
+v f02 s048        max 7.304169
+x f02 s048        max 9.189500
+forward T=03   3846.0 ms
+v f02 s049        max 7.850869
+x f02 s049        max 9.131900
+forward T=03   3786.1 ms
+v f02 s050        max 8.421049
+x f02 s050        max 9.312019
+forward T=03   4004.2 ms
+v f02 s051        max 8.617595
+x f02 s051        max 9.596982
+forward T=03   3996.7 ms
+v f02 s052        max 7.927884
+x f02 s052        max 9.480179
+forward T=03   4121.3 ms
+v f02 s053        max 8.393004
+x f02 s053        max 9.747982
+forward T=03   3886.8 ms
+v f02 s054        max 8.759637
+x f02 s054        max 10.025720
+forward T=03   3949.0 ms
+v f02 s055        max 7.911959
+x f02 s055        max 10.408525
+forward T=03   4000.0 ms
+v f02 s056        max 7.701529
+x f02 s056        max 10.305971
+forward T=03   3740.8 ms
+v f02 s057        max 8.070968
+x f02 s057        max 11.241845
+forward T=03   4260.1 ms
+v f02 s058        max 7.740920
+x f02 s058        max 10.012636
+forward T=03   4060.7 ms
+v f02 s059        max 7.331061
+x f02 s059        max 10.559857
+forward T=03   4054.1 ms
+v f02 s060        max 7.826830
+x f02 s060        max 10.935535
+forward T=03   3968.9 ms
+v f02 s061        max 7.043758
+x f02 s061        max 10.812390
+forward T=03   3660.8 ms
+v f02 s062        max 7.276940
+x f02 s062        max 11.015530
+forward T=03   3889.7 ms
+v f02 s063        max 7.915701
+x f02 s063        max 11.143529
+forward T=03   4211.9 ms
+v f02 s064        max 7.609907
+x f02 s064        max 11.291008
+forward T=03   4017.9 ms
+v f02 s065        max 7.792557
+x f02 s065        max 11.140689
+forward T=03   3718.3 ms
+v f02 s066        max 7.376319
+x f02 s066        max 11.782396
+forward T=03   3702.8 ms
+v f02 s067        max 7.658309
+x f02 s067        max 11.752990
+forward T=03   3926.7 ms
+v f02 s068        max 7.998329
+x f02 s068        max 11.368300
+forward T=03   3924.6 ms
+v f02 s069        max 7.134777
+x f02 s069        max 11.584455
+forward T=03   5014.4 ms
+v f02 s070        max 6.885229
+x f02 s070        max 11.981883
+forward T=03   4870.7 ms
+v f02 s071        max 7.527514
+x f02 s071        max 11.474704
+forward T=03   4175.1 ms
+v f02 s072        max 7.288380
+x f02 s072        max 12.000587
+forward T=03   4807.9 ms
+v f02 s073        max 6.981216
+x f02 s073        max 11.861494
+forward T=03   6334.3 ms
+v f02 s074        max 7.545174
+x f02 s074        max 11.912242
+forward T=03   4669.0 ms
+v f02 s075        max 7.921058
+x f02 s075        max 11.964869
+forward T=03   5021.5 ms
+v f02 s076        max 7.516869
+x f02 s076        max 11.871306
+forward T=03   6672.6 ms
+v f02 s077        max 7.662366
+x f02 s077        max 12.269278
+forward T=03   6123.6 ms
+v f02 s078        max 7.421881
+x f02 s078        max 11.922863
+forward T=03   4923.7 ms
+v f02 s079        max 7.418597
+x f02 s079        max 12.346128
+forward T=03   7653.9 ms
+v f02 s080        max 7.083344
+x f02 s080        max 11.917417
+forward T=03   8632.9 ms
+v f02 s081        max 7.113678
+x f02 s081        max 12.453341
+forward T=03   5427.0 ms
+v f02 s082        max 7.283366
+x f02 s082        max 12.384853
+forward T=03   5859.7 ms
+v f02 s083        max 7.005289
+x f02 s083        max 12.258586
+forward T=03   5116.2 ms
+v f02 s084        max 8.301619
+x f02 s084        max 12.447342
+forward T=03   4834.6 ms
+v f02 s085        max 8.086117
+x f02 s085        max 12.566415
+forward T=03   5450.1 ms
+v f02 s086        max 8.642311
+x f02 s086        max 12.864836
+forward T=03   4581.4 ms
+v f02 s087        max 8.433633
+x f02 s087        max 12.619696
+forward T=03   4440.8 ms
+v f02 s088        max 8.274331
+x f02 s088        max 12.357242
+forward T=03   3991.2 ms
+v f02 s089        max 8.032565
+x f02 s089        max 12.854671
+forward T=03   3679.6 ms
+v f02 s090        max 8.619511
+x f02 s090        max 12.697836
+forward T=03   3803.0 ms
+v f02 s091        max 6.974457
+x f02 s091        max 12.415689
+forward T=03   4453.5 ms
+v f02 s092        max 8.263206
+x f02 s092        max 12.479801
+forward T=03   3879.8 ms
+v f02 s093        max 7.493422
+x f02 s093        max 12.697748
+forward T=03   3647.0 ms
+v f02 s094        max 8.028706
+x f02 s094        max 12.708863
+forward T=03   3539.8 ms
+v f02 s095        max 8.231420
+x f02 s095        max 12.666376
+forward T=03   3555.5 ms
+v f02 s096        max 7.791825
+x f02 s096        max 12.778791
+forward T=03   3887.4 ms
+v f02 s097        max 7.287632
+x f02 s097        max 12.910526
+forward T=03   3802.9 ms
+v f02 s098        max 6.953257
+x f02 s098        max 13.067301
+forward T=03   3690.8 ms
+v f02 s099        max 7.685390
+x f02 s099        max 13.067303
+forward T=04   4785.5 ms
+v f03 s000        max 7.702164
+x f03 s000        max 6.808442
+forward T=04   5411.2 ms
+v f03 s001        max 8.794336
+x f03 s001        max 6.734127
+forward T=04   5698.3 ms
+v f03 s002        max 8.629849
+x f03 s002        max 6.626455
+forward T=04   7059.4 ms
+v f03 s003        max 8.565215
+x f03 s003        max 7.045754
+forward T=04   6202.1 ms
+v f03 s004        max 8.324973
+x f03 s004        max 6.594311
+forward T=04   6269.9 ms
+v f03 s005        max 8.458161
+x f03 s005        max 6.703465
+forward T=04   6163.0 ms
+v f03 s006        max 7.443227
+x f03 s006        max 6.744702
+forward T=04   5341.4 ms
+v f03 s007        max 8.707839
+x f03 s007        max 6.277597
+forward T=04   5033.5 ms
+v f03 s008        max 8.232605
+x f03 s008        max 6.413433
+forward T=04   5025.3 ms
+v f03 s009        max 7.949512
+x f03 s009        max 6.421572
+forward T=04   4973.0 ms
+v f03 s010        max 7.694562
+x f03 s010        max 6.475096
+forward T=04   5091.0 ms
+v f03 s011        max 8.829822
+x f03 s011        max 6.592909
+forward T=04   6015.2 ms
+v f03 s012        max 7.262169
+x f03 s012        max 6.260090
+forward T=04   6385.7 ms
+v f03 s013        max 8.205522
+x f03 s013        max 6.010967
+forward T=04   5829.1 ms
+v f03 s014        max 7.941885
+x f03 s014        max 6.262928
+forward T=04   6004.2 ms
+v f03 s015        max 7.946035
+x f03 s015        max 6.373109
+forward T=04   5451.6 ms
+v f03 s016        max 7.656658
+x f03 s016        max 6.350985
+forward T=04   6128.4 ms
+v f03 s017        max 8.473211
+x f03 s017        max 5.939920
+forward T=04   5257.1 ms
+v f03 s018        max 8.056066
+x f03 s018        max 6.402226
+forward T=04   5359.2 ms
+v f03 s019        max 7.384953
+x f03 s019        max 5.862202
+forward T=04   5045.0 ms
+v f03 s020        max 7.573370
+x f03 s020        max 6.151118
+forward T=04   5570.2 ms
+v f03 s021        max 7.051106
+x f03 s021        max 6.000127
+forward T=04   5173.7 ms
+v f03 s022        max 7.559677
+x f03 s022        max 6.073234
+forward T=04   5842.9 ms
+v f03 s023        max 7.956139
+x f03 s023        max 5.988280
+forward T=04   5529.9 ms
+v f03 s024        max 7.059059
+x f03 s024        max 5.977969
+forward T=04   5251.3 ms
+v f03 s025        max 8.076536
+x f03 s025        max 6.103691
+forward T=04   5680.2 ms
+v f03 s026        max 7.905584
+x f03 s026        max 5.632118
+forward T=04   5539.0 ms
+v f03 s027        max 7.775145
+x f03 s027        max 5.664414
+forward T=04   5965.3 ms
+v f03 s028        max 8.102855
+x f03 s028        max 6.188920
+forward T=04   7120.9 ms
+v f03 s029        max 8.151661
+x f03 s029        max 5.988755
+forward T=04   5591.8 ms
+v f03 s030        max 7.721447
+x f03 s030        max 6.296553
+forward T=04   5366.9 ms
+v f03 s031        max 7.212387
+x f03 s031        max 6.202597
+forward T=04   5342.9 ms
+v f03 s032        max 8.496372
+x f03 s032        max 6.500224
+forward T=04   6363.0 ms
+v f03 s033        max 7.730491
+x f03 s033        max 6.593194
+forward T=04   5622.3 ms
+v f03 s034        max 7.633902
+x f03 s034        max 6.777721
+forward T=04   5611.7 ms
+v f03 s035        max 7.762595
+x f03 s035        max 7.010250
+forward T=04   5550.8 ms
+v f03 s036        max 7.944519
+x f03 s036        max 6.975536
+forward T=04   5554.5 ms
+v f03 s037        max 8.489289
+x f03 s037        max 7.428600
+forward T=04   5181.8 ms
+v f03 s038        max 8.566735
+x f03 s038        max 7.191176
+forward T=04   5488.9 ms
+v f03 s039        max 8.317540
+x f03 s039        max 7.480381
+forward T=04   5385.1 ms
+v f03 s040        max 7.432541
+x f03 s040        max 7.659859
+forward T=04   5460.6 ms
+v f03 s041        max 7.409665
+x f03 s041        max 7.936117
+forward T=04   5881.6 ms
+v f03 s042        max 8.198247
+x f03 s042        max 8.104116
+forward T=04   6938.1 ms
+v f03 s043        max 7.585408
+x f03 s043        max 8.184775
+forward T=04   6697.9 ms
+v f03 s044        max 8.312672
+x f03 s044        max 8.478039
+forward T=04   6842.5 ms
+v f03 s045        max 7.322305
+x f03 s045        max 8.723985
+forward T=04   5530.9 ms
+v f03 s046        max 7.749223
+x f03 s046        max 9.101009
+forward T=04   5648.2 ms
+v f03 s047        max 8.533442
+x f03 s047        max 9.262903
+forward T=04   6261.1 ms
+v f03 s048        max 7.843283
+x f03 s048        max 8.788790
+forward T=04   7212.4 ms
+v f03 s049        max 8.223228
+x f03 s049        max 9.172598
+forward T=04   5644.9 ms
+v f03 s050        max 9.304656
+x f03 s050        max 9.613357
+forward T=04   5484.7 ms
+v f03 s051        max 9.064672
+x f03 s051        max 9.782730
+forward T=04   5438.1 ms
+v f03 s052        max 8.615796
+x f03 s052        max 9.714140
+forward T=04   6193.2 ms
+v f03 s053        max 9.177195
+x f03 s053        max 10.423020
+forward T=04   5463.2 ms
+v f03 s054        max 9.434648
+x f03 s054        max 10.546206
+forward T=04   6016.3 ms
+v f03 s055        max 8.311118
+x f03 s055        max 10.257226
+forward T=04   5368.3 ms
+v f03 s056        max 8.327570
+x f03 s056        max 10.512117
+forward T=04   5223.2 ms
+v f03 s057        max 8.682161
+x f03 s057        max 10.379069
+forward T=04   5744.1 ms
+v f03 s058        max 7.922559
+x f03 s058        max 10.755183
+forward T=04   4914.0 ms
+v f03 s059        max 7.942675
+x f03 s059        max 11.067753
+forward T=04   5668.2 ms
+v f03 s060        max 7.845998
+x f03 s060        max 10.911721
+forward T=04   4930.7 ms
+v f03 s061        max 7.317535
+x f03 s061        max 11.231648
+forward T=04   5735.0 ms
+v f03 s062        max 7.310005
+x f03 s062        max 11.034986
+forward T=04   5393.0 ms
+v f03 s063        max 8.087479
+x f03 s063        max 11.487376
+forward T=04   5536.5 ms
+v f03 s064        max 7.969903
+x f03 s064        max 11.919081
+forward T=04   6959.0 ms
+v f03 s065        max 7.851166
+x f03 s065        max 11.323339
+forward T=04   5589.8 ms
+v f03 s066        max 7.548491
+x f03 s066        max 11.457555
+forward T=04   4698.3 ms
+v f03 s067        max 8.142984
+x f03 s067        max 12.495392
+forward T=04   5065.4 ms
+v f03 s068        max 8.748628
+x f03 s068        max 11.881288
+forward T=04   4585.3 ms
+v f03 s069        max 7.545979
+x f03 s069        max 11.844221
+forward T=04   4579.3 ms
+v f03 s070        max 7.169628
+x f03 s070        max 12.063162
+forward T=04   4554.9 ms
+v f03 s071        max 7.556936
+x f03 s071        max 12.061618
+forward T=04   4681.5 ms
+v f03 s072        max 7.918608
+x f03 s072        max 12.000490
+forward T=04   4785.7 ms
+v f03 s073        max 7.263302
+x f03 s073        max 12.453940
+forward T=04   5086.6 ms
+v f03 s074        max 7.543768
+x f03 s074        max 12.691773
+forward T=04   5690.3 ms
+v f03 s075        max 8.437891
+x f03 s075        max 12.760928
+forward T=04   5227.8 ms
+v f03 s076        max 7.762091
+x f03 s076        max 12.806299
+forward T=04   6161.4 ms
+v f03 s077        max 7.905300
+x f03 s077        max 12.774307
+forward T=04   4878.5 ms
+v f03 s078        max 7.661208
+x f03 s078        max 12.868983
+forward T=04   5064.4 ms
+v f03 s079        max 7.972735
+x f03 s079        max 12.682982
+forward T=04   4736.0 ms
+v f03 s080        max 7.700397
+x f03 s080        max 12.365703
+forward T=04   4899.4 ms
+v f03 s081        max 7.341663
+x f03 s081        max 12.825600
+forward T=04   4844.5 ms
+v f03 s082        max 7.606411
+x f03 s082        max 12.567226
+forward T=04   4772.0 ms
+v f03 s083        max 7.392825
+x f03 s083        max 12.847084
+forward T=04   5317.3 ms
+v f03 s084        max 8.713676
+x f03 s084        max 13.004186
+forward T=04   4651.8 ms
+v f03 s085        max 8.790218
+x f03 s085        max 12.697618
+forward T=04   6292.3 ms
+v f03 s086        max 9.105295
+x f03 s086        max 13.191676
+forward T=04   4812.0 ms
+v f03 s087        max 9.045765
+x f03 s087        max 12.928653
+forward T=04   4945.3 ms
+v f03 s088        max 8.413970
+x f03 s088        max 12.756365
+forward T=04   4666.6 ms
+v f03 s089        max 8.512692
+x f03 s089        max 12.818142
+forward T=04   4839.6 ms
+v f03 s090        max 9.029774
+x f03 s090        max 13.103726
+forward T=04   5016.8 ms
+v f03 s091        max 7.083314
+x f03 s091        max 13.002959
+forward T=04   4698.1 ms
+v f03 s092        max 8.714099
+x f03 s092        max 13.260251
+forward T=04   4847.4 ms
+v f03 s093        max 7.595891
+x f03 s093        max 12.987624
+forward T=04   5182.9 ms
+v f03 s094        max 8.719528
+x f03 s094        max 13.108820
+forward T=04   4894.8 ms
+v f03 s095        max 8.239378
+x f03 s095        max 13.218966
+forward T=04   4845.3 ms
+v f03 s096        max 7.890875
+x f03 s096        max 13.345708
+forward T=04   4885.0 ms
+v f03 s097        max 7.425642
+x f03 s097        max 13.478450
+forward T=04   5951.9 ms
+v f03 s098        max 7.229245
+x f03 s098        max 13.635384
+forward T=04   6761.3 ms
+v f03 s099        max 7.945936
+x f03 s099        max 13.635386
+
+frame                 min        max       psnr
+f00              0.000000   1.000000      0.000
+f01              0.000000   1.000000      0.000
+f02              0.000000   1.000000      0.000
+f03              0.000000   1.000000      0.000
+
+PASS: 0 failing steps
+exit=0
