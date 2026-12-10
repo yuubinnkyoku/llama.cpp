@@ -1,0 +1,134 @@
+== t32 ==
+threads 8, frames 32, steps 1
+step                  max_abs        rel        rms          cos 
+forward T=02   1422.5 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+window f01 T=02  1 forwards    1422.5 ms total   1422.5 ms/forward
+forward T=03   2207.8 ms
+v f02 s000        max 7.355577
+x f02 s000        max 7.176069
+window f02 T=03  1 forwards    2207.8 ms total   2207.8 ms/forward
+forward T=04   2831.7 ms
+v f03 s000        max 8.007676
+x f03 s000        max 6.811918
+window f03 T=04  1 forwards    2831.7 ms total   2831.7 ms/forward
+forward T=05   3791.8 ms
+v f04 s000        max 7.325397
+x f04 s000        max 6.843074
+window f04 T=05  1 forwards    3791.8 ms total   3791.8 ms/forward
+forward T=06   5021.3 ms
+v f05 s000        max 7.502000
+x f05 s000        max 6.704157
+window f05 T=06  1 forwards    5021.3 ms total   5021.3 ms/forward
+forward T=07   5863.5 ms
+v f06 s000        max 7.763413
+x f06 s000        max 6.807508
+window f06 T=07  1 forwards    5863.5 ms total   5863.5 ms/forward
+forward T=08   5480.2 ms
+v f07 s000        max 7.909257
+x f07 s000        max 6.777028
+window f07 T=08  1 forwards    5480.2 ms total   5480.2 ms/forward
+forward T=09   7950.3 ms
+v f08 s000        max 7.282640
+x f08 s000        max 6.900540
+window f08 T=09  1 forwards    7950.3 ms total   7950.3 ms/forward
+forward T=10   9003.4 ms
+v f09 s000        max 7.468736
+x f09 s000        max 6.871452
+window f09 T=10  1 forwards    9003.4 ms total   9003.4 ms/forward
+forward T=11   9453.8 ms
+v f10 s000        max 7.307819
+x f10 s000        max 6.939528
+window f10 T=11  1 forwards    9453.8 ms total   9453.8 ms/forward
+forward T=12  10432.4 ms
+v f11 s000        max 7.386921
+x f11 s000        max 7.232444
+window f11 T=12  1 forwards   10432.4 ms total  10432.4 ms/forward
+forward T=13  11433.4 ms
+v f12 s000        max 7.696580
+x f12 s000        max 7.081173
+window f12 T=13  1 forwards   11433.4 ms total  11433.4 ms/forward
+forward T=14  11741.5 ms
+v f13 s000        max 8.276231
+x f13 s000        max 7.040093
+window f13 T=14  1 forwards   11741.5 ms total  11741.5 ms/forward
+forward T=15  12263.9 ms
+v f14 s000        max 7.595872
+x f14 s000        max 7.442369
+window f14 T=15  1 forwards   12263.9 ms total  12263.9 ms/forward
+forward T=16  16469.4 ms
+v f15 s000        max 7.354966
+x f15 s000        max 7.238487
+window f15 T=16  1 forwards   16469.4 ms total  16469.4 ms/forward
+forward T=17  35711.3 ms
+v f16 s000        max 7.543809
+x f16 s000        max 7.010274
+window f16 T=17  1 forwards   35711.3 ms total  35711.3 ms/forward
+forward T=18  16909.7 ms
+v f17 s000        max 7.774705
+x f17 s000        max 7.245560
+window f17 T=18  1 forwards   16909.7 ms total  16909.7 ms/forward
+forward T=19  16777.6 ms
+v f18 s000        max 7.874314
+x f18 s000        max 7.168482
+window f18 T=19  1 forwards   16777.6 ms total  16777.6 ms/forward
+forward T=20  23427.0 ms
+v f19 s000        max 7.290269
+x f19 s000        max 7.181133
+window f19 T=20  1 forwards   23427.0 ms total  23427.0 ms/forward
+forward T=21  26950.0 ms
+v f20 s000        max 7.646165
+x f20 s000        max 7.330067
+window f20 T=21  1 forwards   26950.0 ms total  26950.0 ms/forward
+forward T=22  39198.4 ms
+v f21 s000        max 7.315110
+x f21 s000        max 7.348551
+window f21 T=22  1 forwards   39198.4 ms total  39198.4 ms/forward
+forward T=23 101776.3 ms
+v f22 s000        max 7.246507
+x f22 s000        max 7.330558
+window f22 T=23  1 forwards  101776.3 ms total 101776.3 ms/forward
+forward T=24  49222.1 ms
+v f23 s000        max 7.913194
+x f23 s000        max 7.061443
+window f23 T=24  1 forwards   49222.1 ms total  49222.1 ms/forward
+forward T=25  19677.5 ms
+v f24 s000        max 8.021104
+x f24 s000        max 7.136679
+window f24 T=25  1 forwards   19677.5 ms total  19677.5 ms/forward
+forward T=26  16399.6 ms
+v f25 s000        max 7.548265
+x f25 s000        max 7.244151
+window f25 T=26  1 forwards   16399.6 ms total  16399.6 ms/forward
+forward T=27  17612.9 ms
+v f26 s000        max 7.514939
+x f26 s000        max 6.951819
+window f26 T=27  1 forwards   17612.9 ms total  17612.9 ms/forward
+forward T=28  20523.9 ms
+v f27 s000        max 7.559678
+x f27 s000        max 7.202071
+window f27 T=28  1 forwards   20523.9 ms total  20523.9 ms/forward
+forward T=29  21670.1 ms
+v f28 s000        max 7.819322
+x f28 s000        max 7.110464
+window f28 T=29  1 forwards   21670.1 ms total  21670.1 ms/forward
+forward T=30  36379.6 ms
+v f29 s000        max 7.371296
+x f29 s000        max 7.267859
+window f29 T=30  1 forwards   36379.6 ms total  36379.6 ms/forward
+forward T=31  49356.2 ms
+v f30 s000        max 7.312242
+x f30 s000        max 7.506158
+window f30 T=31  1 forwards   49356.2 ms total  49356.2 ms/forward
+forward T=32 145496.2 ms
+v f31 s000        max 7.496995
+x f31 s000        max 7.423298
+window f31 T=32  1 forwards  145496.2 ms total 145496.2 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 69760 kB
+exit 0
+memavailable_kb first 8036500 min 5624740 last 7700768 samples 677
+rss_kb peak 1433244 last 1433244 swap_kb peak 69760
+

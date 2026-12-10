@@ -1,0 +1,504 @@
+== tim8a ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   1578.2 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   1519.7 ms
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   1543.5 ms
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1508.1 ms
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    6149.5 ms total   1537.4 ms/forward
+forward T=03   2268.7 ms
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   2384.7 ms
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03   2285.5 ms
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03   2269.4 ms
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards    9208.3 ms total   2302.1 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 9060684 min 7826220 last 7826220 samples 16
+rss_kb peak 1220024 last 1220024 swap_kb peak 0
+
+== tim6 ==
+threads 6, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   1691.6 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   1426.5 ms
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   1323.5 ms
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1812.1 ms
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    6253.8 ms total   1563.5 ms/forward
+forward T=03   2894.0 ms
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   2798.7 ms
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03   2682.4 ms
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03   2162.1 ms
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards   10537.2 ms total   2634.3 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8544020 min 7355708 last 7359520 samples 17
+rss_kb peak 1219640 last 1219632 swap_kb peak 0
+
+== tim8b ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   6735.3 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   3047.6 ms
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   4158.9 ms
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1726.7 ms
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards   15668.6 ms total   3917.1 ms/forward
+forward T=03   2710.3 ms
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   4734.0 ms
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03   3597.2 ms
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03   3673.3 ms
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards   14714.9 ms total   3678.7 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 7695864 min 6236264 last 6439532 samples 30
+rss_kb peak 1219720 last 1219720 swap_kb peak 0
+
+== ab8-1 ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   2621.6 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   2132.1 ms
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   2071.1 ms
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1645.1 ms
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    8469.9 ms total   2117.5 ms/forward
+forward T=03   2077.4 ms
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   2470.2 ms
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03   2156.6 ms
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03   4596.6 ms
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards   11300.8 ms total   2825.2 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 7599740 min 6371288 last 6371288 samples 20
+rss_kb peak 1219676 last 1219656 swap_kb peak 0
+
+== ab6-1 ==
+threads 6, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   2099.0 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   2023.8 ms
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   2266.4 ms
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1745.6 ms
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    8134.8 ms total   2033.7 ms/forward
+forward T=03   2944.4 ms
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   3033.7 ms
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03   3151.4 ms
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03   2833.6 ms
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards   11963.1 ms total   2990.8 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8026324 min 7155196 last 7194148 samples 21
+rss_kb peak 1219812 last 1219684 swap_kb peak 0
+
+== ab8-2 ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02    896.0 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02    931.5 ms
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02    973.8 ms
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1014.9 ms
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    3816.4 ms total    954.1 ms/forward
+forward T=03   1514.7 ms
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   1569.9 ms
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03   1580.5 ms
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03   2814.8 ms
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards    7479.9 ms total   1870.0 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8567088 min 7365588 last 7560628 samples 12
+rss_kb peak 1221724 last 1221724 swap_kb peak 0
+
+== ab6-2 ==
+threads 6, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   1798.8 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   1844.8 ms
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   1787.0 ms
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1839.8 ms
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    7270.5 ms total   1817.6 ms/forward
+forward T=03   2776.7 ms
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   2643.6 ms
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03   2784.6 ms
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03   2708.0 ms
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards   10912.9 ms total   2728.2 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8306620 min 7036748 last 7051932 samples 19
+rss_kb peak 1220224 last 1220224 swap_kb peak 0
+
+== ab8-3 ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   1580.2 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   1623.1 ms
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   1671.9 ms
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1533.4 ms
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    6408.6 ms total   1602.2 ms/forward
+forward T=03   2277.1 ms
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   1783.0 ms
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03   1832.5 ms
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03   2352.4 ms
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards    8245.0 ms total   2061.2 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8259388 min 7015872 last 7087128 samples 15
+rss_kb peak 1219804 last 1219720 swap_kb peak 0
+
+== ab6-3 ==
+threads 6, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   1559.3 ms
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   1704.6 ms
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   1882.6 ms
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1632.9 ms
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    6779.4 ms total   1694.8 ms/forward
+forward T=03   2315.3 ms
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   2296.6 ms
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03   2362.3 ms
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03   2718.9 ms
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards    9693.2 ms total   2423.3 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8173056 min 7270140 last 7762688 samples 17
+rss_kb peak 1219876 last 1219868 swap_kb peak 0
+
+== base8a ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   2606.4 ms wall  17154.6 ms cpu
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   1562.3 ms wall  10695.8 ms cpu
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   2260.5 ms wall  14928.0 ms cpu
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02  37959.8 ms wall 119152.6 ms cpu
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards   44389.0 ms total  11097.2 ms/forward  40483.2 ms cpu/forward
+forward T=03  33240.3 ms wall 108978.4 ms cpu
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03  33066.6 ms wall 106449.4 ms cpu
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03  34521.0 ms wall 104445.1 ms cpu
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03  35165.5 ms wall 106662.2 ms cpu
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards  135993.4 ms total  33998.4 ms/forward 106635.9 ms cpu/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 253312 kB
+exit 0
+memavailable_kb first 8221636 min 6867040 last 7128436 samples 149
+rss_kb peak 1219112 last 993856 swap_kb peak 253312
+
+== base6 ==
+threads 6, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02   1011.9 ms wall   6026.7 ms cpu
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02   1083.4 ms wall   6467.9 ms cpu
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   1146.0 ms wall   6848.3 ms cpu
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1145.3 ms wall   6844.7 ms cpu
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    4386.5 ms total   1096.6 ms/forward   6547.2 ms cpu/forward
+forward T=03   1772.5 ms wall  10559.5 ms cpu
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03  11696.0 ms wall  42770.1 ms cpu
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03  24402.7 ms wall  81117.0 ms cpu
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03  24240.5 ms wall  72381.9 ms cpu
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards   62111.7 ms total  15527.9 ms/forward  51708.6 ms cpu/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8292128 min 7018688 last 7054716 samples 55
+rss_kb peak 1219860 last 1219732 swap_kb peak 0
+
+== base8b ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02    900.2 ms wall   6863.3 ms cpu
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02    954.7 ms wall   7401.7 ms cpu
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02   1051.2 ms wall   8071.8 ms cpu
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1029.2 ms wall   7974.5 ms cpu
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    3935.3 ms total    983.8 ms/forward   7578.1 ms cpu/forward
+forward T=03   1530.8 ms wall  11881.9 ms cpu
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   1615.6 ms wall  12451.5 ms cpu
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03  30785.8 ms wall 108241.3 ms cpu
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03  26820.6 ms wall  94851.0 ms cpu
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards   60752.8 ms total  15188.2 ms/forward  56857.5 ms cpu/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8350728 min 7086904 last 8300304 samples 56
+rss_kb peak 1220192 last 1220192 swap_kb peak 0
+
+== stable8 ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02    908.6 ms wall   6901.5 ms cpu
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02    952.2 ms wall   7360.8 ms cpu
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02    992.0 ms wall   7676.7 ms cpu
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02   1047.3 ms wall   8096.6 ms cpu
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    3900.1 ms total    975.0 ms/forward   7509.2 ms cpu/forward
+forward T=03   1534.6 ms wall  11939.8 ms cpu
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   1621.5 ms wall  12404.5 ms cpu
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03  28089.4 ms wall 100080.8 ms cpu
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03  32233.5 ms wall 113310.7 ms cpu
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards   63479.0 ms total  15869.8 ms/forward  59435.0 ms cpu/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8373232 min 7026924 last 7074068 samples 55
+rss_kb peak 1220180 last 1220180 swap_kb peak 0
+
+== final8 ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+forward T=02    848.7 ms wall   6591.5 ms cpu
+v f01 s000        max 7.223619
+x f01 s000        max 6.585076
+forward T=02    944.0 ms wall   7342.7 ms cpu
+v f01 s001        max 8.746629
+x f01 s001        max 6.518301
+forward T=02    992.4 ms wall   7692.7 ms cpu
+v f01 s002        max 8.361985
+x f01 s002        max 6.485946
+forward T=02    999.5 ms wall   7760.5 ms cpu
+v f01 s003        max 8.233445
+x f01 s003        max 6.782268
+window f01 T=02  4 forwards    3784.7 ms total    946.2 ms/forward   7347.1 ms cpu/forward
+forward T=03   1574.4 ms wall  12131.6 ms cpu
+v f02 s000        max 7.329576
+x f02 s000        max 7.176069
+forward T=03   1732.3 ms wall  12871.4 ms cpu
+v f02 s001        max 8.458970
+x f02 s001        max 7.181401
+forward T=03  26597.0 ms wall  92362.8 ms cpu
+v f02 s002        max 8.787950
+x f02 s002        max 6.731118
+forward T=03  25582.1 ms wall  89568.2 ms cpu
+v f02 s003        max 8.306138
+x f02 s003        max 6.641451
+window f02 T=03  4 forwards   55485.7 ms total  13871.4 ms/forward  51734.6 ms cpu/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8282636 min 7051344 last 7059712 samples 49
+rss_kb peak 1219964 last 1219868 swap_kb peak 0
+

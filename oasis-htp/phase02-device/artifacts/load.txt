@@ -1,0 +1,67 @@
+== load-f16 ==
+mem before     VmRSS 3656 kB VmSwap 0 kB
+threads 8
+
+part    tensors     weights MB       const MB        load ms
+dit         302         1160.3            1.4         1114.4
+vae         228          874.5            0.3          789.0
+
+derived                     elems                fnv1a
+dit.rope_cos               147456     f1a7ed02ccb99203
+dit.rope_sin               147456     20a4ce5544407ac3
+vae.rope_cos                36864     ce87a1da7cec4073
+vae.rope_sin                36864     a8f69696e0b507c3
+
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 2092244 kB VmSwap 0 kB
+mem freed      VmRSS 8420 kB VmSwap 0 kB
+memavailable_kb first 9128168 min 8078956 last 8376088 samples 3
+rss_kb peak 1110268 last 817640 swap_kb peak 0
+
+== load-f16-dump ==
+mem before     VmRSS 3848 kB VmSwap 0 kB
+threads 8
+
+part    tensors     weights MB       const MB        load ms
+dit         302         1160.3            1.4         1019.6
+vae         228          874.5            0.3          971.1
+
+derived                     elems                fnv1a
+dit.rope_cos               147456     f1a7ed02ccb99203
+dit.rope_sin               147456     20a4ce5544407ac3
+vae.rope_cos                36864     ce87a1da7cec4073
+vae.rope_sin                36864     a8f69696e0b507c3
+
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 2092024 kB VmSwap 0 kB
+mem freed      VmRSS 8204 kB VmSwap 0 kB
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 9566896 min 8148124 last 8148124 samples 3
+rss_kb peak 1511464 last 1511464 swap_kb peak 0
+
+== final-load ==
+mem before     VmRSS 3680 kB VmSwap 0 kB
+threads 8
+
+part    tensors     weights MB       const MB        load ms
+dit         302         1160.3            1.4          436.3
+vae         228          874.5            0.3          287.8
+
+derived                     elems                fnv1a
+dit.rope_cos               147456     f1a7ed02ccb99203
+dit.rope_sin               147456     20a4ce5544407ac3
+vae.rope_cos                36864     ce87a1da7cec4073
+vae.rope_sin                36864     a8f69696e0b507c3
+
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 2092240 kB VmSwap 0 kB
+mem freed      VmRSS 8688 kB VmSwap 0 kB
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 8306232 min 8306232 last 8306232 samples 1
+rss_kb peak 1292 last 1292 swap_kb peak 0
+

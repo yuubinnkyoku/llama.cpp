@@ -1,0 +1,30 @@
+== roll-f32 ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+v f01 s000         8.404e-06  1.021e-06  2.128e-06   1.00000000 ok
+x f01 s000         1.001e-05  1.508e-06  2.083e-06   1.00000000 ok
+v f01 s001         9.060e-06  9.544e-07  2.295e-06   1.00000000 ok
+x f01 s001         6.109e-06  9.659e-07  1.551e-06   1.00000000 ok
+v f01 s002         9.239e-06  1.002e-06  2.335e-06   1.00000000 ok
+x f01 s002         1.001e-05  1.601e-06  1.710e-06   1.00000000 ok
+v f01 s003         8.881e-06  9.580e-07  2.466e-06   1.00000000 ok
+x f01 s003         8.106e-06  1.292e-06  1.405e-06   1.00000000 ok
+window f01 T=02  4 forwards   11467.1 ms total   2866.8 ms/forward
+v f02 s000         8.821e-06  1.071e-06  2.023e-06   1.00000000 ok
+x f02 s000         1.025e-05  1.490e-06  2.296e-06   1.00000000 ok
+v f02 s001         9.656e-06  1.012e-06  2.160e-06   1.00000000 ok
+x f02 s001         6.676e-06  9.705e-07  1.580e-06   1.00000000 ok
+v f02 s002         9.537e-06  1.015e-06  2.192e-06   1.00000000 ok
+x f02 s002         9.775e-06  1.509e-06  1.943e-06   1.00000000 ok
+v f02 s003         8.643e-06  9.403e-07  2.288e-06   1.00000000 ok
+x f02 s003         8.106e-06  1.219e-06  1.573e-06   1.00000000 ok
+window f02 T=03  4 forwards   18117.9 ms total   4529.5 ms/forward
+
+PASS: 0 failing steps
+rc 0, swap peak 0 kB
+exit 0
+memavailable_kb first 9047280 min 6252288 last 6437612 samples 30
+rss_kb peak 2405116 last 2405116 swap_kb peak 0
+
+== roll-f32-repeat ==
+

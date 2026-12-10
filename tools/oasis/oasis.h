@@ -69,6 +69,9 @@ struct oasis_model {
 oasis_model * oasis_model_load(const char * path);
 void          oasis_model_free(oasis_model * m);
 
+// Threads the CPU backend was set to, for the run record.
+int oasis_threads();
+
 // One graph for one window length. Inputs are per denoise step, so the graph is reused
 // for every step of a frame and rebuilt only when the window length changes.
 struct oasis_dit_window {

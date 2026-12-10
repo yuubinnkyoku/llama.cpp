@@ -1,7 +1,12 @@
 #include "oasis.h"
 
 #include <chrono>
+#include <cstdint>
+#include <cstdlib>
 #include <filesystem>
+#ifndef _WIN32
+#include <sys/resource.h>
+#endif
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -213,7 +218,53 @@ struct options {
     std::string frame_ref;
     bool        layout_selftest = false;
     bool        smoke = false;
+    bool        load_only = false;
 };
+
+// FNV-1a over the float bits. The derived constants come from libm trig, so the hash is a
+// run to run check on one machine. Cross machine agreement is checked on the dumped values.
+uint64_t hash_floats(const std::vector<float> & v) {
+    uint64_t h = 1469598103934665603ull;
+    for (float f : v) {
+        uint32_t b = 0;
+        std::memcpy(&b, &f, sizeof(b));
+        for (int i = 0; i < 4; ++i) {
+            h ^= (uint64_t) ((b >> (8 * i)) & 0xffu);
+            h *= 1099511628211ull;
+        }
+    }
+    return h;
+}
+
+// CPU time of the process. Wall time on a shared phone follows the background load, so the
+// CPU number is the one to compare across runs. Returns -1 where it is not available.
+double cpu_ms() {
+#ifndef _WIN32
+    struct rusage ru;
+    if (getrusage(RUSAGE_SELF, &ru) != 0) {
+        return -1.0;
+    }
+    return (double) ru.ru_utime.tv_sec * 1000.0 + (double) ru.ru_utime.tv_usec / 1000.0
+         + (double) ru.ru_stime.tv_sec * 1000.0 + (double) ru.ru_stime.tv_usec / 1000.0;
+#else
+    return -1.0;
+#endif
+}
+
+// One line of the process memory, for the swap guard and the RSS record.
+void print_proc_mem(const char * tag) {
+    std::ifstream fin("/proc/self/status");
+    std::string line;
+    long rss = -1, swap = -1;
+    while (std::getline(fin, line)) {
+        if (line.rfind("VmRSS:", 0) == 0) {
+            rss = std::atol(line.c_str() + 6);
+        } else if (line.rfind("VmSwap:", 0) == 0) {
+            swap = std::atol(line.c_str() + 7);
+        }
+    }
+    printf("mem %-10s VmRSS %ld kB VmSwap %ld kB\n", tag, rss, swap);
+}
 
 std::vector<std::string> split(const std::string & s, char sep) {
     std::vector<std::string> out;
@@ -451,6 +502,7 @@ int run_rollout(const options & opt) {
 
     std::vector<float> ac;
     schedule_alphas_cumprod(1000, ac);
+    printf("threads %d, frames %lld, steps %lld\n", oasis_threads(), (long long) frames, (long long) steps);
     std::vector<float> actions;
     std::vector<std::vector<float>> x((size_t) frames);
     if (opt.smoke) {
@@ -494,6 +546,8 @@ int run_rollout(const options & opt) {
         const int64_t n_ctx = T - 1;
         oasis_dit_window * w = oasis_dit_window_new(m, (int32_t) T, false);
 
+        double dit_ms = 0.0;
+        const double cpu_win = cpu_ms();
         for (int64_t step = 0; step < steps; ++step) {
             const int64_t noise_idx = 100 - step;
             const int64_t ctx_idx = std::min<int64_t>(noise_idx, 30);
@@ -547,12 +601,15 @@ int run_rollout(const options & opt) {
             }
 
             oasis_dit_set_inputs(m, w, xc_g, tfreq, act);
+            const double c0 = cpu_ms();
             const auto t0 = std::chrono::steady_clock::now();
             oasis_dit_forward(m, w);
             const auto t1 = std::chrono::steady_clock::now();
+            const double fwd_cpu = cpu_ms() - c0;
+            const double fwd_ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+            dit_ms += fwd_ms;
             if (opt.smoke) {
-                const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
-                printf("forward T=%02d %8.1f ms\n", (int) T, ms);
+                printf("forward T=%02d %8.1f ms wall %8.1f ms cpu\n", (int) T, fwd_ms, fwd_cpu);
             }
 
             std::vector<float> raw;
@@ -632,6 +689,9 @@ int run_rollout(const options & opt) {
             std::memcpy(x[(size_t) i].data(), &x_pred[(size_t) E * (T - 1)], (size_t) E * sizeof(float));
         }
         oasis_dit_window_free(w);
+        printf("window f%02d T=%02d %2lld forwards %9.1f ms total %8.1f ms/forward %8.1f ms cpu/forward\n",
+                (int) i, (int) T, (long long) steps, dit_ms, dit_ms / (double) steps,
+                (cpu_ms() - cpu_win) / (double) steps);
     }
 
     if (!opt.frame_dir.empty()) {
@@ -801,6 +861,60 @@ int run_layout_selftest(const options & opt) {
     return ok ? 0 : 1;
 }
 
+// Load both checkpoints, print what the loader built, and free them. This is the first
+// device step: it exercises the file read, the tensor map and the derived constants.
+int run_load_only(const options & opt) {
+    print_proc_mem("before");
+    const auto t0 = std::chrono::steady_clock::now();
+
+    oasis_model * m = oasis_model_load(opt.model.c_str());
+    const auto t1 = std::chrono::steady_clock::now();
+    oasis_vae * v = oasis_vae_load(opt.vae_model.c_str());
+    const auto t2 = std::chrono::steady_clock::now();
+    printf("threads %d\n", oasis_threads());
+
+    printf("\n%-6s %8s %14s %14s %14s\n", "part", "tensors", "weights MB", "const MB", "load ms");
+    printf("%-6s %8zu %14.1f %14.1f %14.1f\n", "dit", m->w.size(),
+            ggml_backend_buffer_get_size(m->buf_w) / 1048576.0,
+            ggml_backend_buffer_get_size(m->buf_c) / 1048576.0,
+            std::chrono::duration<double, std::milli>(t1 - t0).count());
+    printf("%-6s %8zu %14.1f %14.1f %14.1f\n", "vae", v->w.size(),
+            ggml_backend_buffer_get_size(v->buf_w) / 1048576.0,
+            ggml_backend_buffer_get_size(v->buf_c) / 1048576.0,
+            std::chrono::duration<double, std::milli>(t2 - t1).count());
+
+    printf("\n%-22s %10s %20s\n", "derived", "elems", "fnv1a");
+    printf("%-22s %10zu %20llx\n", "dit.rope_cos", m->rope_cos_spatial.size(),
+            (unsigned long long) hash_floats(m->rope_cos_spatial));
+    printf("%-22s %10zu %20llx\n", "dit.rope_sin", m->rope_sin_spatial.size(),
+            (unsigned long long) hash_floats(m->rope_sin_spatial));
+    printf("%-22s %10zu %20llx\n", "vae.rope_cos", v->rope_cos.size(),
+            (unsigned long long) hash_floats(v->rope_cos));
+    printf("%-22s %10zu %20llx\n", "vae.rope_sin", v->rope_sin.size(),
+            (unsigned long long) hash_floats(v->rope_sin));
+
+    printf("\ndit hp: block %u embd %u ff %u head %u head_dim %u patch %u\n",
+            m->hp.n_block, m->hp.n_embd, m->hp.n_ff, m->hp.n_head, m->hp.head_dim, m->hp.patch_size);
+    printf("vae hp: enc %u dec %u embd %u patch %u image %ux%u latent %u\n",
+            v->hp.n_enc_block, v->hp.n_dec_block, v->hp.n_embd, v->hp.patch_size,
+            v->hp.image_h, v->hp.image_w, v->hp.latent_dim);
+    // The trig that fills these tables comes from the platform libm, so the device values
+    // are compared against the host dump with a tolerance, not against the hash.
+    if (!opt.dump_dir.empty()) {
+        std::filesystem::create_directories(opt.dump_dir);
+        write_bin(opt.dump_dir + "/dit_rope_cos.bin", m->rope_cos_spatial);
+        write_bin(opt.dump_dir + "/dit_rope_sin.bin", m->rope_sin_spatial);
+        write_bin(opt.dump_dir + "/vae_rope_cos.bin", v->rope_cos);
+        write_bin(opt.dump_dir + "/vae_rope_sin.bin", v->rope_sin);
+    }
+    print_proc_mem("loaded");
+
+    oasis_vae_free(v);
+    oasis_model_free(m);
+    print_proc_mem("freed");
+    return 0;
+}
+
 // Decode the rollout latents and write frame images as float32 in (C, H, W) order. The
 // reference applies (decode + 1) / 2 and clamps to [0, 1].
 void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, const options & opt) {
@@ -811,7 +925,7 @@ void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, c
 
     std::filesystem::create_directories(opt.frame_dir);
     oasis_vae_graph * g = oasis_vae_decode_new(v, false);
-    printf("\n%-14s %10s %10s %10s\n", "frame", "min", "max", "psnr");
+    printf("\n%-14s %10s %10s %10s %10s %10s\n", "frame", "min", "max", "psnr", "ms", "cpu ms");
     for (size_t f = 0; f < lat.size(); ++f) {
         if ((int64_t) lat[f].size() != L * SH * SW) {
             throw std::runtime_error("oasis: frame latent size mismatch");
@@ -826,7 +940,12 @@ void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, c
             }
         }
         ggml_backend_tensor_set(g->in, z.data(), 0, z.size() * sizeof(float));
+        const double c0 = cpu_ms();
+        const auto t0 = std::chrono::steady_clock::now();
         oasis_vae_forward(v, g);
+        const auto t1 = std::chrono::steady_clock::now();
+        const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+        const double cms = cpu_ms() - c0;
         std::vector<float> pred;
         std::vector<float> img;
         oasis_tensor_get(g->out, pred);
@@ -849,7 +968,7 @@ void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, c
                 psnr = mse > 0.0 ? -10.0 * std::log10(mse) : 99.0;
             }
         }
-        printf("f%02d            %10.6f %10.6f %10.3f\n", (int) f, lo, hi, psnr);
+        printf("f%02d            %10.6f %10.6f %10.3f %10.1f %10.1f\n", (int) f, lo, hi, psnr, ms, cms);
     }
     oasis_vae_graph_free(g);
 }
@@ -906,9 +1025,12 @@ int main(int argc, char ** argv) {
             opt.layout_selftest = true;
         } else if (arg == "--smoke") {
             opt.smoke = true;
+        } else if (arg == "--load-only") {
+            opt.load_only = true;
         } else if (arg == "--help" || arg == "-h") {
             printf("usage: llama-oasis --model <gguf> --dit-parity <dir> [--cases T2,T4,T8]\n"
-                   "                   [--rel R] [--cos C]\n");
+                   "                   [--rel R] [--cos C]\n"
+                   "       llama-oasis --model <gguf> --vae <gguf> --load-only [--dump <dir>]\n");
             return 0;
         } else {
             fprintf(stderr, "oasis: unknown argument %s\n", arg.c_str());
@@ -921,6 +1043,13 @@ int main(int argc, char ** argv) {
             return 2;
         }
         return run_layout_selftest(opt);
+    }
+    if (opt.load_only) {
+        if (opt.model.empty() || opt.vae_model.empty()) {
+            fprintf(stderr, "oasis: --load-only needs --model and --vae\n");
+            return 2;
+        }
+        return run_load_only(opt);
     }
     if (!opt.vae_parity.empty()) {
         if (opt.vae_model.empty()) {

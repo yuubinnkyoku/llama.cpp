@@ -37,6 +37,8 @@ static std::string meta_str(const gguf_context * g, const char * key) {
 }
 
 // ggml-cpu starts with one thread. The port runs whole graphs, so use the machine.
+static int g_n_threads = 0;
+
 static void set_cpu_threads(ggml_backend_t backend) {
     const char * env = getenv("OASIS_THREADS");
     int n = 0;
@@ -47,7 +49,12 @@ static void set_cpu_threads(ggml_backend_t backend) {
         const unsigned hw = std::thread::hardware_concurrency();
         n = (int) std::max(1u, std::min(hw == 0 ? 1u : hw, 16u));
     }
+    g_n_threads = n;
     ggml_backend_cpu_set_n_threads(backend, n);
+}
+
+int oasis_threads() {
+    return g_n_threads;
 }
 
 static void read_hparams(oasis_model * m, const gguf_context * g) {
