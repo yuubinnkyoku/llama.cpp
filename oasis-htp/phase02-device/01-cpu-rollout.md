@@ -246,6 +246,60 @@ device operation outside the lock. Every other device action in this phase ran t
 - The full 100 step x 32 frame rollout: at the measured cost it is hours of device time. The
   32 frame x 1 step run covers the largest window and passes.
 
+## W2b resume
+
+The block is external: the real weights are not on this machine. `Etched/oasis-500m` needs the
+HF gate accepted, then `oasis500m.safetensors` and `vit-l-20.safetensors` downloaded. The
+reference code headers say MIT (Etched, Decart). Commercial use of the weights is the owner's
+call.
+
+No source change is needed to run it. With the two files at `<weights>/`:
+
+```bash
+# 1. convert
+python tools/oasis/convert_oasis.py --safetensors <weights>/oasis500m.safetensors \
+  --out /d/tmp/oasis-w2b/oasis-dit-f32.gguf --dtype f32 --arch dit
+python tools/oasis/convert_oasis.py --safetensors <weights>/oasis500m.safetensors \
+  --out /d/tmp/oasis-w2b/oasis-dit-f16.gguf --dtype f16 --arch dit
+python tools/oasis/convert_oasis.py --safetensors <weights>/vit-l-20.safetensors \
+  --out /d/tmp/oasis-w2b/oasis-vae-f32.gguf --dtype f32 --arch vae
+
+# 2. reference, once for the single forwards
+python oasis-htp/tools/dit_ref.py --weights <weights>/oasis500m.safetensors \
+  --seed 1234 --out /d/tmp/oasis-w2b/ditref
+
+# 3. reference, twice for the rollout: the two manifests must match
+python oasis-htp/tools/reference_run.py --ref-dir /d/tmp/oasis-w0/ref \
+  --weights <weights>/oasis500m.safetensors --vae-weights <weights>/vit-l-20.safetensors \
+  --actions /d/tmp/oasis-w0/sample/snippy.actions.pt \
+  --out /d/tmp/oasis-w2b/ref-a --frames 3 --steps 4 --seed 1234 --dump-steps --decode all
+python oasis-htp/tools/reference_run.py --ref-dir /d/tmp/oasis-w0/ref \
+  --weights <weights>/oasis500m.safetensors --vae-weights <weights>/vit-l-20.safetensors \
+  --actions /d/tmp/oasis-w0/sample/snippy.actions.pt \
+  --out /d/tmp/oasis-w2b/ref-b --frames 3 --steps 4 --seed 1234 --dump-steps --decode all
+diff /d/tmp/oasis-w2b/ref-a/manifest.json /d/tmp/oasis-w2b/ref-b/manifest.json
+```
+
+Then the W1 reproduce commands apply unchanged, with the W2b GGUFs and `ref-a` in place of the
+random artifacts, on the host and through the gate on the device. Four sets of numbers have to
+be refrozen from those runs, in this order:
+
+1. The two reference manifests agree. Nothing below counts before this.
+2. Single forward, f32 and f16, against `ditref`.
+3. Rollout, f32 and f16, against `ref-a`.
+4. Pixels from the rollout, plus the VAE parity sets and frames.
+
+The provisional gates are in `phase01-ggml/02-vae-parity.md`. The f16 gate is scaffolding and
+may not survive real weights. If it does not, record the number and the reason, do not widen
+the gate to fit.
+
+Quality, which becomes a real check here: compare our frames to `ref-a` frames by PSNR and
+SSIM, look at them, and run two different action sequences to confirm the frames move the way
+the actions ask. Still no fps claim.
+
+Device space: the f32 DiT is 2.4 GB, the f16 DiT 1.2 GB, the VAE 0.9 GB. The random set under
+`/data/local/tmp/oasis` can be deleted first; it is 4.6 GB.
+
 ## Reproduce
 
 ```bash
