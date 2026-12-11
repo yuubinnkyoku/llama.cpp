@@ -265,8 +265,8 @@ python tools/oasis/convert_oasis.py --safetensors <weights>/vit-l-20.safetensors
   --out /d/tmp/oasis-w2b/oasis-vae-f32.gguf --dtype f32 --arch vae
 
 # 2. reference, once for the single forwards
-python oasis-htp/tools/dit_ref.py --weights <weights>/oasis500m.safetensors \
-  --seed 1234 --out /d/tmp/oasis-w2b/ditref
+python oasis-htp/tools/dit_ref.py --ref-dir /d/tmp/oasis-w0/ref \
+  --weights <weights>/oasis500m.safetensors --seed 1234 --out /d/tmp/oasis-w2b/ditref
 
 # 3. reference, twice for the rollout: the two manifests must match
 python oasis-htp/tools/reference_run.py --ref-dir /d/tmp/oasis-w0/ref \
