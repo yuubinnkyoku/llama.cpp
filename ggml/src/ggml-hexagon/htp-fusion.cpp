@@ -291,7 +291,7 @@ static bool htp_mm_nx_wtypes_compatible(
     if (w_in_type == w0_type) {
         return true;
     }
-    if (is_id || htp_mm_hmx_lut_bytes(w0_type) != htp_mm_hmx_lut_bytes(w_in_type)) {
+    if (is_id || htp_mm_hmx_lut_bytes_raw(w0_type) != htp_mm_hmx_lut_bytes_raw(w_in_type)) {
         return false;
     }
     if (orig_kparams->n_hmx > 0) {
@@ -844,7 +844,7 @@ bool htp_fusion_can_stack(const struct ggml_tensor * a, const struct ggml_tensor
         return false;
     }
     if (w0->type != w1->type) {
-        if (a->op != GGML_OP_MUL_MAT || htp_mm_hmx_lut_bytes(w0->type) != htp_mm_hmx_lut_bytes(w1->type)) {
+        if (a->op != GGML_OP_MUL_MAT || htp_mm_hmx_lut_bytes_raw(w0->type) != htp_mm_hmx_lut_bytes_raw(w1->type)) {
             return false;
         }
     }
