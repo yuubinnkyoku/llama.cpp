@@ -116,6 +116,35 @@ def log(msg):
     print(msg, flush=True)
 
 
+def expand_shared_rotary(model, sd):
+    """Copy the shared rotary frequencies to every name the model holds.
+
+    The reference builds one rotary module and passes it to every block, so all of those
+    names are one tensor, and the released checkpoint keeps only blocks.0. Strict load then
+    reports the rest missing and leaves the freshly built tables in place. The port derives
+    the same values itself, so expanding here keeps the two sides on equal footing.
+    """
+    out = dict(sd)
+    src = {"s_attn": "blocks.0.s_attn.rotary_emb.freqs",
+           "t_attn": "blocks.0.t_attn.rotary_emb.freqs"}
+    for attn, key in src.items():
+        if key not in out:
+            raise SystemExit(f"checkpoint has no {key}")
+    shared = {"spatial_rotary_emb.freqs": src["s_attn"],
+              "temporal_rotary_emb.freqs": src["t_attn"]}
+    for top, from_key in shared.items():
+        if top not in out:
+            out[top] = out[from_key]
+    for key in model.state_dict():
+        if not key.endswith(".rotary_emb.freqs") or key in out:
+            continue
+        for attn, from_key in src.items():
+            if "." + attn + "." in key:
+                out[key] = out[from_key]
+                break
+    return out
+
+
 def build(seed, ref_dir, weights, vae_weights, allow_missing):
     sys.path.insert(0, ref_dir)
     from dit import DiT_models
@@ -135,6 +164,8 @@ def build(seed, ref_dir, weights, vae_weights, allow_missing):
             sd = load_file(path)
         else:
             sd = torch.load(path, map_location="cpu", weights_only=True)
+        if name == "dit":
+            sd = expand_shared_rotary(model, sd)
         missing, unexpected = model.load_state_dict(sd, strict=False)
         if missing and not allow_missing:
             raise SystemExit(f"{name}: {len(missing)} missing keys, first: {missing[:3]}")

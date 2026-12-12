@@ -28,11 +28,12 @@ import gguf  # noqa: E402
 
 ARCH = "oasis"
 
-# The reference shares one rotary module across all blocks, so state_dict lists the same
-# parameter once at the top level and once per block under the module that uses it.
+# The reference shares one rotary module across all blocks, so only the first block that
+# registers it keeps the parameter. The released checkpoint stores it at block 0, and the
+# GGUF stores it once at the top level.
 SHARED_ROTARY = {
-    "spatial_rotary_emb.freqs": "s_attn.rotary_emb.freqs",
-    "temporal_rotary_emb.freqs": "t_attn.rotary_emb.freqs",
+    "blocks.0.s_attn.rotary_emb.freqs": "spatial_rotary_emb.freqs",
+    "blocks.0.t_attn.rotary_emb.freqs": "temporal_rotary_emb.freqs",
 }
 
 
@@ -43,14 +44,17 @@ def load_state_dict(path):
 
 
 def dedup_shared(sd):
-    """Drop the per block copies of a shared rotary parameter after an equality check."""
+    """Keep one copy of each shared rotary parameter under its top level name.
+
+    The graph reads only the top level tensors, so the block copies are dropped. Every
+    copy is the same tensor in the reference, and the released checkpoint stores a single
+    one at block 0.
+    """
     out = dict(sd)
-    for top, suffix in SHARED_ROTARY.items():
-        ref = sd[top]
-        for key in [k for k in out if k.startswith("blocks.") and k.endswith(suffix)]:
-            copy = out.pop(key)
-            if copy.shape != ref.shape or not np.array_equal(copy, ref):
-                raise SystemExit(f"{key} differs from {top}")
+    for src, dst in SHARED_ROTARY.items():
+        if src not in out:
+            raise SystemExit(f"missing tensor {src}")
+        out[dst] = out[src]
     return out
 
 

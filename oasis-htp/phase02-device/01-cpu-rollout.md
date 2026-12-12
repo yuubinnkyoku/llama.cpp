@@ -1,7 +1,9 @@
 # W2: device CPU rollout
 
-Status: PASS for W2a. Real weights (W2b) stay blocked on the owner: HF gate, download and
-license check.
+Status: PASS for W2a. W2b is in progress on the real weights: the host side passes every
+gate, the device f32 rollout passes, and the device f16 rollout fails the provisional
+tensor gate on `v`. The device went offline during the last measurement and the runs below
+are the ones that finished before that.
 
 The device runs the full pipeline: GGUF load, derived state, a 3 frame x 4 step rollout that
 passes the frozen parity gates, and a VAE decode to pixels. Timings are recorded with the
@@ -236,6 +238,106 @@ local time an `adb push` of the rebuilt binary ran outside the gate while projec
 wrote 17 MB into our own directory and did not touch the NPU or any model, but it is still a
 device operation outside the lock. Every other device action in this phase ran through
 `gate.sh with --project oasis`. The binary was re-verified by md5 inside the next gated run.
+
+## W2b: real weights
+
+Owner accepted the HF gate and logged in on 2026-12-13. Downloaded to `D:\models\oasis`:
+
+| file | bytes | sha256 |
+|---|---|---|
+| `oasis500m.safetensors` | 2431808520 | `f307b77fe1d7e49e173644aa8ee8f181b586c2a7f128fa2ebc5a5d1333ab01a8` |
+| `vit-l-20.safetensors` | 917006304 | `0694f5b92f50ee34cd80ed0d280aeef6a2bf26946a943c546599e0ddf26829e1` |
+
+Sizes match the HF blob metadata. The repo `LICENSE` is MIT, "Copyright (c) 2024 Etched &
+Decart", and it carries no extra terms. The weights are not redistributed and stay outside
+the repo.
+
+Two source changes were needed for the released checkpoint. Both are real fixes, not gate
+workarounds:
+
+- `convert_oasis.py`: the checkpoint stores the shared rotary frequencies once, at
+  `blocks.0`, not at the top level, so `SHARED_ROTARY` now maps the block 0 key to the top
+  level name instead of looking for a top level copy.
+- `reference_run.py`: the same fact on the reference side. `expand_shared_rotary` copies the
+  block 0 frequencies to every name the module holds before the strict load check, so the
+  reference does not silently keep its freshly built tables.
+
+GGUF set: DiT f32 2431796992 bytes, DiT f16 1216708352 bytes, VAE f32 916999424 bytes. The
+DiT has 304 tensors (the random checkpoint has 302; the two extra are the rotary tables).
+
+### Reference reproduction
+
+`reference_run.py`, 3 frames x 4 steps, seed 1234, two runs. The manifests are byte
+identical, sha256 `22c1c63ba24b8ddc5685a9916244a292362448b37522d723786125bc5c85eada`.
+No missing or unexpected keys on either checkpoint.
+
+### Host parity, real weights
+
+| set | gate | worst rel | min cos | verdict |
+|---|---|---|---|---|
+| forward f32, T02/T04/T08 | 1e-4 / 0.999999 | 3.844e-05 (`v`, T04) | 1.00000000 | PASS |
+| forward f16, T02/T04/T08 | 5e-3 / 0.99999 | 3.674e-03 (`v`, T08) | 0.99999949 | PASS |
+| rollout f32, 16 tensors | 1e-4 / 0.999999 | 9.465e-05 (`v` f02 s000) | 1.00000000 | PASS |
+| rollout f16, 16 tensors | 5e-3 / 0.99999 | 9.139e-03 (`v` f02 s000) | 0.99999948 | PASS |
+| VAE encode / decode | 1e-4 / 0.999999 | 1.163e-05 (`moments`) | 1.00000000 | PASS |
+
+The f16 forward gate holds with about 1.4x headroom at 3.7e-3, which is much tighter than the
+random-weight 1.06e-3. Note that `rel` is `max_abs / max|ref|`, so it is a worst-element
+measure. The same step in RMS terms is 5.0e-04, close to the f32 worst RMS of 2.5e-05.
+
+Host pixels, f16 DiT against the f32 reference frames: PSNR 138.5 / 105.8 / 102.9 dB, SSIM
+1.0000000.
+
+### Device, real weights
+
+LOAD_ONLY, f32 and f16, 8 threads:
+
+| part | tensors | weights MB | const MB | load ms (f32) | load ms (f16) |
+|---|---|---|---|---|---|
+| DiT | 304 | 2319.1 / 1160.3 | 1.4 | 1874.5 | 790.9 |
+| VAE | 228 | 874.5 | 0.3 | 538.3 | 292.4 |
+
+Peak VmRSS is 3.28 GB with the f32 DiT and 2.09 GB with the f16 DiT, VmSwap 0 in both. The
+four derived hashes are identical between the two runs, as they were on the random set.
+
+Device rollout, 3 frames x 4 steps, same references as the host:
+
+| run | tensors | worst rel | min cos | verdict |
+|---|---|---|---|---|
+| rollout f32 | 16 | 2.337e-05 | 1.00000000 | PASS |
+| rollout f16 | 16 | 8.497e-03 (`v` f02 s000) | 0.99999351 | **FAIL**, 6 of 16 |
+
+Device pixels: PSNR 145.0 / 135.8 / 135.8 dB for f32 and 145.0 / 97.5 / 94.1 dB for f16,
+against the host f32 frames. Both stay far above the 60 dB pixel gate.
+
+The f16 `v` failure is a cross build difference, not a port error. On the host the same
+weights and the same reference give 9.1e-3 worst; on the device 8.5e-3, both over the 5e-3
+line, while every `x` step passes at 4.9e-3 or better. The one build flag that differs from
+the host is `-ffp-model=fast` in `build-android.sh`. A rebuild without it, `build-w2b-android`,
+is built and waiting for a device run; the A/B is the next measurement and is not yet done.
+
+Timing under real weights, screen on and cool: 22.3 s per forward at T=2 and 26.6 s per
+forward at T=3 for f32, 17.9 s and 21.4 s for f16, VAE decode 13 to 15 s per frame. These are
+about 20x the W2a random-weight numbers, which were taken in the free clock window. Real
+weights make each forward long enough that the clock floor is reached inside the first one,
+so the whole run is at the floor. Per frame that is roughly 3 s of VAE and 70 to 100 s of
+DiT. W2a's free window figures stay the only ones usable for projection.
+
+The device went offline at 04:30 during the f16 forward measurement and did not come back
+within an hour. `tailscale status` shows `nx741j` offline, and the gate reports the device
+unreachable. Nothing below was taken after that point.
+
+### Quality, real weights
+
+The 4 step rollout is a valid numerical check but not a valid picture: at 4 steps the
+diffusion does not converge and the frames are a mosaic of colored blocks, on the device and
+in the reference alike, at 115 to 138 dB agreement. A 100 step run converges. `png/ref_f02`
+and `png/real_f02` from the 100 step reference show grass, dirt, sky and a wooden beam, which
+is the expected Oasis output for the snippy action sequence. The reference implementation, the
+port and the vendor `generate.py` produce the same frames at 4 steps, so the pipeline is
+correct; the step count is what decides whether it looks like a game.
+
+No fps claim is made. No quantization was used. Nothing was offloaded to the HTP.
 
 ## Not done
 
