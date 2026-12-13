@@ -1,0 +1,5 @@
+frame             max_abs        rms      psnr       ssim
+frame_f00.bin   7.540e-06  1.881e-07   134.510  1.0000000
+frame_f01.bin   2.280e-01  4.301e-03    47.329  0.9983966
+
+worst psnr 47.329 dB, worst ssim 0.9983966, frames 2

@@ -1,0 +1,50 @@
+serial 192.168.55.15:5555
+timeout wrapper timeout 2400
+battery   level: 90   temperature: 340   Capacity level: -1 
+== preflight awake check
+awake 1 Awake
+awake 2 Awake
+awake 3 Awake
+awake 4 Awake
+awake 5 Awake
+awake 6 Awake
+awake 7 Awake
+awake 8 Awake
+awake 9 Awake
+awake 10 Awake
+hash /data/local/tmp/oasis/w5/oasis-dit-q6.gguf local 20dbb55926589c92aa8e503ddece4766 device 20dbb55926589c92aa8e503ddece4766
+== pull the reference frames first, to prove the pull path before the long run
+ref frame_f00.bin rc 0 device dfde8bb0ea51ce03085c231e7a44feb5 local dfde8bb0ea51ce03085c231e7a44feb5
+ref frame_f01.bin rc 0 device 11a0bf2a023e5b456ca3a14e751609dc local 11a0bf2a023e5b456ca3a14e751609dc
+== run c2 at 01:39:34 mem MemAvailable: 11716016 kB
+== run c2 rc 0 at 01:41:03
+threads 8, frames 2, steps 100
+window f01 T=02 100 forwards   81268.9 ms total    812.7 ms/forward   5868.0 ms cpu/forward
+PASS: 0 failing steps
+f00              0.000000   1.000000    134.510     1849.5    14553.0
+f01              0.000000   1.000000     47.329     1913.6    15139.6
+== frames c2 da9fadc36bcd74553d8910e66002b351 68189464e96c0e4b8b273e82f77a8ab1 
+== device frame dir
+total 5406
+drwxrwxrwx 2 shell shell    3452 2026-12-14 01:41 .
+drwxrwxrwx 3 shell shell    3452 2026-12-14 01:40 ..
+-rw-rw-rw- 1 shell shell 2764800 2026-12-14 01:41 frame_f00.bin
+-rw-rw-rw- 1 shell shell 2764800 2026-12-14 01:41 frame_f01.bin
+== pull one file at a time
+/data/local/tmp/oasis/out/w5c2/frames/frame_f00.bin: 1 file pulled, 0 skipped. 2.8 MB/s (2764800 bytes in 0.942s)
+pull frame_f00.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5c2/frames/frame_f01.bin: 1 file pulled, 0 skipped. 1.5 MB/s (2764800 bytes in 1.796s)
+pull frame_f01.bin rc 0 size 2764800
+== local md5
+da9fadc36bcd74553d8910e66002b351 */d/tmp/oasis-w5/frames-c2/frame_f00.bin
+68189464e96c0e4b8b273e82f77a8ab1 */d/tmp/oasis-w5/frames-c2/frame_f01.bin
+dfde8bb0ea51ce03085c231e7a44feb5 */d/tmp/oasis-w5/ref-steps100/frame_f00.bin
+11a0bf2a023e5b456ca3a14e751609dc */d/tmp/oasis-w5/ref-steps100/frame_f01.bin
+== mem after MemAvailable: 11626456 kB
+== procs 0
+battery end   level: 90   temperature: 350   Capacity level: -1 
+== NPU gate status 2026-12-14 01:41:16 ==
+lock:   HELD project=oasis pid=23001 since=2026-12-14 01:38:37 age=0s src=heartbeat
+token:  oasis pid=23001 at=2026-12-14 01:38:37
+mem:    MemAvailable=11 GB (11620344 kB)
+== done

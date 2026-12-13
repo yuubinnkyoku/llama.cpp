@@ -1,0 +1,36 @@
+== D:/tmp/oasis-w5/w5c0-p_f32_a.log
+window f1 T=2 4 forwards 6468.6 ms total 1617.1 ms/forward
+frame f1 wall 6485.0 ms
+frame f0 psnr 138.662 dB [0.096032, 0.806379]
+frame f1 psnr 115.206 dB [0.000000, 1.000000]
+splits per graph: CPU 167 splits 1592.2 ms HTP0 166 splits 24.5 ms
+dsp matmul 664 calls 4511.7 ms (1127.9 ms/forward, 6.795 ms/call)
+cpu ops, 670 dit segments over 4 forwards, ms/forward: MUL_MAT 1015.4 UNARY 201.1 FLASH_ATTN_EXT 147.2 ADD 78.5 MUL 70.3 NORM 6.2 SCALE 4.2 CONCAT 2.9
+
+== D:/tmp/oasis-w5/w5c0-p_q6_a.log
+window f1 T=2 4 forwards 13939.2 ms total 3484.8 ms/forward
+frame f1 wall 13955.8 ms
+frame f0 psnr 138.662 dB [0.096032, 0.806379]
+frame f1 psnr 69.415 dB [0.000000, 1.000000]
+splits per graph: CPU 167 splits 3468.7 ms HTP0 166 splits 15.3 ms
+dsp matmul 664 calls 1706.9 ms (426.7 ms/forward, 2.571 ms/call)
+cpu ops, 670 dit segments over 4 forwards, ms/forward: MUL_MAT 1131.4 ADD 978.4 MUL 743.7 UNARY 275.5 FLASH_ATTN_EXT 258.9 SCALE 100.5 NORM 96.4 CONT 39.2
+
+== D:/tmp/oasis-w5/w5c0-p_q6_b.log
+window f1 T=2 4 forwards 4321.9 ms total 1080.5 ms/forward
+frame f1 wall 4336.8 ms
+frame f0 psnr 138.662 dB [0.096032, 0.806379]
+frame f1 psnr 69.415 dB [0.000000, 1.000000]
+splits per graph: CPU 167 splits 1065.0 ms HTP0 166 splits 15.0 ms
+dsp matmul 664 calls 1706.3 ms (426.6 ms/forward, 2.570 ms/call)
+cpu ops, 670 dit segments over 4 forwards, ms/forward: MUL_MAT 1086.5 UNARY 253.1 FLASH_ATTN_EXT 165.8 ADD 108.8 MUL 105.3 NORM 9.7 SCALE 7.7 CONCAT 2.6
+
+== D:/tmp/oasis-w5/w5c0-p_f32_b.log
+window f1 T=2 4 forwards 6355.8 ms total 1589.0 ms/forward
+frame f1 wall 6376.3 ms
+frame f0 psnr 138.662 dB [0.096032, 0.806379]
+frame f1 psnr 115.206 dB [0.000000, 1.000000]
+splits per graph: CPU 167 splits 1564.6 ms HTP0 166 splits 23.9 ms
+dsp matmul 664 calls 4512.3 ms (1128.1 ms/forward, 6.796 ms/call)
+cpu ops, 670 dit segments over 4 forwards, ms/forward: MUL_MAT 1014.2 UNARY 201.4 FLASH_ATTN_EXT 151.7 ADD 66.5 MUL 63.8 CONCAT 9.7 NORM 7.6 SCALE 3.7
+

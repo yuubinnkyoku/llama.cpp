@@ -1,0 +1,116 @@
+[gate] MemAvailable=9GB >= 7GB OK
+serial 192.168.55.15:5555
+timeout wrapper timeout 600
+battery   level: 64   temperature: 390   Capacity level: -1
+== preflight awake check
+awake 1 Awake
+awake 2 Awake
+awake 3 Awake
+awake 4 Awake
+awake 5 Awake
+awake 6 Awake
+awake 7 Awake
+awake 8 Awake
+awake 9 Awake
+awake 10 Awake
+== push
+D:/tmp/oasis-w5/build-android/bin/llama-oasis: 1 file pushed, 0 skipped. 18.3 MB/s (21104296 bytes in 1.098s)
+D:/tmp/oasis-w5q/oasis-dit-mixq6.gguf: 1 file pushed, 0 skipped. 7.4 MB/s (549693184 bytes in 70.401s)
+== md5 check of what this gate run deploys
+hash /data/local/tmp/oasis/w5/llama-oasis local 2bd276eeba64c43cf4775a15b6a84174 device 2bd276eeba64c43cf4775a15b6a84174
+hash /data/local/tmp/oasis/w5/libggml-htp-v81.so local ad11c820a4500ddc32174aadb25a03fd device ad11c820a4500ddc32174aadb25a03fd
+hash /data/local/tmp/oasis/w5/oasis-dit-q6.gguf local 20dbb55926589c92aa8e503ddece4766 device 20dbb55926589c92aa8e503ddece4766
+== device layout
+/data/local/tmp/oasis/models:
+total 4462898
+-rw-rw-rw- 1 shell shell 1216708352 2026-12-13 01:11 oasis-dit-f16.gguf
+-rw-rw-rw- 1 shell shell 2431796992 2026-12-13 01:11 oasis-dit-f32.gguf
+-rw-rw-rw- 1 shell shell  916999424 2026-12-13 01:11 oasis-vae-f32.gguf
+/data/local/tmp/oasis/refs:
+ditref
+frames3
+roll1
+steps100
+/data/local/tmp/oasis/w5:
+-rw-rw-rw- 1 shell shell   1094792 2026-12-13 21:52 libggml-htp-v81.so
+-rwxr-xr-x 1 shell shell  21104296 2026-12-13 21:58 llama-oasis
+-rw-rw-rw- 1 shell shell 549693184 2026-12-13 21:44 oasis-dit-q6.gguf
+refs
+== load only, both weight files
+== load f32 oasis-dit-f32.gguf at 00:29:03 mem MemAvailable: 9665364 kB
+== load f32 rc 0 at 00:29:08 mem MemAvailable: 10238380 kB
+mem before     VmRSS 3628 kB VmSwap 0 kB
+dit         304         2319.1            1.4         2478.5
+vae         228          874.5            0.3          975.0
+mem loaded     VmRSS 908040 kB VmSwap 0 kB
+== load q6 oasis-dit-q6.gguf at 00:29:43 mem MemAvailable: 10323864 kB
+== load q6 rc 0 at 00:29:49 mem MemAvailable: 10316464 kB
+mem before     VmRSS 3808 kB VmSwap 0 kB
+dit         304          545.2            1.4         2927.9
+vae         228          874.5            0.3          691.2
+mem loaded     VmRSS 908684 kB VmSwap 0 kB
+== profiled 4 step pair, interleaved
+== prof p_f32_a oasis-dit-f32.gguf at 00:30:24 mem MemAvailable: 10355384 kB
+== prof p_f32_a rc 0 at 00:30:39
+threads 8, frames 2, steps 4
+window f01 T=02  4 forwards    6468.6 ms total   1617.1 ms/forward  11292.5 ms cpu/forward
+PASS: 0 failing steps
+f00              0.096032   0.806379    138.662     2304.2    18022.5
+f01              0.000000   1.000000    115.206     2248.2    17766.1
+v f01 s000         4.353e-05  1.523e-05  3.507e-06   1.00000000 ok
+v f01 s001         7.749e-05  2.344e-05  4.531e-06   1.00000000 ok
+v f01 s002         4.351e-05  1.300e-05  3.499e-06   1.00000000 ok
+v f01 s003         5.096e-05  1.570e-05  4.635e-06   1.00000000 ok
+frame f01 wall    6485.0 ms host     16.5 ms
+== prof p_f32_a dispatch 664 dsp_matmul_us 4511665
+== frames p_f32_a 200c66cd3d51a26ffa853d44ab2e0efa 5212344d858cb1ebaa1d6964bb32af37
+== prof p_q6_a oasis-dit-q6.gguf at 00:31:47 mem MemAvailable: 9817440 kB
+== prof p_q6_a rc 0 at 00:32:09
+threads 8, frames 2, steps 4
+window f01 T=02  4 forwards   13939.2 ms total   3484.8 ms/forward  19865.6 ms cpu/forward
+PASS: 0 failing steps
+f00              0.096032   0.806379    138.662     2395.9    16604.9
+f01              0.000000   1.000000     69.415     1844.9    13324.4
+v f01 s000         3.370e-01  1.179e-01  3.471e-02   0.99881717 ok
+v f01 s001         3.048e-01  9.221e-02  3.357e-02   0.99896659 ok
+v f01 s002         2.176e-01  6.501e-02  3.241e-02   0.99905253 ok
+v f01 s003         2.800e-01  8.624e-02  3.356e-02   0.99897575 ok
+frame f01 wall   13955.8 ms host     16.6 ms
+== prof p_q6_a dispatch 664 dsp_matmul_us 1706859
+== frames p_q6_a 200c66cd3d51a26ffa853d44ab2e0efa e6dccfcf5df895e25c9b128cedd33789
+== prof p_q6_b oasis-dit-q6.gguf at 00:33:18 mem MemAvailable: 8849452 kB
+== prof p_q6_b rc 0 at 00:33:33
+threads 8, frames 2, steps 4
+window f01 T=02  4 forwards    4321.9 ms total   1080.5 ms/forward   7574.2 ms cpu/forward
+PASS: 0 failing steps
+f00              0.096032   0.806379    138.662     2469.7    18223.7
+f01              0.000000   1.000000     69.415     2459.8    18328.3
+v f01 s000         3.370e-01  1.179e-01  3.471e-02   0.99881717 ok
+v f01 s001         3.048e-01  9.221e-02  3.357e-02   0.99896659 ok
+v f01 s002         2.176e-01  6.501e-02  3.241e-02   0.99905253 ok
+v f01 s003         2.800e-01  8.624e-02  3.356e-02   0.99897575 ok
+frame f01 wall    4336.8 ms host     14.9 ms
+== prof p_q6_b dispatch 664 dsp_matmul_us 1706275
+== frames p_q6_b 200c66cd3d51a26ffa853d44ab2e0efa e6dccfcf5df895e25c9b128cedd33789
+== prof p_f32_b oasis-dit-f32.gguf at 00:34:40 mem MemAvailable: 9233156 kB
+== prof p_f32_b rc 0 at 00:34:58
+threads 8, frames 2, steps 4
+window f01 T=02  4 forwards    6355.8 ms total   1589.0 ms/forward  11109.2 ms cpu/forward
+PASS: 0 failing steps
+f00              0.096032   0.806379    138.662     2343.1    18312.2
+f01              0.000000   1.000000    115.206     2264.7    17836.0
+v f01 s000         4.353e-05  1.523e-05  3.507e-06   1.00000000 ok
+v f01 s001         7.749e-05  2.344e-05   4.531e-06   1.00000000 ok
+v f01 s002         4.351e-05  1.300e-05  3.499e-06   1.00000000 ok
+v f01 s003         5.096e-05  1.570e-05  4.635e-06   1.00000000 ok
+frame f01 wall    6376.3 ms host     20.5 ms
+== prof p_f32_b dispatch 664 dsp_matmul_us 4512293
+== frames p_f32_b 200c66cd3d51a26ffa853d44ab2e0efa 5212344d858cb1ebaa1d6964bb32af37
+== procs 0
+== mem end MemAvailable: 9595460 kB
+battery end   level: 80   temperature: 390   Capacity level: -1
+== NPU gate status 2026-12-14 00:36:03 ==
+lock:   HELD project=oasis pid=1332 since=2026-12-14 00:26:53 age=0s src=heartbeat
+token:  oasis pid=1332 at=2026-12-14 00:26:53
+mem:    MemAvailable=9 GB (9585308 kB)
+== done

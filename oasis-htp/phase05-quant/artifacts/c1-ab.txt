@@ -1,0 +1,9 @@
+log                                 ms/forward  ms/frame  psnr dB
+w5c1-a1.log                             1938.6  193913.2  124.610
+w5c1-b1.log                             1237.7  123842.6   47.329
+w5c1-b2.log                              899.8   90023.0   47.329
+w5c1-a2.log                             1643.2  164370.0  124.610
+
+arm a: 2 runs [1938.6, 1643.2] mean 1790.9 ms/forward
+arm b: 2 runs [1237.7, 899.8] mean 1068.8 ms/forward
+pair mean ratio 1.676x (slow/fast)

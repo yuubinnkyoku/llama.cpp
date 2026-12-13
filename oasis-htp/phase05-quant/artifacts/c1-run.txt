@@ -1,0 +1,93 @@
+serial 192.168.55.15:5555
+timeout wrapper timeout 2400
+battery   level: 89   temperature: 390   Capacity level: -1 
+== preflight awake check
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Asleep
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Dozing
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+== md5 check of the deployed files
+hash /data/local/tmp/oasis/w5/llama-oasis local 2bd276eeba64c43cf4775a15b6a84174 device 2bd276eeba64c43cf4775a15b6a84174
+hash /data/local/tmp/oasis/w5/libggml-htp-v81.so local ad11c820a4500ddc32174aadb25a03fd device ad11c820a4500ddc32174aadb25a03fd
+hash /data/local/tmp/oasis/w5/oasis-dit-q6.gguf local 20dbb55926589c92aa8e503ddece4766 device 20dbb55926589c92aa8e503ddece4766
+Failed to write while dumping service power: Broken pipe
+== wake Awake at 00:53:24
+== mem before run a1 MemAvailable: 9856824 kB
+== run a1 model oasis-dit-f32.gguf rel 3e-4 cos 0.999999 at 00:53:26
+== run a1 rc 0 at 00:56:52
+threads 8, frames 2, steps 100
+window f01 T=02 100 forwards  193855.4 ms total   1938.6 ms/forward  13022.7 ms cpu/forward
+PASS: 0 failing steps
+f00              0.000000   1.000000    134.510     3277.1    23176.0
+f01              0.000000   1.000000    124.610     3452.3    23952.4
+== swap a1 
+== frames a1 da9fadc36bcd74553d8910e66002b351 6d5aa1ec92175fe457d6eda7af06fa0d 
+== pulled a1 
+== mem after run a1 MemAvailable: 9876236 kB
+Failed to write while dumping service power: Broken pipe
+== wake Awake at 00:58:02
+== mem before run b1 MemAvailable: 9654652 kB
+== run b1 model oasis-dit-q6.gguf rel 2.5e-1 cos 0.995 at 00:58:05
+== run b1 rc 0 at 01:00:20
+threads 8, frames 2, steps 100
+window f01 T=02 100 forwards  123768.4 ms total   1237.7 ms/forward   8588.6 ms cpu/forward
+PASS: 0 failing steps
+f00              0.000000   1.000000    134.510     2899.4    22823.7
+f01              0.000000   1.000000     47.329     2901.1    22682.8
+== swap b1 
+== frames b1 da9fadc36bcd74553d8910e66002b351 68189464e96c0e4b8b273e82f77a8ab1 
+== pulled b1 
+== mem after run b1 MemAvailable: 9320148 kB
+Failed to write while dumping service power: Broken pipe
+== wake Awake at 01:01:35
+== mem before run b2 MemAvailable: 9247028 kB
+== run b2 model oasis-dit-q6.gguf rel 2.5e-1 cos 0.995 at 01:01:38
+== run b2 rc 0 at 01:03:19
+threads 8, frames 2, steps 100
+window f01 T=02 100 forwards   89978.7 ms total    899.8 ms/forward   6495.7 ms cpu/forward
+PASS: 0 failing steps
+f00              0.000000   1.000000    134.510     2614.6    20411.6
+f01              0.000000   1.000000     47.329     2544.0    20024.8
+== swap b2 
+== frames b2 da9fadc36bcd74553d8910e66002b351 68189464e96c0e4b8b273e82f77a8ab1 
+== pulled b2 
+== mem after run b2 MemAvailable: 9200320 kB
+Failed to write while dumping service power: Broken pipe
+== wake Awake at 01:04:31
+== mem before run a2 MemAvailable: 9215860 kB
+== run a2 model oasis-dit-f32.gguf rel 3e-4 cos 0.999999 at 01:04:33
+== run a2 rc 0 at 01:07:28
+threads 8, frames 2, steps 100
+window f01 T=02 100 forwards  164318.9 ms total   1643.2 ms/forward  11261.8 ms cpu/forward
+PASS: 0 failing steps
+f00              0.000000   1.000000    134.510     2550.7    20078.2
+f01              0.000000   1.000000    124.610     3374.0    25464.5
+== swap a2 
+== frames a2 da9fadc36bcd74553d8910e66002b351 6d5aa1ec92175fe457d6eda7af06fa0d 
+== pulled a2 
+== mem after run a2 MemAvailable: 9381664 kB
+== procs 0
+== mem end MemAvailable: 9309144 kB
+battery end   level: 90   temperature: 440   Capacity level: -1 
+== NPU gate status 2026-12-14 01:08:37 ==
+lock:   HELD project=oasis pid=6218 since=2026-12-14 00:52:18 age=0s src=heartbeat
+token:  oasis pid=6218 at=2026-12-14 00:52:19
+mem:    MemAvailable=8 GB (9320280 kB)
+== done

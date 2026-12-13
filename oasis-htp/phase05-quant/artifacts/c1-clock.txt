@@ -1,0 +1,9 @@
+run          samples  cpu0 min       med       max  awake
+a1                33   1555.20   1785.60   3033.60     33
+  cpu0 range 1555200 to 3033600 kHz, samples not Awake 0 of 33
+b1                21   1670.40   1670.40   1996.80     20
+  cpu0 range 1670400 to 1996800 kHz, samples not Awake 1 of 21
+b2                16   1555.20   1996.80   1996.80     16
+  cpu0 range 1555200 to 1996800 kHz, samples not Awake 0 of 16
+a2                30   1113.60   1555.20   2227.20     30
+  cpu0 range 1113600 to 2227200 kHz, samples not Awake 0 of 30
