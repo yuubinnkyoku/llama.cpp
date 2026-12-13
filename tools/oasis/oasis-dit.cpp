@@ -309,6 +309,15 @@ void fill_constants(oasis_model * m, oasis_dit_window * w) {
 
 // The scheduler would expand one HTP node to every neighbour the HTP backend supports, so
 // every node gets an explicit backend here. One op class at a time is the point of the gate.
+// A 2x2 matmul is a rotation, not a gemm: the DSP runs it as a full gemm and 64 of them cost
+// more than every real matmul in the graph, so they stay on the cpu.
+static bool htp_matmul(const oasis_model * m, const ggml_tensor * node) {
+    if (node->op != GGML_OP_MUL_MAT || !ggml_backend_supports_op(m->backend_htp, node)) {
+        return false;
+    }
+    return node->src[0]->ne[0] >= 16;
+}
+
 static void place_dit_nodes(oasis_model * m, oasis_dit_window * w) {
     if (!m->htp_mm) {
         return;
@@ -317,7 +326,7 @@ static void place_dit_nodes(oasis_model * m, oasis_dit_window * w) {
     int n_htp = 0;
     for (int i = 0; i < n; ++i) {
         ggml_tensor * node = ggml_graph_node(w->gf, i);
-        const bool offload = node->op == GGML_OP_MUL_MAT && ggml_backend_supports_op(m->backend_htp, node);
+        const bool offload = htp_matmul(m, node);
         ggml_backend_sched_set_tensor_backend(m->sched, node, offload ? m->backend_htp : m->backend_cpu);
         n_htp += offload ? 1 : 0;
     }
