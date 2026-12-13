@@ -92,25 +92,32 @@ static void sweep_mm(ggml_backend_t htp, const char * tag, int64_t k, int64_t m,
 // Same dispatch, quantized weight. The weight is encoded with the same ggml encoder the
 // converted GGUF uses, uploaded into a WEIGHTS buffer so the backend takes the tiled repack
 // path the model takes, and timed with the real token count (144 = 2 frames x 72 tokens).
+// Same dispatch, quantized weight. The weight is encoded with the same ggml encoder the
+// converted GGUF uses, uploaded into a WEIGHTS buffer so the backend takes the tiled repack
+// path the model takes, and timed with the real token count (144 = 2 frames x 72 tokens).
 static void sweep_mm_typed(ggml_backend_t htp, const char * tag, ggml_type wtype, int64_t k, int64_t m,
                            int64_t n, int iters) {
-    ggml_init_params ip = { ggml_tensor_overhead() * 4 + ggml_graph_overhead(), nullptr, true };
-    ggml_context * ctx = ggml_init(ip);
+    ggml_init_params ip = { ggml_tensor_overhead() * 8 + ggml_graph_overhead(), nullptr, true };
+    ggml_context * ctx   = ggml_init(ip);
+    ggml_context * ctx_w = ggml_init(ip);
 
-    ggml_tensor * w = ggml_new_tensor_2d(ctx, wtype, k, m);
+    // The weight lives in its own context and buffer: WEIGHTS usage is what makes the backend
+    // repack the tiled layout on upload, and the model keeps activations out of that buffer.
+    ggml_tensor * w = ggml_new_tensor_2d(ctx_w, wtype, k, m);
     ggml_tensor * x = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, k, n);
     ggml_tensor * y = ggml_mul_mat(ctx, w, x);
     ggml_set_name(w, "sweepq.w");
     ggml_set_name(x, "sweepq.x");
     ggml_set_name(y, "sweepq.y");
 
-    ggml_backend_buffer_t buf = ggml_backend_alloc_ctx_tensors(ctx, htp);
-    if (buf == nullptr) {
+    ggml_backend_buffer_t buf_w = ggml_backend_alloc_ctx_tensors(ctx_w, htp);
+    ggml_backend_buffer_t buf_a = ggml_backend_alloc_ctx_tensors(ctx, htp);
+    if (buf_w == nullptr || buf_a == nullptr) {
+        ggml_free(ctx_w);
         ggml_free(ctx);
         throw std::runtime_error("oasis: sweep allocation failed");
     }
-    // WEIGHTS usage is what tells the backend to repack the tiled layout on upload.
-    ggml_backend_buffer_set_usage(buf, GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
+    ggml_backend_buffer_set_usage(buf_w, GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
 
     std::vector<float> wf((size_t) (k * m));
     uint32_t s = 7;
@@ -137,7 +144,7 @@ static void sweep_mm_typed(ggml_backend_t htp, const char * tag, ggml_type wtype
 
     printf("sweep mmtype %s %s k %lld m %lld n %lld w_mib %.2f tiled_mib %.2f\n", tag, ggml_type_name(wtype),
             (long long) k, (long long) m, (long long) n, (double) wbytes / (1024.0 * 1024.0),
-            (double) ggml_backend_buffer_get_size(buf) / (1024.0 * 1024.0));
+            (double) ggml_backend_buffer_get_size(buf_w) / (1024.0 * 1024.0));
     fflush(stdout);
 
     std::vector<float> xh((size_t) (k * n), 0.5f);
@@ -155,8 +162,10 @@ static void sweep_mm_typed(ggml_backend_t htp, const char * tag, ggml_type wtype
         fflush(stdout);
     }
 
-    ggml_backend_buffer_free(buf);
+    ggml_backend_buffer_free(buf_a);
+    ggml_backend_buffer_free(buf_w);
     ggml_free(ctx);
+    ggml_free(ctx_w);
 }
 
 // The rotation in the model is a 2x2 matmul over a 4-D view whose inner axis has a 2 element
