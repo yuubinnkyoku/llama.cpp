@@ -30,7 +30,7 @@ Phase ごとの指示書は差分のみを Canvas 化する。測定規約と端
 | 0 | 仕様確定 + 参照値設計 (PC のみ) | `codex/w0-spec` | 仕様/op 表/graph 判断は完了。参照 harness はベンダーループと bit 一致で再現性確認済み。実重みの参照 hash のみゲート待ち |
 | 1 | GGUF 化 + ggml graph 実装 (PC) | `codex/w1-ggml` | DiT と VAE (encode/decode) が参照一致 (f32 DiT 1.4e-06 / VAE 2.8e-06)。rollout -> フレームも PSNR 126 dB / SSIM 1.0000000。残りは実重みとライセンス、ゲートの再凍結 |
 | 2 | 端末 CPU 動作 + 1 フレーム基準値 | `codex/w2-device` | **PASS (W2a + W2b)**。実重みで 100 step x 2 frame が端末で参照と 124 dB 一致、2 run ビット一致。本番設定の 1 frame = DiT 345 s + VAE 3.1 s。ゲートは実重みで再凍結済み |
-| 3 | HTP オフロード (matmul -> attention) | `codex/w3-htp` | 未着手 |
+| 3 | HTP オフロード (matmul -> attention) | `codex/w3-htp` | 進行中。op 内訳の計装と HTP matmul ゲートは実装・ホスト検証済み。端末測定は 12/13 14:50 からの端末オフラインで阻塞 |
 | 4 | VAE と残り op | `codex/w4-vae` | 未着手 |
 | 5 | fps 実測と次の一手 | `codex/w5-measure` | 未着手 |
 
