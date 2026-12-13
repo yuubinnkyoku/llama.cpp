@@ -8,13 +8,20 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 ROOT_W="$(cygpath -m "${ROOT}")"
 OUT="${OUT_DIR:-/d/tmp/oasis-w3}"
 DEV=/data/local/tmp/oasis
+STEPS="${STEPS:-100}"
+# the frame reference is a 100 step run, so it only applies to a 100 step frame
+FRAME_REF=""
+[ "${STEPS}" = "100" ] && FRAME_REF="--frame-ref ${DEV}/refs/steps100"
+# the DSP profile prints a line per op, so keep it for the short runs only
+DSP_PROFILE=""
+[ "${STEPS}" -le 16 ] && DSP_PROFILE="GGML_HEXAGON_PROFILE=1"
 
 SERIAL=$(adb devices | awk 'NR>1 && $2=="device" {print $1; exit}')
 if [ -z "${SERIAL:-}" ]; then echo "no device"; exit 4; fi
 adb() { command adb -s "${SERIAL}" "$@"; }
 echo "serial ${SERIAL}"
 
-adb shell "svc power stayon usb" >/dev/null 2>&1
+adb shell "svc power stayon true" >/dev/null 2>&1
 adb shell "settings put system screen_off_timeout 1800000" >/dev/null 2>&1
 adb shell "input keyevent KEYCODE_WAKEUP" >/dev/null 2>&1
 if adb shell "command -v timeout" 2>/dev/null | grep -q timeout; then
@@ -31,7 +38,7 @@ trap restore EXIT
 echo "battery $(adb shell dumpsys battery | grep -E 'level|temperature' | tr -d '\r' | tr '\n' ' ')"
 
 echo "== deployed binary"
-WANT_BIN=36f7f08605b48470633a2bea47277a9d
+WANT_BIN=8ee8232ca682fb6cd50a122c945e44db
 WANT_SKEL=05240d4d52ad79b23948c9f703c86b3d
 GOT=$(adb shell "md5sum ${DEV}/htp/llama-oasis ${DEV}/htp/libggml-htp-v81.so" | tr -d '\r')
 echo "${GOT}"
@@ -44,8 +51,8 @@ echo "${GOT}" | grep -q "${WANT_SKEL}" || { echo "deployed skel is not the W3 cl
     m=$(adb shell "grep MemAvailable /proc/meminfo" | tr -d '\r' | awk '{print $2}')
     echo "${ts} f ${f}"
     echo "${ts} m ${m}"
-    pr=$(adb shell "for p in \$(pidof llama-oasis); do grep VmRSS /proc/\$p/status; done" 2>/dev/null | tr -d '' | awk '{print $2}')
-    vs=$(adb shell "for p in \$(pidof llama-oasis); do grep VmSwap /proc/\$p/status; done" 2>/dev/null | tr -d '' | awk '{print $2}')
+    pr=$(adb shell "for p in \$(pidof llama-oasis); do grep VmRSS /proc/\$p/status; done" 2>/dev/null | tr -d '' | awk '{print $2}')
+    vs=$(adb shell "for p in \$(pidof llama-oasis); do grep VmSwap /proc/\$p/status; done" 2>/dev/null | tr -d '' | awk '{print $2}')
     echo "${ts} r ${pr}"
     echo "${ts} s ${vs}"
     sleep 1
@@ -54,11 +61,14 @@ SAMP=$!
 
 step() {  # $1=tag $2=gate value
   local tag=$1 gate=$2
-  local SPLIT_ENV="GGML_SCHED_SPLIT_TIMING=100"
+  local SPLIT_ENV="GGML_SCHED_SPLIT_TIMING=100 ${DSP_PROFILE}"
   [ "${gate}" = "0" ] && SPLIT_ENV=""
+  adb shell "svc power stayon true" >/dev/null 2>&1
+  adb shell "input keyevent KEYCODE_WAKEUP" >/dev/null 2>&1
+  echo "== wake $(adb shell dumpsys power | grep -m1 mWakefulness | tr -d '')"
   adb shell "rm -rf ${DEV}/out/w3b_${tag}"
   echo "== run ${tag} gate=${gate} at $(date +%H:%M:%S)"
-  adb shell "cd ${DEV}/htp && ADSP_LIBRARY_PATH=${DEV}/htp OASIS_THREADS=8 GGML_OASIS_HTP_MM=${gate} ${SPLIT_ENV} ${TO} ./llama-oasis --model ${DEV}/models/oasis-dit-f32.gguf --vae ${DEV}/models/oasis-vae-f32.gguf --rollout --dit-parity ${DEV}/refs/steps100 --frames 2 --steps 100 --seed 1234 --rel 3e-4 --cos 0.999999 --frame-dir ${DEV}/out/w3b_${tag}/frames --frame-ref ${DEV}/refs/steps100" 2>&1 | tr -d '\r' > "${OUT}/w3b-${tag}.log"
+  adb shell "cd ${DEV}/htp && ADSP_LIBRARY_PATH=${DEV}/htp OASIS_THREADS=8 GGML_OASIS_HTP_MM=${gate} ${SPLIT_ENV} ${TO} ./llama-oasis --model ${DEV}/models/oasis-dit-f32.gguf --vae ${DEV}/models/oasis-vae-f32.gguf --rollout --dit-parity ${DEV}/refs/steps100 --frames 2 --steps ${STEPS} --seed 1234 --rel 3e-4 --cos 0.999999 --frame-dir ${DEV}/out/w3b_${tag}/frames ${FRAME_REF}" 2>&1 | tr -d '\r' > "${OUT}/w3b-${tag}.log"
   echo "== run ${tag} rc ${PIPESTATUS[0]} at $(date +%H:%M:%S)"
   grep -E "^(threads|htp|frame|window|f0|f1|PASS|FAIL)" "${OUT}/w3b-${tag}.log" | head -20
   sleep 30

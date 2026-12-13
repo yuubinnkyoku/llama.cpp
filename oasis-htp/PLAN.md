@@ -30,18 +30,19 @@ Phase ごとの指示書は差分のみを Canvas 化する。測定規約と端
 | 0 | 仕様確定 + 参照値設計 (PC のみ) | `codex/w0-spec` | 仕様/op 表/graph 判断は完了。参照 harness はベンダーループと bit 一致で再現性確認済み。実重みの参照 hash のみゲート待ち |
 | 1 | GGUF 化 + ggml graph 実装 (PC) | `codex/w1-ggml` | DiT と VAE (encode/decode) が参照一致 (f32 DiT 1.4e-06 / VAE 2.8e-06)。rollout -> フレームも PSNR 126 dB / SSIM 1.0000000。残りは実重みとライセンス、ゲートの再凍結 |
 | 2 | 端末 CPU 動作 + 1 フレーム基準値 | `codex/w2-device` | **PASS (W2a + W2b)**。実重みで 100 step x 2 frame が端末で参照と 124 dB 一致、2 run ビット一致。本番設定の 1 frame = DiT 345 s + VAE 3.1 s。ゲートは実重みで再凍結済み |
-| 3 | HTP オフロード (matmul -> attention) | `codex/w3-htp` | 進行中。op 内訳の計装と HTP matmul ゲートは実装・ホスト検証済み。端末測定は 12/13 14:50 からの端末オフラインで阻塞 |
+| 3 | HTP オフロード (matmul -> attention) | `codex/w3-htp` | **完了 (negative)**。内訳は matmul 83.5% (8 スレッド) / 90.9% (1 スレッド)。HTP matmul は f32 ゲートに PASS (rel 3.3e-06、画素 124.6 dB) だが本番 100 step で 1.47 倍遅い。切替 1 回あたり約 21 ms が支配的で、op 単位のオフロードは成立しない。attention (Task C) は同じ理由で不成立 |
 | 4 | VAE と残り op | `codex/w4-vae` | 未着手 |
 | 5 | fps 実測と次の一手 | `codex/w5-measure` | 未着手 |
 
-現在地: **W2 完了 (W2a + W2b)。実重みで端末が 100 step x 2 frame を完走し、書き出したフレームは
-ホスト参照と PSNR 124.4 dB (max_abs 3.4e-05)、2 run はビット一致。本番設定の 1 frame は
-DiT 100 本 x 3.45 s + VAE 3.1 s = 348 s (DiT 99.1%)。クロックは 5.9 分間の連続負荷で
-1.67〜1.79 GHz を維持し、W2a の「8 秒で床」は状態依存と判明 (報告書 `## Clock state` に訂正)。
-ゲートは実重みで再凍結 (f32 3e-4 / f16 2e-2 + rms 5e-3 / 画素は据え置き)。**
-詳細は `phase02-device/01-cpu-rollout.md`、証拠は `phase02-device/artifacts/`。
-次は W3 (HTP オフロード)。開始時の基準は上記 348 s/frame。Phase 1 の証拠は
-`phase01-ggml/artifacts/`、参照 harness は `tools/reference_run.py`。
+現在地: **W3 完了 (negative)。** HTP に matmul を載せる道は数字で否定された。内訳計装
+(`GGML_CPU_OP_TIMING`) は CPU バックエンドの本物のノードループで測るので、融合もスレッドプールも
+保ったまま。実重み f32 の 1 フレームは matmul 83.5% (8 スレッド) / 90.9% (1 スレッド)、
+FLASH_ATTN_EXT は 2.1% / 1.7%。HTP matmul は数値ゲートに PASS (T02 rel 3.3e-06、100 step の画素
+124.6 dB で CPU と同等) だが、本番 100 step の A/B/A/B で CPU 3217 ms/forward に対し
+HTP 4729 ms (1.47 倍遅い)。rot2 を除いた最良構成でも 4377 ms 対 2128 ms。原因は切替 1 回あたり
+約 21 ms の固定費で、1949 ノードの graph では 1 op 単位のオフロードが原理的に合わない。
+次に HTP を使うなら、block 単位のオフロードか dispatch のパイプライン化が前提になる。
+詳細は `phase03-htp/01-matmul-offload.md`。
 
 ## Phase 0: 仕様確定と参照値設計 (PC のみ)
 
