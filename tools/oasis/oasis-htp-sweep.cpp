@@ -89,6 +89,50 @@ static void sweep_mm(ggml_backend_t htp, const char * tag, int64_t k, int64_t m,
     ggml_free(ctx);
 }
 
+// The rotation in the model is a 2x2 matmul over a 4-D view whose inner axis has a 2 element
+// stride, so the operand is not contiguous. Same op, same K, different layout than the rope2
+// case above, which is the point of the pair.
+static void sweep_mm_rope2_strided(ggml_backend_t htp, int iters) {
+    const int64_t n_embd = 1024, tokens = 144, T = 2;
+
+    ggml_init_params ip = { ggml_tensor_overhead() * 6 + ggml_graph_overhead(), nullptr, true };
+    ggml_context * ctx = ggml_init(ip);
+
+    ggml_tensor * xp = ggml_new_tensor_3d(ctx, GGML_TYPE_F32, n_embd, tokens, T);
+    ggml_tensor * x2 = ggml_view_4d(ctx, xp, 2, n_embd / 2, tokens, T, xp->nb[0] * 2, xp->nb[1], xp->nb[2], 0);
+    ggml_tensor * w  = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, 2, 2);
+    ggml_tensor * y  = ggml_mul_mat(ctx, w, x2);
+    ggml_set_name(xp, "sweep.rope2st.xp");
+    ggml_set_name(x2, "sweep.rope2st.x2");
+    ggml_set_name(w,  "sweep.rope2st.w");
+    ggml_set_name(y,  "sweep.rope2st.y");
+
+    ggml_backend_buffer_t buf = ggml_backend_alloc_ctx_tensors(ctx, htp);
+    if (buf == nullptr) {
+        ggml_free(ctx);
+        throw std::runtime_error("oasis: sweep allocation failed");
+    }
+    sweep_fill(xp, 5);
+    sweep_fill(w, 6);
+
+    ggml_cgraph * gf = ggml_new_graph(ctx);
+    ggml_build_forward_expand(gf, y);
+
+    printf("sweep mm rope2strided k 2 m 2 n %lld gap_ms 0\n", (long long) (n_embd / 2 * tokens * T));
+    fflush(stdout);
+    for (int i = 0; i < iters; ++i) {
+        const double t0 = sweep_now_ms();
+        ggml_backend_graph_compute(htp, gf);
+        const double t1 = sweep_now_ms();
+        printf("sweep dispatch rope2strided gap_ms 0 iter %d in_us 0.0 compute_us %.1f out_us 0.0\n",
+                i, (t1 - t0) * 1000.0);
+        fflush(stdout);
+    }
+
+    ggml_backend_buffer_free(buf);
+    ggml_free(ctx);
+}
+
 // One node CPU graph, which is what most CPU segments of a split graph are. `pool` keeps the
 // thread pool alive across the graphs, so the difference against the disposable pool the
 // backend builds per graph is the fixed cost of one CPU segment.
@@ -171,6 +215,7 @@ int oasis_htp_sweep(int iters) {
         // size dependence: the same dispatch at the shapes the DiT graph uses, plus the 2x2
         // rope rotation that the W3 run kept on the CPU
         sweep_mm(htp, "rope2", 2, 2, 1024, iters, 0);
+        sweep_mm_rope2_strided(htp, iters);
         sweep_mm(htp, "proj", 1024, 1024, 128, iters, 0);
         sweep_mm(htp, "qkv", 1024, 3072, 128, iters, 0);
         sweep_mm(htp, "fc1", 1024, 4096, 128, iters, 0);

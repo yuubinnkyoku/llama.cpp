@@ -78,7 +78,8 @@ def parse(path):
 
 def report(tag, path):
     r = parse(path)
-    n_fwd = len(r["frames"]) if r["frames"] else 1
+    # the forward line needs --op-profile, so the window line is the reliable count
+    n_fwd = len(r["frames"]) if r["frames"] else (r["windows"][0][2] if r["windows"] else 1)
     print(f"== {tag} {path}")
     for f in r["frames"]:
         print(f"   forward T={f[0]} wall {f[1]:.1f} ms cpu {f[2]:.1f} ms")

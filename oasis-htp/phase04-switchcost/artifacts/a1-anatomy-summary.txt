@@ -1,0 +1,47 @@
+== w4a-a1 w4a-a1.log
+   forward T=2 wall 2506.0 ms cpu 19411.3 ms
+   forward T=2 wall 2444.1 ms cpu 19033.0 ms
+   forward T=2 wall 2435.4 ms cpu 19022.1 ms
+   forward T=2 wall 2436.4 ms cpu 19020.6 ms
+   window f01 T=02 4 forwards 2455.5 ms/forward
+   split lines 1 cpu ids 1 htp ids 0
+   split total per forward: cpu 2455.5 ms  htp 0.0 ms  sum 2455.5 ms
+   cpu split avg_us: min 2455473 p50 2455473 max 2455473
+   cpu split nodes: total 1949 min 1949 max 1949
+   cpu tables 4 node time per forward 2454.5 ms
+   cpu segment wall 613.9 ms - node time 2454.5 ms = -1840.7 ms over 1 segments = -1840657 us per segment
+
+== w4a-b1 w4a-b1.log
+   forward T=2 wall 4577.3 ms cpu 23139.2 ms
+   forward T=2 wall 4167.9 ms cpu 19515.3 ms
+   forward T=2 wall 4067.5 ms cpu 18270.9 ms
+   forward T=2 wall 4100.1 ms cpu 18400.8 ms
+   window f01 T=02 4 forwards 4228.2 ms/forward
+   split lines 333 cpu ids 167 htp ids 166
+   split total per forward: cpu 4212.6 ms  htp 15.3 ms  sum 4227.9 ms
+   cpu split avg_us: min 3952 p50 26119 max 46510
+   cpu split nodes: total 1719 min 1 max 22
+   htp split avg_us: min 3 p50 43 max 2997
+   htp split nodes: total 230
+   dsp batches 664 ops 664 kernel per forward 983.7 ms
+   dsp ops ms/forward: MUL_MAT 978.5
+   cpu tables 668 node time per forward 2927.9 ms
+   cpu segment wall 1053.1 ms - node time 2927.9 ms = -1874.8 ms over 167 segments = -11226 us per segment
+
+== w4a-b2 w4a-b2.log
+   forward T=2 wall 4304.0 ms cpu 19369.2 ms
+   forward T=2 wall 4295.4 ms cpu 19442.2 ms
+   forward T=2 wall 4115.5 ms cpu 18357.5 ms
+   forward T=2 wall 4069.7 ms cpu 18168.9 ms
+   window f01 T=02 4 forwards 4196.2 ms/forward
+   split lines 333 cpu ids 167 htp ids 166
+   split total per forward: cpu 4172.1 ms  htp 23.8 ms  sum 4195.8 ms
+   cpu split avg_us: min 4505 p50 26848 max 44606
+   cpu split nodes: total 1719 min 1 max 22
+   htp split avg_us: min 5 p50 46 max 6998
+   htp split nodes: total 230
+   dsp batches 664 ops 664 kernel per forward 982.7 ms
+   dsp ops ms/forward: MUL_MAT 977.5
+   cpu tables 668 node time per forward 2915.3 ms
+   cpu segment wall 1043.0 ms - node time 2915.3 ms = -1872.3 ms over 167 segments = -11212 us per segment
+

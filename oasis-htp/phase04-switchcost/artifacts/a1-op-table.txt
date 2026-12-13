@@ -1,0 +1,16 @@
+CPU per op time in one graph (a1) and in 167 split graphs (b1), real weights, 8 threads
+per forward = total over 4 forwards / 4
+
+op              calls    a1 ms a1 us/call    b1 ms b1 us/call  ratio
+MUL_MAT           230   2159.9     9391.1    274.3     4285.9   0.46
+UNARY              66    133.5     2022.3    151.3     2292.4   1.13
+ADD               457     47.2      103.2   1338.6     2929.0  28.39
+FLASH_ATTN_EXT     32     46.9     1465.6     42.6     1330.5   0.91
+MUL               353     46.5      131.6    892.7     2528.9  19.22
+CONCAT              3     12.5     4158.3     12.1     4033.3   0.97
+NORM               65      4.6       70.8    112.3     1728.1  24.42
+SCALE              96      2.9       29.7    102.5     1067.4  35.96
+CONT               16      0.6       39.1      0.2       10.9   0.28
+
+graphs a1 4 b1 668
+node total per forward a1 2454.5 ms b1 2926.5 ms

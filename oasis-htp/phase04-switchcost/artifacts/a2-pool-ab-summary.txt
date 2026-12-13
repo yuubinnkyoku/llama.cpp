@@ -1,0 +1,58 @@
+== w4b-a1 w4b-a1.log
+   window f01 T=02 4 forwards 2634.2 ms/forward
+   split lines 1 cpu ids 1 htp ids 0
+   split total per forward: cpu 2634.2 ms  htp 0.0 ms  sum 2634.2 ms
+   cpu split avg_us: min 2634190 p50 2634190 max 2634190
+   cpu split nodes: total 1949 min 1949 max 1949
+
+== w4b-b1 w4b-b1.log
+   window f01 T=02 4 forwards 3904.2 ms/forward
+   split lines 333 cpu ids 167 htp ids 166
+   split total per forward: cpu 3882.6 ms  htp 21.2 ms  sum 3903.7 ms
+   cpu split avg_us: min 4199 p50 24606 max 43312
+   cpu split nodes: total 1719 min 1 max 22
+   htp split avg_us: min 5 p50 49 max 6156
+   htp split nodes: total 230
+   dsp batches 664 ops 664 kernel per forward 985.6 ms
+   dsp ops ms/forward: MUL_MAT 979.5
+
+== w4b-b2 w4b-b2.log
+   window f01 T=02 4 forwards 3986.5 ms/forward
+   split lines 333 cpu ids 167 htp ids 166
+   split total per forward: cpu 3961.7 ms  htp 24.5 ms  sum 3986.2 ms
+   cpu split avg_us: min 5902 p50 25005 max 40403
+   cpu split nodes: total 1719 min 1 max 22
+   htp split avg_us: min 4 p50 49 max 6476
+   htp split nodes: total 230
+   dsp batches 664 ops 664 kernel per forward 984.7 ms
+   dsp ops ms/forward: MUL_MAT 978.9
+
+== w4b-b3 w4b-b3.log
+   window f01 T=02 4 forwards 1597.3 ms/forward
+   split lines 333 cpu ids 167 htp ids 166
+   split total per forward: cpu 1572.9 ms  htp 23.8 ms  sum 1596.7 ms
+   cpu split avg_us: min 340 p50 9788 max 45056
+   cpu split nodes: total 1719 min 1 max 22
+   htp split avg_us: min 2 p50 39 max 6012
+   htp split nodes: total 230
+   dsp batches 664 ops 664 kernel per forward 988.6 ms
+   dsp ops ms/forward: MUL_MAT 983.3
+
+== w4b-b4 w4b-b4.log
+   window f01 T=02 4 forwards 1533.3 ms/forward
+   split lines 333 cpu ids 167 htp ids 166
+   split total per forward: cpu 1510.7 ms  htp 22.3 ms  sum 1533.0 ms
+   cpu split avg_us: min 287 p50 9694 max 65282
+   cpu split nodes: total 1719 min 1 max 22
+   htp split avg_us: min 2 p50 39 max 6177
+   htp split nodes: total 230
+   dsp batches 664 ops 664 kernel per forward 985.1 ms
+   dsp ops ms/forward: MUL_MAT 979.9
+
+== w4b-a2 w4b-a2.log
+   window f01 T=02 4 forwards 2415.6 ms/forward
+   split lines 1 cpu ids 1 htp ids 0
+   split total per forward: cpu 2415.5 ms  htp 0.0 ms  sum 2415.5 ms
+   cpu split avg_us: min 2415544 p50 2415544 max 2415544
+   cpu split nodes: total 1949 min 1949 max 1949
+
