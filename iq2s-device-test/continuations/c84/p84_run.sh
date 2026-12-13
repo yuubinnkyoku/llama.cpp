@@ -32,7 +32,7 @@ adb push "$(cygpath -w "$HERE/p84_cleanup.sh")" "$B/p84_cleanup.sh" >/dev/null |
 
 adb logcat -c >/dev/null 2>&1
 ENVP=""
-for v in P77_TILED_OFF V P77_OPFILTER P77_MBUF P77_VTCM NO_LOGITS; do
+for v in P77_TILED_OFF V P77_OPFILTER P77_MBUF P77_VTCM NO_LOGITS GGML_HEXAGON_OPFUSION; do
     eval "val=\${$v:-}"
     if [ -n "$val" ]; then
         ENVP="$ENVP $v=$val"
