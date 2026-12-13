@@ -1,0 +1,20 @@
+type          MiB    bpw   mac_rel worst_rel worst_tensor                       adaLN_rel
+iq2_s       185.6  2.562  2.70e-01  3.23e-01 dit.final_layer.linear.weight       2.49e-01
+iq3_s       248.9  3.438  1.69e-01  1.90e-01 dit.final_layer.linear.weight       1.43e-01
+iq3_xxs     221.8  3.062  2.16e-01  2.50e-01 dit.final_layer.linear.weight       2.15e-01
+iq4_nl      325.9  4.500  7.77e-02  9.31e-02 dit.final_layer.linear.weight       6.64e-02
+iq4_xs      307.8  4.250  7.83e-02  9.42e-02 dit.final_layer.linear.weight       6.73e-02
+mxfp4       307.8  4.250  1.16e-01  1.30e-01 dit.final_layer.linear.weight       1.11e-01
+q2_K        190.1  2.625  3.01e-01  3.39e-01 dit.final_layer.linear.weight       2.22e-01
+q3_K        248.9  3.438  1.54e-01  1.85e-01 dit.final_layer.linear.weight       1.21e-01
+q4_0        325.9  4.500  8.86e-02  1.15e-01 dit.final_layer.linear.weight       6.80e-02
+q4_K        325.9  4.500  7.28e-02  8.59e-02 dit.final_layer.linear.weight       5.52e-02
+q5_K        398.3  5.500  3.69e-02  4.35e-02 dit.final_layer.linear.weight       2.82e-02
+q6_K        475.2  6.562  1.82e-02  2.26e-02 dit.final_layer.linear.weight       1.39e-02
+q8_0        615.5  8.500  5.53e-03  7.22e-03 dit.final_layer.linear.weight       4.21e-03
+
+per class:
+iq4_xs    mlp.fc1=7.801e-02  mlp.fc2=7.854e-02  to_qkv=7.913e-02  to_out=7.594e-02  adaLN=6.734e-02
+q4_K      mlp.fc1=7.289e-02  mlp.fc2=7.297e-02  to_qkv=7.362e-02  to_out=7.027e-02  adaLN=5.516e-02
+q6_K      mlp.fc1=1.821e-02  mlp.fc2=1.826e-02  to_qkv=1.842e-02  to_out=1.743e-02  adaLN=1.394e-02
+iq2_s     mlp.fc1=2.696e-01  mlp.fc2=2.707e-01  to_qkv=2.732e-01  to_out=2.622e-01  adaLN=2.495e-01

@@ -221,6 +221,7 @@ struct options {
     bool        load_only = false;
     bool        op_profile = false;
     bool        htp_sweep  = false;
+    bool        htp_sweep_quant = false;
 };
 
 static void set_env(const char * key, const char * val) {
@@ -1048,6 +1049,8 @@ int main(int argc, char ** argv) {
             opt.op_profile = true;
         } else if (arg == "--htp-sweep") {
             opt.htp_sweep = true;
+        } else if (arg == "--htp-sweep-quant") {
+            opt.htp_sweep_quant = true;
         } else if (arg == "--smoke") {
             opt.smoke = true;
         } else if (arg == "--load-only") {
@@ -1103,6 +1106,9 @@ int main(int argc, char ** argv) {
     }
     if (opt.htp_sweep) {
         return oasis_htp_sweep(8);
+    }
+    if (opt.htp_sweep_quant) {
+        return oasis_htp_sweep_quant(8);
     }
     if (opt.model.empty() || opt.parity_dir.empty()) {
         fprintf(stderr, "oasis: --model and --dit-parity are required\n");

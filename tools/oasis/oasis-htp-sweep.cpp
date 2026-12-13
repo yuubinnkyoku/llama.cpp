@@ -89,6 +89,76 @@ static void sweep_mm(ggml_backend_t htp, const char * tag, int64_t k, int64_t m,
     ggml_free(ctx);
 }
 
+// Same dispatch, quantized weight. The weight is encoded with the same ggml encoder the
+// converted GGUF uses, uploaded into a WEIGHTS buffer so the backend takes the tiled repack
+// path the model takes, and timed with the real token count (144 = 2 frames x 72 tokens).
+static void sweep_mm_typed(ggml_backend_t htp, const char * tag, ggml_type wtype, int64_t k, int64_t m,
+                           int64_t n, int iters) {
+    ggml_init_params ip = { ggml_tensor_overhead() * 4 + ggml_graph_overhead(), nullptr, true };
+    ggml_context * ctx = ggml_init(ip);
+
+    ggml_tensor * w = ggml_new_tensor_2d(ctx, wtype, k, m);
+    ggml_tensor * x = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, k, n);
+    ggml_tensor * y = ggml_mul_mat(ctx, w, x);
+    ggml_set_name(w, "sweepq.w");
+    ggml_set_name(x, "sweepq.x");
+    ggml_set_name(y, "sweepq.y");
+
+    ggml_backend_buffer_t buf = ggml_backend_alloc_ctx_tensors(ctx, htp);
+    if (buf == nullptr) {
+        ggml_free(ctx);
+        throw std::runtime_error("oasis: sweep allocation failed");
+    }
+    // WEIGHTS usage is what tells the backend to repack the tiled layout on upload.
+    ggml_backend_buffer_set_usage(buf, GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
+
+    std::vector<float> wf((size_t) (k * m));
+    uint32_t s = 7;
+    for (float & v : wf) {
+        s = s * 1664525u + 1013904223u;
+        v = ((float) (s >> 8) / 8388608.0f - 1.0f) * 0.02f;
+    }
+    std::vector<uint8_t> wq;
+    size_t wbytes = 0;
+    if (wtype == GGML_TYPE_F32) {
+        wbytes = wf.size() * sizeof(float);
+        ggml_backend_tensor_set(w, wf.data(), 0, wbytes);
+    } else {
+        const size_t row_size = ggml_row_size(wtype, k);
+        wq.resize(row_size * (size_t) m);
+        ggml_quantize_chunk(wtype, wf.data(), wq.data(), 0, m, k, nullptr);
+        wbytes = ggml_nbytes(w);
+        ggml_backend_tensor_set(w, wq.data(), 0, wq.size());
+    }
+    sweep_fill(x, 2);
+
+    ggml_cgraph * gf = ggml_new_graph(ctx);
+    ggml_build_forward_expand(gf, y);
+
+    printf("sweep mmtype %s %s k %lld m %lld n %lld w_mib %.2f tiled_mib %.2f\n", tag, ggml_type_name(wtype),
+            (long long) k, (long long) m, (long long) n, (double) wbytes / (1024.0 * 1024.0),
+            (double) ggml_backend_buffer_get_size(buf) / (1024.0 * 1024.0));
+    fflush(stdout);
+
+    std::vector<float> xh((size_t) (k * n), 0.5f);
+    std::vector<float> yh((size_t) (m * n), 0.0f);
+    for (int i = 0; i < iters; ++i) {
+        const double t0 = sweep_now_ms();
+        ggml_backend_tensor_set(x, xh.data(), 0, xh.size() * sizeof(float));
+        const double t1 = sweep_now_ms();
+        ggml_backend_graph_compute(htp, gf);
+        const double t2 = sweep_now_ms();
+        ggml_backend_tensor_get(y, yh.data(), 0, yh.size() * sizeof(float));
+        const double t3 = sweep_now_ms();
+        printf("sweep dispatch %s %s iter %d in_us %.1f compute_us %.1f out_us %.1f\n", tag,
+                ggml_type_name(wtype), i, (t1 - t0) * 1000.0, (t2 - t1) * 1000.0, (t3 - t2) * 1000.0);
+        fflush(stdout);
+    }
+
+    ggml_backend_buffer_free(buf);
+    ggml_free(ctx);
+}
+
 // The rotation in the model is a 2x2 matmul over a 4-D view whose inner axis has a 2 element
 // stride, so the operand is not contiguous. Same op, same K, different layout than the rope2
 // case above, which is the point of the pair.
@@ -192,8 +262,7 @@ static void sweep_cpu(ggml_backend_t cpu, bool pool, int n_threads, int iters) {
 
 } // namespace
 
-int oasis_htp_sweep(int iters) {
-    ggml_backend_load_all();
+int oasis_htp_sweep(int iters) {    ggml_backend_load_all();
 
     ggml_backend_t cpu = ggml_backend_init_by_type(GGML_BACKEND_DEVICE_TYPE_CPU, nullptr);
     if (cpu == nullptr) {
@@ -243,5 +312,53 @@ int oasis_htp_sweep(int iters) {
     printf("sweep done\n");
     ggml_backend_free(htp);
     ggml_backend_free(cpu);
+    return 0;
+}
+
+// W5: does a quantized weight make the DSP kernel cheaper at the shapes the DiT uses? One
+// matmul per dispatch, the five weight shapes of the model, five weight types. The token
+// count is the model's (2 frames x 72 tokens); the conditioning matmuls run one token, so
+// they are listed with n = 1 and cost what their bytes cost.
+int oasis_htp_sweep_quant(int iters) {
+    ggml_backend_load_all();
+
+    ggml_backend_t htp = oasis_htp_backend_init();
+    if (htp == nullptr) {
+        fprintf(stderr, "oasis: the quant sweep needs the HTP backend\n");
+        return 1;
+    }
+    printf("sweepq iters %d\n", iters);
+    fflush(stdout);
+
+    struct shape { const char * tag; int64_t k; int64_t m; int64_t n; };
+    const shape shapes[] = {
+        { "fc1",   1024, 4096, 144 },
+        { "fc2",   4096, 1024, 144 },
+        { "qkv",   1024, 3072, 144 },
+        { "out",   1024, 1024, 144 },
+        { "adaLN", 1024, 6144,   1 },
+    };
+    const ggml_type types[] = {
+        GGML_TYPE_F32, GGML_TYPE_Q8_0, GGML_TYPE_Q6_K, GGML_TYPE_Q4_K, GGML_TYPE_IQ4_XS,
+        GGML_TYPE_IQ3_S, GGML_TYPE_IQ2_S,
+    };
+
+    try {
+        for (const shape & s : shapes) {
+            for (ggml_type t : types) {
+                if (s.k % ggml_blck_size(t) != 0) {
+                    continue;
+                }
+                sweep_mm_typed(htp, s.tag, t, s.k, s.m, s.n, iters);
+            }
+        }
+    } catch (const std::exception & e) {
+        fprintf(stderr, "%s\n", e.what());
+        ggml_backend_free(htp);
+        return 1;
+    }
+
+    printf("sweepq done\n");
+    ggml_backend_free(htp);
     return 0;
 }

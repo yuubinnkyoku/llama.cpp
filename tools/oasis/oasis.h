@@ -85,6 +85,9 @@ ggml_backend_t oasis_htp_backend_init();
 // Switch cost driver: one matmul per dispatch at several shapes and idle gaps.
 int oasis_htp_sweep(int iters);
 
+// Same driver with the DiT weight shapes and the candidate weight types of W5.
+int oasis_htp_sweep_quant(int iters);
+
 // One graph for one window length. Inputs are per denoise step, so the graph is reused
 // for every step of a frame and rebuilt only when the window length changes.
 struct oasis_dit_window {
