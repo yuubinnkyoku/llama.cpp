@@ -95,6 +95,11 @@ Two build notes worth keeping: the qaic IDL compiler is a Windows binary and can
 paths, so the build directory must be passed as `D:/...` and not `/d/...`; and building inside
 a worktree under `/d/tmp` works only with that conversion.
 
+The same clean tree also builds for the host and passes the frozen f32 tensor gate on the real
+weights: forward `v` max_abs 3.844e-05, rel 1.225e-05, every captured tensor ok. That is the
+W2b number reproduced from the W3 branch, so the instrument and the gate did not disturb the
+CPU path.
+
 ## Task C: attention
 
 `ggml_hexagon_supported_flash_attn_ext` requires `src2` (v) to be f16 or q8_0 and the mask to
