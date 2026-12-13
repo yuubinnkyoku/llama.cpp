@@ -219,6 +219,7 @@ struct options {
     bool        layout_selftest = false;
     bool        smoke = false;
     bool        load_only = false;
+    bool        op_profile = false;
 };
 
 // FNV-1a over the float bits. The derived constants come from libm trig, so the hash is a
@@ -366,6 +367,7 @@ int run_parity(const options & opt) {
         oasis_dit_window * w = oasis_dit_window_new(m, (int32_t) T, true);
         oasis_dit_set_inputs(m, w, in_x, tfreq, in_a);
         oasis_dit_forward(m, w);
+        oasis_profile_report(case_name.c_str());
 
         if (!opt.dump_dir.empty()) {
             for (const auto & kv : w->capture) {
@@ -534,6 +536,7 @@ int run_rollout(const options & opt) {
     std::vector<float> xc_g;
 
     for (int64_t i = 1; i < frames; ++i) {
+        const auto t_frame0 = std::chrono::steady_clock::now();
         std::vector<float> chunk;
         noise_stream((uint64_t) opt.seed + 1000u * (uint64_t) (i + 1), (size_t) E, chunk);
         for (float & c : chunk) {
@@ -696,6 +699,14 @@ int run_rollout(const options & opt) {
             std::memcpy(x[(size_t) i].data(), &x_pred[(size_t) E * (T - 1)], (size_t) E * sizeof(float));
         }
         oasis_dit_window_free(w);
+        const double frame_ms = std::chrono::duration<double, std::milli>(
+                std::chrono::steady_clock::now() - t_frame0).count();
+        printf("frame f%02d wall %9.1f ms host %8.1f ms\n", (int) i, frame_ms, frame_ms - dit_ms);
+        {
+            char ptag[32];
+            snprintf(ptag, sizeof(ptag), "frame f%02d", (int) i);
+            oasis_profile_report(ptag);
+        }
         printf("window f%02d T=%02d %2lld forwards %9.1f ms total %8.1f ms/forward %8.1f ms cpu/forward\n",
                 (int) i, (int) T, (long long) steps, dit_ms, dit_ms / (double) steps,
                 (cpu_ms() - cpu_win) / (double) steps);
@@ -769,6 +780,7 @@ int run_vae_parity(const options & opt) {
         oasis_vae_graph * g = oasis_vae_encode_new(v, true);
         ggml_backend_tensor_set(g->in, gimg.data(), 0, gimg.size() * sizeof(float));
         oasis_vae_forward(v, g);
+        oasis_profile_report("vae encode");
         printf("\n=== vae encode (image to mean) ===\n");
         compare_set(g, enc_dir);
         oasis_vae_graph_free(g);
@@ -783,6 +795,7 @@ int run_vae_parity(const options & opt) {
         oasis_vae_graph * g = oasis_vae_decode_new(v, true);
         ggml_backend_tensor_set(g->in, z.data(), 0, z.size() * sizeof(float));
         oasis_vae_forward(v, g);
+        oasis_profile_report("vae decode");
         printf("\n=== vae decode (latent to image) ===\n");
         compare_set(g, dec_dir);
         if (file_exists(dec_dir + "/img.bin")) {
@@ -953,6 +966,11 @@ void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, c
         const auto t1 = std::chrono::steady_clock::now();
         const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
         const double cms = cpu_ms() - c0;
+        {
+            char ptag[32];
+            snprintf(ptag, sizeof(ptag), "vae f%02d", (int) f);
+            oasis_profile_report(ptag);
+        }
         std::vector<float> pred;
         std::vector<float> img;
         oasis_tensor_get(g->out, pred);
@@ -1030,19 +1048,24 @@ int main(int argc, char ** argv) {
             opt.frame_ref = next();
         } else if (arg == "--layout-selftest") {
             opt.layout_selftest = true;
+        } else if (arg == "--op-profile") {
+            opt.op_profile = true;
         } else if (arg == "--smoke") {
             opt.smoke = true;
         } else if (arg == "--load-only") {
             opt.load_only = true;
         } else if (arg == "--help" || arg == "-h") {
             printf("usage: llama-oasis --model <gguf> --dit-parity <dir> [--cases T2,T4,T8]\n"
-                   "                   [--rel R] [--cos C]\n"
+                   "                   [--rel R] [--cos C] [--op-profile]\n"
                    "       llama-oasis --model <gguf> --vae <gguf> --load-only [--dump <dir>]\n");
             return 0;
         } else {
             fprintf(stderr, "oasis: unknown argument %s\n", arg.c_str());
             return 2;
         }
+    }
+    if (opt.op_profile) {
+        oasis_profile_enable();
     }
     if (opt.layout_selftest) {
         if (opt.vae_model.empty()) {

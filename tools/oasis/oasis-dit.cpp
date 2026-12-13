@@ -370,6 +370,13 @@ void oasis_dit_set_inputs(oasis_model *              m,
 }
 
 void oasis_dit_forward(oasis_model * m, oasis_dit_window * w) {
+    if (oasis_profile_enabled()) {
+        if (ggml_backend_sched_get_n_backends(m->sched) != 1) {
+            throw std::runtime_error("oasis: op profile needs a cpu only scheduler");
+        }
+        oasis_profile_graph(m->backend_cpu, w->gf);
+        return;
+    }
     const ggml_status status = ggml_backend_sched_graph_compute(m->sched, w->gf);
     if (status != GGML_STATUS_SUCCESS) {
         throw std::runtime_error("oasis: graph compute failed");

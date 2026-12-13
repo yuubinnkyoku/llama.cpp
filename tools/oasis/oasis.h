@@ -103,6 +103,13 @@ void oasis_dit_set_inputs(oasis_model *            m,
 
 void oasis_dit_forward(oasis_model * m, oasis_dit_window * w);
 
+// Per op timing. When enabled, a graph runs one node at a time on the CPU backend and the
+// totals collect per op type. The report prints the totals and resets them.
+void oasis_profile_enable();
+bool oasis_profile_enabled();
+void oasis_profile_graph(ggml_backend_t backend, ggml_cgraph * gf);
+void oasis_profile_report(const char * tag);
+
 void oasis_tensor_get(const ggml_tensor * t, std::vector<float> & out);
 
 // Host side timestep embedding, same formula as the reference TimestepEmbedder.
