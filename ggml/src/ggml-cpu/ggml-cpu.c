@@ -3098,6 +3098,68 @@ static int ggml_cpu_try_fuse_ops(
     return 0;
 }
 
+// GGML_CPU_OP_TIMING=N prints the wall time per op for every N graphs, measured on thread 0.
+// A fused group is charged to its first node. The feature is off unless the env var is set.
+#define GGML_CPU_OP_TIMING_MAX 64
+
+struct ggml_cpu_op_time {
+    enum ggml_op op;
+    int64_t      calls;
+    int64_t      us;
+};
+
+static bool g_op_timing        = false;
+static int  g_op_timing_every  = 0;
+static int  g_op_timing_graphs = 0;
+static int  g_op_time_n        = 0;
+static struct ggml_cpu_op_time g_op_time[GGML_CPU_OP_TIMING_MAX];
+
+static void ggml_cpu_op_timing_add(enum ggml_op op, int64_t us) {
+    for (int i = 0; i < g_op_time_n; ++i) {
+        if (g_op_time[i].op == op) {
+            g_op_time[i].calls += 1;
+            g_op_time[i].us    += us;
+            return;
+        }
+    }
+    if (g_op_time_n == GGML_CPU_OP_TIMING_MAX) {
+        return;
+    }
+    g_op_time[g_op_time_n].op    = op;
+    g_op_time[g_op_time_n].calls = 1;
+    g_op_time[g_op_time_n].us    = us;
+    g_op_time_n += 1;
+}
+
+static void ggml_cpu_op_timing_report(int n_threads) {
+    if (++g_op_timing_graphs < g_op_timing_every) {
+        return;
+    }
+    int64_t total = 0;
+    for (int i = 0; i < g_op_time_n; ++i) {
+        total += g_op_time[i].us;
+    }
+    printf("ggml-cpu-op-timing graphs %d threads %d total_ms %.1f\n",
+            g_op_timing_graphs, n_threads, (double) total / 1000.0);
+    for (int i = 0; i < g_op_time_n; ++i) {
+        int best = i;
+        for (int j = i + 1; j < g_op_time_n; ++j) {
+            if (g_op_time[j].us > g_op_time[best].us) {
+                best = j;
+            }
+        }
+        const struct ggml_cpu_op_time tmp = g_op_time[i];
+        g_op_time[i]    = g_op_time[best];
+        g_op_time[best] = tmp;
+        printf("ggml-cpu-op-timing %-16s %8" PRId64 " %12.1f %12.1f\n", ggml_op_name(g_op_time[i].op),
+                g_op_time[i].calls, (double) g_op_time[i].us / 1000.0,
+                (double) g_op_time[i].us / (double) g_op_time[i].calls);
+    }
+    fflush(stdout);
+    g_op_time_n        = 0;
+    g_op_timing_graphs = 0;
+}
+
 static thread_ret_t ggml_graph_compute_thread(void * data) {
     struct ggml_compute_state * state = (struct ggml_compute_state *) data;
     struct ggml_threadpool    * tp    = state->threadpool;
@@ -3138,6 +3200,9 @@ static thread_ret_t ggml_graph_compute_thread(void * data) {
             continue;
         }
 
+        const bool    time_node = g_op_timing && state->ith == 0;
+        const int64_t t_node    = time_node ? ggml_time_us() : 0;
+
         // TODO: move fused-op detection into ggml_graph_plan so fusion decisions are made once at planning time
         // Try fused ops, fall back to normal compute
         const int n_fused = ggml_cpu_try_fuse_ops(cgraph, node_n, &params, cplan);
@@ -3155,6 +3220,11 @@ static thread_ret_t ggml_graph_compute_thread(void * data) {
 
         if (node_n + 1 < cgraph->n_nodes) {
             ggml_barrier(state->threadpool);
+        }
+
+        // the span includes the barrier, so the totals add up to the graph time
+        if (time_node) {
+            ggml_cpu_op_timing_add(node->op, ggml_time_us() - t_node);
         }
     }
 
@@ -3452,6 +3522,10 @@ enum ggml_status ggml_graph_compute(struct ggml_cgraph * cgraph, struct ggml_cpl
     // This is a work thread too
     ggml_graph_compute_thread(&threadpool->workers[0]);
 #endif
+
+    if (g_op_timing) {
+        ggml_cpu_op_timing_report(n_threads);
+    }
 
     // don't leave affinity set on the main thread
     clear_numa_thread_affinity();
@@ -3927,6 +4001,12 @@ void ggml_cpu_init(void) {
         {
             const char * env = getenv("GGML_CPU_DISABLE_FUSION");
             ggml_cpu_disable_fusion = (env != NULL && atoi(env) == 1);
+        }
+
+        {
+            const char * env = getenv("GGML_CPU_OP_TIMING");
+            g_op_timing_every = env != NULL ? atoi(env) : 0;
+            g_op_timing = g_op_timing_every > 0;
         }
 
         is_first_call = false;
