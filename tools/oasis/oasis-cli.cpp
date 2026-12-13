@@ -546,6 +546,13 @@ int run_rollout(const options & opt) {
         const int64_t n_ctx = T - 1;
         oasis_dit_window * w = oasis_dit_window_new(m, (int32_t) T, false);
 
+        char probe[64];
+        snprintf(probe, sizeof(probe), "v_f%02d_s%03d.bin", (int) i, 0);
+        const bool cmp_steps = !opt.smoke && file_exists(dir + "/" + probe);
+        if (!opt.smoke && !cmp_steps) {
+            printf("frame f%02d: no per step reference, steps are not compared\n", (int) i);
+        }
+
         double dit_ms = 0.0;
         const double cpu_win = cpu_ms();
         for (int64_t step = 0; step < steps; ++step) {
@@ -639,7 +646,7 @@ int run_rollout(const options & opt) {
                     vmax = std::max(vmax, (double) std::fabs(e));
                 }
                 printf("v f%02d s%03d        max %.6f\n", (int) i, (int) step, vmax);
-            } else {
+            } else if (cmp_steps) {
                 snprintf(fn, sizeof(fn), "v_f%02d_s%03d.bin", (int) i, (int) step);
                 const cmp_result rv = compare_flat(read_bin(dir + "/" + fn), v);
                 const bool ok_v = rv.rel() <= rel_gate && rv.cos >= cos_gate;
@@ -675,7 +682,7 @@ int run_rollout(const options & opt) {
                     xmax = std::max(xmax, (double) std::fabs(e));
                 }
                 printf("x f%02d s%03d        max %.6f\n", (int) i, (int) step, xmax);
-            } else {
+            } else if (cmp_steps) {
                 snprintf(fn, sizeof(fn), "x_f%02d_s%03d.bin", (int) i, (int) step);
                 const cmp_result rx = compare_flat(read_bin(dir + "/" + fn), x_pred);
                 const bool ok_x = rx.rel() <= rel_gate && rx.cos >= cos_gate;

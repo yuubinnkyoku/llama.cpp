@@ -1,0 +1,10 @@
+threads 8, frames 2, steps 100
+step                  max_abs        rel        rms          cos 
+frame f01: no per step reference, steps are not compared
+window f01 T=02 100 forwards  330573.5 ms total   3305.7 ms/forward  25099.9 ms cpu/forward
+
+frame                 min        max       psnr         ms     cpu ms
+f00              0.000000   1.000000    134.510     3089.5    22874.2
+f01              0.000000   1.000000    124.421     2971.7    22578.9
+
+PASS: 0 failing steps

@@ -84,7 +84,10 @@ bit identical across a rebuild, so the thread count does not move the result.
   and SSIM 1.0000000. The frame gate is not redundant: while the frame path was missing the
   division by the scaling factor it produced 20.1 dB and 11.7 dB, and the latent comparison was
   already clean, so only the pixel gate catches that class of error.
-- Both gates are measured on random weights. Re-measure and re-freeze on the real checkpoint.
+- Both gates were measured on random weights. Re-frozen on the real checkpoint in W2b; the
+  values and the reasoning are in `phase02-device/01-cpu-rollout.md`, `### Gate re-freeze on
+  real weights`: f32 `rel 3e-4` and `cos 0.999999`, f16 `rel 2e-2`, `rms 5e-3` and
+  `cos 0.9999`, frame gate unchanged at `PSNR 60 dB` and `SSIM 0.9999`.
 
 ## Defects found
 

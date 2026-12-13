@@ -1,0 +1,110 @@
+[gate] MemAvailable=7GB >= 4GB OK
+serial 192.168.55.15:5555
+D:/ghq/github.com/yuubinnkyoku/llama.cpp/build-w2-android/bin/llama-oasis: 1 file pushed, 0 skipped. 5.2 MB/s (17051280 bytes in 3.131s)
+D:/ghq/github.com/yuubinnkyoku/llama.cpp/build-w2b-android/bin/llama-oasis: 1 file pushed, 0 skipped. 7.0 MB/s (17170992 bytes in 2.333s)
+md5 fast   host 38eb5bcafce41e166c1b4f093bf08d43 dev 38eb5bcafce41e166c1b4f093bf08d43
+md5 nofast host 7d32220d7ff57421a1c30ba1b7c14fff dev 7d32220d7ff57421a1c30ba1b7c14fff
+== device tree ==
+oasis-dit-f16.gguf
+oasis-dit-f32.gguf
+oasis-vae-f32.gguf
+ditref
+frames3
+roll1
+T02
+T04
+T08
+manifest.json
+== A1 fast f16 forward ==
+=== T02 (T=2) ===
+final_layer             7.587e-03  2.577e-03  1.389e-03   0.99999419 ok
+v (unpatchified)        7.587e-03  2.577e-03  1.389e-03   0.99999419 ok
+=== T04 (T=4) ===
+final_layer             1.263e-02  4.026e-03  1.570e-03   0.99999462 ok
+v (unpatchified)        1.263e-02  4.026e-03  1.570e-03   0.99999462 ok
+=== T08 (T=8) ===
+final_layer             1.109e-02  3.984e-03  1.690e-03   0.99999491 ok
+v (unpatchified)        1.109e-02  3.984e-03  1.690e-03   0.99999491 ok
+PASS: 0 failing tensors
+== B1 nofast f16 forward ==
+=== T02 (T=2) ===
+final_layer             7.059e-03  2.397e-03  1.377e-03   0.99999429 ok
+v (unpatchified)        7.059e-03  2.397e-03  1.377e-03   0.99999429 ok
+=== T04 (T=4) ===
+final_layer             8.643e-03  2.754e-03  1.541e-03   0.99999481 ok
+v (unpatchified)        8.643e-03  2.754e-03  1.541e-03   0.99999481 ok
+=== T08 (T=8) ===
+final_layer             1.573e-02  5.648e-03  1.696e-03   0.99999488 FAIL
+v (unpatchified)        1.573e-02  5.648e-03  1.696e-03   0.99999488 FAIL
+FAIL: 2 failing tensors
+== A2 fast f16 forward ==
+=== T02 (T=2) ===
+final_layer             7.587e-03  2.577e-03  1.389e-03   0.99999419 ok
+v (unpatchified)        7.587e-03  2.577e-03  1.389e-03   0.99999419 ok
+=== T04 (T=4) ===
+final_layer             1.263e-02  4.026e-03  1.570e-03   0.99999462 ok
+v (unpatchified)        1.263e-02  4.026e-03  1.570e-03   0.99999462 ok
+=== T08 (T=8) ===
+final_layer             1.109e-02  3.984e-03  1.690e-03   0.99999491 ok
+v (unpatchified)        1.109e-02  3.984e-03  1.690e-03   0.99999491 ok
+PASS: 0 failing tensors
+== B2 nofast f16 forward ==
+=== T02 (T=2) ===
+final_layer             7.059e-03  2.397e-03  1.377e-03   0.99999429 ok
+v (unpatchified)        7.059e-03  2.397e-03  1.377e-03   0.99999429 ok
+=== T04 (T=4) ===
+final_layer             8.643e-03  2.754e-03  1.541e-03   0.99999481 ok
+v (unpatchified)        8.643e-03  2.754e-03  1.541e-03   0.99999481 ok
+=== T08 (T=8) ===
+final_layer             1.573e-02  5.648e-03  1.696e-03   0.99999488 FAIL
+v (unpatchified)        1.573e-02  5.648e-03  1.696e-03   0.99999488 FAIL
+FAIL: 2 failing tensors
+== B nofast f16 rollout ==
+v f01 s000         1.465e-02  5.127e-03  1.889e-03   0.99999648 FAIL
+x f01 s000         1.269e-02  3.348e-03  1.578e-03   0.99999845 ok
+v f01 s001         3.071e-02  9.289e-03  2.401e-03   0.99999471 FAIL
+x f01 s001         2.622e-02  6.916e-03  1.926e-03   0.99999772 FAIL
+v f01 s002         1.955e-02  5.843e-03  2.216e-03   0.99999557 FAIL
+x f01 s002         1.650e-02  4.356e-03  1.748e-03   0.99999813 ok
+v f01 s003         2.013e-02  6.201e-03  2.425e-03   0.99999465 FAIL
+x f01 s003         1.680e-02  4.441e-03  1.895e-03   0.99999780 ok
+window f01 T=02  4 forwards    6018.8 ms total   1504.7 ms/forward  11244.7 ms cpu/forward
+v f02 s000         2.857e-02  9.404e-03  2.218e-03   0.99999333 FAIL
+x f02 s000         2.475e-02  5.466e-03  1.834e-03   0.99999795 FAIL
+v f02 s001         1.310e-02  4.700e-03  2.041e-03   0.99999424 ok
+x f02 s001         1.119e-02  2.474e-03  1.680e-03   0.99999827 ok
+v f02 s002         1.359e-02  4.673e-03  1.990e-03   0.99999454 ok
+x f02 s002         1.147e-02  2.537e-03  1.607e-03   0.99999845 ok
+v f02 s003         1.699e-02  6.300e-03  2.419e-03   0.99999185 FAIL
+x f02 s003         1.418e-02  3.135e-03  1.682e-03   0.99999831 ok
+window f02 T=03  4 forwards    8800.9 ms total   2200.2 ms/forward  16497.5 ms cpu/forward
+frame                 min        max       psnr         ms     cpu ms
+FAIL: 8 failing steps
+== B nofast f32 rollout ==
+v f01 s000         2.909e-05  1.018e-05  2.857e-06   1.00000000 ok
+x f01 s000         2.587e-05  6.826e-06  2.491e-06   1.00000000 ok
+v f01 s001         6.437e-05  1.947e-05  4.363e-06   1.00000000 ok
+x f01 s001         5.531e-05  1.459e-05  3.512e-06   1.00000000 ok
+v f01 s002         4.053e-05  1.211e-05  3.824e-06   1.00000000 ok
+x f01 s002         3.406e-05  8.995e-06  2.958e-06   1.00000000 ok
+v f01 s003         5.907e-05  1.820e-05  4.973e-06   1.00000000 ok
+x f01 s003         4.846e-05  1.281e-05  3.821e-06   1.00000000 ok
+window f01 T=02  4 forwards   11977.8 ms total   2994.4 ms/forward  21816.8 ms cpu/forward
+v f02 s000         1.063e-04  3.499e-05  4.377e-06   1.00000000 ok
+x f02 s000         9.215e-05  2.035e-05  3.671e-06   1.00000000 ok
+v f02 s001         3.600e-05  1.292e-05  3.731e-06   1.00000000 ok
+x f02 s001         2.694e-05  5.959e-06  2.646e-06   1.00000000 ok
+v f02 s002         3.988e-05  1.371e-05  3.227e-06   1.00000000 ok
+x f02 s002         3.415e-05  7.558e-06  2.581e-06   1.00000000 ok
+v f02 s003         3.457e-05  1.282e-05  3.510e-06   1.00000000 ok
+x f02 s003         2.849e-05  6.299e-06  2.548e-06   1.00000000 ok
+window f02 T=03  4 forwards   16924.8 ms total   4231.2 ms/forward  31433.4 ms cpu/forward
+frame                 min        max       psnr         ms     cpu ms
+PASS: 0 failing steps
+== pulled ==
+ls: cannot access '/d/tmp/oasis-w2b/dev-roll16b/frames': No such file or directory
+ls: cannot access '/d/tmp/oasis-w2b/dev-roll32b/frames': No such file or directory
+== NPU gate status 2026-12-13 13:11:33 ==
+lock:   HELD project=oasis pid=1859 since=2026-12-13 13:09:24 age=0s src=heartbeat
+token:  oasis pid=1859 at=2026-12-13 13:09:24
+mem:    MemAvailable=8 GB (9172748 kB)

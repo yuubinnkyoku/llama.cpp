@@ -1,0 +1,102 @@
+== warm update ==
+== LOAD_ONLY f32 ==
+mem before     VmRSS 3564 kB VmSwap 0 kB
+threads 8
+
+part    tensors     weights MB       const MB        load ms
+dit         304         2319.1            1.4         1874.5
+vae         228          874.5            0.3          538.3
+
+derived                     elems                fnv1a
+dit.rope_cos               147456     c1230f89151c0403
+dit.rope_sin               147456     20c9efe2a7ef7203
+vae.rope_cos                36864     ce87a1da7cec4073
+vae.rope_sin                36864     a8f69696e0b507c3
+
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 3278640 kB VmSwap 0 kB
+mem freed      VmRSS 8424 kB VmSwap 0 kB
+== LOAD_ONLY f16 ==
+mem before     VmRSS 3472 kB VmSwap 0 kB
+threads 8
+
+part    tensors     weights MB       const MB        load ms
+dit         304         1160.3            1.4          790.9
+vae         228          874.5            0.3          292.4
+
+derived                     elems                fnv1a
+dit.rope_cos               147456     c1230f89151c0403
+dit.rope_sin               147456     20c9efe2a7ef7203
+vae.rope_cos                36864     ce87a1da7cec4073
+vae.rope_sin                36864     a8f69696e0b507c3
+
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 2092312 kB VmSwap 0 kB
+mem freed      VmRSS 8756 kB VmSwap 0 kB
+== pull derived dumps ==
+ls: cannot access '/d/tmp/oasis-w2b/dev-derived/load': No such file or directory
+ls: cannot access '/d/tmp/oasis-w2b/dev-derived/load16': No such file or directory
+== ROLLOUT f32 ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+v f01 s000         4.186e-05  1.465e-05  3.547e-06   1.00000000 ok
+x f01 s000         3.712e-05  9.795e-06  2.882e-06   1.00000000 ok
+v f01 s001         7.725e-05  2.337e-05  4.616e-06   1.00000000 ok
+x f01 s001         6.604e-05  1.742e-05  3.654e-06   1.00000000 ok
+v f01 s002         4.804e-05  1.435e-05  3.625e-06   1.00000000 ok
+x f01 s002         4.125e-05  1.089e-05  2.855e-06   1.00000000 ok
+v f01 s003         4.929e-05  1.519e-05  4.563e-06   1.00000000 ok
+x f01 s003         4.098e-05  1.083e-05  3.500e-06   1.00000000 ok
+window f01 T=02  4 forwards   89240.6 ms total  22310.2 ms/forward  87499.8 ms cpu/forward
+v f02 s000         5.040e-05  1.659e-05  4.636e-06   1.00000000 ok
+x f02 s000         4.372e-05  9.657e-06  3.689e-06   1.00000000 ok
+v f02 s001         3.594e-05  1.290e-05  4.271e-06   1.00000000 ok
+x f02 s001         3.056e-05  6.760e-06  2.669e-06   1.00000000 ok
+v f02 s002         3.392e-05  1.166e-05  3.624e-06   1.00000000 ok
+x f02 s002         2.891e-05  6.397e-06  2.683e-06   1.00000000 ok
+v f02 s003         3.281e-05  1.217e-05  4.039e-06   1.00000000 ok
+x f02 s003         2.709e-05  5.991e-06  2.487e-06   1.00000000 ok
+window f02 T=03  4 forwards  106475.7 ms total  26618.9 ms/forward 104475.0 ms cpu/forward
+
+frame                 min        max       psnr         ms     cpu ms
+f00              0.096032   0.806379    145.018    15199.0    59466.4
+f01              0.000000   1.000000    135.790    11574.9    45587.8
+f02              0.000000   1.000000    135.803    13121.5    51575.7
+
+PASS: 0 failing steps
+== ROLLOUT f16 ==
+threads 8, frames 3, steps 4
+step                  max_abs        rel        rms          cos 
+v f01 s000         1.432e-02  5.011e-03  1.886e-03   0.99999649 FAIL
+x f01 s000         1.240e-02  3.272e-03  1.574e-03   0.99999845 ok
+v f01 s001         1.570e-02  4.750e-03  2.258e-03   0.99999533 ok
+x f01 s001         1.341e-02  3.537e-03  1.820e-03   0.99999796 ok
+v f01 s002         1.857e-02  5.547e-03  2.122e-03   0.99999594 FAIL
+x f01 s002         1.566e-02  4.136e-03  1.675e-03   0.99999828 ok
+v f01 s003         1.593e-02  4.908e-03  2.230e-03   0.99999548 ok
+x f01 s003         1.329e-02  3.515e-03  1.721e-03   0.99999819 ok
+window f01 T=02  4 forwards   71543.1 ms total  17885.8 ms/forward  70305.7 ms cpu/forward
+v f02 s000         2.582e-02  8.497e-03  2.187e-03   0.99999351 FAIL
+x f02 s000         2.236e-02  4.939e-03  1.840e-03   0.99999793 ok
+v f02 s001         1.395e-02  5.005e-03  2.021e-03   0.99999435 FAIL
+x f02 s001         1.191e-02  2.635e-03  1.645e-03   0.99999834 ok
+v f02 s002         1.584e-02  5.448e-03  1.969e-03   0.99999465 FAIL
+x f02 s002         1.337e-02  2.958e-03  1.596e-03   0.99999847 ok
+v f02 s003         1.584e-02  5.875e-03  2.362e-03   0.99999223 FAIL
+x f02 s003         1.322e-02  2.923e-03  1.678e-03   0.99999832 ok
+window f02 T=03  4 forwards   85452.6 ms total  21363.2 ms/forward  83369.0 ms cpu/forward
+
+frame                 min        max       psnr         ms     cpu ms
+f00              0.096032   0.806379    145.018    14964.3    58840.3
+f01              0.000000   1.000000     97.510    15180.6    59707.2
+f02              0.000000   1.000000     94.097    13005.5    51106.3
+
+FAIL: 6 failing steps
+== restore ==
+== gate status ==
+== NPU gate status 2026-12-13 02:52:32 ==
+lock:   HELD project=oasis pid=46198 since=2026-12-13 02:44:45 age=1s src=heartbeat
+token:  oasis pid=46198 at=2026-12-13 02:44:45
+mem:    MemAvailable=9 GB (10031340 kB)

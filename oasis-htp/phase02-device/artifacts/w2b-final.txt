@@ -1,0 +1,73 @@
+[gate] MemAvailable=8GB >= 4GB OK
+serial 192.168.55.15:5555
+D:/ghq/github.com/yuubinnkyoku/llama.cpp/build-w2-android/bin/llama-oasis: 1 file pushed, 0 skipped. 6.7 MB/s (17054488 bytes in 2.417s)
+md5 binary host 044ca0ac6dd573e914e8d7275445d615 dev 044ca0ac6dd573e914e8d7275445d615
+D:/tmp/oasis-w2b/ref-steps100\: 9 files pushed, 0 skipped. 1.2 MB/s (11231328 bytes in 8.746s)
+== steps100 ref on device ==
+actions.bin
+frame_f00.bin
+frame_f01.bin
+frame_f02.bin
+latent_f00.bin
+latent_f01.bin
+latent_f02.bin
+manifest.json
+prompt.bin
+== f16 forward parity ==
+=== T02 (T=2) ===
+final_layer             7.587e-03  2.577e-03  1.389e-03   0.99999419 ok
+v (unpatchified)        7.587e-03  2.577e-03  1.389e-03   0.99999419 ok
+=== T04 (T=4) ===
+final_layer             1.263e-02  4.026e-03  1.570e-03   0.99999462 ok
+v (unpatchified)        1.263e-02  4.026e-03  1.570e-03   0.99999462 ok
+=== T08 (T=8) ===
+final_layer             1.109e-02  3.984e-03  1.690e-03   0.99999491 ok
+v (unpatchified)        1.109e-02  3.984e-03  1.690e-03   0.99999491 ok
+PASS: 0 failing tensors
+== f32 rollout 4 steps ==
+v f01 s000         4.186e-05  1.465e-05  3.547e-06   1.00000000 ok
+v f01 s001         7.725e-05  2.337e-05  4.616e-06   1.00000000 ok
+v f01 s002         4.804e-05  1.435e-05  3.625e-06   1.00000000 ok
+v f01 s003         4.929e-05  1.519e-05  4.563e-06   1.00000000 ok
+window f01 T=02  4 forwards    9947.0 ms total   2486.7 ms/forward  17335.0 ms cpu/forward
+v f02 s000         5.040e-05  1.659e-05  4.636e-06   1.00000000 ok
+v f02 s001         3.594e-05  1.290e-05  4.271e-06   1.00000000 ok
+v f02 s002         3.392e-05  1.166e-05  3.624e-06   1.00000000 ok
+v f02 s003         3.281e-05  1.217e-05  4.039e-06   1.00000000 ok
+window f02 T=03  4 forwards   17587.2 ms total   4396.8 ms/forward  30707.9 ms cpu/forward
+PASS: 0 failing steps
+== f16 rollout 4 steps ==
+v f01 s000         1.432e-02  5.011e-03  1.886e-03   0.99999649 FAIL
+v f01 s001         1.570e-02  4.750e-03  2.258e-03   0.99999533 ok
+v f01 s002         1.857e-02  5.547e-03  2.122e-03   0.99999594 FAIL
+v f01 s003         1.593e-02  4.908e-03  2.230e-03   0.99999548 ok
+window f01 T=02  4 forwards    6855.4 ms total   1713.9 ms/forward  13040.5 ms cpu/forward
+v f02 s000         2.582e-02  8.497e-03  2.187e-03   0.99999351 FAIL
+v f02 s001         1.395e-02  5.005e-03  2.021e-03   0.99999435 FAIL
+v f02 s002         1.584e-02  5.448e-03  1.969e-03   0.99999465 FAIL
+v f02 s003         1.584e-02  5.875e-03  2.362e-03   0.99999223 FAIL
+window f02 T=03  4 forwards   10262.5 ms total   2565.6 ms/forward  19464.4 ms cpu/forward
+FAIL: 6 failing steps
+== production run: f32, 100 steps, 2 frames ==
+threads 8, frames 2, steps 100
+step                  max_abs        rel        rms          cos 
+frame f01: no per step reference, steps are not compared
+window f01 T=02 100 forwards  330573.5 ms total   3305.7 ms/forward  25099.9 ms cpu/forward
+
+frame                 min        max       psnr         ms     cpu ms
+f00              0.000000   1.000000    134.510     3089.5    22874.2
+f01              0.000000   1.000000    124.421     2971.7    22578.9
+
+PASS: 0 failing steps
+== mem head/tail ==
+13:19:11 8539036
+13:19:27 6125540
+13:24:29 6138760
+13:24:44 6060300
+== pulled ==
+ls: cannot access '/d/tmp/oasis-w2b/dev-q100/frames': No such file or directory
+ls: cannot access '/d/tmp/oasis-w2b/dev-f32c/frames': No such file or directory
+== NPU gate status 2026-12-13 13:24:55 ==
+lock:   HELD project=oasis pid=3114 since=2026-12-13 13:17:37 age=1s src=heartbeat
+token:  oasis pid=3114 at=2026-12-13 13:17:37
+mem:    MemAvailable=8 GB (8485536 kB)
