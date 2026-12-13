@@ -1,0 +1,308 @@
+Failed to write while dumping service power: Broken pipe
+19:46:45 f 1228800 787200 883200 883200 
+19:46:45 m 7391468
+19:46:45 w Awake
+Failed to write while dumping service power: Broken pipe
+19:46:48 f 787200 787200 883200 883200 
+19:46:48 m 7364212
+19:46:48 w Awake
+Failed to write while dumping service power: Broken pipe
+19:46:51 f 2112000 2112000 1862400 1862400 
+19:46:51 m 5212908
+19:46:51 w Awake
+Failed to write while dumping service power: Broken pipe
+19:46:54 f 2112000 2112000 1862400 1862400 
+19:46:54 m 5224628
+19:46:54 w Awake
+Failed to write while dumping service power: Broken pipe
+19:46:57 f 2112000 2112000 1862400 1862400 
+19:46:57 m 5220808
+19:46:57 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:00 f 2112000 2112000 1862400 1862400 
+19:47:00 m 7603876
+19:47:00 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:04 f 787200 883200 883200 883200 
+19:47:04 m 7629600
+19:47:04 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:07 f 998400 787200 883200 883200 
+19:47:07 m 7616796
+19:47:07 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:10 f 883200 998400 883200 883200 
+19:47:10 m 7678832
+19:47:10 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:13 f 787200 2112000 883200 883200 
+19:47:13 m 7672620
+19:47:13 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:16 f 787200 787200 883200 883200 
+19:47:16 m 7665952
+19:47:16 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:19 f 787200 787200 883200 883200 
+19:47:19 m 7658768
+19:47:19 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:23 f 787200 787200 883200 883200 
+19:47:23 m 7676116
+19:47:23 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:26 f 787200 787200 883200 883200 
+19:47:26 m 7658476
+19:47:26 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:30 f 787200 787200 883200 883200 
+19:47:30 m 7648996
+19:47:30 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:34 f 787200 787200 883200 883200 
+19:47:34 m 7637200
+19:47:34 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:37 f 787200 787200 883200 883200 
+19:47:37 m 7703060
+19:47:37 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:40 f 787200 787200 883200 883200 
+19:47:40 m 7690856
+19:47:40 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:42 f 787200 787200 883200 883200 
+19:47:42 m 7684400
+19:47:42 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:45 f 787200 787200 883200 883200 
+19:47:45 m 7669696
+19:47:45 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:48 f 787200 883200 883200 883200 
+19:47:48 m 7760416
+19:47:48 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:52 f 787200 787200 883200 883200 
+19:47:52 m 7714100
+19:47:52 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:55 f 787200 787200 883200 883200 
+19:47:55 m 7710692
+19:47:55 w Awake
+Failed to write while dumping service power: Broken pipe
+19:47:58 f 787200 787200 883200 883200 
+19:47:58 m 7695200
+19:47:58 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:01 f 787200 883200 883200 883200 
+19:48:01 m 7679188
+19:48:01 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:05 f 787200 787200 883200 883200 
+19:48:05 m 7758880
+19:48:05 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:08 f 1670400 3628800 3763200 4608000 
+19:48:08 m 5239500
+19:48:08 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:11 f 1670400 2496000 4608000 4608000 
+19:48:11 m 5225400
+19:48:11 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:15 f 2112000 2112000 1862400 1862400 
+19:48:15 m 5196832
+19:48:15 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:17 f 2112000 2112000 1267200 1862400 
+19:48:17 m 5213732
+19:48:17 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:20 f 1670400 2112000 1862400 1862400 
+19:48:20 m 5202848
+19:48:20 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:23 f 1900800 2112000 1862400 1862400 
+19:48:23 m 5191540
+19:48:23 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:26 f 787200 998400 883200 883200 
+19:48:26 m 7678960
+19:48:26 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:29 f 1228800 787200 883200 883200 
+19:48:29 m 7688612
+19:48:29 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:32 f 998400 787200 883200 883200 
+19:48:32 m 7703388
+19:48:32 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:36 f 787200 787200 883200 883200 
+19:48:36 m 7692632
+19:48:36 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:39 f 787200 787200 883200 883200 
+19:48:39 m 7742524
+19:48:39 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:42 f 787200 787200 883200 883200 
+19:48:42 m 7734172
+19:48:42 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:46 f 787200 787200 883200 883200 
+19:48:46 m 7757072
+19:48:46 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:49 f 787200 787200 883200 883200 
+19:48:49 m 7748772
+19:48:49 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:52 f 787200 787200 883200 883200 
+19:48:52 m 7739940
+19:48:52 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:56 f 787200 787200 883200 883200 
+19:48:56 m 7729716
+19:48:56 w Awake
+Failed to write while dumping service power: Broken pipe
+19:48:59 f 787200 787200 883200 883200 
+19:48:59 m 7718292
+19:48:59 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:02 f 787200 787200 883200 883200 
+19:49:02 m 7704736
+19:49:02 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:05 f 787200 787200 883200 883200 
+19:49:05 m 7692872
+19:49:05 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:08 f 787200 2112000 883200 883200 
+19:49:08 m 7685572
+19:49:08 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:11 f 787200 787200 883200 883200 
+19:49:11 m 7709656
+19:49:11 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:14 f 787200 787200 883200 883200 
+19:49:14 m 7693000
+19:49:14 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:17 f 787200 883200 883200 883200 
+19:49:17 m 7761536
+19:49:17 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:20 f 787200 787200 883200 883200 
+19:49:20 m 7779592
+19:49:20 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:23 f 787200 787200 883200 883200 
+19:49:23 m 7772896
+19:49:23 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:27 f 883200 998400 883200 883200 
+19:49:27 m 7722728
+19:49:27 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:30 f 883200 883200 883200 883200 
+19:49:30 m 7744440
+19:49:30 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:33 f 2112000 2112000 1017600 1862400 
+19:49:33 m 5233472
+19:49:33 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:36 f 2112000 2112000 1132800 1862400 
+19:49:36 m 5221560
+19:49:36 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:39 f 2112000 2112000 1382400 1862400 
+19:49:39 m 5248960
+19:49:39 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:42 f 2112000 2112000 883200 1862400 
+19:49:42 m 5221748
+19:49:42 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:45 f 2112000 2112000 1862400 1862400 
+19:49:45 m 5227676
+19:49:45 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:48 f 2112000 2112000 883200 883200 
+19:49:48 m 5296732
+19:49:48 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:50 f 1228800 1440000 883200 883200 
+19:49:50 m 7786508
+19:49:50 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:53 f 1670400 1900800 883200 883200 
+19:49:53 m 7767496
+19:49:53 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:56 f 883200 787200 883200 883200 
+19:49:56 m 7800900
+19:49:56 w Awake
+Failed to write while dumping service power: Broken pipe
+19:49:59 f 998400 883200 883200 883200 
+19:49:59 m 7784628
+19:49:59 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:01 f 787200 787200 883200 883200 
+19:50:01 m 7785388
+19:50:01 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:04 f 787200 787200 883200 883200 
+19:50:04 m 7765728
+19:50:04 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:07 f 787200 787200 883200 883200 
+19:50:07 m 7773192
+19:50:07 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:11 f 787200 787200 883200 883200 
+19:50:11 m 7764520
+19:50:11 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:15 f 787200 787200 883200 883200 
+19:50:15 m 7755148
+19:50:15 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:20 f 1324800 787200 883200 883200 
+19:50:20 m 7784320
+19:50:20 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:25 f 787200 787200 883200 883200 
+19:50:25 m 7776320
+19:50:25 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:29 f 787200 787200 883200 883200 
+19:50:29 m 7766724
+19:50:29 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:32 f 787200 883200 883200 883200 
+19:50:32 m 7754752
+19:50:32 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:35 f 787200 787200 883200 883200 
+19:50:35 m 7680212
+19:50:35 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:38 f 787200 787200 883200 883200 
+19:50:38 m 7669020
+19:50:38 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:41 f 787200 787200 883200 883200 
+19:50:41 m 7668472
+19:50:41 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:44 f 787200 787200 883200 883200 
+19:50:44 m 7663280
+19:50:44 w Awake
+Failed to write while dumping service power: Broken pipe
+19:50:47 f 787200 787200 883200 883200 
+19:50:47 m 7651276
+19:50:47 w Awake

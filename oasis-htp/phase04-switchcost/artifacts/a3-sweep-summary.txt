@@ -1,0 +1,47 @@
+run 1, W4 build 1ce94671
+one matmul per dispatch on the HTP, 8 iterations, f32 weights in HTP memory, 8 CPU threads
+compute = op batch build, dspqueue_write, DSP kernel and the reply, timed on the host
+
+case             k     m       n  gap   in_us compute_med  out_us
+rope2            2     2    1024    0     1.2       504.8     1.1
+proj          1024  1024     128    0    25.3       406.5    22.7
+qkv           1024  3072     128    0    29.3       547.4   153.4
+fc1           1024  4096     128    0    20.6       549.9   116.4
+fc2           4096  1024     128    0   148.1       502.2    48.7
+one_token     1024  1024       1    0     0.4       213.4     0.4
+wide          1024  4096     512    0    91.7       662.7   346.5
+proj          1024  1024     128    2    37.0       327.0    31.0
+proj          1024  1024     128    5    48.9       411.3    49.1
+proj          1024  1024     128   10    48.5       425.4   123.8
+proj          1024  1024     128   15    46.9       505.3    50.9
+proj          1024  1024     128   26    44.6       469.0    42.9
+proj          1024  1024     128   50    51.3       518.9    49.6
+
+CPU pool pair, one node ADD of 1 MB, same binary and thread count, us per graph:
+  pool 0: 22930 15080 3025 19429 17734 6042 5479 3199
+  pool 1: 1826 4278 4594 4005 5964 44 21 21
+
+run 2, final build 588e0577
+one matmul per dispatch on the HTP, 8 iterations, f32 weights in HTP memory, 8 CPU threads
+compute = op batch build, dspqueue_write, DSP kernel and the reply, timed on the host
+
+case             k     m       n  gap   in_us compute_med  out_us
+rope2            2     2    1024    0     0.7       414.6     0.8
+rope2strided     2     2  147456    0     0.0      7625.2     0.0
+proj          1024  1024     128    0    35.1       535.7    37.5
+qkv           1024  3072     128    0    25.9       609.8    75.3
+fc1           1024  4096     128    0    31.8       507.3    82.9
+fc2           4096  1024     128    0    87.7       514.2    21.0
+one_token     1024  1024       1    0     0.5       279.7     0.5
+wide          1024  4096     512    0    81.3       725.1   338.8
+proj          1024  1024     128    2    27.8       369.8    28.5
+proj          1024  1024     128    5    34.6       354.0    35.0
+proj          1024  1024     128   10    25.8       398.6    25.9
+proj          1024  1024     128   15    28.8       395.9    29.7
+proj          1024  1024     128   26    29.8       501.8    29.6
+proj          1024  1024     128   50    34.0       401.7    35.1
+
+CPU pool pair, one node ADD of 1 MB, same binary and thread count, us per graph:
+  pool 0: 16865 7935 7970 4001 8035 3659 4276 906
+  pool 1: 1506 3185 4089 3856 3979 3987 3985 2093
+

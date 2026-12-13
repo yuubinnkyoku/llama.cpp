@@ -31,10 +31,19 @@ Phase ごとの指示書は差分のみを Canvas 化する。測定規約と端
 | 1 | GGUF 化 + ggml graph 実装 (PC) | `codex/w1-ggml` | DiT と VAE (encode/decode) が参照一致 (f32 DiT 1.4e-06 / VAE 2.8e-06)。rollout -> フレームも PSNR 126 dB / SSIM 1.0000000。残りは実重みとライセンス、ゲートの再凍結 |
 | 2 | 端末 CPU 動作 + 1 フレーム基準値 | `codex/w2-device` | **PASS (W2a + W2b)**。実重みで 100 step x 2 frame が端末で参照と 124 dB 一致、2 run ビット一致。本番設定の 1 frame = DiT 345 s + VAE 3.1 s。ゲートは実重みで再凍結済み |
 | 3 | HTP オフロード (matmul -> attention) | `codex/w3-htp` | **完了 (negative)**。内訳は matmul 83.5% (8 スレッド) / 90.9% (1 スレッド)。HTP matmul は f32 ゲートに PASS (rel 3.3e-06、画素 124.6 dB) だが本番 100 step で 1.47 倍遅い。切替 1 回あたり約 21 ms が支配的で、op 単位のオフロードは成立しない。attention (Task C) は同じ理由で不成立 |
-| 4 | VAE と残り op | `codex/w4-vae` | 未着手 |
+| 4 | 切替コストの解剖と HTP 再判定 | `codex/w4-switchcost` | **PASS (positive)**。W3 の「切替 1 回 21 ms」は切替ではなく、CLI が CPU バックエンドにスレッドプールを渡していないことによる graph ごとのプール生成 (実測 13.8 ms/segment)。プロセスで 1 つのプールにすると HTP アームは 1597 ms/forward で CPU アーム 2525 ms に勝つ (1.61 倍)。HTP の dispatch 自体は 0.09-0.14 ms |
 | 5 | fps 実測と次の一手 | `codex/w5-measure` | 未着手 |
 
-現在地: **W3 完了 (negative)。** HTP に matmul を載せる道は数字で否定された。内訳計装
+現在地: **W4 完了 (positive、W3 の結論を訂正)。** W3 は「切替 1 回 21 ms」を DSP カーネル
+時間以外の全部と定義したが、その中身は 166 回の HTP dispatch (実測 0.09-0.14 ms、合計 24 ms) ではなく
+167 個の CPU セグメントだった。ggml-cpu は `cplan->threadpool` が NULL のとき graph ごとにプールを
+作り直す。CLI がプールを渡していなかったため、1 セグメント 17.4 ms、全体で 2.9 s を払っていた。
+`GGML_OASIS_CPU_POOL=1` (プロセスで 1 プール) で 3.5 ms/セグメントになり、4 step の A/B/A/B は
+CPU 2525 ms/forward に対し HTP 1565 ms (1.61 倍速い)。数値ゲートは 6 run すべて PASS、
+フレームハッシュはアーム内で一致。詳細は `phase04-switchcost/01-dispatch-anatomy.md`。
+次は本番 100 step の A/B/A/B で同じ判定を取り、次フェーズ (VAE / fps) の判断材料にする。
+
+以前の現在地 (W3): **W3 完了 (negative)。** HTP に matmul を載せる道は数字で否定された。内訳計装
 (`GGML_CPU_OP_TIMING`) は CPU バックエンドの本物のノードループで測るので、融合もスレッドプールも
 保ったまま。実重み f32 の 1 フレームは matmul 83.5% (8 スレッド) / 90.9% (1 スレッド)、
 FLASH_ATTN_EXT は 2.1% / 1.7%。HTP matmul は数値ゲートに PASS (T02 rel 3.3e-06、100 step の画素

@@ -1,0 +1,23 @@
+gate status after the last measurement
+
+== NPU gate status 2026-12-13 20:41:13 ==
+lock:   free
+token:  (none)
+mem:    MemAvailable=7 GB (7903448 kB)
+
+audit log, project=oasis, this session
+
+[2026-12-13 19:44:17] ACQUIRE project=oasis pid=29604 ownerid=29604.1797158656
+[2026-12-13 19:46:33] FORCE_RELEASE pid=1032 victim_project=oasis
+[2026-12-13 19:46:38] ACQUIRE project=oasis pid=1793 ownerid=1793.1797158797
+[2026-12-13 19:50:54] RELEASE project=oasis pid=1793
+[2026-12-13 19:53:59] ACQUIRE project=oasis pid=4108 ownerid=4108.1797159238
+[2026-12-13 20:01:02] RELEASE project=oasis pid=4108
+[2026-12-13 20:01:16] ACQUIRE project=oasis pid=7800 ownerid=7800.1797159675
+[2026-12-13 20:10:27] FORCE_RELEASE pid=11513 victim_project=oasis
+[2026-12-13 20:10:42] ACQUIRE project=oasis pid=11542 ownerid=11542.1797160241
+[2026-12-13 20:10:59] RELEASE project=oasis pid=11542
+[2026-12-13 20:11:58] ACQUIRE project=oasis pid=11687 ownerid=11687.1797160316
+[2026-12-13 20:38:42] RELEASE project=oasis pid=11687
+[2026-12-13 20:39:05] ACQUIRE project=oasis pid=23150 ownerid=23150.1797161944
+[2026-12-13 20:39:53] RELEASE project=oasis pid=23150

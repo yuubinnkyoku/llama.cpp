@@ -1,0 +1,32 @@
+== w4c-a1 w4c-a1.log
+   window f01 T=02 100 forwards 3486.0 ms/forward
+   split lines 1 cpu ids 1 htp ids 0
+   split total per forward: cpu 3486.0 ms  htp 0.0 ms  sum 3486.0 ms
+   cpu split avg_us: min 3485999 p50 3485999 max 3485999
+   cpu split nodes: total 1949 min 1949 max 1949
+
+== w4c-b1 w4c-b1.log
+   window f01 T=02 100 forwards 1768.0 ms/forward
+   split lines 333 cpu ids 167 htp ids 166
+   split total per forward: cpu 1752.3 ms  htp 15.4 ms  sum 1767.7 ms
+   cpu split avg_us: min 294 p50 11546 max 23712
+   cpu split nodes: total 1719 min 1 max 22
+   htp split avg_us: min 3 p50 61 max 353
+   htp split nodes: total 230
+
+== w4c-b2 w4c-b2.log
+   window f01 T=02 100 forwards 2130.3 ms/forward
+   split lines 333 cpu ids 167 htp ids 166
+   split total per forward: cpu 2111.5 ms  htp 18.5 ms  sum 2130.0 ms
+   cpu split avg_us: min 572 p50 12908 max 28047
+   cpu split nodes: total 1719 min 1 max 22
+   htp split avg_us: min 3 p50 73 max 444
+   htp split nodes: total 230
+
+== w4c-a2 w4c-a2.log
+   window f01 T=02 100 forwards 4885.8 ms/forward
+   split lines 1 cpu ids 1 htp ids 0
+   split total per forward: cpu 4885.7 ms  htp 0.0 ms  sum 4885.7 ms
+   cpu split avg_us: min 4885749 p50 4885749 max 4885749
+   cpu split nodes: total 1949 min 1949 max 1949
+

@@ -17,9 +17,18 @@ if [ -z "${SERIAL:-}" ]; then echo "no device"; exit 4; fi
 adb() { command adb -s "${SERIAL}" "$@"; }
 echo "serial ${SERIAL}"
 
-adb shell "svc power stayon true" >/dev/null 2>&1
-adb shell "settings put system screen_off_timeout 1800000" >/dev/null 2>&1
-adb shell "input keyevent KEYCODE_WAKEUP" >/dev/null 2>&1
+# A 100 step frame runs for minutes, longer than a short run needed. A dozing screen clamps cpu0
+# to 883 and then 768 MHz, which invalidates a run, so hold the screen awake and check it.
+keep_awake() {
+  adb shell "settings put system screen_off_timeout 2147483647" >/dev/null 2>&1
+  adb shell "settings put global stay_on_while_plugged_in 7" >/dev/null 2>&1
+  adb shell "svc power stayon true" >/dev/null 2>&1
+  adb shell "input keyevent KEYCODE_WAKEUP" >/dev/null 2>&1
+}
+wake_state() {
+  adb shell "dumpsys power | grep -m1 mWakefulness" | tr -d '\r' | sed 's/.*mWakefulness=//'
+}
+keep_awake
 if adb shell "command -v timeout" 2>/dev/null | grep -q timeout; then
   TO="timeout 2400"
 else
@@ -32,6 +41,15 @@ restore() {
 }
 trap restore EXIT
 echo "battery $(adb shell dumpsys battery | grep -E 'level|temperature' | tr -d '\r' | tr '\n' ' ')"
+
+echo "== preflight awake check"
+for i in $(seq 1 10); do
+  st=$(wake_state)
+  echo "awake ${i} ${st}"
+  [ "${st}" = "Awake" ] || { adb shell "input keyevent KEYCODE_WAKEUP" >/dev/null 2>&1; sleep 3; }
+  sleep 2
+done
+[ "$(wake_state)" = "Awake" ] || { echo "cannot keep the screen awake, abort"; exit 6; }
 
 GOT=$(adb shell "md5sum ${DEST}/llama-oasis ${DEST}/libggml-htp-v81.so" | tr -d '\r')
 echo "${GOT}"
@@ -47,6 +65,7 @@ mem() { adb shell "grep MemAvailable /proc/meminfo" | tr -d '\r' | tr -s ' '; }
     echo "${ts} f ${f}"
     echo "${ts} m ${m}"
     echo "${ts} w ${w}"
+    [ "${w}" = "Awake" ] || adb shell "input keyevent KEYCODE_WAKEUP" >/dev/null 2>&1
     r=$(adb shell "for p in \$(pidof llama-oasis); do grep -E 'VmRSS|VmSwap' /proc/\$p/status; done" 2>/dev/null | tr -d '\r' | awk '{printf "%s=%s ", $1, $2}')
     echo "${ts} s ${r}"
     sleep 1
@@ -56,9 +75,8 @@ SAMP=$!
 COMMON="--model ${DEV}/models/oasis-dit-f32.gguf --vae ${DEV}/models/oasis-vae-f32.gguf --dit-parity ${DEV}/refs/steps100 --rollout --frames 2 --steps ${STEPS} --seed 1234 --rel 3e-4 --cos 0.999999 --frame-ref ${DEV}/refs/steps100"
 step() {  # $1=tag $2=htp $3=pool
   local tag=$1 htp=$2 pool=$3
-  adb shell "svc power stayon true" >/dev/null 2>&1
-  adb shell "input keyevent KEYCODE_WAKEUP" >/dev/null 2>&1
-  echo "== wake $(adb shell dumpsys power | grep -m1 mWakefulness | tr -d '\r') at $(date +%H:%M:%S)"
+  keep_awake
+  echo "== wake $(wake_state) at $(date +%H:%M:%S)"
   echo "== mem before run $(mem)"
   adb shell "rm -rf ${DEV}/out/w4c_${tag}"
   echo "== run ${tag} htp=${htp} pool=${pool} at $(date +%H:%M:%S)"
