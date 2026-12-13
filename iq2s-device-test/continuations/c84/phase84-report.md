@@ -232,7 +232,7 @@ logits（step 0-3）:
 
 - `htp_mm_nx_wtypes_compatible` は「型が同じなら可、違うなら `htp_mm_hmx_lut_bytes` の比較」で、上流のこの関数は **IQ2_XXS 以外すべて 0** を返す。
 - このモデルは `ffn_gate` と `ffn_up` の型が 64 層中 44 層で違い、旧比較で同バケットになる異型ペアが 9 層ある（Phase 83 §3 の census）: IQ2_XS+IQ2_XXS が 5 層、IQ2_XS+IQ3_XXS が 3 層、IQ2_XXS+IQ3_XXS が 1 層。
-- このうち **IQ2_XS+IQ3_XXS は上流では両方 `lut_bytes=0`** なので第 1 の比較を通り、HVX の act format も同じため**融合可と判定される**。融合後は 1 つの LUT で 2 種類の重みを扱うことになり、2 番目の重みは誤ったブロック配置で読まれる。
+- このうち **IQ2_XS+IQ3_XXS は上流では両方 `lut_bytes=0`** なので第 1 の比較を通り、残る条件（kernel type と HVX の act format）も満たすため**融合可と判定される**。融合後は 1 つの LUT で 2 種類の重みを扱うことになり、2 番目の重みは誤ったブロック配置で読まれる。
 - 本 PR のブランチは生サイズ（IQ2_XS 8480 対 IQ3_XXS 8352）で比べるため、このペアを**拒否**する。だから A は融合 ON でも正しい。
 
 補足: これは層ごとの融合回数を実測した結論ではなく、コード読解と ON/OFF 実験からの推定である（`GGML_HEXAGON_VERBOSE` の graph dump は取っていない）。ただし「融合 ON で誤り、OFF で正しい」「旧 base では正しい」の 3 点は実測。
