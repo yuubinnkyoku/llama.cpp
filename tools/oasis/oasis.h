@@ -57,6 +57,10 @@ struct oasis_model {
     ggml_backend_t       backend_cpu = nullptr;
     ggml_backend_sched_t sched       = nullptr;
 
+    // HTP offload of the DiT matmuls, enabled by GGML_OASIS_HTP_MM=1
+    ggml_backend_t       backend_htp = nullptr;
+    bool                 htp_mm      = false;
+
     // rope frequencies from the checkpoint: shared across blocks in the reference
     std::vector<float> rope_freq_spatial;
     std::vector<float> rope_freq_temporal;

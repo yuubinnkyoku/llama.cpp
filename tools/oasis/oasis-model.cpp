@@ -228,6 +228,22 @@ static void build_constants(oasis_model * m) {
     ggml_backend_tensor_set(m->c["oasis.const.ones"], ones, 0, sizeof(ones));
 }
 
+// The first HTP device, if the backend is built in. The Skel loads here, so a missing
+// libggml-htp-v*.so fails at this point and not in the middle of a forward.
+static ggml_backend_t init_htp_backend() {
+    for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
+        ggml_backend_dev_t dev = ggml_backend_dev_get(i);
+        ggml_backend_dev_props props;
+        ggml_backend_dev_get_props(dev, &props);
+        if (strstr(props.name, "HTP") == nullptr) {
+            continue;
+        }
+        printf("oasis: htp device %s\n", props.name);
+        return ggml_backend_dev_init(dev, nullptr);
+    }
+    return nullptr;
+}
+
 oasis_model * oasis_model_load(const char * path) {
     ggml_backend_load_all();
 
@@ -258,15 +274,32 @@ oasis_model * oasis_model_load(const char * path) {
             throw std::runtime_error("oasis: failed to init the CPU backend");
         }
         set_cpu_threads(m->backend_cpu);
-        m->buf_w = ggml_backend_alloc_ctx_tensors(ctx_w, m->backend_cpu);
+
+        const char * str_htp_mm = getenv("GGML_OASIS_HTP_MM");
+        if (str_htp_mm != nullptr && atoi(str_htp_mm) > 0) {
+            m->backend_htp = init_htp_backend();
+            if (m->backend_htp == nullptr) {
+                throw std::runtime_error("oasis: GGML_OASIS_HTP_MM is set but there is no HTP backend");
+            }
+            m->htp_mm = true;
+        }
+        // With the gate on, the weights live in HTP memory: a matmul that had to upload its
+        // weight every step would measure the copy, not the kernel.
+        ggml_backend_t weight_backend = m->htp_mm ? m->backend_htp : m->backend_cpu;
+        m->buf_w = ggml_backend_alloc_ctx_tensors(ctx_w, weight_backend);
         if (m->buf_w == nullptr) {
             throw std::runtime_error("oasis: failed to allocate the weight buffer");
         }
         ggml_backend_buffer_set_usage(m->buf_w, GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
         load_tensor_data(m, path, g);
 
-        std::vector<ggml_backend_t>             backends = { m->backend_cpu };
+        std::vector<ggml_backend_t>             backends;
         std::vector<ggml_backend_buffer_type_t> bufts;
+        if (m->htp_mm) {
+            backends.push_back(m->backend_htp);
+        }
+        backends.push_back(m->backend_cpu);
+        // the CPU is the lowest priority backend, so it goes last
         for (auto * b : backends) {
             bufts.push_back(ggml_backend_get_default_buffer_type(b));
         }
@@ -309,6 +342,9 @@ void oasis_model_free(oasis_model * m) {
     }
     if (m->backend_cpu != nullptr) {
         ggml_backend_free(m->backend_cpu);
+    }
+    if (m->backend_htp != nullptr) {
+        ggml_backend_free(m->backend_htp);
     }
     delete m;
 }

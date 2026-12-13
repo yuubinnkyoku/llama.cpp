@@ -307,6 +307,26 @@ void fill_constants(oasis_model * m, oasis_dit_window * w) {
 
 } // namespace
 
+// The scheduler would expand one HTP node to every neighbour the HTP backend supports, so
+// every node gets an explicit backend here. One op class at a time is the point of the gate.
+static void place_dit_nodes(oasis_model * m, oasis_dit_window * w) {
+    if (!m->htp_mm) {
+        return;
+    }
+    const int n = ggml_graph_n_nodes(w->gf);
+    int n_htp = 0;
+    for (int i = 0; i < n; ++i) {
+        ggml_tensor * node = ggml_graph_node(w->gf, i);
+        const bool offload = node->op == GGML_OP_MUL_MAT && ggml_backend_supports_op(m->backend_htp, node);
+        ggml_backend_sched_set_tensor_backend(m->sched, node, offload ? m->backend_htp : m->backend_cpu);
+        n_htp += offload ? 1 : 0;
+    }
+    for (ggml_tensor * t : { w->in_x, w->in_tfreq, w->in_actions, w->in_cos_t, w->in_sin_t, w->in_mask }) {
+        ggml_backend_sched_set_tensor_backend(m->sched, t, m->backend_cpu);
+    }
+    printf("oasis: htp matmul nodes %d of %d\n", n_htp, n);
+}
+
 oasis_dit_window * oasis_dit_window_new(oasis_model * m, int32_t n_frames, bool capture) {
     if (n_frames < 1 || n_frames > OASIS_MAX_FRAMES) {
         throw std::runtime_error("oasis: window length out of range");
@@ -330,6 +350,7 @@ oasis_dit_window * oasis_dit_window_new(oasis_model * m, int32_t n_frames, bool 
     }
 
     ggml_backend_sched_reset(m->sched);
+    place_dit_nodes(m, w);
     if (!ggml_backend_sched_alloc_graph(m->sched, w->gf)) {
         oasis_dit_window_free(w);
         throw std::runtime_error("oasis: failed to allocate the graph");
