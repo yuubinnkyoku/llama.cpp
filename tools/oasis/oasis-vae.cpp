@@ -288,13 +288,6 @@ void oasis_vae_graph_free(oasis_vae_graph * g) {
 }
 
 void oasis_vae_forward(oasis_vae * v, oasis_vae_graph * g) {
-    if (oasis_profile_enabled()) {
-        if (ggml_backend_sched_get_n_backends(v->sched) != 1) {
-            throw std::runtime_error("oasis: op profile needs a cpu only scheduler");
-        }
-        oasis_profile_graph(v->backend_cpu, g->gf);
-        return;
-    }
     const ggml_status status = ggml_backend_sched_graph_compute(v->sched, g->gf);
     if (status != GGML_STATUS_SUCCESS) {
         throw std::runtime_error("oasis: vae graph compute failed");

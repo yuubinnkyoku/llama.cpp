@@ -222,6 +222,14 @@ struct options {
     bool        op_profile = false;
 };
 
+static void set_env(const char * key, const char * val) {
+#ifdef _WIN32
+    _putenv_s(key, val);
+#else
+    setenv(key, val, 1);
+#endif
+}
+
 // FNV-1a over the float bits. The derived constants come from libm trig, so the hash is a
 // run to run check on one machine. Cross machine agreement is checked on the dumped values.
 uint64_t hash_floats(const std::vector<float> & v) {
@@ -367,7 +375,6 @@ int run_parity(const options & opt) {
         oasis_dit_window * w = oasis_dit_window_new(m, (int32_t) T, true);
         oasis_dit_set_inputs(m, w, in_x, tfreq, in_a);
         oasis_dit_forward(m, w);
-        oasis_profile_report(case_name.c_str());
 
         if (!opt.dump_dir.empty()) {
             for (const auto & kv : w->capture) {
@@ -702,11 +709,6 @@ int run_rollout(const options & opt) {
         const double frame_ms = std::chrono::duration<double, std::milli>(
                 std::chrono::steady_clock::now() - t_frame0).count();
         printf("frame f%02d wall %9.1f ms host %8.1f ms\n", (int) i, frame_ms, frame_ms - dit_ms);
-        {
-            char ptag[32];
-            snprintf(ptag, sizeof(ptag), "frame f%02d", (int) i);
-            oasis_profile_report(ptag);
-        }
         printf("window f%02d T=%02d %2lld forwards %9.1f ms total %8.1f ms/forward %8.1f ms cpu/forward\n",
                 (int) i, (int) T, (long long) steps, dit_ms, dit_ms / (double) steps,
                 (cpu_ms() - cpu_win) / (double) steps);
@@ -780,7 +782,6 @@ int run_vae_parity(const options & opt) {
         oasis_vae_graph * g = oasis_vae_encode_new(v, true);
         ggml_backend_tensor_set(g->in, gimg.data(), 0, gimg.size() * sizeof(float));
         oasis_vae_forward(v, g);
-        oasis_profile_report("vae encode");
         printf("\n=== vae encode (image to mean) ===\n");
         compare_set(g, enc_dir);
         oasis_vae_graph_free(g);
@@ -795,7 +796,6 @@ int run_vae_parity(const options & opt) {
         oasis_vae_graph * g = oasis_vae_decode_new(v, true);
         ggml_backend_tensor_set(g->in, z.data(), 0, z.size() * sizeof(float));
         oasis_vae_forward(v, g);
-        oasis_profile_report("vae decode");
         printf("\n=== vae decode (latent to image) ===\n");
         compare_set(g, dec_dir);
         if (file_exists(dec_dir + "/img.bin")) {
@@ -966,11 +966,6 @@ void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, c
         const auto t1 = std::chrono::steady_clock::now();
         const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
         const double cms = cpu_ms() - c0;
-        {
-            char ptag[32];
-            snprintf(ptag, sizeof(ptag), "vae f%02d", (int) f);
-            oasis_profile_report(ptag);
-        }
         std::vector<float> pred;
         std::vector<float> img;
         oasis_tensor_get(g->out, pred);
@@ -1065,7 +1060,8 @@ int main(int argc, char ** argv) {
         }
     }
     if (opt.op_profile) {
-        oasis_profile_enable();
+        // the CPU backend prints the per op wall time for every graph it runs
+        set_env("GGML_CPU_OP_TIMING", "1");
     }
     if (opt.layout_selftest) {
         if (opt.vae_model.empty()) {
