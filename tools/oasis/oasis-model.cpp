@@ -39,7 +39,11 @@ static std::string meta_str(const gguf_context * g, const char * key) {
 // ggml-cpu starts with one thread. The port runs whole graphs, so use the machine.
 static int g_n_threads = 0;
 
-static void set_cpu_threads(ggml_backend_t backend) {
+// Shared by the DiT and the VAE backend, so one pool serves the process.
+static ggml_threadpool * g_cpu_pool      = nullptr;
+static int               g_cpu_pool_refs = 0;
+
+int oasis_cpu_thread_count() {
     const char * env = getenv("OASIS_THREADS");
     int n = 0;
     if (env != nullptr) {
@@ -49,8 +53,40 @@ static void set_cpu_threads(ggml_backend_t backend) {
         const unsigned hw = std::thread::hardware_concurrency();
         n = (int) std::max(1u, std::min(hw == 0 ? 1u : hw, 16u));
     }
-    g_n_threads = n;
-    ggml_backend_cpu_set_n_threads(backend, n);
+    return n;
+}
+
+static void set_cpu_threads(ggml_backend_t backend) {
+    g_n_threads = oasis_cpu_thread_count();
+    ggml_backend_cpu_set_n_threads(backend, g_n_threads);
+
+    // A split graph runs many small graphs, and ggml-cpu builds and frees a thread pool for
+    // every graph that has none. One pool for the process removes that cost per graph.
+    const char * env = getenv("GGML_OASIS_CPU_POOL");
+    if (env == nullptr || atoi(env) == 0) {
+        return;
+    }
+    if (g_cpu_pool == nullptr) {
+        ggml_threadpool_params tpp = ggml_threadpool_params_default(g_n_threads);
+        g_cpu_pool = ggml_threadpool_new(&tpp);
+        if (g_cpu_pool == nullptr) {
+            throw std::runtime_error("oasis: failed to create the CPU thread pool");
+        }
+    }
+    g_cpu_pool_refs++;
+    ggml_backend_cpu_set_threadpool(backend, g_cpu_pool);
+}
+
+static void release_cpu_pool(ggml_backend_t backend) {
+    if (g_cpu_pool == nullptr || backend == nullptr) {
+        return;
+    }
+    ggml_backend_cpu_set_threadpool(backend, nullptr);
+    if (--g_cpu_pool_refs <= 0) {
+        ggml_threadpool_free(g_cpu_pool);
+        g_cpu_pool = nullptr;
+        g_cpu_pool_refs = 0;
+    }
 }
 
 int oasis_threads() {
@@ -230,7 +266,7 @@ static void build_constants(oasis_model * m) {
 
 // The first HTP device, if the backend is built in. The Skel loads here, so a missing
 // libggml-htp-v*.so fails at this point and not in the middle of a forward.
-static ggml_backend_t init_htp_backend() {
+ggml_backend_t oasis_htp_backend_init() {
     for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
         ggml_backend_dev_t dev = ggml_backend_dev_get(i);
         ggml_backend_dev_props props;
@@ -277,7 +313,7 @@ oasis_model * oasis_model_load(const char * path) {
 
         const char * str_htp_mm = getenv("GGML_OASIS_HTP_MM");
         if (str_htp_mm != nullptr && atoi(str_htp_mm) > 0) {
-            m->backend_htp = init_htp_backend();
+            m->backend_htp = oasis_htp_backend_init();
             if (m->backend_htp == nullptr) {
                 throw std::runtime_error("oasis: GGML_OASIS_HTP_MM is set but there is no HTP backend");
             }
@@ -341,6 +377,7 @@ void oasis_model_free(oasis_model * m) {
         ggml_free(m->ctx_w);
     }
     if (m->backend_cpu != nullptr) {
+        release_cpu_pool(m->backend_cpu);
         ggml_backend_free(m->backend_cpu);
     }
     if (m->backend_htp != nullptr) {
@@ -578,6 +615,7 @@ void oasis_vae_free(oasis_vae * v) {
         ggml_free(v->ctx_w);
     }
     if (v->backend_cpu != nullptr) {
+        release_cpu_pool(v->backend_cpu);
         ggml_backend_free(v->backend_cpu);
     }
     delete v;

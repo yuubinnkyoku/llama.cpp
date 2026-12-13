@@ -1,4 +1,4 @@
-#include "oasis.h"
+﻿#include "oasis.h"
 
 #include <chrono>
 #include <cstdint>
@@ -220,6 +220,7 @@ struct options {
     bool        smoke = false;
     bool        load_only = false;
     bool        op_profile = false;
+    bool        htp_sweep  = false;
 };
 
 static void set_env(const char * key, const char * val) {
@@ -1045,6 +1046,8 @@ int main(int argc, char ** argv) {
             opt.layout_selftest = true;
         } else if (arg == "--op-profile") {
             opt.op_profile = true;
+        } else if (arg == "--htp-sweep") {
+            opt.htp_sweep = true;
         } else if (arg == "--smoke") {
             opt.smoke = true;
         } else if (arg == "--load-only") {
@@ -1097,6 +1100,9 @@ int main(int argc, char ** argv) {
             return 2;
         }
         return run_vae_decode(opt);
+    }
+    if (opt.htp_sweep) {
+        return oasis_htp_sweep(8);
     }
     if (opt.model.empty() || opt.parity_dir.empty()) {
         fprintf(stderr, "oasis: --model and --dit-parity are required\n");
