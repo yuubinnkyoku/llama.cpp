@@ -32,9 +32,20 @@ Phase ごとの指示書は差分のみを Canvas 化する。測定規約と端
 | 2 | 端末 CPU 動作 + 1 フレーム基準値 | `codex/w2-device` | **PASS (W2a + W2b)**。実重みで 100 step x 2 frame が端末で参照と 124 dB 一致、2 run ビット一致。本番設定の 1 frame = DiT 345 s + VAE 3.1 s。ゲートは実重みで再凍結済み |
 | 3 | HTP オフロード (matmul -> attention) | `codex/w3-htp` | **完了 (negative)**。内訳は matmul 83.5% (8 スレッド) / 90.9% (1 スレッド)。HTP matmul は f32 ゲートに PASS (rel 3.3e-06、画素 124.6 dB) だが本番 100 step で 1.47 倍遅い。切替 1 回あたり約 21 ms が支配的で、op 単位のオフロードは成立しない。attention (Task C) は同じ理由で不成立 |
 | 4 | 切替コストの解剖と HTP 再判定 | `codex/w4-switchcost` | **PASS (positive)**。W3 の「切替 1 回 21 ms」は切替ではなく、CLI が CPU バックエンドにスレッドプールを渡していないことによる graph ごとのプール生成 (実測 13.8 ms/segment)。プロセスで 1 つのプールにすると HTP アームは 1597 ms/forward で CPU アーム 2525 ms に勝つ (1.61 倍)。HTP の dispatch 自体は 0.09-0.14 ms |
-| 5 | fps 実測と次の一手 | `codex/w5-measure` | 未着手 |
+| 5 | 量子化 matmul (32x4 資産) で DSP 56% を削る | `codex/w5-quant` | 形式選定と誤差実測まで完了。実重み分布 (adaLN がパラメータ 33.5% / MAC 0.3% / 外れ値最大) から mix-q6 (Q6_K + Q8_0) を選定、549.7 MB、重み誤差 1.82e-2、host 4 step の画素 68.8/67.9 dB。端末 smoke は HTP 166 ノードで画素 69.4/68.7 dB、722 ms/forward。量子化ゲートの凍結 (Vibe 判定) 待ち |
 
-現在地: **W4 完了 (positive、W3 の結論を訂正)。** W3 は「切替 1 回 21 ms」を DSP カーネル
+現在地: **W5 途中 (形式選定と誤差実測まで)。** 実重み 165 本の 2-D テンソルを測ると、
+adaLN 群はパラメータの 33.5% を占めながら MAC は 0.3%、しかも外れ値が最大 (kurtosis 7.9、
+行 rms の中央値比 17.4)。時間ではなくメモリの判断なので adaLN は Q8_0、token 系 matmul は
+6 bit という混成 (`mix-q6`) を選んだ。549.7 MB (f32 の 2431.8 MB に対し 4.4 倍小)、重み誤差
+1.82e-2、host 4 step rollout の画素は 68.79 / 67.94 dB、SSIM 0.99998。(4 bit の `mix-iq4` は
+433.3 MB だが画素 56.73 / 55.96 dB で 60 dB 線に届かない。) 端末 smoke は HTP matmul 166 ノード
+(f32 アームと同じ)、画素 69.42 / 68.71 dB、722 ms/forward (W4 の f32 は 1768-2130 ms)。型別
+sweep で、27B で効いた IQ 系タイルが Oasis の形状では遅いこと (iq4_xs 0.25 倍、iq2_s 0.02 倍)
+も分かった。次は量子化ゲートの凍結判定を受けて、本番 100 step の A/B/A/B。
+詳細は `phase05-quant/01-quantized-matmul.md`。
+
+以前の現在地 (W4): **W4 完了 (positive、W3 の結論を訂正)。** W3 は「切替 1 回 21 ms」を DSP カーネル
 時間以外の全部と定義したが、その中身は 166 回の HTP dispatch (実測 0.09-0.14 ms、合計 24 ms) ではなく
 167 個の CPU セグメントだった。ggml-cpu は `cplan->threadpool` が NULL のとき graph ごとにプールを
 作り直す。CLI がプールを渡していなかったため、1 セグメント 17.4 ms、全体で 2.9 s を払っていた。
