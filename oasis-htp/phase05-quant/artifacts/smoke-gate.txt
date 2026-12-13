@@ -1,0 +1,96 @@
+[gate] MemAvailable=5GB >= 4GB OK
+serial 192.168.55.15:5555
+timeout wrapper timeout 1800
+battery   level: 86   temperature: 300   Capacity level: -1 
+== preflight awake check
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+== push
+== device layout
+/data/local/tmp/oasis/w5:
+total 559057
+drwxrwxrwx 3 shell shell      3452 2026-12-13 21:53 .
+drwxrwxrwx 9 shell shell      3452 2026-12-13 21:53 ..
+-rw-rw-rw- 1 shell shell   1094792 2026-12-13 21:52 libggml-htp-v81.so
+-rwxr-xr-x 1 shell shell  21103120 2026-12-13 21:49 llama-oasis
+-rw-rw-rw- 1 shell shell 549693184 2026-12-13 21:44 oasis-dit-q6.gguf
+drwxrwxrwx 3 shell shell      3452 2026-12-13 21:53 refs
+
+/data/local/tmp/oasis/w5/refs/roll4:
+total 12870
+drwxrwxrwx 2 shell shell    3452 2026-12-13 21:54 .
+drwxrwxrwx 3 shell shell    3452 2026-12-13 21:53 ..
+-rw-rw-rw- 1 shell shell     300 2026-12-12 23:38 actions.bin
+-rw-rw-rw- 1 shell shell 2764800 2026-12-12 23:39 frame_f00.bin
+-rw-rw-rw- 1 shell shell 2764800 2026-12-12 23:39 frame_f01.bin
+-rw-rw-rw- 1 shell shell 2764800 2026-12-12 23:39 frame_f02.bin
+-rw-rw-rw- 1 shell shell   36864 2026-12-12 23:39 latent_f00.bin
+-rw-rw-rw- 1 shell shell   36864 2026-12-12 23:39 latent_f01.bin
+-rw-rw-rw- 1 shell shell   36864 2026-12-12 23:39 latent_f02.bin
+hash /data/local/tmp/oasis/w5/llama-oasis local cc6f107456782992b534f82dbb937d79 device cc6f107456782992b534f82dbb937d79
+hash /data/local/tmp/oasis/w5/libggml-htp-v81.so local ad11c820a4500ddc32174aadb25a03fd device ad11c820a4500ddc32174aadb25a03fd
+hash /data/local/tmp/oasis/w5/oasis-dit-q6.gguf local 20dbb55926589c92aa8e503ddece4766 device 20dbb55926589c92aa8e503ddece4766
+== A3 load only, quantized weights on the HTP
+Failed to write while dumping service power: Broken pipe
+== wake Awake at 21:54:56
+== mem before load MemAvailable: 5525292 kB
+== rc load 0 at 21:55:00
+== mem after load MemAvailable: 6110644 kB
+mem before     VmRSS 3720 kB VmSwap 0 kB
+oasis: htp device HTP0
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 906124 kB VmSwap 2176 kB
+mem freed      VmRSS 10472 kB VmSwap 2176 kB
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 906124 kB VmSwap 2176 kB
+mem freed      VmRSS 10472 kB VmSwap 2176 kB
+== A3 weight type sweep
+Failed to write while dumping service power: Broken pipe
+== wake Awake at 21:55:05
+== mem before sweep MemAvailable: 6082772 kB
+== rc sweep 134 at 21:55:07
+== mem after sweep MemAvailable: 6114940 kB
+0
+== A3 short rollout on the HTP
+Failed to write while dumping service power: Broken pipe
+== wake Awake at 21:55:12
+== mem before roll MemAvailable: 6234264 kB
+== rc roll 1 at 21:55:28
+== mem after roll MemAvailable: 6169044 kB
+frame f01 wall    2892.6 ms host      3.7 ms
+window f01 T=02  4 forwards    2888.9 ms total    722.2 ms/forward   5058.3 ms cpu/forward
+frame f02 wall    5274.0 ms host      8.5 ms
+window f02 T=03  4 forwards    5265.5 ms total   1316.4 ms/forward   8852.3 ms cpu/forward
+FAIL: 16 failing steps
+f00              0.096032   0.806379    138.662     1842.1    12109.6
+f01              0.000000   1.000000     69.415     1822.3    12393.4
+f02              0.000000   1.000000     68.706     1839.8    13386.8
+== frames 200c66cd3d51a26ffa853d44ab2e0efa e6dccfcf5df895e25c9b128cedd33789 dd3e388379c9ef85485a1c65cac20384 
+== procs 0
+== mem end MemAvailable: 6050092 kB
+== NPU gate status 2026-12-13 21:55:32 ==
+lock:   HELD project=oasis pid=2269 since=2026-12-13 21:53:16 age=1s src=heartbeat
+token:  oasis pid=2269 at=2026-12-13 21:53:16
+mem:    MemAvailable=5 GB (5669912 kB)
+== done

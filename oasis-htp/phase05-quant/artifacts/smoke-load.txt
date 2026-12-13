@@ -1,0 +1,28 @@
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: FASTRPC_GET_DOMAINS[0]: type 1 id 1000 name 'nsp1000' status 1 instance-id 0
+ggml-hex: using CDSP domain: instance-id 0 id 1000 name 'nsp1000'
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 enabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=nsp1000:1000)
+ggml-hex: HTP0 allocating new session : domain 1000 phys-idx 0 virt-idx 0
+ggml-hex: HTP0 hwinfo: threads 8, hvx 8, hmx 1, vtcm 8 MB
+ggml-hex: HTP0 new session : session-id 0 domain-id 100000 uri file:///libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=nsp1000&_session=0 handle 0xb4000070cda09370
+ggml-hex: HTP0 op batching: n-bufs 16 n-tensors 8192 n-ops 1280 vmem 3311845376
+mem before     VmRSS 3720 kB VmSwap 0 kB
+oasis: htp device HTP0
+threads 8
+
+part    tensors     weights MB       const MB        load ms
+dit         304          545.2            1.4         1162.6
+vae         228          874.5            0.3          997.2
+
+derived                     elems                fnv1a
+dit.rope_cos               147456     c1230f89151c0403
+dit.rope_sin               147456     20c9efe2a7ef7203
+vae.rope_cos                36864     ce87a1da7cec4073
+vae.rope_sin                36864     a8f69696e0b507c3
+
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 906124 kB VmSwap 2176 kB
+mem freed      VmRSS 10472 kB VmSwap 2176 kB

@@ -1,0 +1,49 @@
+Failed to write while dumping service power: Broken pipe
+21:54:53 f 787200 883200 883200 883200 
+21:54:53 m 5555652
+21:54:53 w Awake
+21:54:53 s 
+Failed to write while dumping service power: Broken pipe
+21:54:56 f 2496000 2496000 883200 883200 
+21:54:56 m 5485596
+21:54:56 w Awake
+21:54:56 s VmRSS:=98252 VmSwap:=0 
+Failed to write while dumping service power: Broken pipe
+21:55:00 f 998400 3628800 883200 883200 
+21:55:00 m 6226612
+21:55:00 w Awake
+21:55:00 s 
+Failed to write while dumping service power: Broken pipe
+21:55:04 f 998400 1785600 883200 883200 
+21:55:04 m 6082772
+21:55:04 w Awake
+21:55:04 s 
+Failed to write while dumping service power: Broken pipe
+21:55:09 f 1440000 1670400 883200 883200 
+21:55:09 m 6078648
+21:55:09 w Awake
+21:55:09 s 
+Failed to write while dumping service power: Broken pipe
+21:55:13 f 1900800 1900800 4608000 4608000 
+21:55:13 m 5698476
+21:55:13 w Awake
+21:55:13 s VmRSS:=39252 VmSwap:=0 
+Failed to write while dumping service power: Broken pipe
+21:55:16 f 3187200 3513600 3648000 3648000 
+21:55:16 m 5716384
+21:55:16 w Awake
+21:55:16 s VmRSS:=43308 VmSwap:=0 
+Failed to write while dumping service power: Broken pipe
+21:55:20 f 3033600 3033600 2112000 2112000 
+21:55:20 m 5596948
+21:55:20 w Awake
+21:55:20 s VmRSS:=957716 VmSwap:=0 
+Failed to write while dumping service power: Broken pipe
+21:55:24 f 3033600 3033600 2112000 2112000 
+21:55:24 m 4661980
+21:55:24 w Awake
+21:55:24 s VmRSS:=957844 VmSwap:=0 
+Failed to write while dumping service power: Broken pipe
+21:55:28 f 2112000 2112000 1862400 1862400 
+21:55:28 m 6113552
+21:55:28 w Awake

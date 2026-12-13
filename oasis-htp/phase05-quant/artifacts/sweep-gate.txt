@@ -1,0 +1,27 @@
+[gate] MemAvailable=5GB >= 2GB OK
+serial 192.168.55.15:5555
+battery   level: 84   temperature: 330   Capacity level: -1 
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+hash binary local 2bd276eeba64c43cf4775a15b6a84174 device 2bd276eeba64c43cf4775a15b6a84174
+hash lib local ad11c820a4500ddc32174aadb25a03fd device ad11c820a4500ddc32174aadb25a03fd
+== mem before MemAvailable: 6095560 kB
+== sweep at 21:59:00
+== rc 0 at 22:01:07
+== mem after MemAvailable: 5689040 kB
+== procs 0
+280
+== NPU gate status 2026-12-13 22:01:09 ==
+lock:   HELD project=oasis pid=3160 since=2026-12-13 21:58:40 age=1s src=heartbeat
+token:  oasis pid=3160 at=2026-12-13 21:58:40
+mem:    MemAvailable=5 GB (5729820 kB)
+== done
