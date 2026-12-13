@@ -1,6 +1,6 @@
 # Phase 84（Upstream Lane）: `hexagon-iq-tiled` の再 rebase と再検証
 
-作業日: 2026-12-13 14:35-18:20。作業場所: `D:/ghq/github.com/yuubinnkyoku/llama.cpp-r84`（branch `codex/c84-rebase2`）。
+作業日: 2026-12-13 14:35-18:20、force-push は 19:45。作業場所: `D:/ghq/github.com/yuubinnkyoku/llama.cpp-r84`（branch `codex/c84-rebase2`）。
 旧 base `a9d9b7e28`、新 base `6790357d4`（実施時点の上流 master）。
 
 ## 0. 結論
@@ -9,7 +9,7 @@
 - 目標2（正確性ゲート）は**全 PASS**。tbo 6 型（5 型＋上流 iq4_xs 64/64）、恒等 probe 36 組（34 完全一致＋既知の iq3_s 2 件）、融合ペア行列 15 組、形状 5 種。
 - 目標3 の A は**PASS**。A1 と A2 は splits 52 で logits まで完全一致し、TOKEN id は CPU 参照と一致（`3404/3655/364/11`）、クラッシュ 0。
 - ただし **B（素の `6790357d4`）は TOKEN id が一致しない**（`47391/115863/663/73927`）。切り分けの結果、**上流 master の混合型融合がこのモデルで静かに誤った出力を出す**ことが確定した。融合 OFF では正しい id に戻り、旧 base `a9d9b7e28` も正しい。本 PR のブランチは生の LUT サイズ比較でこのペアを拒否するため正しい。
-- したがって**目標4の force-push は保留**した（指示書の「1つでも落ちたら force-push せず報告」に従う）。`hexagon-iq-tiled` は旧 6 コミット `e79ceba83` のまま。判断材料は §5 に揃っている。
+- 目標4の force-push は、指示書の「1つでも落ちたら実施しない」に該当するため一度は保留した。所有者が B の不一致を上流の不具合と判断して承認したため 19:45 に実施し、`hexagon-iq-tiled` は `e79ceba83` から `bcea40de3` へ更新された（`--force-with-lease`、旧 tip は `refs/deleted/hexagon-iq-tiled-e79c`）。
 
 ## 1. 退避と rebase
 
@@ -282,16 +282,16 @@ cdc628a9849b9f211c50bd7f2dca4c54e846b24034afaf189c2a1d2621c8abe2  libggml-htp-v8
 | 1 再 rebase | **PASS**（6 コミット、差分 22 files +2067/-29、衝突 8 箇所を両側保持で解決） |
 | 2 正確性ゲート | **PASS**（融合行列・形状・tbo 6 型・恒等 probe 36 組） |
 | 3 27B A/B/A | **A は PASS**（A1=A2=CPU の id、logits 決定的、クラッシュ 0）。**B は不一致**だが原因は上流 master の融合（§5.2）で、B-nofusion と B-old は正しい |
-| 4 force-push | **保留**。指示書の「1つでも落ちたら force-push せず報告」に該当するため実施していない |
+| 4 force-push | **実施**（所有者判断）。`--force-with-lease=refs/heads/hexagon-iq-tiled:e79ceba836d799bbb2042bd65746f3120b54fdfe` で `bcea40de3` を push し、`ls-remote` で一致を確認 |
 
-`hexagon-iq-tiled` は旧 6 コミット `e79ceba83` のまま（旧 tip は `refs/deleted/hexagon-iq-tiled-e79c` に退避済み）。
-再 rebase 版は `codex/c84-rebase2` の `bcea40de3`（+ docs）に存在する。
+`hexagon-iq-tiled` は `bcea40de3`（6 コミット、base `6790357d4`）。旧 tip `e79ceba83` は `refs/deleted/hexagon-iq-tiled-e79c` に退避済み。
+push 後の `git ls-remote origin refs/heads/hexagon-iq-tiled` は `bcea40de3bc2eb97c7a4d67aed68eee63edcbd22` を返し、`origin/hexagon-iq-tiled~6` は `6790357d4f99d81e3ead72b4e7f64e33467d6066` だった。ローカルの `hexagon-iq-tiled` も同じ sha に更新した。
 
-所有者の判断が要る点: B の不一致を「上流の不具合であって本 PR の失敗ではない」と扱えるなら、force-push は 1 コマンドで済む。扱えないなら上流修正を待つ。
+所有者の判断: B の不一致は上流 master の不具合であり本 PR の失敗ではない、として force-push を承認した。PR 投稿は所有者が手動で行う。
 
 ## 9. やっていないこと / 確定していないこと
 
-- **force-push と PR 投稿**（前者は保留、後者は所有者手動）。
+- **PR 投稿**（所有者手動）。force-push は実施済み（§8）。
 - 上流の融合不具合の再現最小化と修正（§5.2 はコード読解による推定。層ごとの融合回数は未計測）。
 - `iq4_xs+iq2_xxs` の ON/OFF 差の原因（2 セッションで同一値が出て再現性は確認。原因は未確定）。
 - iq3_s probe の 1 要素差の原因（継承・低優先）。
