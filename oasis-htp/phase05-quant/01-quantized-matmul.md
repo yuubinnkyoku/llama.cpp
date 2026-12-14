@@ -1,11 +1,12 @@
 # W5: quantized weights for the DiT matmul
 
-Status: Task A, Task B and Task C measured. The format the real weights ask for is a 6 bit mix.
-The quantized arm runs the production frame **1.68x faster** than the f32 arm, and the whole gain
-is the DSP kernel (1128 to 427 ms per forward). At 100 denoise steps its frame lands at **47.3 dB**
-against the reference, below the 60 dB pixel gate that was frozen from 4 step numbers. The speed
-result is a pass; the numeric result is a miss that needs the owner, and the miss is reported with
-its numbers below.
+Status: Tasks A to E measured. The format the real weights ask for is a 6 bit mix. The q6 arm
+runs the production frame **1.68x faster** than the f32 arm at two frames and 1.85 to 1.96x over
+eight frames, and the whole gain is the DSP kernel (1128 to 427 ms per forward). At 100 denoise
+steps its frame lands at **47.3 dB**, and its eight frame rollout drifts to **36.8 dB** against
+f32. The q8 mix lands at **56.4 dB** at two frames and **39.5 dB** at eight, at the same frame
+time. Neither quantized arm is near the 60 dB pixel line, so both continuations report a miss and
+adoption stays with the owner.
 
 ## What this phase adds
 
@@ -15,6 +16,9 @@ its numbers below.
 | `--htp-sweep-quant`: the five DiT weight shapes times the candidate types, on the DSP | `tools/oasis/oasis-htp-sweep.cpp` |
 | real-weight distribution and candidate table | `scripts/weight-dist.py`, `scripts/sum-candidates.py` |
 | device runs: deploy and breakdown, production A/B, frame pull | `scripts/run-c0-deploy.sh`, `run-c1-prod-ab.sh`, `run-c2-frames.sh` |
+| device run: the q8 mix at the production shape, four runs and one profile | `scripts/run-e1-q8.sh` |
+| device run: eight frame autoregressive arm, one arm per gate call | `scripts/run-d-8frame.sh` |
+| device runs: pilot over all eight windows, stall diagnosis | `scripts/run-d0c-pilot.sh`, `run-d0-diagnose.sh`, `run-d0b-repro.sh` |
 | log summarizers: split, DSP kernel and CPU op time, clock windows | `scripts/sum-profiles.py`, `scripts/sum-clock.py` |
 | frame dump to PNG for the eye | `oasis-htp/tools/frames_to_png.py` |
 | evidence | `artifacts/` |
@@ -224,7 +228,9 @@ state is shared, 60 s between runs, screen held awake with a per second clock tr
 
 The deployment is one gate run (`scripts/run-c0-deploy.sh`) that pushes the three files and
 refuses to measure unless the md5 matches on both sides; `run-c1-prod-ab.sh` repeats the same
-check before it times anything, so the numbers belong to the files below.
+check before it times anything, so the numbers belong to the files below. The reference these
+runs compare against is the 100 step run of the synthetic prompt on the device, `refs/steps100`,
+which is a different prompt from the vendor `snippy` dump; Task D explains why that matters.
 
 | file | md5 |
 |---|---|
@@ -351,20 +357,257 @@ the weight error 100 times per frame. The 4 step arm cannot see that accumulatio
   the weight error of q8_0 token matmuls (3.3x smaller) predicts about 57 dB, which is an
   estimate and still short. A format that holds 60 dB at 100 steps is not in the measured table
 
+## Task E: the q8 mix at the production length
+
+The q8 mix is Q8_0 for every two dimensional tensor whose row takes a 32 block, so it is the
+whole weight set at 8 bits except the f32 leftovers: 617.2 MB. Weight error from
+`artifacts/check-mixq8.txt`: total rel 2.522e-03, MAC weighted 5.525e-03, worst tensor
+7.222e-03. The conversion is one row in the same scheme table (`mix-q8`), no new encoder.
+
+Host, 4 steps, 3 frames, same reference dump: pixels 138.52 / 74.37 / 77.28 dB, against
+mix-q6 138.5 / 68.79 / 67.94. So the host already predicted more than the 3 dB the format
+bought in Task C, and the production run is what decides.
+
+One gate run deploys the file, checks the md5 on both sides, then times four production runs
+and one profiled 4 step run (`scripts/run-e1-q8.sh`). All four runs give the same frame hash
+and the same 56.384 dB, so the arm is deterministic at this length.
+
+| run | ms/forward | frame wall ms | f01 PSNR dB | f01 hash | cpu0 med MHz |
+|---|---|---|---|---|---|
+| e1 | 2176.8 | 217755 | 56.384 | df257c03 | 1670 |
+| e2 | 1372.9 | 137286 | 56.384 | df257c03 | 1555 |
+| e3 | 1242.0 | 124201 | 56.384 | df257c03 | 1670 |
+| e4 | 1310.6 | 131059 | 56.384 | df257c03 | 1670 |
+
+e1 is the first run after the 617 MB push and it is 66 percent above e3 at the same clock
+median, with 3.3 GB of the memory drop against 1.8 GB in the other three. The pushed file was
+still being written back while e1 ran, so e1 is in the table and out of the speed mean. The
+same first run after a deploy effect is visible in Task C, where a1 is 18 percent above a2.
+The three clean samples are 1242.0, 1310.6 and 1372.9 ms, mean 1308.5, median 1310.6.
+
+| per forward | f32 | mix-q6 | mix-q8 |
+|---|---|---|---|
+| DSP matmul kernel | 1128.1 ms | 426.7 ms | 399.1 ms |
+| DSP kernel per call | 6.80 ms | 2.571 ms | 2.404 ms |
+| HTP dispatch | 23.9 ms | 15.0 ms | 30.2 ms (profiled) |
+| HTP matmul nodes | 166 | 166 | 166 |
+| CPU splits | 167 | 167 | 167 |
+
+The q8 kernel is 6.5 percent faster than the q6 kernel while it streams 72 MB more per
+forward, so at this shape the kernel is limited by the decode work and not by the bytes. The
+wall follows: at the same clock median q8 gives 1242.0 ms against q6 1237.7 ms in Task C, so the
+two formats cost the same frame, and q8 is 1.5 to 1.6x faster than the f32 arm.
+
+| | f32 | mix-q6 | mix-q8 |
+|---|---|---|---|
+| weight file | 2431.8 MB | 549.7 MB | 617.2 MB |
+| weights in the load table | 2319.1 MB | 545.2 MB | 617.2 MB |
+| DiT load time | 2478.5 ms | 2927.9 ms | 1392.6 ms |
+| MemAvailable drop per run | 2.9 to 3.9 GB | 1.98 GB | 1.66 to 1.83 GB |
+
+The q8 load is faster than the q6 load because the q6 repack costs more than the q8 one.
+
+### Gate result for q8
+
+| gate | frozen | mix-q8 | verdict |
+|---|---|---|---|
+| pixel PSNR f01 | 60 dB | 56.384 | miss |
+| pixel SSIM f01 | 0.9995 | 0.9997578 | pass |
+| two runs of the arm give one hash | required | df257c03 four times | pass |
+| frames finite, inside [0, 1] | required | yes | pass |
+
+56.384 dB is 9.06 dB better than mix-q6 and 3.6 dB under the 60 dB line. The Task C estimate
+of about 57 dB was 0.6 dB optimistic. q8 does not reach the line either.
+
+## Task D: autoregressive quality over eight frames
+
+Task C generated one frame from the given one, so its miss says nothing about error that feeds
+back into the next frame. This task rolls eight frames per arm at 100 steps and measures the
+pixels per frame on two axes: the quantized arm against the f32 arm, and each arm against the
+reference where a reference frame exists.
+
+### The action sequence for eight frames
+
+The reference dump holds three frames of `snippy.actions.pt`, because that is how long the
+vendor run was. The DiT window is `max(0, i + 1 - 32)` frames, so the window grows with the
+frame index: frame i runs T = i + 1 frames, which is the vendor loop and not a choice here. The
+new frame i needs actions up to i, so the first run needs eight frames of actions.
+
+`actions.bin` for eight frames is built from the same `snippy.actions.pt` with the vendor
+`one_hot_actions`: rows 0 to 2 are byte identical to the reference `actions.bin`, so f01 and f02
+see exactly the reference actions, and rows 3 to 7 extend the same sequence. The script pushes
+the two files of `refs/f8` and checks their md5 before the long run.
+
+### The run that was killed, and what it taught
+
+The first f32 attempt was killed after 12 minutes. Its log was empty and the cpu0 clock sat on
+the idle floor, which read as a stall. Both readings were misleading: the CLI block buffers its
+output when stdout is a pipe, so the log stays empty until the process exits, and the pilot
+below shows the same low clock stretches on runs that finish, because at T = 2 to 8 the DSP owns
+most of the frame and the CPU side is a small share. A q6 run at 100 steps across two windows,
+started to reproduce the suspected stall, finished as well, and the same f32 command on the
+second attempt completed in 60 minutes. No number from the killed run is used.
+
+| pilot, f32, 3 step average | T=2 | T=3 | T=4 | T=5 | T=6 | T=7 | T=8 |
+|---|---|---|---|---|---|---|---|
+| ms/forward | 1703.7 | 2917.4 | 4033.1 | 5080.2 | 5987.4 | 6828.9 | 7466.0 |
+
+The sum is 34.0 s per step across the seven generated windows, so the f32 arm was expected at
+about 57 minutes and the q6 arm at about 31 minutes per run. The measured f32 total was 59.5
+minutes of DiT.
+
+### Which reference this run can use
+
+The device holds two reference sets and they are not the same prompt. `refs/steps100` is the
+100 step run of the synthetic prompt that W2b used for the production baseline, and it is what
+Task C measured against. The vendor dump is the `snippy` frame at 4 steps, and its frame 0 is
+11.68 dB away from the frame 0 of `refs/steps100`. A run reads the prompt latent from the parity
+directory, so an arm can be compared only with the reference of its own latent.
+
+The eight frame arms run on the vendor latent: the action rows of the first three frames are the
+reference rows, and the vendor dump is the only pixel reference for those frames. There is no
+100 step run on the vendor latent, so the absolute pixel axis of this task stops at frame 0,
+where the decoded given frame lands at 138.662 dB against `ref-a` (which only proves the decode
+and the latent). The accumulation is judged on the q6 against f32 axis, which is what the pass
+condition of this task asks for. The 100 step absolute numbers stay those of Task C on its own
+reference.
+
+### f32 arm, eight frames, 100 steps
+
+One gate run, `scripts/run-d-8frame.sh` with `ARM=f32`, 8 frames, 100 steps, seed 1234,
+`OASIS_THREADS=8`, `GGML_OASIS_HTP_MM=1`, `GGML_OASIS_CPU_POOL=1`. The run took 60 minutes. The
+measured window times are within 0.1 percent of the pilot at T=2 and up to 11 percent above it at
+T=8, because the pilot averages three forwards per window and the first forward of a new window is
+cheaper than the steady state.
+
+| frame | window T | ms/forward | frame wall ms |
+|---|---|---|---|
+| f01 | 2 | 1701.7 | 170230 |
+| f02 | 3 | 2975.7 | 297739 |
+| f03 | 4 | 4024.0 | 402618 |
+| f04 | 5 | 5176.3 | 517964 |
+| f05 | 6 | 6317.9 | 632232 |
+| f06 | 7 | 7204.2 | 720908 |
+| f07 | 8 | 8275.6 | 828151 |
+
+The whole run is 3.57e6 ms of DiT plus 8 VAE decodes at 3.8 to 4.0 s each. MemAvailable fell from
+8.42 to 4.47 GB, and the process swapped 3.7 MB at its peak, far under the 1.5 GiB guard.
+
+### q6 arm, eight frames, 100 steps, twice
+
+Two runs in one gate call, same weights and flags as the f32 arm. Both pass, and all eight frame
+hashes are equal between the two runs (`artifacts/d2-run.txt`).
+
+| run | ms/forward at T=2, 3, 4, 5, 6, 7, 8 | DiT total |
+|---|---|---|
+| d2 | 835.8, 1480.7, 1982.1, 2463.0, 3210.5, 4041.2, 4573.3 | 1818.7 s |
+| d2b | 913.6, 1517.8, 2012.0, 2823.8, 3455.5, 4008.8, 4564.7 | 1929.6 s |
+
+The q6 arm is 1.85x to 1.96x faster than the f32 arm over the whole eight frame sequence,
+against the 1.68x of Task C at two frames: the window grows for both arms, so the ratio stays and
+even improves.
+
+### The accumulation curve, q6 against f32
+
+Frames f00 to f07, same latent, same actions, both decoded by the same VAE. `f01` is the first
+frame the two arms generate from the same noise, so it is the seed of the curve.
+
+| frame | PSNR dB | SSIM | rms | max_abs |
+|---|---|---|---|---|
+| f00 | identical | 1.0000000 | 0 | 0 |
+| f01 | 48.958 | 0.9958286 | 3.565e-03 | 7.373e-02 |
+| f02 | 46.570 | 0.9936406 | 4.693e-03 | 1.917e-01 |
+| f03 | 46.036 | 0.9944804 | 4.991e-03 | 8.751e-02 |
+| f04 | 44.767 | 0.9956291 | 5.777e-03 | 7.538e-02 |
+| f05 | 42.458 | 0.9936243 | 7.535e-03 | 1.748e-01 |
+| f06 | 39.652 | 0.9922995 | 1.041e-02 | 1.013e-01 |
+| f07 | 36.806 | 0.9895628 | 1.444e-02 | 1.651e-01 |
+
+The curve is not flat. The rms difference between the arms grows from 3.6e-3 at f01 to 1.4e-2 at
+f07, a factor of four over six generated frames, and the per frame PSNR falls 2 to 3 dB per frame
+after f03. The SSIM stays above 0.989, so the structure survives while the detail drifts. At the
+two frame length of Task C the same arm gave 47.329 dB against the f32 reference, which is the
+value this curve starts from: the two measurements agree at f01 within 1.6 dB, as they should,
+because f01 is a two frame rollout.
+
+The window grows with the frame index, so the later frames also see more context. The drift is
+therefore the sum of two effects: the quantized weights feed back through the latents, and the
+longer window gives each arm more different context. The task cannot separate them at this
+length, and does not need to: what the production arm sees is this curve.
+
+### q8 arm, eight frames
+
+One gate run, same flags, `ARM=q8`. It costs 30.6 minutes of DiT, inside 5 percent of the q6 arm,
+and its curve is the same shape one step higher:
+
+| frame | PSNR dB | SSIM | rms | max_abs |
+|---|---|---|---|---|
+| f01 | 53.014 | 0.9989823 | 2.235e-03 | 4.552e-02 |
+| f02 | 49.127 | 0.9988755 | 3.497e-03 | 5.108e-02 |
+| f03 | 46.876 | 0.9986312 | 4.531e-03 | 4.731e-02 |
+| f04 | 44.897 | 0.9992516 | 5.690e-03 | 3.551e-02 |
+| f05 | 42.745 | 0.9988075 | 7.290e-03 | 1.304e-01 |
+| f06 | 41.115 | 0.9986592 | 8.795e-03 | 5.322e-02 |
+| f07 | 39.487 | 0.9977654 | 1.061e-02 | 5.097e-02 |
+
+| frame | q6 against f32 dB | q8 against f32 dB |
+|---|---|---|
+| f01 | 48.958 | 53.014 |
+| f02 | 46.570 | 49.127 |
+| f03 | 46.036 | 46.876 |
+| f04 | 44.767 | 44.897 |
+| f05 | 42.458 | 42.745 |
+| f06 | 39.652 | 41.115 |
+| f07 | 36.806 | 39.487 |
+
+Both arms drift, and the slope is the same after f03: q8 starts 4.1 dB above q6 and ends 2.7 dB
+above it. Neither holds the 45 dB line to the last frame. q8 keeps a higher SSIM at the worst
+frame (0.9978 against 0.9896) and half the rms difference at f07 (1.06e-2 against 1.44e-2).
+
+### Speed over the eight frame sequence
+
+| arm | DiT total | ratio against f32 |
+|---|---|---|
+| f32 | 3570 s | 1.00 |
+| mix-q6 | 1819 s (d2), 1930 s (d2b) | 1.85 to 1.96 |
+| mix-q8 | 1839 s | 1.94 |
+
+The quantized arms keep their Task C advantage over the growing window, and q8 reaches the same
+frame time as q6 at this length.
+
 ## Decision needed
 
-The frozen gate is missed at both pixel lines (47.329 dB against 60, and 0.9983966 against
-0.9995), so the quantized arm cannot be called a pass on the numbers. Three options and what each
-one costs:
+The three formats are measured at both lengths now, and the numbers say the same thing twice: a
+quantized arm buys speed and pays accuracy, and what it pays grows with the length of the run.
 
-1. freeze a production length gate, for example pixel PSNR 45 dB and SSIM 0.99 with the saved
-   frame images for the eye, and accept mix-q6 as the fast arm. 47.3 dB is about one 8 bit step
-2. keep f32 HTP as the production arm, and keep quantization as a measured option for a shorter
-   rollout or a smaller step count
-3. ask for a higher precision mix and measure it: q8_0 token matmuls are about 1.2 GB and the
-   error extrapolates to about 57 dB, still under 60, so it would need a gate change of its own
+| arm | speed vs f32 at 2 frames | speed vs f32 at 8 frames | PSNR vs f32 at 2 frames | worst frame at 8 frames | SSIM there |
+|---|---|---|---|---|---|
+| f32 | 1.00 | 1.00 | - | - | - |
+| mix-q6 | 1.68 | 1.85 to 1.96 | 47.329 | 36.806 (f07) | 0.9896 |
+| mix-q8 | 1.50 to 1.60 | 1.94 | 56.384 | 39.487 (f07) | 0.9978 |
 
-The speed result does not depend on that choice. The gate does.
+The instruction fixed three ways to decide. Against the measured numbers:
+
+1. q6 flat, worst frame at 45 dB or better. No. The curve falls from 49.0 to 36.8 dB without
+   flattening, and the two runs of the arm are bit identical, so this is the format and not noise.
+2. q6 degrades and q8 is stable. q8 degrades too, 53.0 to 39.5 dB, with the same slope after f03.
+   It is better than q6 at every frame and stable nowhere that matters.
+3. both unstable. f32 HTP stays the production arm and quantization is recorded as an option for
+   short rollouts. This is the case the numbers select.
+
+Two things the numbers add to that picture:
+
+- q6 is dominated by q8. Same frame time (1839 s against 1819 to 1930 s), 9 dB better at two
+  frames, 2.7 dB better at the worst eight frame frame, for 72 MB more weights. There is no
+  length at which q6 beats it.
+- no quantized format is near the frozen 60 dB line at 100 steps. The two frame numbers are 47.3
+  and 56.4 dB, the eight frame worst is 36.8 and 39.5 dB. A production gate written from these
+  measurements would sit near 35 dB for q6 or 38 dB for q8, and it would gate the drift of the
+  format, not the quality of the model.
+
+The speed result does not depend on the choice: both quantized arms are 1.8 to 1.95x faster than
+f32 HTP from two to eight frames. The gate does. Adoption is the owner's call, and the numbers
+above are the whole measured input to it.
 
 ## Reproduce
 
@@ -393,6 +636,17 @@ python oasis-htp/tools/vae_pixels.py --ref /d/tmp/oasis-w2b/ref-a --our /d/tmp/o
 bash /d/npu-gate/gate.sh with --project oasis --min-mem 7 -- bash oasis-htp/phase05-quant/scripts/run-c0-deploy.sh
 bash /d/npu-gate/gate.sh with --project oasis --min-mem 7 -- bash oasis-htp/phase05-quant/scripts/run-c1-prod-ab.sh
 bash /d/npu-gate/gate.sh with --project oasis --min-mem 7 -- bash oasis-htp/phase05-quant/scripts/run-c2-frames.sh
+
+# q8: convert, check, then two timed runs and one profile on the device
+./build-w2b-host/bin/Release/llama-oasis-quantize.exe --in /d/tmp/oasis-w2b/oasis-dit-f32.gguf   --out /d/tmp/oasis-w5q/oasis-dit-mixq8.gguf --scheme mix-q8
+./build-w2b-host/bin/Release/llama-oasis-quantize.exe --in /d/tmp/oasis-w5q/oasis-dit-mixq8.gguf   --check /d/tmp/oasis-w2b/oasis-dit-f32.gguf
+bash /d/npu-gate/gate.sh with --project oasis --min-mem 6 --   bash oasis-htp/phase05-quant/scripts/run-e1-q8.sh
+
+# eight frame arms, one gate call each
+ARM=f32 RUNS=1 bash /d/npu-gate/gate.sh with --project oasis --min-mem 7 --   bash oasis-htp/phase05-quant/scripts/run-d-8frame.sh
+ARM=q6  RUNS=2 bash /d/npu-gate/gate.sh with --project oasis --min-mem 6 --   bash oasis-htp/phase05-quant/scripts/run-d-8frame.sh
+ARM=q8  RUNS=1 bash /d/npu-gate/gate.sh with --project oasis --min-mem 6 --   bash oasis-htp/phase05-quant/scripts/run-d-8frame.sh
+python oasis-htp/tools/vae_pixels.py --ref /d/tmp/oasis-w5/frames-d1 --our /d/tmp/oasis-w5/frames-d8
 
 # summarize
 python oasis-htp/phase05-quant/scripts/sum-profiles.py breakdown /d/tmp/oasis-w5/w5c0-p_*.log

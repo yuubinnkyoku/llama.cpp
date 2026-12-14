@@ -1,0 +1,7 @@
+threads 8, frames 2, steps 4
+frame f01 wall   11326.2 ms host     22.7 ms
+window f01 T=02  4 forwards   11303.6 ms total   2825.9 ms/forward  16658.9 ms cpu/forward
+f00              0.096032   0.806379    138.662     4141.9    25479.3
+f01              0.000000   1.000000     74.475     4623.7    27258.8
+PASS: 0 failing steps
+profile-op MUL_MAT count 664 sum_us 1596491

@@ -1,0 +1,60 @@
+serial 192.168.55.15:5555
+battery   level: 70   temperature: 450   Capacity level: -1 
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service power: Broken pipe
+== mem start MemAvailable: 8489924 kB
+== p8f_1s frames 8 steps 1 at 01:35:02 mem MemAvailable: 8462656 kB
+== p8f_1s rc 0 at 01:35:38 mem MemAvailable: 8442756 kB
+window f01 T=02  1 forwards    1661.2 ms total   1661.2 ms/forward  11459.8 ms cpu/forward
+frame f02: no per step reference, steps are not compared
+frame f02 wall    2447.6 ms host      6.8 ms
+window f02 T=03  1 forwards    2440.8 ms total   2440.8 ms/forward  15479.8 ms cpu/forward
+frame f03: no per step reference, steps are not compared
+frame f03 wall    3336.1 ms host      9.9 ms
+window f03 T=04  1 forwards    3326.3 ms total   3326.3 ms/forward  18704.5 ms cpu/forward
+frame f04: no per step reference, steps are not compared
+frame f04 wall    4567.5 ms host      9.3 ms
+window f04 T=05  1 forwards    4558.2 ms total   4558.2 ms/forward  23501.2 ms cpu/forward
+frame f05: no per step reference, steps are not compared
+frame f05 wall    5227.0 ms host     14.1 ms
+window f05 T=06  1 forwards    5212.9 ms total   5212.9 ms/forward  25545.2 ms cpu/forward
+frame f06: no per step reference, steps are not compared
+frame f06 wall    6933.8 ms host     17.0 ms
+window f06 T=07  1 forwards    6916.9 ms total   6916.9 ms/forward  34957.2 ms cpu/forward
+frame f07: no per step reference, steps are not compared
+frame f07 wall    7594.2 ms host     19.4 ms
+window f07 T=08  1 forwards    7574.9 ms total   7574.9 ms/forward  36362.7 ms cpu/forward
+PASS: 0 failing steps
+== procs 0
+== p8f_3s frames 8 steps 3 at 01:36:04 mem MemAvailable: 8464692 kB
+== p8f_3s rc 0 at 01:37:52 mem MemAvailable: 8459696 kB
+window f01 T=02  3 forwards    5111.0 ms total   1703.7 ms/forward  12236.9 ms cpu/forward
+frame f02: no per step reference, steps are not compared
+frame f02 wall    8763.2 ms host     11.0 ms
+window f02 T=03  3 forwards    8752.2 ms total   2917.4 ms/forward  20299.4 ms cpu/forward
+frame f03: no per step reference, steps are not compared
+frame f03 wall   12112.9 ms host     13.5 ms
+window f03 T=04  3 forwards   12099.4 ms total   4033.1 ms/forward  25323.5 ms cpu/forward
+frame f04: no per step reference, steps are not compared
+frame f04 wall   15253.9 ms host     13.4 ms
+window f04 T=05  3 forwards   15240.5 ms total   5080.2 ms/forward  29290.8 ms cpu/forward
+frame f05: no per step reference, steps are not compared
+frame f05 wall   17984.2 ms host     22.0 ms
+window f05 T=06  3 forwards   17962.2 ms total   5987.4 ms/forward  32317.6 ms cpu/forward
+frame f06: no per step reference, steps are not compared
+frame f06 wall   20514.6 ms host     27.7 ms
+window f06 T=07  3 forwards   20486.8 ms total   6828.9 ms/forward  34490.1 ms cpu/forward
+frame f07: no per step reference, steps are not compared
+frame f07 wall   22422.5 ms host     24.6 ms
+window f07 T=08  3 forwards   22397.9 ms total   7466.0 ms/forward  35726.7 ms cpu/forward
+PASS: 0 failing steps
+== procs 0
+== mem end MemAvailable: 8503104 kB
+battery end   level: 70   temperature: 450   Capacity level: -1 
+== NPU gate status 2026-12-15 01:38:16 ==
+lock:   HELD project=oasis pid=20513 since=2026-12-15 01:34:48 age=1s src=heartbeat
+token:  oasis pid=20513 at=2026-12-15 01:34:48
+mem:    MemAvailable=8 GB (8504632 kB)
+== done

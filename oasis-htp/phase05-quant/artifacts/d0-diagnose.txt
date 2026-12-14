@@ -1,0 +1,75 @@
+serial 192.168.55.15:5555
+battery   level: 70   temperature: 480   Capacity level: -1 
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service power: Broken pipe
+== mem start MemAvailable: 5333340 kB
+== stuck process state before the kill
+pid 15902
+State:	R (running)
+VmRSS:	   50132 kB
+VmSwap:	       0 kB
+Threads:	14
+0
+./llama-oasis --model /data/local/tmp/oasis/models/oasis-dit-f32.gguf --vae /data/local/tmp/oasis/models/oasis-vae-f32.gguf --dit-parity /data/local/tmp/oasis/refs/f8 --rollout --frames 8 --steps 100 --seed 1234 --rel 3e-4 --cos 0.999999 --frame-dir /data/local/tmp/oasis/out/w5d1/frames --frame-ref /data/local/tmp/oasis/refs/steps100 
+== threads
+      1 15902 0
+      1 15907 0
+      1 15908 futex_wait_queue
+      1 15909 0
+      1 15910 0
+      1 15911 0
+      1 15912 0
+      1 15913 0
+      1 15914 fastrpc_wait_for_response
+      1 15915 do_sys_poll
+      1 15916 fastrpc_wait_for_response
+      1 15917 do_sigtimedwait
+      1 15918 futex_wait_queue
+      1 15919 fastrpc_device_ioctl
+== kernel messages
+dmesg: klogctl: Permission denied
+== kill
+== procs after kill 0
+== mem after kill MemAvailable: 7883088 kB
+== q6_3f_4s frames 3 steps 4 at 01:24:13 mem MemAvailable: 7846768 kB
+== q6_3f_4s rc 0 at 01:24:31 mem MemAvailable: 7840128 kB
+threads 8, frames 3, steps 4
+frame f01: no per step reference, steps are not compared
+frame f01 wall    4637.9 ms host     10.0 ms
+window f01 T=02  4 forwards    4627.9 ms total   1157.0 ms/forward   8538.2 ms cpu/forward
+frame f02: no per step reference, steps are not compared
+frame f02 wall    6862.0 ms host     20.1 ms
+window f02 T=03  4 forwards    6841.8 ms total   1710.5 ms/forward  12638.8 ms cpu/forward
+PASS: 0 failing steps
+== procs 0
+== q6_8f_1s frames 8 steps 1 at 01:24:56 mem MemAvailable: 7842304 kB
+== q6_8f_1s rc 0 at 01:25:21 mem MemAvailable: 7834312 kB
+window f05 T=06  1 forwards    3434.5 ms total   3434.5 ms/forward  25354.0 ms cpu/forward
+frame f06: no per step reference, steps are not compared
+frame f06 wall    4047.5 ms host     19.9 ms
+window f06 T=07  1 forwards    4027.5 ms total   4027.5 ms/forward  29626.3 ms cpu/forward
+frame f07: no per step reference, steps are not compared
+frame f07 wall    4547.7 ms host     27.7 ms
+window f07 T=08  1 forwards    4520.0 ms total   4520.0 ms/forward  32953.2 ms cpu/forward
+PASS: 0 failing steps
+== procs 0
+== f32_3f_2s frames 3 steps 2 at 01:25:47 mem MemAvailable: 7785092 kB
+== f32_3f_2s rc 0 at 01:26:03 mem MemAvailable: 8594964 kB
+threads 8, frames 3, steps 2
+frame f01: no per step reference, steps are not compared
+frame f01 wall    4765.1 ms host      8.1 ms
+window f01 T=02  2 forwards    4757.0 ms total   2378.5 ms/forward  16394.5 ms cpu/forward
+frame f02: no per step reference, steps are not compared
+frame f02 wall    5969.5 ms host     11.5 ms
+window f02 T=03  2 forwards    5958.0 ms total   2979.0 ms/forward  20743.1 ms cpu/forward
+PASS: 0 failing steps
+== procs 0
+== mem end MemAvailable: 8373372 kB
+battery end   level: 70   temperature: 460   Capacity level: -1 
+== NPU gate status 2026-12-15 01:26:28 ==
+lock:   HELD project=oasis pid=18350 since=2026-12-15 01:23:56 age=2s src=heartbeat
+token:  oasis pid=18350 at=2026-12-15 01:23:56
+mem:    MemAvailable=8 GB (8396080 kB)
+== done

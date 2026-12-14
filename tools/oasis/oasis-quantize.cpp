@@ -78,6 +78,7 @@ static const scheme schemes[] = {
     { "mix-iq2",   "IQ2_S",  "IQ2_S",  "IQ2_S",  "IQ2_S",  "Q8_0", "Q8_0", "Q8_0" },
     { "mix-q4k",   "Q4_K",   "Q4_K",   "Q4_K",   "Q4_K",   "Q8_0", "Q8_0", "Q8_0" },
     { "mix-q6k",   "Q6_K",   "Q6_K",   "Q6_K",   "Q6_K",   "Q8_0", "Q8_0", "Q8_0" },
+    { "mix-q8",    "Q8_0",   "Q8_0",   "Q8_0",   "Q8_0",   "Q8_0", "Q8_0", "Q8_0" },
 };
 
 static ggml_type scheme_type(const scheme & s, const char * cls) {

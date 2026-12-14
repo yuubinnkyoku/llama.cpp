@@ -1,0 +1,40 @@
+serial 192.168.55.15:5555
+battery   level: 70   temperature: 460   Capacity level: -1 
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service power: Broken pipe
+== mem start MemAvailable: 8615680 kB
+== ctrl_2f_100s frames 2 steps 100 at 01:27:18 mem MemAvailable: 8630912 kB
+== ctrl_2f_100s rc 0 at 01:28:58 mem MemAvailable: 8656356 kB
+threads 8, frames 2, steps 100
+frame f01: no per step reference, steps are not compared
+frame f01 wall   95274.7 ms host     80.1 ms
+window f01 T=02 100 forwards   95194.6 ms total    951.9 ms/forward   7089.0 ms cpu/forward
+PASS: 0 failing steps
+== procs 0
+== repro_3f_100s frames 3 steps 100 at 01:29:23 mem MemAvailable: 8643040 kB
+== repro_3f_100s rc 0 at 01:33:37 mem MemAvailable: 8611600 kB
+threads 8, frames 3, steps 100
+frame f01: no per step reference, steps are not compared
+frame f01 wall   97844.0 ms host     81.3 ms
+window f01 T=02 100 forwards   97762.7 ms total    977.6 ms/forward   7288.8 ms cpu/forward
+frame f02: no per step reference, steps are not compared
+frame f02 wall  151227.6 ms host    163.1 ms
+window f02 T=03 100 forwards  151064.6 ms total   1510.6 ms/forward  11267.9 ms cpu/forward
+PASS: 0 failing steps
+== procs 0
+== thread states at the end of the repro
+01:32:01 state 22801 State:	S (sleeping)  wchan       7 0       1 do_sigtimedwait       1 do_sys_poll       1 fastrpc_device_ioctl       1 fastrpc_dspsignal_wait       2 fastrpc_wait_for_response       1 futex_wait_queue 
+01:32:24 state 22801 State:	S (sleeping)  wchan       8 0       1 do_sigtimedwait       1 do_sys_poll       1 fastrpc_device_ioctl       2 fastrpc_wait_for_response       1 futex_wait_queue 
+01:32:46 state 22801 State:	S (sleeping)  wchan       8 0       1 do_sigtimedwait       1 do_sys_poll       1 fastrpc_device_ioctl       2 fastrpc_wait_for_response       1 futex_wait_queue 
+01:33:08 state 22801 State:	S (sleeping)  wchan       7 0       1 do_sigtimedwait       1 do_sys_poll       1 fastrpc_device_ioctl       1 fastrpc_dspsignal_wait       2 fastrpc_wait_for_response       1 futex_wait_queue 
+01:33:30 state 22801 State:	R (running)  wchan       7 0       1 do_sigtimedwait       1 do_sys_poll       1 fastrpc_device_ioctl       1 fastrpc_dspsignal_wait       2 fastrpc_wait_for_response       1 futex_wait_queue 
+01:33:52 state none wchan none
+== mem end MemAvailable: 8527520 kB
+battery end   level: 70   temperature: 460   Capacity level: -1 
+== NPU gate status 2026-12-15 01:34:02 ==
+lock:   HELD project=oasis pid=18991 since=2026-12-15 01:27:02 age=1s src=heartbeat
+token:  oasis pid=18991 at=2026-12-15 01:27:02
+mem:    MemAvailable=8 GB (8523008 kB)
+== done

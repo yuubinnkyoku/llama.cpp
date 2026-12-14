@@ -1,0 +1,78 @@
+[gate] MemAvailable=6GB >= 6GB OK
+serial 192.168.55.15:5555
+timeout wrapper timeout 2400
+battery   level: 72   temperature: 450   Capacity level: -1 
+== preflight awake check
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+== push q8 and check the deployed set
+hash /data/local/tmp/oasis/w5/llama-oasis local 2bd276eeba64c43cf4775a15b6a84174 device 2bd276eeba64c43cf4775a15b6a84174
+hash /data/local/tmp/oasis/w5/libggml-htp-v81.so local ad11c820a4500ddc32174aadb25a03fd device ad11c820a4500ddc32174aadb25a03fd
+hash /data/local/tmp/oasis/w5/oasis-dit-q8.gguf local fb5ed582a373fb21dcd76a17ccb22d4a device fb5ed582a373fb21dcd76a17ccb22d4a
+== load only q8 at 01:02:28 mem MemAvailable: 6958196 kB
+== load rc 0 mem MemAvailable: 7047600 kB
+mem before     VmRSS 3708 kB VmSwap 0 kB
+dit         304          617.2            1.4         1834.8
+vae         228          874.5            0.3         1601.8
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 907904 kB VmSwap 0 kB
+== two timed production runs
+== run e3 at 01:03:07 mem MemAvailable: 7015324 kB
+== run e3 rc 0 at 01:05:22 mem MemAvailable: 7085844 kB
+threads 8, frames 2, steps 100
+window f01 T=02 100 forwards  124201.1 ms total   1242.0 ms/forward   8677.0 ms cpu/forward
+PASS: 0 failing steps
+f00              0.000000   1.000000    134.510     3537.0    24806.6
+f01              0.000000   1.000000     56.384     3543.0    24831.6
+== swap e3 
+== frames e3 da9fadc36bcd74553d8910e66002b351 df257c036b5c2321056b1ee2cbe64131 
+/data/local/tmp/oasis/out/w5e_e3/frames/frame_f00.bin: 1 file pulled, 0 skipped. 2.3 MB/s (2764800 bytes in 1.151s)
+pull frame_f00.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5e_e3/frames/frame_f01.bin: 1 file pulled, 0 skipped. 4.4 MB/s (2764800 bytes in 0.601s)
+pull frame_f01.bin rc 0 size 2764800
+da9fadc36bcd74553d8910e66002b351 */d/tmp/oasis-w5/frames-e3/frame_f00.bin
+df257c036b5c2321056b1ee2cbe64131 */d/tmp/oasis-w5/frames-e3/frame_f01.bin
+== run e4 at 01:06:33 mem MemAvailable: 6943180 kB
+== run e4 rc 0 at 01:08:56 mem MemAvailable: 7031996 kB
+threads 8, frames 2, steps 100
+window f01 T=02 100 forwards  131059.4 ms total   1310.6 ms/forward   9111.6 ms cpu/forward
+PASS: 0 failing steps
+f00              0.000000   1.000000    134.510     3626.4    25257.6
+f01              0.000000   1.000000     56.384     3585.1    25079.6
+== swap e4 
+== frames e4 da9fadc36bcd74553d8910e66002b351 df257c036b5c2321056b1ee2cbe64131 
+/data/local/tmp/oasis/out/w5e_e4/frames/frame_f00.bin: 1 file pulled, 0 skipped. 1.2 MB/s (2764800 bytes in 2.117s)
+pull frame_f00.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5e_e4/frames/frame_f01.bin: 1 file pulled, 0 skipped. 2.3 MB/s (2764800 bytes in 1.167s)
+pull frame_f01.bin rc 0 size 2764800
+da9fadc36bcd74553d8910e66002b351 */d/tmp/oasis-w5/frames-e4/frame_f00.bin
+df257c036b5c2321056b1ee2cbe64131 */d/tmp/oasis-w5/frames-e4/frame_f01.bin
+MemAvailable min 5.15 GB
+== procs 0
+== mem end MemAvailable: 7129684 kB
+battery end   level: 71   temperature: 450   Capacity level: -1 
+== NPU gate status 2026-12-15 01:10:06 ==
+lock:   HELD project=oasis pid=6953 since=2026-12-15 01:01:47 age=1s src=heartbeat
+token:  oasis pid=6953 at=2026-12-15 01:01:47
+mem:    MemAvailable=6 GB (7023252 kB)
+== done

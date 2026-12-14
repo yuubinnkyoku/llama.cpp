@@ -1,0 +1,88 @@
+[gate] MemAvailable=7GB >= 6GB OK
+serial 192.168.55.15:5555
+timeout wrapper timeout 2400
+battery   level: 71   temperature: 420   Capacity level: -1 
+== preflight awake check
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+== push q8 and check the deployed set
+D:/tmp/oasis-w5q/oasis-dit-mixq8.gguf: 1 file pushed, 0 skipped. 8.1 MB/s (647210752 bytes in 76.492s)
+hash /data/local/tmp/oasis/w5/llama-oasis local 2bd276eeba64c43cf4775a15b6a84174 device 2bd276eeba64c43cf4775a15b6a84174
+hash /data/local/tmp/oasis/w5/libggml-htp-v81.so local ad11c820a4500ddc32174aadb25a03fd device ad11c820a4500ddc32174aadb25a03fd
+hash /data/local/tmp/oasis/w5/oasis-dit-q8.gguf local fb5ed582a373fb21dcd76a17ccb22d4a device fb5ed582a373fb21dcd76a17ccb22d4a
+== load only q8 at 00:50:27 mem MemAvailable: 7629164 kB
+== load rc 0 mem MemAvailable: 8057940 kB
+mem before     VmRSS 3488 kB VmSwap 0 kB
+dit         304          617.2            1.4         1392.6
+vae         228          874.5            0.3         1319.8
+dit hp: block 16 embd 1024 ff 4096 head 16 head_dim 64 patch 2
+vae hp: enc 6 dec 12 embd 1024 patch 20 image 360x640 latent 16
+mem loaded     VmRSS 908176 kB VmSwap 0 kB
+== two timed production runs
+== run e1 at 00:51:05 mem MemAvailable: 7900464 kB
+== run e1 rc 0 at 00:54:55 mem MemAvailable: 6645376 kB
+threads 8, frames 2, steps 100
+window f01 T=02 100 forwards  217677.6 ms total   2176.8 ms/forward  13177.0 ms cpu/forward
+PASS: 0 failing steps
+f00              0.000000   1.000000    134.510     3603.6    24375.6
+f01              0.000000   1.000000     56.384     3533.0    24639.5
+== swap e1 
+== frames e1 da9fadc36bcd74553d8910e66002b351 df257c036b5c2321056b1ee2cbe64131 
+/data/local/tmp/oasis/out/w5e_e1/frames/frame_f00.bin: 1 file pulled, 0 skipped. 1.8 MB/s (2764800 bytes in 1.449s)
+pull frame_f00.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5e_e1/frames/frame_f01.bin: 1 file pulled, 0 skipped. 2.1 MB/s (2764800 bytes in 1.260s)
+pull frame_f01.bin rc 0 size 2764800
+da9fadc36bcd74553d8910e66002b351 */d/tmp/oasis-w5/frames-e1/frame_f00.bin
+df257c036b5c2321056b1ee2cbe64131 */d/tmp/oasis-w5/frames-e1/frame_f01.bin
+== run e2 at 00:56:07 mem MemAvailable: 6675136 kB
+== run e2 rc 0 at 00:58:37 mem MemAvailable: 6808076 kB
+threads 8, frames 2, steps 100
+window f01 T=02 100 forwards  137286.4 ms total   1372.9 ms/forward   9602.5 ms cpu/forward
+PASS: 0 failing steps
+f00              0.000000   1.000000    134.510     3433.6    24684.5
+f01              0.000000   1.000000     56.384     3455.0    24649.5
+== swap e2 
+== frames e2 da9fadc36bcd74553d8910e66002b351 df257c036b5c2321056b1ee2cbe64131 
+/data/local/tmp/oasis/out/w5e_e2/frames/frame_f00.bin: 1 file pulled, 0 skipped. 2.3 MB/s (2764800 bytes in 1.143s)
+pull frame_f00.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5e_e2/frames/frame_f01.bin: 1 file pulled, 0 skipped. 2.4 MB/s (2764800 bytes in 1.088s)
+pull frame_f01.bin rc 0 size 2764800
+da9fadc36bcd74553d8910e66002b351 */d/tmp/oasis-w5/frames-e2/frame_f00.bin
+df257c036b5c2321056b1ee2cbe64131 */d/tmp/oasis-w5/frames-e2/frame_f01.bin
+== profiled 4 step run for the DSP breakdown
+== prof at 00:59:48 mem MemAvailable: 6695020 kB
+== prof rc 0 at 01:00:13
+threads 8, frames 2, steps 4
+window f01 T=02  4 forwards   11303.6 ms total   2825.9 ms/forward  16658.9 ms cpu/forward
+PASS: 0 failing steps
+f00              0.096032   0.806379    138.662     4141.9    25479.3
+f01              0.000000   1.000000     74.475     4623.7    27258.8
+== prof dispatch 664 dsp_matmul_us 1596491
+MemAvailable min 4.56 GB
+== procs 0
+== mem end MemAvailable: 7049452 kB
+battery end   level: 73   temperature: 450   Capacity level: -1 
+== NPU gate status 2026-12-15 01:00:16 ==
+lock:   HELD project=oasis pid=605 since=2026-12-15 00:48:29 age=1s src=heartbeat
+token:  oasis pid=605 at=2026-12-15 00:48:29
+mem:    MemAvailable=6 GB (6919980 kB)
+== done

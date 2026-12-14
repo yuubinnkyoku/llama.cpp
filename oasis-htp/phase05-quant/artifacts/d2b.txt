@@ -1,0 +1,53 @@
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: FASTRPC_GET_DOMAINS[0]: type 1 id 1000 name 'nsp1000' status 1 instance-id 0
+ggml-hex: using CDSP domain: instance-id 0 id 1000 name 'nsp1000'
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 enabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=nsp1000:1000)
+oasis: htp device HTP0
+ggml-hex: HTP0 allocating new session : domain 1000 phys-idx 0 virt-idx 0
+ggml-hex: HTP0 hwinfo: threads 8, hvx 8, hmx 1, vtcm 8 MB
+ggml-hex: HTP0 new session : session-id 0 domain-id 100000 uri file:///libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=nsp1000&_session=0 handle 0xb400007b396118c0
+ggml-hex: HTP0 op batching: n-bufs 16 n-tensors 8192 n-ops 1280 vmem 3311845376
+threads 8, frames 8, steps 100
+step                  max_abs        rel        rms          cos 
+oasis: htp matmul nodes 166 of 1949
+frame f01: no per step reference, steps are not compared
+frame f01 wall   91427.0 ms host     70.1 ms
+window f01 T=02 100 forwards   91357.0 ms total    913.6 ms/forward   6754.7 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949
+frame f02: no per step reference, steps are not compared
+frame f02 wall  151916.2 ms host    138.4 ms
+window f02 T=03 100 forwards  151777.8 ms total   1517.8 ms/forward  11214.4 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949
+frame f03: no per step reference, steps are not compared
+frame f03 wall  201365.6 ms host    162.8 ms
+window f03 T=04 100 forwards  201202.8 ms total   2012.0 ms/forward  14890.2 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949
+frame f04: no per step reference, steps are not compared
+frame f04 wall  282675.3 ms host    292.0 ms
+window f04 T=05 100 forwards  282383.2 ms total   2823.8 ms/forward  20989.3 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949
+frame f05: no per step reference, steps are not compared
+frame f05 wall  345922.9 ms host    370.5 ms
+window f05 T=06 100 forwards  345552.3 ms total   3455.5 ms/forward  25695.0 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949
+frame f06: no per step reference, steps are not compared
+frame f06 wall  401339.1 ms host    458.3 ms
+window f06 T=07 100 forwards  400880.8 ms total   4008.8 ms/forward  29567.7 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949
+frame f07: no per step reference, steps are not compared
+frame f07 wall  456982.8 ms host    514.5 ms
+window f07 T=08 100 forwards  456468.4 ms total   4564.7 ms/forward  33380.5 ms cpu/forward
+
+frame                 min        max       psnr         ms     cpu ms
+f00              0.096032   0.806379     11.684     3841.2    30110.1
+f01              0.126179   0.834716     11.888     3848.4    30007.8
+f02              0.177192   0.708918     12.219     3841.8    30043.8
+f03              0.174453   0.782519      0.000     4142.7    31076.5
+f04              0.184606   0.753375      0.000     4313.3    31746.7
+f05              0.129364   0.801082      0.000     4282.1    31544.7
+f06              0.216066   0.895156      0.000     4275.5    31606.6
+f07              0.136932   0.856071      0.000     4137.6    31027.5
+
+PASS: 0 failing steps

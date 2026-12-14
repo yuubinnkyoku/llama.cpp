@@ -1,0 +1,94 @@
+[gate] MemAvailable=8GB >= 7GB OK
+serial 192.168.55.15:5555 arm f32 runs 1 frames 8
+timeout wrapper timeout 12000
+battery   level: 70   temperature: 450   Capacity level: -1 
+== preflight awake check
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+== refs for 8 frames
+D:/tmp/oasis-w5/refs-f8/actions.bin: 1 file pushed, 0 skipped. 1.4 MB/s (800 bytes in 0.001s)
+D:/tmp/oasis-w5/refs-f8/latent_f00.bin: 1 file pushed, 0 skipped. 61.3 MB/s (36864 bytes in 0.001s)
+hash /data/local/tmp/oasis/refs/f8/actions.bin local 643d0b21f1e3f848b07aa6ce1d65ac88 device 643d0b21f1e3f848b07aa6ce1d65ac88
+hash /data/local/tmp/oasis/refs/f8/latent_f00.bin local 3d701316dd28cc77ce8c8e44fc82ba95 device 3d701316dd28cc77ce8c8e44fc82ba95
+hash /data/local/tmp/oasis/w5/llama-oasis local 2bd276eeba64c43cf4775a15b6a84174 device 2bd276eeba64c43cf4775a15b6a84174
+hash /data/local/tmp/oasis/w5/libggml-htp-v81.so local ad11c820a4500ddc32174aadb25a03fd device ad11c820a4500ddc32174aadb25a03fd
+== pull the reference frames before the long run, to prove the pull path
+/data/local/tmp/oasis/refs/steps100/frame_f00.bin: 1 file pulled, 0 skipped. 1.1 MB/s (2764800 bytes in 2.440s)
+ref frame_f00.bin rc 0 device dfde8bb0ea51ce03085c231e7a44feb5 local dfde8bb0ea51ce03085c231e7a44feb5
+/data/local/tmp/oasis/refs/steps100/frame_f01.bin: 1 file pulled, 0 skipped. 1.5 MB/s (2764800 bytes in 1.749s)
+ref frame_f01.bin rc 0 device 11a0bf2a023e5b456ca3a14e751609dc local 11a0bf2a023e5b456ca3a14e751609dc
+/data/local/tmp/oasis/refs/steps100/frame_f02.bin: 1 file pulled, 0 skipped. 2.7 MB/s (2764800 bytes in 0.982s)
+ref frame_f02.bin rc 0 device c8727f067fe508f7ed3e98704064df4c local c8727f067fe508f7ed3e98704064df4c
+== run d1 oasis-dit-f32.gguf at 01:39:32 mem MemAvailable: 8415732 kB
+== run d1 rc 0 at 02:39:39 mem MemAvailable: 8143452 kB
+threads 8, frames 8, steps 100
+window f01 T=02 100 forwards  170168.3 ms total   1701.7 ms/forward  12255.7 ms cpu/forward
+window f02 T=03 100 forwards  297569.8 ms total   2975.7 ms/forward  21173.9 ms cpu/forward
+window f03 T=04 100 forwards  402398.2 ms total   4024.0 ms/forward  26968.0 ms cpu/forward
+window f04 T=05 100 forwards  517625.9 ms total   5176.3 ms/forward  31797.8 ms cpu/forward
+window f05 T=06 100 forwards  631793.6 ms total   6317.9 ms/forward  35869.2 ms cpu/forward
+window f06 T=07 100 forwards  720422.1 ms total   7204.2 ms/forward  38188.7 ms cpu/forward
+window f07 T=08 100 forwards  827555.8 ms total   8275.6 ms/forward  41566.9 ms cpu/forward
+PASS: 0 failing steps
+f00              0.096032   0.806379     11.684     3995.0    30803.5
+f01              0.125851   0.832000     11.889     3931.7    30380.2
+f02              0.175527   0.702615     12.207     3840.0    30019.2
+f03              0.172631   0.824153      0.000     3799.6    29858.2
+f04              0.186046   0.747148      0.000     3872.9    30079.3
+f05              0.147760   0.793514      0.000     3851.2    30016.6
+f06              0.208240   0.877749      0.000     3802.1    29828.2
+f07              0.120159   0.837616      0.000     3855.7    30116.4
+== swap d1 
+== frames d1 200c66cd3d51a26ffa853d44ab2e0efa 61a20df96f6a6ca65938521c9721856a 99ce07f963a41ddb51b62931ec93938d 77a155c010718d93545bf600f1f6bb0c fa392a2079867d201b3424baf695f681 2307dd023ea26f9d0469a613615d7467 7c2bdf9a256de486688a6243b0164cc7 a42deaa7c6e7372bd0f345c174cbb04d 
+/data/local/tmp/oasis/out/w5d1/frames/frame_f00.bin: 1 file pulled, 0 skipped. 0.6 MB/s (2764800 bytes in 4.146s)
+pull frame_f00.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d1/frames/frame_f01.bin: 1 file pulled, 0 skipped. 0.7 MB/s (2764800 bytes in 3.817s)
+pull frame_f01.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d1/frames/frame_f02.bin: 1 file pulled, 0 skipped. 1.1 MB/s (2764800 bytes in 2.413s)
+pull frame_f02.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d1/frames/frame_f03.bin: 1 file pulled, 0 skipped. 1.4 MB/s (2764800 bytes in 1.939s)
+pull frame_f03.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d1/frames/frame_f04.bin: 1 file pulled, 0 skipped. 1.0 MB/s (2764800 bytes in 2.646s)
+pull frame_f04.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d1/frames/frame_f05.bin: 1 file pulled, 0 skipped. 0.6 MB/s (2764800 bytes in 4.354s)
+pull frame_f05.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d1/frames/frame_f06.bin: 1 file pulled, 0 skipped. 1.1 MB/s (2764800 bytes in 2.417s)
+pull frame_f06.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d1/frames/frame_f07.bin: 1 file pulled, 0 skipped. 0.9 MB/s (2764800 bytes in 2.942s)
+pull frame_f07.bin rc 0 size 2764800
+200c66cd3d51a26ffa853d44ab2e0efa */d/tmp/oasis-w5/frames-d1/frame_f00.bin
+61a20df96f6a6ca65938521c9721856a */d/tmp/oasis-w5/frames-d1/frame_f01.bin
+99ce07f963a41ddb51b62931ec93938d */d/tmp/oasis-w5/frames-d1/frame_f02.bin
+77a155c010718d93545bf600f1f6bb0c */d/tmp/oasis-w5/frames-d1/frame_f03.bin
+fa392a2079867d201b3424baf695f681 */d/tmp/oasis-w5/frames-d1/frame_f04.bin
+2307dd023ea26f9d0469a613615d7467 */d/tmp/oasis-w5/frames-d1/frame_f05.bin
+7c2bdf9a256de486688a6243b0164cc7 */d/tmp/oasis-w5/frames-d1/frame_f06.bin
+a42deaa7c6e7372bd0f345c174cbb04d */d/tmp/oasis-w5/frames-d1/frame_f07.bin
+MemAvailable min 4.47 GB
+== procs 0
+== mem end MemAvailable: 8079008 kB
+battery end   level: 70   temperature: 450   Capacity level: -1 
+== NPU gate status 2026-12-15 02:41:51 ==
+lock:   HELD project=oasis pid=21266 since=2026-12-15 01:38:24 age=0s src=heartbeat
+token:  oasis pid=21266 at=2026-12-15 01:38:24
+mem:    MemAvailable=7 GB (8078012 kB)
+== done

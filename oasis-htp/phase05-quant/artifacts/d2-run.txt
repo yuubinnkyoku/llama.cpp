@@ -1,0 +1,133 @@
+[gate] MemAvailable=7GB >= 6GB OK
+serial 192.168.55.15:5555 arm q6 runs 2 frames 8
+timeout wrapper timeout 12000
+battery   level: 71   temperature: 420   Capacity level: -1 
+== preflight awake check
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+== refs for 8 frames
+D:/tmp/oasis-w5/refs-f8/actions.bin: 1 file pushed, 0 skipped. 1.4 MB/s (800 bytes in 0.001s)
+D:/tmp/oasis-w5/refs-f8/latent_f00.bin: 1 file pushed, 0 skipped. 43.4 MB/s (36864 bytes in 0.001s)
+hash /data/local/tmp/oasis/refs/f8/actions.bin local 643d0b21f1e3f848b07aa6ce1d65ac88 device 643d0b21f1e3f848b07aa6ce1d65ac88
+hash /data/local/tmp/oasis/refs/f8/latent_f00.bin local 3d701316dd28cc77ce8c8e44fc82ba95 device 3d701316dd28cc77ce8c8e44fc82ba95
+hash /data/local/tmp/oasis/w5/llama-oasis local 2bd276eeba64c43cf4775a15b6a84174 device 2bd276eeba64c43cf4775a15b6a84174
+hash /data/local/tmp/oasis/w5/libggml-htp-v81.so local ad11c820a4500ddc32174aadb25a03fd device ad11c820a4500ddc32174aadb25a03fd
+hash /data/local/tmp/oasis/w5/oasis-dit-q6.gguf local 20dbb55926589c92aa8e503ddece4766 device 20dbb55926589c92aa8e503ddece4766
+== pull the reference frames before the long run, to prove the pull path
+/data/local/tmp/oasis/refs/steps100/frame_f00.bin: 1 file pulled, 0 skipped. 0.9 MB/s (2764800 bytes in 2.840s)
+ref frame_f00.bin rc 0 device dfde8bb0ea51ce03085c231e7a44feb5 local dfde8bb0ea51ce03085c231e7a44feb5
+/data/local/tmp/oasis/refs/steps100/frame_f01.bin: 1 file pulled, 0 skipped. 0.5 MB/s (2764800 bytes in 4.878s)
+ref frame_f01.bin rc 0 device 11a0bf2a023e5b456ca3a14e751609dc local 11a0bf2a023e5b456ca3a14e751609dc
+/data/local/tmp/oasis/refs/steps100/frame_f02.bin: 1 file pulled, 0 skipped. 0.8 MB/s (2764800 bytes in 3.495s)
+ref frame_f02.bin rc 0 device c8727f067fe508f7ed3e98704064df4c local c8727f067fe508f7ed3e98704064df4c
+== run d2 oasis-dit-q6.gguf at 02:46:48 mem MemAvailable: 8230224 kB
+== run d2 rc 0 at 03:18:30 mem MemAvailable: 7641928 kB
+threads 8, frames 8, steps 100
+window f01 T=02 100 forwards   83584.4 ms total    835.8 ms/forward   6168.1 ms cpu/forward
+window f02 T=03 100 forwards  148069.5 ms total   1480.7 ms/forward  10993.0 ms cpu/forward
+window f03 T=04 100 forwards  198206.3 ms total   1982.1 ms/forward  14745.7 ms cpu/forward
+window f04 T=05 100 forwards  246298.5 ms total   2463.0 ms/forward  18328.6 ms cpu/forward
+window f05 T=06 100 forwards  321054.8 ms total   3210.5 ms/forward  23838.0 ms cpu/forward
+window f06 T=07 100 forwards  404123.8 ms total   4041.2 ms/forward  29754.9 ms cpu/forward
+window f07 T=08 100 forwards  457327.4 ms total   4573.3 ms/forward  33383.9 ms cpu/forward
+PASS: 0 failing steps
+f00              0.096032   0.806379     11.684     3853.6    30108.3
+f01              0.126179   0.834716     11.888     3853.3    30140.9
+f02              0.177192   0.708918     12.219     3822.0    30002.2
+f03              0.174453   0.782519      0.000     3889.2    30240.2
+f04              0.184606   0.753375      0.000     3844.5    29961.1
+f05              0.129364   0.801082      0.000     3829.2    29885.6
+f06              0.216066   0.895156      0.000     3826.3    30005.2
+f07              0.136932   0.856071      0.000     3849.3    30028.3
+== swap d2 
+== frames d2 200c66cd3d51a26ffa853d44ab2e0efa 4d1dc92e0fc948b539ad45fa2a5a1c52 8d5d4a871d2b93212cc6e8b855788bb3 7117efc2ff940e2b2dfa16a3454f44bb 04e6082edcb138014896eff61d046fd4 1e9c4cdedb846eb318d9dcd449ba9612 7e19fe59e0335e914547aeeec5939445 c45ff917659e2ca4531486213e622b72 
+/data/local/tmp/oasis/out/w5d2/frames/frame_f00.bin: 1 file pulled, 0 skipped. 0.8 MB/s (2764800 bytes in 3.504s)
+pull frame_f00.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2/frames/frame_f01.bin: 1 file pulled, 0 skipped. 1.2 MB/s (2764800 bytes in 2.197s)
+pull frame_f01.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2/frames/frame_f02.bin: 1 file pulled, 0 skipped. 0.7 MB/s (2764800 bytes in 3.527s)
+pull frame_f02.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2/frames/frame_f03.bin: 1 file pulled, 0 skipped. 1.2 MB/s (2764800 bytes in 2.229s)
+pull frame_f03.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2/frames/frame_f04.bin: 1 file pulled, 0 skipped. 1.5 MB/s (2764800 bytes in 1.802s)
+pull frame_f04.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2/frames/frame_f05.bin: 1 file pulled, 0 skipped. 1.9 MB/s (2764800 bytes in 1.369s)
+pull frame_f05.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2/frames/frame_f06.bin: 1 file pulled, 0 skipped. 1.4 MB/s (2764800 bytes in 1.905s)
+pull frame_f06.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2/frames/frame_f07.bin: 1 file pulled, 0 skipped. 0.7 MB/s (2764800 bytes in 3.989s)
+pull frame_f07.bin rc 0 size 2764800
+200c66cd3d51a26ffa853d44ab2e0efa */d/tmp/oasis-w5/frames-d2/frame_f00.bin
+4d1dc92e0fc948b539ad45fa2a5a1c52 */d/tmp/oasis-w5/frames-d2/frame_f01.bin
+8d5d4a871d2b93212cc6e8b855788bb3 */d/tmp/oasis-w5/frames-d2/frame_f02.bin
+7117efc2ff940e2b2dfa16a3454f44bb */d/tmp/oasis-w5/frames-d2/frame_f03.bin
+04e6082edcb138014896eff61d046fd4 */d/tmp/oasis-w5/frames-d2/frame_f04.bin
+1e9c4cdedb846eb318d9dcd449ba9612 */d/tmp/oasis-w5/frames-d2/frame_f05.bin
+7e19fe59e0335e914547aeeec5939445 */d/tmp/oasis-w5/frames-d2/frame_f06.bin
+c45ff917659e2ca4531486213e622b72 */d/tmp/oasis-w5/frames-d2/frame_f07.bin
+== run d2b oasis-dit-q6.gguf at 03:20:36 mem MemAvailable: 7634308 kB
+== run d2b rc 0 at 03:53:30 mem MemAvailable: 7440264 kB
+threads 8, frames 8, steps 100
+window f01 T=02 100 forwards   91357.0 ms total    913.6 ms/forward   6754.7 ms cpu/forward
+window f02 T=03 100 forwards  151777.8 ms total   1517.8 ms/forward  11214.4 ms cpu/forward
+window f03 T=04 100 forwards  201202.8 ms total   2012.0 ms/forward  14890.2 ms cpu/forward
+window f04 T=05 100 forwards  282383.2 ms total   2823.8 ms/forward  20989.3 ms cpu/forward
+window f05 T=06 100 forwards  345552.3 ms total   3455.5 ms/forward  25695.0 ms cpu/forward
+window f06 T=07 100 forwards  400880.8 ms total   4008.8 ms/forward  29567.7 ms cpu/forward
+window f07 T=08 100 forwards  456468.4 ms total   4564.7 ms/forward  33380.5 ms cpu/forward
+PASS: 0 failing steps
+f00              0.096032   0.806379     11.684     3841.2    30110.1
+f01              0.126179   0.834716     11.888     3848.4    30007.8
+f02              0.177192   0.708918     12.219     3841.8    30043.8
+f03              0.174453   0.782519      0.000     4142.7    31076.5
+f04              0.184606   0.753375      0.000     4313.3    31746.7
+f05              0.129364   0.801082      0.000     4282.1    31544.7
+f06              0.216066   0.895156      0.000     4275.5    31606.6
+f07              0.136932   0.856071      0.000     4137.6    31027.5
+== swap d2b 
+== frames d2b 200c66cd3d51a26ffa853d44ab2e0efa 4d1dc92e0fc948b539ad45fa2a5a1c52 8d5d4a871d2b93212cc6e8b855788bb3 7117efc2ff940e2b2dfa16a3454f44bb 04e6082edcb138014896eff61d046fd4 1e9c4cdedb846eb318d9dcd449ba9612 7e19fe59e0335e914547aeeec5939445 c45ff917659e2ca4531486213e622b72 
+/data/local/tmp/oasis/out/w5d2b/frames/frame_f00.bin: 1 file pulled, 0 skipped. 0.5 MB/s (2764800 bytes in 4.833s)
+pull frame_f00.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2b/frames/frame_f01.bin: 1 file pulled, 0 skipped. 1.3 MB/s (2764800 bytes in 2.085s)
+pull frame_f01.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2b/frames/frame_f02.bin: 1 file pulled, 0 skipped. 1.3 MB/s (2764800 bytes in 2.003s)
+pull frame_f02.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2b/frames/frame_f03.bin: 1 file pulled, 0 skipped. 1.6 MB/s (2764800 bytes in 1.691s)
+pull frame_f03.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2b/frames/frame_f04.bin: 1 file pulled, 0 skipped. 1.4 MB/s (2764800 bytes in 1.902s)
+pull frame_f04.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2b/frames/frame_f05.bin: 1 file pulled, 0 skipped. 1.2 MB/s (2764800 bytes in 2.133s)
+pull frame_f05.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2b/frames/frame_f06.bin: 1 file pulled, 0 skipped. 1.5 MB/s (2764800 bytes in 1.739s)
+pull frame_f06.bin rc 0 size 2764800
+/data/local/tmp/oasis/out/w5d2b/frames/frame_f07.bin: 1 file pulled, 0 skipped. 2.0 MB/s (2764800 bytes in 1.337s)
+pull frame_f07.bin rc 0 size 2764800
+200c66cd3d51a26ffa853d44ab2e0efa */d/tmp/oasis-w5/frames-d2b/frame_f00.bin
+4d1dc92e0fc948b539ad45fa2a5a1c52 */d/tmp/oasis-w5/frames-d2b/frame_f01.bin
+8d5d4a871d2b93212cc6e8b855788bb3 */d/tmp/oasis-w5/frames-d2b/frame_f02.bin
+7117efc2ff940e2b2dfa16a3454f44bb */d/tmp/oasis-w5/frames-d2b/frame_f03.bin
+04e6082edcb138014896eff61d046fd4 */d/tmp/oasis-w5/frames-d2b/frame_f04.bin
+1e9c4cdedb846eb318d9dcd449ba9612 */d/tmp/oasis-w5/frames-d2b/frame_f05.bin
+7e19fe59e0335e914547aeeec5939445 */d/tmp/oasis-w5/frames-d2b/frame_f06.bin
+c45ff917659e2ca4531486213e622b72 */d/tmp/oasis-w5/frames-d2b/frame_f07.bin
+oasis-htp/phase05-quant/scripts/run-d-8frame.sh: line 186: syntax error near unexpected token `&'
+oasis-htp/phase05-quant/scripts/run-d-8frame.sh: line 186: `&1'
