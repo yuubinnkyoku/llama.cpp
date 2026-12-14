@@ -491,7 +491,7 @@ cheaper than the steady state.
 | f07 | 8 | 8275.6 | 828151 |
 
 The whole run is 3.57e6 ms of DiT plus 8 VAE decodes at 3.8 to 4.0 s each. MemAvailable fell from
-8.42 to 4.47 GB, and the process swapped 3.7 MB at its peak, far under the 1.5 GiB guard.
+8.42 to 4.47 GB, and the process swapped up to 25 MB at its peak, far under the 1.5 GiB guard.
 
 ### q6 arm, eight frames, 100 steps, twice
 
@@ -608,6 +608,12 @@ Two things the numbers add to that picture:
 The speed result does not depend on the choice: both quantized arms are 1.8 to 1.95x faster than
 f32 HTP from two to eight frames. The gate does. Adoption is the owner's call, and the numbers
 above are the whole measured input to it.
+
+## Gate status after the runs
+
+`bash /d/npu-gate/gate.sh status` at the end of the last measurement, 2026-12-15 04:36:09:
+lock free, token none, MemAvailable 8283404 kB. Every run in Task D and Task E held the gate from
+model load to rpcmem release, and each script prints the status before it exits.
 
 ## Reproduce
 
