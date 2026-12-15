@@ -444,6 +444,7 @@ static inline void htp_mm_hmx_get_batched_chunk_costs(
 static inline size_t htp_mm_hmx_lut_bytes_raw(int wtype) {
     switch (wtype) {
         case HTP_TYPE_IQ2_XXS: return HTP_IQ2XXS_GRID_OFF + HTP_IQ2XXS_GRID_REGION;
+        case HTP_TYPE_IQ2_XS:  return HTP_IQ2XS_GRID_OFF  + HTP_IQ2XS_GRID_REGION;
         default:               return 0;
     }
 }
@@ -479,7 +480,7 @@ struct htp_mm_hmx_vtcm_layout {
     size_t off_bias;          // bias in VTCM
     size_t off_scale;         // weight scale in VTCM
     size_t off_norm;          // fused RMSNorm weight in VTCM (F32)
-    size_t off_lut;           // IQ2_XXS grid + sign tables (2D only)
+    size_t off_lut;           // IQ2_XXS / IQ2_XS grid + sign tables (2D only)
 
     // Cached sizes of regions for HMX kernel use
     size_t weight_area_bytes;
@@ -514,7 +515,7 @@ struct htp_mm_hvx_vtcm_layout {
     size_t off_dst;           // vtcm_dst (output scratch)
     size_t off_act_raw;       // vtcm_act_raw (raw activation DMA staging)
     size_t off_gate_raw;      // vtcm_gate_raw (raw gate DMA staging for norm-glu)
-    size_t off_lut;           // vtcm_lut (IQ2_XXS grid + sign tables)
+    size_t off_lut;           // vtcm_lut (IQ2_XXS / IQ2_XS grid + sign tables)
 
     // Cached sizes
     size_t src0_bytes;
@@ -844,7 +845,8 @@ static inline void htp_mm_hvx_vtcm_layout_build_ex(
     const size_t gate_raw_sz = gate_elem_size > 0 ? hex_round_up(gate_row_sz * act_nrows, 128) : 0;
     size_t dst_sz     = 0;
     size_t act_raw_sz = 0;
-    const size_t lut_sz = (wtype == HTP_TYPE_IQ2_XXS) ? HTP_IQ2XXS_LUT_BYTES : 0;
+    const size_t lut_sz = (wtype == HTP_TYPE_IQ2_XXS) ? HTP_IQ2XXS_LUT_BYTES :
+                          (wtype == HTP_TYPE_IQ2_XS)  ? HTP_IQ2XS_LUT_BYTES : 0;
 
     if (is_fused_nx) {
         uint32_t aligned_tile_size = htp_mm_hvx_aligned_tile_size(wtype, ne10);
