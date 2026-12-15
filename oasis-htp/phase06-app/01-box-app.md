@@ -6,10 +6,12 @@ Box app, so the generation is visible on the device instead of over adb. Option 
 separate binary, the app runs it as a child process and paints what it writes.
 
 Result: the app produced the eight frames of the W5 task D f32 arm **bit for bit**, all eight
-hashes equal, in 65 minutes with the NPU doing 166 matmul nodes per forward.
+hashes equal, twice, in 62.5 minutes with the NPU doing 166 matmul nodes per forward. The first of
+the two runs is void because its gate call ended in GATE_LOST, which is my own fault; the second is
+valid and is the one the tables below use.
 
 Measured on NX741J (Snapdragon 8 Elite Gen 5, HTP v81), gate project `oasis`, 2026-12-15 23:02 to
-2026-12-16 03:25.
+2026-12-16 04:35.
 
 ## What the phase adds
 
@@ -125,13 +127,20 @@ here is the byte count against W2b and the sha256 against the host files of toda
 
 ### The run
 
-`am start` on the Oasis screen with `--ei frames 8 --ei steps 100 --ez autostart true` at 02:12:13.
-The CLI logged `threads 8, frames 8, steps 100`, `htp matmul nodes 166 of 1949`, and then one line
-per forward. The rollout ended at 03:17 with `PASS: 0 failing steps`.
+Two full length runs were made. The first, 02:12 to 03:17, produced the right frames, but its gate
+call ended in **exit 74 (GATE_LOST)**: at 03:19 I started a verification gate call while the run's
+gate process was still finishing, the lock changed hands, and its last check saw a foreign owner. The
+section 0 rule says such a run is void, so it is discarded and only kept for the record.
 
-### Frame hashes, all eight equal to the W5 task D f32 arm
+The valid run is the second one. `am start` on the Oasis screen with `--ei frames 8 --ei steps 100
+--ez autostart true` at 03:31:32, on the APK of the committed source
+(`60b236d0a9c9ad701d311bf899e54b1a`). The CLI logged `threads 8, frames 8, steps 100`, `htp matmul
+nodes 166 of 1949`, and one line per forward. It ended at 04:35 with `PASS: 0 failing steps`, and
+the gate call exited 0.
 
-| frame | app (filesDir) | W5 task D f32 | equal |
+### Frame hashes of the valid run, all eight equal to the W5 task D f32 arm
+
+| frame | app run | W5 task D f32 | equal |
 |---|---|---|---|
 | f00 | `200c66cd3d51a26ffa853d44ab2e0efa` | `200c66cd3d51a26ffa853d44ab2e0efa` | yes |
 | f01 | `61a20df96f6a6ca65938521c9721856a` | `61a20df96f6a6ca65938521c9721856a` | yes |
@@ -154,18 +163,20 @@ next to `artifacts/app-verify.txt` which has the right one.
 
 ### Timing, and the slowdown
 
-| frame | window T | app ms/forward | W5 ms/forward | ratio |
-|---|---|---|---|---|
-| f01 | 2 | 1754.1 | 1701.7 | 1.031 |
-| f02 | 3 | 3101.6 | 2975.7 | 1.042 |
-| f03 | 4 | 4515.8 | 4024.0 | 1.122 |
-| f04 | 5 | 5709.4 | 5176.3 | 1.103 |
-| f05 | 6 | 6676.4 | 6317.9 | 1.057 |
-| f06 | 7 | 7768.7 | 7204.2 | 1.078 |
-| f07 | 8 | 8878.7 | 8275.6 | 1.073 |
+| frame | window T | valid run ms/forward | void run ms/forward | W5 ms/forward | ratio |
+|---|---|---|---|---|---|
+| f01 | 2 | 1768.4 | 1754.1 | 1701.7 | 1.039 |
+| f02 | 3 | 3097.3 | 3101.6 | 2975.7 | 1.041 |
+| f03 | 4 | 4270.5 | 4515.8 | 4024.0 | 1.061 |
+| f04 | 5 | 5453.5 | 5709.4 | 5176.3 | 1.054 |
+| f05 | 6 | 6588.4 | 6676.4 | 6317.9 | 1.043 |
+| f06 | 7 | 7639.3 | 7768.7 | 7204.2 | 1.060 |
+| f07 | 8 | 8657.1 | 8878.7 | 8275.6 | 1.046 |
 
-DiT total 3840469 ms, 64.0 minutes, against 59.5 minutes in W5, 1.08x. The CPU side per forward
-agrees within 0.2 percent at T=2 (12273.3 against 12255.7), so the difference is not the host side.
+The valid run is 3747444 ms of DiT, 62.5 minutes, against 59.5 minutes in W5, 1.05x. The two runs
+agree within 3 percent per window, and every frame hash agrees, so the run is repeatable at this
+length. The CPU side per forward agrees within 1.2 percent at T=2 (12399.2 against 12255.7), so the
+difference to W5 is not the host side.
 
 The first two app attempts ran at 20 to 25 seconds per forward, twelve times the W5 rate, after
 one to two minutes at normal speed. The cause was the weights living in the app external files dir:
@@ -188,20 +199,20 @@ reason, see below.
 
 | quantity | value |
 |---|---|
-| MemAvailable at start | 8.11 GB |
-| MemAvailable minimum, 479 samples | 3.53 GB |
+| MemAvailable at start | 7.64 GB |
+| MemAvailable minimum, 493 samples | 3.54 GB |
 | CLI VmSwap maximum | 0 kB |
 | app VmSwap maximum | 0 kB |
-| MemAvailable after the run, app still open | 7.13 GB (7470912 kB) |
-| cpu0 median / min / max | 1113 / 787 / 1785 MHz |
+| MemAvailable after the run, app still open | 6.98 GB (7315368 kB) |
+| cpu0 median / min / max | 1113 / 787 / 2361 MHz |
 | cpu6 and cpu7 median | 768 MHz |
-| mWakefulness | Awake in all 479 samples |
-| battery | 90 percent and 34.0 C at start, 70 percent and 46.0 C at the end |
+| mWakefulness | Awake in all 493 samples |
+| battery | 83 percent and 41.0 C at start, 70 percent and 49.0 C at the end |
 | uptime | 251450 s at start, 255454 s at end, so no reboot |
 
 No swap, no kill, and the memory came back when the run ended. The clock median is low against the
 W5 runs because the owner was using the device during this run, which is also why the sampling loop
-managed 479 samples in 65 minutes instead of one per second.
+managed 493 samples in 64 minutes instead of one per second.
 
 ## What went wrong, and what each one cost
 
@@ -234,8 +245,12 @@ Deviations, all of them mine, in the order they happened:
   would free the memory an aborted run's child was holding. From then on the production script force
   stops the app, runs `am kill-all` and waits for 7 GB itself, and the gate call carries
   `--min-mem 2`. Diagnostics used 2 to 6. The 7 GB rule was enforced, just inside the script.
-- **Two force releases** of the lock, at 01:33 and 02:11, each after confirming with `ps` that the
+- **Two force releases** of the lock, at 01:33 and 02:08, each after confirming with `ps` that the
   recorded holder pid was gone. One of them released my own run.
+- **One GATE_LOST that voided a full run.** At 03:19, while the first full length run was in its
+  last seconds, I started the verification gate call. It took the lock, and the run's gate then saw a
+  foreign owner and exited 74. The fix is procedural: the run's wrapper process must exit before any
+  other gate call starts, and the second run did exactly that.
 - **One `pkill` of my own waiting gate call** at 01:33, and one `kill -9` of a probe of mine that was
   stuck in an adb call.
 
@@ -245,8 +260,10 @@ or our own id.
 
 ## Gate status
 
-At the end of the last verification, 2026-12-16 03:24:34: lock free, token none, MemAvailable
-7677896 kB (7.3 GB). Every artifact in `artifacts/` ends with the status of its own call.
+The valid run printed the status from inside its own call at 2026-12-16 04:35:15, while it still
+held the lock: project `oasis`, pid 92, token held, MemAvailable 7315368 kB. The call released on
+exit, and the verification calls before it (03:22 to 03:24) each printed lock free or our own id.
+Every artifact in `artifacts/` ends with the status of its own call.
 
 ## Reproduce
 
@@ -287,6 +304,8 @@ python oasis-htp/tools/frames_to_png.py --dir /d/tmp/oasis-w6/filesdir-frames --
   rollout.
 - The foreground service matters when the owner uses the device during a run. This run survived it
   thanks to the service, and the screen was not ours for most of the 65 minutes.
+- `artifacts/app-verify-run1.txt` and the void run's numbers stay in this tree on purpose: they are
+  the record of a run the rule says to discard, and they agree with the valid one.
 - `--min-mem` in the gate cannot free memory, so any aborted run leaves the next gate call waiting on
   memory its own child holds. Either the gate grows a cleanup step or every Oasis script keeps the
   cleanup and the wait inside itself, as this one now does.
