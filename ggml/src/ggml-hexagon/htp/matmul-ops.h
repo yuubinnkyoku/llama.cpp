@@ -419,6 +419,7 @@ static inline size_t htp_mm_hmx_lut_bytes_raw(int wtype) {
         case HTP_TYPE_IQ2_XXS: return HTP_IQ2XXS_GRID_OFF + HTP_IQ2XXS_GRID_REGION;
         case HTP_TYPE_IQ2_XS:  return HTP_IQ2XS_GRID_OFF  + HTP_IQ2XS_GRID_REGION;
         case HTP_TYPE_IQ2_S:   return HTP_IQ2S_GRID_OFF   + HTP_IQ2S_GRID_REGION;
+        case HTP_TYPE_IQ3_XXS: return HTP_IQ3XXS_GRID_OFF + HTP_IQ3XXS_GRID_REGION;
         default:               return 0;
     }
 }
@@ -821,7 +822,8 @@ static inline void htp_mm_hvx_vtcm_layout_build_ex(
     size_t act_raw_sz = 0;
     const size_t lut_sz = (wtype == HTP_TYPE_IQ2_XXS) ? HTP_IQ2XXS_LUT_BYTES :
                           (wtype == HTP_TYPE_IQ2_XS)  ? HTP_IQ2XS_LUT_BYTES :
-                          (wtype == HTP_TYPE_IQ2_S)   ? HTP_IQ2S_LUT_BYTES : 0;
+                          (wtype == HTP_TYPE_IQ2_S)   ? HTP_IQ2S_LUT_BYTES :
+                          (wtype == HTP_TYPE_IQ3_XXS) ? HTP_IQ3XXS_LUT_BYTES : 0;
 
     if (is_fused_nx) {
         uint32_t aligned_tile_size = htp_tensor_get_tile_padded_size(wtype);
