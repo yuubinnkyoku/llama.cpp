@@ -6442,7 +6442,7 @@ static bool htp_kparams_solve_mm_node(
         const bool          is_tiled           = ggml_hexagon_tensor_will_tile(tmp.inputs[0]);
         const int           w0_eff_type        = is_tiled ? htp_mm_tiled_weight_type(tmp.inputs[0]->type) : (int) tmp.inputs[0]->type;
         const auto          w0_hvx_act_fmt     = htp_mm_get_hvx_act_format(tmp.inputs[0]->type);
-        const size_t        w0_lut_bytes       = htp_mm_hmx_lut_bytes(tmp.inputs[0]->type);
+        const size_t        w0_lut_bytes       = htp_mm_hmx_lut_bytes_raw(tmp.inputs[0]->type);
         bool                has_mixed_wtypes   = false;
         bool                same_hvx_act_fmt   = true;
         bool                same_lut_bytes     = true;
@@ -6469,7 +6469,7 @@ static bool htp_kparams_solve_mm_node(
             if (htp_mm_get_hvx_act_format(wi->type) != w0_hvx_act_fmt) {
                 same_hvx_act_fmt = false;
             }
-            if (htp_mm_hmx_lut_bytes(wi->type) != w0_lut_bytes) {
+            if (htp_mm_hmx_lut_bytes_raw(wi->type) != w0_lut_bytes) {
                 same_lut_bytes = false;
             }
             if (wi->ne[1] > w_for_solve->ne[1]) {

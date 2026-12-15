@@ -440,8 +440,17 @@ static inline void htp_mm_hmx_get_batched_chunk_costs(
     *size_per_mn_out = sizeof(uint16_t);
 }
 
+// LUT payload size before tile alignment. The payload holds the grid table of one type only.
+static inline size_t htp_mm_hmx_lut_bytes_raw(int wtype) {
+    switch (wtype) {
+        case HTP_TYPE_IQ2_XXS: return HTP_IQ2XXS_GRID_OFF + HTP_IQ2XXS_GRID_REGION;
+        default:               return 0;
+    }
+}
+
+// Tile-aligned LUT size, used to lay out VTCM. The tile rounding hides the payload differences between types, so the fusion checks use htp_mm_hmx_lut_bytes_raw instead.
 static inline size_t htp_mm_hmx_lut_bytes(int wtype) {
-    return (wtype == HTP_TYPE_IQ2_XXS) ? hex_align_up(HTP_IQ2XXS_LUT_BYTES, HTP_MM_HMX_TILE_SIZE) : 0;
+    return hex_align_up(htp_mm_hmx_lut_bytes_raw(wtype), HTP_MM_HMX_TILE_SIZE);
 }
 
 static inline size_t htp_mm_hmx_get_2d_overhead(int wtype, bool pipeline, bool is_matmul_id) {
