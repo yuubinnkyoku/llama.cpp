@@ -1,0 +1,24 @@
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: FASTRPC_GET_DOMAINS[0]: type 1 id 1000 name 'nsp1000' status 1 instance-id 0
+ggml-hex: using CDSP domain: instance-id 0 id 1000 name 'nsp1000'
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 enabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=nsp1000:1000)
+oasis: htp device HTP0
+ggml-hex: HTP0 allocating new session : domain 1000 phys-idx 0 virt-idx 0
+ggml-hex: HTP0 hwinfo: threads 8, hvx 8, hmx 1, vtcm 8 MB
+ggml-hex: HTP0 new session : session-id 0 domain-id 100000 uri file:///libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=nsp1000&_session=0 handle 0xb400007988410b90
+ggml-hex: HTP0 op batching: n-bufs 16 n-tensors 8192 n-ops 1280 vmem 3311845376
+oasis: activations in shared memory
+threads 8, frames 2, steps 100
+step                  max_abs        rel        rms          cos 
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+frame f01: no per step reference, steps are not compared
+frame f01 wall  155515.5 ms host     64.1 ms
+window f01 T=02 100 forwards  155451.4 ms total   1554.5 ms/forward  10361.0 ms cpu/forward
+
+frame                 min        max       psnr         ms     cpu ms
+f00              0.096032   0.806379     11.684     4966.2    29138.1
+f01              0.125851   0.832000     11.889     2912.7    22579.4
+
+PASS: 0 failing steps

@@ -1,0 +1,5 @@
+window f01 T=02 40 forwards   60185.5 ms total   1504.6 ms/forward  10077.5 ms cpu/forward
+window f01 T=02 40 forwards   59402.5 ms total   1485.1 ms/forward  11279.7 ms cpu/forward
+window f01 T=02 40 forwards   60515.5 ms total   1512.9 ms/forward   7761.2 ms cpu/forward
+window f01 T=02 40 forwards   60544.0 ms total   1513.6 ms/forward   9226.3 ms cpu/forward
+window f01 T=02 40 forwards   61986.8 ms total   1549.7 ms/forward   9253.3 ms cpu/forward

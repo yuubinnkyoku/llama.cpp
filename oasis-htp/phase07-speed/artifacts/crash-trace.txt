@@ -1,0 +1,16 @@
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: FASTRPC_GET_DOMAINS[0]: type 1 id 1000 name 'nsp1000' status 1 instance-id 0
+ggml-hex: using CDSP domain: instance-id 0 id 1000 name 'nsp1000'
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 enabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=nsp1000:1000)
+oasis: htp device HTP0
+ggml-hex: HTP0 allocating new session : domain 1000 phys-idx 0 virt-idx 0
+ggml-hex: HTP0 hwinfo: threads 8, hvx 8, hmx 1, vtcm 8 MB
+ggml-hex: HTP0 new session : session-id 0 domain-id 100000 uri file:///libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=nsp1000&_session=0 handle 0xb4000076ada093c0
+ggml-hex: HTP0 op batching: n-bufs 16 n-tensors 8192 n-ops 1280 vmem 3311845376
+threads 8, frames 2, steps 2
+step                  max_abs        rel        rms          cos 
+oasis: htp nodes 1853 of 1949 (plan 0xff, 193 runs)
+frame f01: no per step reference, steps are not compared
+split 0/193 HTP0 nodes 32 inputs 3: VIEW VIEW CONCAT VIEW CONCAT VIEW CONCAT RESHAPE | in NONE 2048 | in NONE 200 | in NONE 4

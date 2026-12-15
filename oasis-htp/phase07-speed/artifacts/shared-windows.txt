@@ -1,0 +1,16 @@
+oasis: htp device HTP0
+oasis: activations in shared memory
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f01 T=02  1 forwards    1577.6 ms total   1577.6 ms/forward  10159.2 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f02 T=03  1 forwards    2246.1 ms total   2246.1 ms/forward  13060.0 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f03 T=04  1 forwards    3072.3 ms total   3072.3 ms/forward  15737.8 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f04 T=05  1 forwards    3987.8 ms total   3987.8 ms/forward  18580.8 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f05 T=06  1 forwards    4644.5 ms total   4644.5 ms/forward  19833.1 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f06 T=07  1 forwards    5411.7 ms total   5411.7 ms/forward  21328.3 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f07 T=08  1 forwards    6059.3 ms total   6059.3 ms/forward  22487.2 ms cpu/forward

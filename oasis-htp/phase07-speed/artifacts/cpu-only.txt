@@ -1,0 +1,31 @@
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: FASTRPC_GET_DOMAINS[0]: type 1 id 1000 name 'nsp1000' status 1 instance-id 0
+ggml-hex: using CDSP domain: instance-id 0 id 1000 name 'nsp1000'
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 enabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=nsp1000:1000)
+threads 8, frames 8, steps 1
+step                  max_abs        rel        rms          cos 
+frame f01: no per step reference, steps are not compared
+frame f01 wall    2957.0 ms host      3.3 ms
+window f01 T=02  1 forwards    2953.7 ms total   2953.7 ms/forward  22829.3 ms cpu/forward
+frame f02: no per step reference, steps are not compared
+frame f02 wall    4973.9 ms host      5.0 ms
+window f02 T=03  1 forwards    4968.9 ms total   4968.9 ms/forward  36242.9 ms cpu/forward
+frame f03: no per step reference, steps are not compared
+frame f03 wall    6271.6 ms host     14.6 ms
+window f03 T=04  1 forwards    6257.1 ms total   6257.1 ms/forward  47024.6 ms cpu/forward
+frame f04: no per step reference, steps are not compared
+frame f04 wall    7220.5 ms host      8.0 ms
+window f04 T=05  1 forwards    7212.4 ms total   7212.4 ms/forward  56260.0 ms cpu/forward
+frame f05: no per step reference, steps are not compared
+frame f05 wall    8617.3 ms host      9.2 ms
+window f05 T=06  1 forwards    8608.1 ms total   8608.1 ms/forward  67421.0 ms cpu/forward
+frame f06: no per step reference, steps are not compared
+frame f06 wall   10048.4 ms host     10.5 ms
+window f06 T=07  1 forwards   10038.0 ms total  10038.0 ms/forward  78630.0 ms cpu/forward
+frame f07: no per step reference, steps are not compared
+frame f07 wall   11508.4 ms host     11.2 ms
+window f07 T=08  1 forwards   11497.2 ms total  11497.2 ms/forward  89906.1 ms cpu/forward
+
+PASS: 0 failing steps
