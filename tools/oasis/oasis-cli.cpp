@@ -216,6 +216,8 @@ struct options {
     std::string vae_out;
     std::string frame_dir;
     std::string frame_ref;
+    bool        progress = false;
+    bool        frame_stream = false;
     bool        layout_selftest = false;
     bool        smoke = false;
     bool        load_only = false;
@@ -500,6 +502,8 @@ void noise_stream(uint64_t seed, size_t n, std::vector<float> & out) {
 }
 
 void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, const options & opt);
+void decode_one(oasis_vae * v, oasis_vae_graph * g, const std::vector<float> & lat, const options & opt, int64_t f);
+void decode_table_header();
 
 // Full rollout over the fixed action sequence, compared against the reference dumps.
 int run_rollout(const options & opt) {
@@ -543,6 +547,21 @@ int run_rollout(const options & opt) {
     printf("%-18s %10s %10s %10s %12s %s\n", "step", "max_abs", "rel", "rms", "cos", "");
 
     std::vector<float> xc_g;
+
+    // --frame-stream decodes a frame as soon as its window ends, so a wrapper can show the run
+    // while it goes. The images are the same as the batch decode at the end of the rollout.
+    oasis_vae *       v_stream = nullptr;
+    oasis_vae_graph * g_stream = nullptr;
+    if (opt.frame_stream) {
+        if (opt.vae_model.empty() || opt.frame_dir.empty()) {
+            throw std::runtime_error("oasis: --frame-stream needs --vae and --frame-dir");
+        }
+        std::filesystem::create_directories(opt.frame_dir);
+        v_stream = oasis_vae_load(opt.vae_model.c_str());
+        g_stream = oasis_vae_decode_new(v_stream, false);
+        decode_table_header();
+        decode_one(v_stream, g_stream, x[0], opt, 0);
+    }
 
     for (int64_t i = 1; i < frames; ++i) {
         const auto t_frame0 = std::chrono::steady_clock::now();
@@ -629,6 +648,12 @@ int run_rollout(const options & opt) {
             dit_ms += fwd_ms;
             if (opt.smoke) {
                 printf("forward T=%02d %8.1f ms wall %8.1f ms cpu\n", (int) T, fwd_ms, fwd_cpu);
+            } else if (opt.progress) {
+                // stdout is a file or a pipe under a wrapper, so flush instead of relying on the
+                // line buffer, which only a terminal gives us
+                printf("progress f%02d/%02d s%03d/%03d %8.1f ms\n",
+                        (int) i, (int) (frames - 1), (int) step + 1, (int) steps, fwd_ms);
+                fflush(stdout);
             }
 
             std::vector<float> raw;
@@ -714,15 +739,26 @@ int run_rollout(const options & opt) {
         printf("window f%02d T=%02d %2lld forwards %9.1f ms total %8.1f ms/forward %8.1f ms cpu/forward\n",
                 (int) i, (int) T, (long long) steps, dit_ms, dit_ms / (double) steps,
                 (cpu_ms() - cpu_win) / (double) steps);
+        if (g_stream) {
+            decode_one(v_stream, g_stream, x[(size_t) i], opt, i);
+            printf("image f%02d written\n", (int) i);
+            fflush(stdout);
+        }
     }
 
-    if (!opt.frame_dir.empty()) {
+    if (!opt.frame_dir.empty() && !opt.frame_stream) {
         if (opt.vae_model.empty()) {
             throw std::runtime_error("oasis: --frame-dir needs --vae");
         }
         oasis_vae * v = oasis_vae_load(opt.vae_model.c_str());
         decode_frames(v, x, opt);
         oasis_vae_free(v);
+    }
+    if (g_stream) {
+        oasis_vae_graph_free(g_stream);
+    }
+    if (v_stream) {
+        oasis_vae_free(v_stream);
     }
 
     oasis_model_free(m);
@@ -937,60 +973,68 @@ int run_load_only(const options & opt) {
     return 0;
 }
 
-// Decode the rollout latents and write frame images as float32 in (C, H, W) order. The
+static void decode_table_header() {
+    printf("\n%-14s %10s %10s %10s %10s %10s\n", "frame", "min", "max", "psnr", "ms", "cpu ms");
+}
+
+// Decode one rollout latent and write the frame image as float32 in (C, H, W) order. The
 // reference applies (decode + 1) / 2 and clamps to [0, 1].
-void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, const options & opt) {
+void decode_one(oasis_vae * v, oasis_vae_graph * g, const std::vector<float> & lat, const options & opt, int64_t f) {
     const oasis_vae_hparams & hp = v->hp;
     const int64_t L  = hp.latent_dim;
     const int64_t SH = hp.seq_h();
     const int64_t SW = hp.seq_w();
 
+    if ((int64_t) lat.size() != L * SH * SW) {
+        throw std::runtime_error("oasis: frame latent size mismatch");
+    }
+    std::vector<float> z((size_t) L * hp.n_tokens(), 0.0f);
+    for (int64_t h = 0; h < SH; ++h) {
+        for (int64_t w = 0; w < SW; ++w) {
+            for (int64_t c = 0; c < L; ++c) {
+                // the rollout holds scaled latents, decode expects them divided back
+                z[(size_t) (c + L * (h * SW + w))] = lat[(size_t) ((c * SH + h) * SW + w)] / hp.scaling_factor;
+            }
+        }
+    }
+    ggml_backend_tensor_set(g->in, z.data(), 0, z.size() * sizeof(float));
+    const double c0 = cpu_ms();
+    const auto t0 = std::chrono::steady_clock::now();
+    oasis_vae_forward(v, g);
+    const auto t1 = std::chrono::steady_clock::now();
+    const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+    const double cms = cpu_ms() - c0;
+    std::vector<float> pred;
+    std::vector<float> img;
+    oasis_tensor_get(g->out, pred);
+    oasis_vae_unpatchify(hp, pred, img);
+    double lo = 1e30, hi = -1e30;
+    for (float & x : img) {
+        x = std::min(std::max((x + 1.0f) * 0.5f, 0.0f), 1.0f);
+        lo = std::min(lo, (double) x);
+        hi = std::max(hi, (double) x);
+    }
+    char fn[64];
+    snprintf(fn, sizeof(fn), "frame_f%02d.bin", (int) f);
+    write_bin(opt.frame_dir + "/" + fn, img);
+    double psnr = 0.0;
+    if (!opt.frame_ref.empty()) {
+        const std::string ref_path = opt.frame_ref + "/" + fn;
+        if (file_exists(ref_path)) {
+            const cmp_result r = compare_flat(read_bin(ref_path), img);
+            const double mse = r.rms * r.rms;
+            psnr = mse > 0.0 ? -10.0 * std::log10(mse) : 99.0;
+        }
+    }
+    printf("f%02d            %10.6f %10.6f %10.3f %10.1f %10.1f\n", (int) f, lo, hi, psnr, ms, cms);
+}
+
+void decode_frames(oasis_vae * v, const std::vector<std::vector<float>> & lat, const options & opt) {
     std::filesystem::create_directories(opt.frame_dir);
     oasis_vae_graph * g = oasis_vae_decode_new(v, false);
-    printf("\n%-14s %10s %10s %10s %10s %10s\n", "frame", "min", "max", "psnr", "ms", "cpu ms");
+    decode_table_header();
     for (size_t f = 0; f < lat.size(); ++f) {
-        if ((int64_t) lat[f].size() != L * SH * SW) {
-            throw std::runtime_error("oasis: frame latent size mismatch");
-        }
-        std::vector<float> z((size_t) L * hp.n_tokens(), 0.0f);
-        for (int64_t h = 0; h < SH; ++h) {
-            for (int64_t w = 0; w < SW; ++w) {
-                for (int64_t c = 0; c < L; ++c) {
-                    // the rollout holds scaled latents, decode expects them divided back
-                    z[(size_t) (c + L * (h * SW + w))] = lat[f][(size_t) ((c * SH + h) * SW + w)] / hp.scaling_factor;
-                }
-            }
-        }
-        ggml_backend_tensor_set(g->in, z.data(), 0, z.size() * sizeof(float));
-        const double c0 = cpu_ms();
-        const auto t0 = std::chrono::steady_clock::now();
-        oasis_vae_forward(v, g);
-        const auto t1 = std::chrono::steady_clock::now();
-        const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
-        const double cms = cpu_ms() - c0;
-        std::vector<float> pred;
-        std::vector<float> img;
-        oasis_tensor_get(g->out, pred);
-        oasis_vae_unpatchify(hp, pred, img);
-        double lo = 1e30, hi = -1e30;
-        for (float & x : img) {
-            x = std::min(std::max((x + 1.0f) * 0.5f, 0.0f), 1.0f);
-            lo = std::min(lo, (double) x);
-            hi = std::max(hi, (double) x);
-        }
-        char fn[64];
-        snprintf(fn, sizeof(fn), "frame_f%02d.bin", (int) f);
-        write_bin(opt.frame_dir + "/" + fn, img);
-        double psnr = 0.0;
-        if (!opt.frame_ref.empty()) {
-            const std::string ref_path = opt.frame_ref + "/" + fn;
-            if (file_exists(ref_path)) {
-                const cmp_result r = compare_flat(read_bin(ref_path), img);
-                const double mse = r.rms * r.rms;
-                psnr = mse > 0.0 ? -10.0 * std::log10(mse) : 99.0;
-            }
-        }
-        printf("f%02d            %10.6f %10.6f %10.3f %10.1f %10.1f\n", (int) f, lo, hi, psnr, ms, cms);
+        decode_one(v, g, lat[f], opt, (int64_t) f);
     }
     oasis_vae_graph_free(g);
 }
@@ -1043,6 +1087,12 @@ int main(int argc, char ** argv) {
             opt.frame_dir = next();
         } else if (arg == "--frame-ref") {
             opt.frame_ref = next();
+        } else if (arg == "--progress") {
+            // one line per forward, flushed, so a wrapper can show the run while it goes
+            opt.progress = true;
+        } else if (arg == "--frame-stream") {
+            // decode each frame when its window ends instead of all of them at the end
+            opt.frame_stream = true;
         } else if (arg == "--layout-selftest") {
             opt.layout_selftest = true;
         } else if (arg == "--op-profile") {
@@ -1058,6 +1108,9 @@ int main(int argc, char ** argv) {
         } else if (arg == "--help" || arg == "-h") {
             printf("usage: llama-oasis --model <gguf> --dit-parity <dir> [--cases T2,T4,T8]\n"
                    "                   [--rel R] [--cos C] [--op-profile]\n"
+                   "       llama-oasis --model <gguf> --dit-parity <dir> --rollout [--frames N] [--steps N]\n"
+                   "                   [--vae <gguf>] [--frame-dir <dir>] [--frame-ref <dir>]\n"
+                   "                   [--progress] [--frame-stream]\n"
                    "       llama-oasis --model <gguf> --vae <gguf> --load-only [--dump <dir>]\n");
             return 0;
         } else {
