@@ -1,0 +1,4315 @@
+Failed to write while dumping service power: Broken pipe
+02:12:14 f 1785600 1785600 1497600 1497600 
+02:12:14 m 5625580
+02:12:14 w Awake
+02:12:14 c VmRSS:=386676 VmSwap:=0 
+02:12:14 a VmRSS:=270660 VmSwap:=23912 
+02:12:14 l 774 frames 2
+02:12:14 t 2120 
+02:12:14 g 
+Failed to write while dumping service power: Broken pipe
+02:12:22 f 1785600 1785600 1497600 1497600 
+02:12:22 m 4557036
+02:12:22 w Awake
+02:12:22 c VmRSS:=951712 VmSwap:=0 
+02:12:22 a VmRSS:=244572 VmSwap:=22192 
+02:12:22 l 1239 frames 2
+02:12:22 t 7860 
+02:12:22 g 
+Failed to write while dumping service power: Broken pipe
+02:12:31 f 1785600 1785600 1497600 1497600 
+02:12:31 m 4534804
+02:12:31 w Awake
+02:12:31 c VmRSS:=951712 VmSwap:=0 
+02:12:31 a VmRSS:=244556 VmSwap:=22192 
+02:12:31 l 1424 frames 2
+02:12:31 t 13496 
+02:12:31 g 
+Failed to write while dumping service power: Broken pipe
+02:12:39 f 1785600 1785600 1497600 1497600 
+02:12:39 m 4698308
+02:12:39 w Awake
+02:12:39 c VmRSS:=951712 VmSwap:=0 
+02:12:39 a VmRSS:=245324 VmSwap:=22192 
+02:12:39 l 1609 frames 2
+02:12:39 t 19753 
+02:12:39 g 
+Failed to write while dumping service power: Broken pipe
+02:12:48 f 1785600 1785600 1497600 1497600 
+02:12:48 m 4658956
+02:12:48 w Awake
+02:12:48 c VmRSS:=951712 VmSwap:=0 
+02:12:48 a VmRSS:=245708 VmSwap:=22192 
+02:12:48 l 1794 frames 2
+02:12:48 t 25960 
+02:12:48 g 
+Failed to write while dumping service power: Broken pipe
+02:12:57 f 1785600 1785600 1497600 1497600 
+02:12:57 m 4553000
+02:12:57 w Awake
+02:12:57 c VmRSS:=951712 VmSwap:=0 
+02:12:57 a VmRSS:=246548 VmSwap:=22192 
+02:12:57 l 2016 frames 2
+02:12:57 t 31637 
+02:12:57 g 
+Failed to write while dumping service power: Broken pipe
+02:13:05 f 1785600 1785600 1497600 1497600 
+02:13:05 m 4512432
+02:13:05 w Awake
+02:13:05 c VmRSS:=951712 VmSwap:=0 
+02:13:05 a VmRSS:=247188 VmSwap:=22192 
+02:13:05 l 2201 frames 2
+02:13:05 t 38004 
+02:13:05 g 
+Failed to write while dumping service power: Broken pipe
+02:13:14 f 1785600 1785600 1497600 1497600 
+02:13:14 m 4639456
+02:13:14 w Awake
+02:13:14 c VmRSS:=951712 VmSwap:=0 
+02:13:14 a VmRSS:=247828 VmSwap:=22192 
+02:13:14 l 2386 frames 2
+02:13:14 t 43586 
+02:13:14 g 
+Failed to write while dumping service power: Broken pipe
+02:13:23 f 1785600 1785600 1497600 1497600 
+02:13:23 m 4619628
+02:13:23 w Awake
+02:13:23 c VmRSS:=951712 VmSwap:=0 
+02:13:23 a VmRSS:=248596 VmSwap:=22192 
+02:13:23 l 2534 frames 2
+02:13:23 t 49494 
+02:13:23 g 
+Failed to write while dumping service power: Broken pipe
+02:13:31 f 1785600 1785600 1497600 1497600 
+02:13:31 m 4556984
+02:13:31 w Awake
+02:13:31 c VmRSS:=951712 VmSwap:=0 
+02:13:31 a VmRSS:=249108 VmSwap:=22192 
+02:13:31 l 2756 frames 2
+02:13:31 t 55907 
+02:13:31 g 
+Failed to write while dumping service power: Broken pipe
+02:13:41 f 1785600 1785600 1497600 1497600 
+02:13:41 m 4436056
+02:13:41 w Awake
+02:13:41 c VmRSS:=951712 VmSwap:=0 
+02:13:41 a VmRSS:=249876 VmSwap:=22192 
+02:13:41 l 2978 frames 2
+02:13:41 t 62108 
+02:13:41 g 
+Failed to write while dumping service power: Broken pipe
+02:13:49 f 1785600 1785600 1497600 1497600 
+02:13:49 m 4671004
+02:13:49 w Awake
+02:13:49 c VmRSS:=951712 VmSwap:=0 
+02:13:49 a VmRSS:=245516 VmSwap:=22192 
+02:13:49 l 3163 frames 2
+02:13:49 t 68380 
+02:13:49 g 
+Failed to write while dumping service power: Broken pipe
+02:13:59 f 1670400 1670400 768000 768000 
+02:13:59 m 4511220
+02:13:59 w Awake
+02:13:59 c VmRSS:=951712 VmSwap:=0 
+02:13:59 a VmRSS:=246156 VmSwap:=22192 
+02:13:59 l 3311 frames 2
+02:13:59 t 74792 
+02:13:59 g 
+Failed to write while dumping service power: Broken pipe
+02:14:08 f 1670400 1670400 768000 768000 
+02:14:08 m 4405392
+02:14:08 w Awake
+02:14:08 c VmRSS:=951712 VmSwap:=0 
+02:14:08 a VmRSS:=246908 VmSwap:=22192 
+02:14:08 l 3496 frames 2
+02:14:08 t 80731 
+02:14:08 g 
+Failed to write while dumping service power: Broken pipe
+02:14:16 f 1670400 1670400 768000 768000 
+02:14:16 m 4559052
+02:14:16 w Awake
+02:14:16 c VmRSS:=951712 VmSwap:=0 
+02:14:16 a VmRSS:=247676 VmSwap:=22192 
+02:14:16 l 3681 frames 2
+02:14:16 t 86866 
+02:14:16 g 
+Failed to write while dumping service power: Broken pipe
+02:14:24 f 1670400 1670400 768000 768000 
+02:14:24 m 4529852
+02:14:24 w Awake
+02:14:24 c VmRSS:=951712 VmSwap:=0 
+02:14:24 a VmRSS:=248060 VmSwap:=22192 
+02:14:24 l 3866 frames 2
+02:14:24 t 93174 
+02:14:24 g 
+Failed to write while dumping service power: Broken pipe
+02:14:34 f 1670400 1670400 768000 768000 
+02:14:34 m 4440992
+02:14:34 w Awake
+02:14:34 c VmRSS:=951712 VmSwap:=0 
+02:14:34 a VmRSS:=248828 VmSwap:=22192 
+02:14:34 l 4051 frames 2
+02:14:34 t 99459 
+02:14:34 g 
+Failed to write while dumping service power: Broken pipe
+02:14:42 f 1670400 1670400 768000 768000 
+02:14:42 m 4386436
+02:14:42 w Awake
+02:14:42 c VmRSS:=951712 VmSwap:=0 
+02:14:42 a VmRSS:=249596 VmSwap:=22192 
+02:14:42 l 4236 frames 2
+02:14:42 t 106231 
+02:14:42 g 
+Failed to write while dumping service power: Broken pipe
+02:14:52 f 1670400 1670400 768000 768000 
+02:14:52 m 4518648
+02:14:52 w Awake
+02:14:52 c VmRSS:=951712 VmSwap:=0 
+02:14:52 a VmRSS:=250236 VmSwap:=22192 
+02:14:52 l 4421 frames 2
+02:14:52 t 112359 
+02:14:52 g 
+Failed to write while dumping service power: Broken pipe
+02:15:00 f 1670400 1670400 768000 768000 
+02:15:00 m 4497112
+02:15:00 w Awake
+02:15:00 c VmRSS:=951712 VmSwap:=0 
+02:15:00 a VmRSS:=245032 VmSwap:=22192 
+02:15:00 l 4569 frames 2
+02:15:00 t 118381 
+02:15:00 g 
+Failed to write while dumping service power: Broken pipe
+02:15:09 f 1670400 1670400 768000 768000 
+02:15:09 m 4410688
+02:15:09 w Awake
+02:15:09 c VmRSS:=951712 VmSwap:=0 
+02:15:09 a VmRSS:=245928 VmSwap:=22192 
+02:15:09 l 4791 frames 2
+02:15:09 t 125127 
+02:15:09 g 
+Failed to write while dumping service power: Broken pipe
+02:15:18 f 1670400 1670400 768000 768000 
+02:15:18 m 4384084
+02:15:18 w Awake
+02:15:18 c VmRSS:=956984 VmSwap:=0 
+02:15:18 a VmRSS:=251944 VmSwap:=22192 
+02:15:18 l 5183 frames 2
+02:15:18 t 131539 
+02:15:18 g 
+Failed to write while dumping service power: Broken pipe
+02:15:27 f 1670400 1670400 768000 768000 
+02:15:27 m 4516964
+02:15:27 w Awake
+02:15:27 c VmRSS:=957496 VmSwap:=0 
+02:15:27 a VmRSS:=252940 VmSwap:=22192 
+02:15:27 l 5294 frames 2
+02:15:27 t 137498 
+02:15:27 g 
+Failed to write while dumping service power: Broken pipe
+02:15:36 f 1670400 1670400 768000 768000 
+02:15:36 m 4498792
+02:15:36 w Awake
+02:15:36 c VmRSS:=957496 VmSwap:=0 
+02:15:36 a VmRSS:=245572 VmSwap:=22192 
+02:15:36 l 5405 frames 2
+02:15:36 t 143949 
+02:15:36 g 
+Failed to write while dumping service power: Broken pipe
+02:15:45 f 1555200 1555200 768000 768000 
+02:15:45 m 4410632
+02:15:45 w Awake
+02:15:45 c VmRSS:=957496 VmSwap:=0 
+02:15:45 a VmRSS:=246468 VmSwap:=22192 
+02:15:45 l 5516 frames 2
+02:15:45 t 149779 
+02:15:45 g 
+Failed to write while dumping service power: Broken pipe
+02:15:54 f 1555200 1555200 768000 768000 
+02:15:54 m 4548340
+02:15:54 w Awake
+02:15:54 c VmRSS:=957496 VmSwap:=0 
+02:15:54 a VmRSS:=247364 VmSwap:=22192 
+02:15:54 l 5627 frames 2
+02:15:54 t 155916 
+02:15:54 g 
+Failed to write while dumping service power: Broken pipe
+02:16:02 f 1555200 1555200 768000 768000 
+02:16:02 m 4465380
+02:16:02 w Awake
+02:16:02 c VmRSS:=957496 VmSwap:=0 
+02:16:02 a VmRSS:=248004 VmSwap:=22192 
+02:16:02 l 5738 frames 2
+02:16:02 t 161799 
+02:16:02 g 
+Failed to write while dumping service power: Broken pipe
+02:16:11 f 1555200 1555200 768000 768000 
+02:16:11 m 4326212
+02:16:11 w Awake
+02:16:11 c VmRSS:=957496 VmSwap:=0 
+02:16:11 a VmRSS:=249028 VmSwap:=22192 
+02:16:11 l 5812 frames 2
+02:16:11 t 167571 
+02:16:11 g 
+Failed to write while dumping service power: Broken pipe
+02:16:19 f 1555200 1555200 768000 768000 
+02:16:19 m 4314732
+02:16:19 w Awake
+02:16:19 c VmRSS:=957496 VmSwap:=0 
+02:16:19 a VmRSS:=249668 VmSwap:=22192 
+02:16:19 l 5923 frames 2
+02:16:19 t 173974 
+02:16:19 g 
+Failed to write while dumping service power: Broken pipe
+02:16:29 f 1555200 1555200 768000 768000 
+02:16:29 m 4437872
+02:16:29 w Awake
+02:16:29 c VmRSS:=957496 VmSwap:=0 
+02:16:29 a VmRSS:=250564 VmSwap:=22192 
+02:16:29 l 6034 frames 2
+02:16:29 t 180042 
+02:16:29 g 
+Failed to write while dumping service power: Broken pipe
+02:16:38 f 1555200 1555200 768000 768000 
+02:16:38 m 4391936
+02:16:38 w Awake
+02:16:38 c VmRSS:=957496 VmSwap:=0 
+02:16:38 a VmRSS:=251588 VmSwap:=22192 
+02:16:38 l 6145 frames 2
+02:16:38 t 186606 
+02:16:38 g 
+Failed to write while dumping service power: Broken pipe
+02:16:47 f 1555200 1555200 768000 768000 
+02:16:47 m 4277264
+02:16:47 w Awake
+02:16:47 c VmRSS:=957496 VmSwap:=0 
+02:16:47 a VmRSS:=246272 VmSwap:=22192 
+02:16:47 l 6256 frames 2
+02:16:47 t 193024 
+02:16:47 g 
+Failed to write while dumping service power: Broken pipe
+02:16:56 f 1555200 1555200 768000 768000 
+02:16:56 m 4537752
+02:16:56 w Awake
+02:16:56 c VmRSS:=957496 VmSwap:=0 
+02:16:56 a VmRSS:=246912 VmSwap:=22192 
+02:16:56 l 6367 frames 2
+02:16:56 t 199422 
+02:16:56 g 
+Failed to write while dumping service power: Broken pipe
+02:17:06 f 1555200 1555200 768000 768000 
+02:17:06 m 4419092
+02:17:06 w Awake
+02:17:06 c VmRSS:=957496 VmSwap:=0 
+02:17:06 a VmRSS:=247808 VmSwap:=22192 
+02:17:06 l 6478 frames 2
+02:17:06 t 205500 
+02:17:06 g 
+Failed to write while dumping service power: Broken pipe
+02:17:15 f 1555200 1555200 768000 768000 
+02:17:15 m 4315232
+02:17:15 w Awake
+02:17:15 c VmRSS:=957496 VmSwap:=0 
+02:17:15 a VmRSS:=248832 VmSwap:=22192 
+02:17:15 l 6589 frames 2
+02:17:15 t 212270 
+02:17:15 g 
+Failed to write while dumping service power: Broken pipe
+02:17:24 f 1555200 1555200 768000 768000 
+02:17:24 m 4300432
+02:17:24 w Awake
+02:17:24 c VmRSS:=957496 VmSwap:=0 
+02:17:24 a VmRSS:=249996 VmSwap:=22192 
+02:17:24 l 6700 frames 2
+02:17:24 t 218594 
+02:17:24 g 
+Failed to write while dumping service power: Broken pipe
+02:17:34 f 1555200 1555200 768000 768000 
+02:17:34 m 4421552
+02:17:34 w Awake
+02:17:34 c VmRSS:=957496 VmSwap:=0 
+02:17:34 a VmRSS:=251020 VmSwap:=22192 
+02:17:34 l 6811 frames 2
+02:17:34 t 224878 
+02:17:34 g 
+Failed to write while dumping service power: Broken pipe
+02:17:43 f 1555200 1555200 768000 768000 
+02:17:43 m 4355324
+02:17:43 w Awake
+02:17:43 c VmRSS:=957496 VmSwap:=0 
+02:17:43 a VmRSS:=245988 VmSwap:=22192 
+02:17:43 l 6922 frames 2
+02:17:43 t 231148 
+02:17:43 g 
+Failed to write while dumping service power: Broken pipe
+02:17:52 f 1555200 1555200 768000 768000 
+02:17:52 m 4263848
+02:17:52 w Awake
+02:17:52 c VmRSS:=957496 VmSwap:=0 
+02:17:52 a VmRSS:=246756 VmSwap:=22192 
+02:17:52 l 7033 frames 2
+02:17:52 t 237765 
+02:17:52 g 
+Failed to write while dumping service power: Broken pipe
+02:18:02 f 1555200 1555200 768000 768000 
+02:18:02 m 4474292
+02:18:02 w Awake
+02:18:02 c VmRSS:=957496 VmSwap:=0 
+02:18:02 a VmRSS:=247652 VmSwap:=22192 
+02:18:02 l 7144 frames 2
+02:18:02 t 244021 
+02:18:02 g 
+Failed to write while dumping service power: Broken pipe
+02:18:11 f 1555200 1555200 768000 768000 
+02:18:11 m 4381088
+02:18:11 w Awake
+02:18:11 c VmRSS:=957496 VmSwap:=0 
+02:18:11 a VmRSS:=248676 VmSwap:=22192 
+02:18:11 l 7255 frames 2
+02:18:11 t 250305 
+02:18:11 g 
+Failed to write while dumping service power: Broken pipe
+02:18:20 f 1555200 1555200 768000 768000 
+02:18:20 m 4268416
+02:18:20 w Awake
+02:18:20 c VmRSS:=957496 VmSwap:=0 
+02:18:20 a VmRSS:=249444 VmSwap:=22192 
+02:18:20 l 7329 frames 2
+02:18:20 t 255650 
+02:18:20 g 
+Failed to write while dumping service power: Broken pipe
+02:18:28 f 1555200 1555200 768000 768000 
+02:18:28 m 4229356
+02:18:28 w Awake
+02:18:28 c VmRSS:=957496 VmSwap:=0 
+02:18:28 a VmRSS:=250212 VmSwap:=22192 
+02:18:28 l 7440 frames 2
+02:18:28 t 260257 
+02:18:28 g 
+Failed to write while dumping service power: Broken pipe
+02:18:34 f 1555200 1555200 768000 768000 
+02:18:34 m 4392276
+02:18:34 w Awake
+02:18:34 c VmRSS:=957496 VmSwap:=0 
+02:18:34 a VmRSS:=250852 VmSwap:=22192 
+02:18:34 l 7514 frames 2
+02:18:34 t 265866 
+02:18:34 g 
+Failed to write while dumping service power: Broken pipe
+02:18:43 f 1555200 1555200 768000 768000 
+02:18:43 m 4390588
+02:18:43 w Awake
+02:18:43 c VmRSS:=957496 VmSwap:=0 
+02:18:43 a VmRSS:=245776 VmSwap:=22192 
+02:18:43 l 7625 frames 2
+02:18:43 t 272128 
+02:18:43 g 
+Failed to write while dumping service power: Broken pipe
+02:18:52 f 1555200 1555200 768000 768000 
+02:18:52 m 4293188
+02:18:52 w Awake
+02:18:52 c VmRSS:=957496 VmSwap:=0 
+02:18:52 a VmRSS:=246672 VmSwap:=22192 
+02:18:52 l 7736 frames 2
+02:18:52 t 278462 
+02:18:52 g 
+Failed to write while dumping service power: Broken pipe
+02:19:01 f 1555200 1555200 768000 768000 
+02:19:01 m 4258276
+02:19:01 w Awake
+02:19:01 c VmRSS:=957496 VmSwap:=0 
+02:19:01 a VmRSS:=247440 VmSwap:=22192 
+02:19:01 l 7847 frames 2
+02:19:01 t 284959 
+02:19:01 g 
+Failed to write while dumping service power: Broken pipe
+02:19:10 f 1555200 1555200 768000 768000 
+02:19:10 m 4397000
+02:19:10 w Awake
+02:19:10 c VmRSS:=957496 VmSwap:=0 
+02:19:10 a VmRSS:=248720 VmSwap:=22192 
+02:19:10 l 7958 frames 2
+02:19:10 t 292564 
+02:19:10 g 
+Failed to write while dumping service power: Broken pipe
+02:19:21 f 1555200 1555200 768000 768000 
+02:19:21 m 4333188
+02:19:21 w Awake
+02:19:21 c VmRSS:=957496 VmSwap:=0 
+02:19:21 a VmRSS:=249744 VmSwap:=22192 
+02:19:21 l 8069 frames 2
+02:19:21 t 299061 
+02:19:21 g 
+Failed to write while dumping service power: Broken pipe
+02:19:31 f 1555200 1555200 768000 768000 
+02:19:31 m 4230716
+02:19:31 w Awake
+02:19:31 c VmRSS:=957496 VmSwap:=0 
+02:19:31 a VmRSS:=250896 VmSwap:=22192 
+02:19:31 l 8217 frames 2
+02:19:31 t 305372 
+02:19:31 g 
+Failed to write while dumping service power: Broken pipe
+02:19:40 f 1555200 1555200 768000 768000 
+02:19:40 m 4363768
+02:19:40 w Awake
+02:19:40 c VmRSS:=957496 VmSwap:=0 
+02:19:40 a VmRSS:=246044 VmSwap:=22192 
+02:19:40 l 8291 frames 2
+02:19:40 t 311818 
+02:19:40 g 
+Failed to write while dumping service power: Broken pipe
+02:19:49 f 1555200 1555200 768000 768000 
+02:19:49 m 4311064
+02:19:49 w Awake
+02:19:49 c VmRSS:=957496 VmSwap:=0 
+02:19:49 a VmRSS:=246684 VmSwap:=22192 
+02:19:49 l 8402 frames 2
+02:19:49 t 318060 
+02:19:49 g 
+Failed to write while dumping service power: Broken pipe
+02:19:58 f 1555200 1555200 768000 768000 
+02:19:58 m 4216884
+02:19:58 w Awake
+02:19:58 c VmRSS:=957496 VmSwap:=0 
+02:19:58 a VmRSS:=247836 VmSwap:=22192 
+02:19:58 l 8513 frames 2
+02:19:58 t 324668 
+02:19:58 g 
+Failed to write while dumping service power: Broken pipe
+02:20:08 f 1555200 1555200 768000 768000 
+02:20:08 m 4400456
+02:20:08 w Awake
+02:20:08 c VmRSS:=957496 VmSwap:=0 
+02:20:08 a VmRSS:=248860 VmSwap:=22192 
+02:20:08 l 8624 frames 2
+02:20:08 t 330666 
+02:20:08 g 
+Failed to write while dumping service power: Broken pipe
+02:20:17 f 1555200 1555200 768000 768000 
+02:20:17 m 4342532
+02:20:17 w Awake
+02:20:17 c VmRSS:=957496 VmSwap:=0 
+02:20:17 a VmRSS:=249756 VmSwap:=22192 
+02:20:17 l 8735 frames 2
+02:20:17 t 336702 
+02:20:17 g 
+Failed to write while dumping service power: Broken pipe
+02:20:25 f 1555200 1555200 768000 768000 
+02:20:25 m 4309332
+02:20:25 w Awake
+02:20:25 c VmRSS:=956292 VmSwap:=0 
+02:20:25 a VmRSS:=250780 VmSwap:=22192 
+02:20:25 l 8846 frames 2
+02:20:25 t 342434 
+02:20:25 g 
+Failed to write while dumping service power: Broken pipe
+02:20:33 f 1555200 1555200 768000 768000 
+02:20:33 m 4240640
+02:20:33 w Awake
+02:20:33 c VmRSS:=962192 VmSwap:=0 
+02:20:33 a VmRSS:=251632 VmSwap:=22192 
+02:20:33 l 9071 frames 3
+02:20:33 t 346093 
+02:20:33 g 
+Failed to write while dumping service power: Broken pipe
+02:20:39 f 1555200 1555200 768000 768000 
+02:20:39 m 4148828
+02:20:39 w Awake
+02:20:39 c VmRSS:=962704 VmSwap:=0 
+02:20:39 a VmRSS:=252400 VmSwap:=22192 
+02:20:39 l 9238 frames 3
+02:20:39 t 349826 
+02:20:39 g 
+Failed to write while dumping service power: Broken pipe
+02:20:45 f 1555200 1555200 768000 768000 
+02:20:45 m 4377296
+02:20:45 w Awake
+02:20:45 c VmRSS:=962704 VmSwap:=0 
+02:20:45 a VmRSS:=253296 VmSwap:=22192 
+02:20:45 l 9275 frames 3
+02:20:45 t 353626 
+02:20:45 g 
+Failed to write while dumping service power: Broken pipe
+02:20:51 f 1555200 1555200 768000 768000 
+02:20:51 m 4280540
+02:20:51 w Awake
+02:20:51 c VmRSS:=962704 VmSwap:=0 
+02:20:51 a VmRSS:=254064 VmSwap:=22192 
+02:20:51 l 9312 frames 3
+02:20:51 t 357531 
+02:20:51 g 
+Failed to write while dumping service power: Broken pipe
+02:20:57 f 1555200 1555200 768000 768000 
+02:20:57 m 4131708
+02:20:57 w Awake
+02:20:57 c VmRSS:=962704 VmSwap:=0 
+02:20:57 a VmRSS:=254704 VmSwap:=22192 
+02:20:57 l 9349 frames 3
+02:20:57 t 360821 
+02:20:57 g 
+Failed to write while dumping service power: Broken pipe
+02:21:03 f 1555200 1555200 768000 768000 
+02:21:03 m 3982400
+02:21:03 w Awake
+02:21:03 c VmRSS:=962704 VmSwap:=0 
+02:21:03 a VmRSS:=255344 VmSwap:=22192 
+02:21:03 l 9386 frames 3
+02:21:03 t 364314 
+02:21:03 g 
+Failed to write while dumping service power: Broken pipe
+02:21:09 f 1555200 1555200 768000 768000 
+02:21:09 m 3913880
+02:21:09 w Awake
+02:21:09 c VmRSS:=962704 VmSwap:=0 
+02:21:09 a VmRSS:=256112 VmSwap:=22192 
+02:21:09 l 9423 frames 3
+02:21:09 t 367740 
+02:21:09 g 
+Failed to write while dumping service power: Broken pipe
+02:21:14 f 1555200 1555200 768000 768000 
+02:21:14 m 4280836
+02:21:14 w Awake
+02:21:14 c VmRSS:=962704 VmSwap:=0 
+02:21:14 a VmRSS:=256624 VmSwap:=22192 
+02:21:14 l 9497 frames 3
+02:21:14 t 371107 
+02:21:14 g 
+Failed to write while dumping service power: Broken pipe
+02:21:20 f 1555200 1555200 768000 768000 
+02:21:20 m 4241516
+02:21:20 w Awake
+02:21:20 c VmRSS:=962704 VmSwap:=0 
+02:21:20 a VmRSS:=250596 VmSwap:=22192 
+02:21:20 l 9534 frames 3
+02:21:20 t 374641 
+02:21:20 g 
+Failed to write while dumping service power: Broken pipe
+02:21:25 f 1555200 1555200 768000 768000 
+02:21:25 m 4202956
+02:21:25 w Awake
+02:21:25 c VmRSS:=962704 VmSwap:=0 
+02:21:25 a VmRSS:=251236 VmSwap:=22192 
+02:21:25 l 9571 frames 3
+02:21:25 t 377985 
+02:21:25 g 
+Failed to write while dumping service power: Broken pipe
+02:21:31 f 1555200 1555200 768000 768000 
+02:21:31 m 4139280
+02:21:31 w Awake
+02:21:31 c VmRSS:=962704 VmSwap:=0 
+02:21:31 a VmRSS:=251748 VmSwap:=22192 
+02:21:31 l 9645 frames 3
+02:21:31 t 381704 
+02:21:31 g 
+Failed to write while dumping service power: Broken pipe
+02:21:37 f 1555200 1555200 768000 768000 
+02:21:37 m 4175140
+02:21:37 w Awake
+02:21:37 c VmRSS:=962704 VmSwap:=0 
+02:21:37 a VmRSS:=252644 VmSwap:=22192 
+02:21:37 l 9682 frames 3
+02:21:37 t 385227 
+02:21:37 g 
+Failed to write while dumping service power: Broken pipe
+02:21:42 f 1555200 1555200 768000 768000 
+02:21:42 m 4097588
+02:21:42 w Awake
+02:21:42 c VmRSS:=962704 VmSwap:=0 
+02:21:42 a VmRSS:=253412 VmSwap:=22192 
+02:21:42 l 9719 frames 3
+02:21:42 t 389068 
+02:21:42 g 
+Failed to write while dumping service power: Broken pipe
+02:21:49 f 1555200 1555200 768000 768000 
+02:21:49 m 4254588
+02:21:49 w Awake
+02:21:49 c VmRSS:=962704 VmSwap:=0 
+02:21:49 a VmRSS:=253924 VmSwap:=22192 
+02:21:49 l 9756 frames 3
+02:21:49 t 392666 
+02:21:49 g 
+Failed to write while dumping service power: Broken pipe
+02:21:55 f 1555200 1555200 768000 768000 
+02:21:55 m 4253460
+02:21:55 w Awake
+02:21:55 c VmRSS:=962704 VmSwap:=0 
+02:21:55 a VmRSS:=254888 VmSwap:=22192 
+02:21:55 l 9830 frames 3
+02:21:55 t 396399 
+02:21:55 g 
+Failed to write while dumping service power: Broken pipe
+02:22:01 f 1555200 1555200 768000 768000 
+02:22:01 m 3963116
+02:22:01 w Awake
+02:22:01 c VmRSS:=962704 VmSwap:=0 
+02:22:01 a VmRSS:=255656 VmSwap:=22192 
+02:22:01 l 9867 frames 3
+02:22:01 t 399915 
+02:22:01 g 
+Failed to write while dumping service power: Broken pipe
+02:22:06 f 1555200 1555200 768000 768000 
+02:22:06 m 3923668
+02:22:06 w Awake
+02:22:06 c VmRSS:=962704 VmSwap:=0 
+02:22:06 a VmRSS:=256168 VmSwap:=22192 
+02:22:06 l 9904 frames 3
+02:22:06 t 404050 
+02:22:06 g 
+Failed to write while dumping service power: Broken pipe
+02:22:13 f 1555200 1555200 768000 768000 
+02:22:13 m 3912520
+02:22:13 w Awake
+02:22:13 c VmRSS:=962704 VmSwap:=0 
+02:22:13 a VmRSS:=247256 VmSwap:=22192 
+02:22:13 l 9978 frames 3
+02:22:13 t 409250 
+02:22:13 g 
+Failed to write while dumping service power: Broken pipe
+02:22:22 f 1555200 1555200 768000 768000 
+02:22:22 m 4016980
+02:22:22 w Awake
+02:22:22 c VmRSS:=962704 VmSwap:=0 
+02:22:22 a VmRSS:=248536 VmSwap:=22192 
+02:22:22 l 10052 frames 3
+02:22:22 t 415306 
+02:22:22 g 
+Failed to write while dumping service power: Broken pipe
+02:22:32 f 1555200 1555200 768000 768000 
+02:22:32 m 3987684
+02:22:32 w Awake
+02:22:32 c VmRSS:=962704 VmSwap:=0 
+02:22:32 a VmRSS:=249560 VmSwap:=22192 
+02:22:32 l 10126 frames 3
+02:22:32 t 421034 
+02:22:32 g 
+Failed to write while dumping service power: Broken pipe
+02:22:41 f 1555200 1555200 768000 768000 
+02:22:41 m 3885016
+02:22:41 w Awake
+02:22:41 c VmRSS:=962704 VmSwap:=0 
+02:22:41 a VmRSS:=250968 VmSwap:=22192 
+02:22:41 l 10200 frames 3
+02:22:41 t 426674 
+02:22:41 g 
+Failed to write while dumping service power: Broken pipe
+02:22:50 f 1113600 1113600 768000 768000 
+02:22:50 m 4026624
+02:22:50 w Awake
+02:22:50 c VmRSS:=962704 VmSwap:=0 
+02:22:50 a VmRSS:=252248 VmSwap:=22192 
+02:22:50 l 10274 frames 3
+02:22:50 t 433282 
+02:22:50 g 
+Failed to write while dumping service power: Broken pipe
+02:23:01 f 1113600 1113600 768000 768000 
+02:23:01 m 4205464
+02:23:01 w Awake
+02:23:01 c VmRSS:=962704 VmSwap:=0 
+02:23:01 a VmRSS:=247332 VmSwap:=22192 
+02:23:01 l 10385 frames 3
+02:23:01 t 439828 
+02:23:01 g 
+Failed to write while dumping service power: Broken pipe
+02:23:10 f 1113600 1113600 768000 768000 
+02:23:10 m 4139996
+02:23:10 w Awake
+02:23:10 c VmRSS:=962704 VmSwap:=0 
+02:23:10 a VmRSS:=248228 VmSwap:=22192 
+02:23:10 l 10459 frames 3
+02:23:10 t 446281 
+02:23:10 g 
+Failed to write while dumping service power: Broken pipe
+02:23:20 f 1113600 1113600 768000 768000 
+02:23:20 m 4223064
+02:23:20 w Awake
+02:23:20 c VmRSS:=962704 VmSwap:=0 
+02:23:20 a VmRSS:=249892 VmSwap:=22192 
+02:23:20 l 10533 frames 3
+02:23:20 t 452955 
+02:23:20 g 
+Failed to write while dumping service power: Broken pipe
+02:23:30 f 1113600 1113600 768000 768000 
+02:23:30 m 4256752
+02:23:30 w Awake
+02:23:30 c VmRSS:=962704 VmSwap:=0 
+02:23:30 a VmRSS:=250916 VmSwap:=22192 
+02:23:30 l 10607 frames 3
+02:23:30 t 458198 
+02:23:30 g 
+Failed to write while dumping service power: Broken pipe
+02:23:37 f 1113600 1113600 768000 768000 
+02:23:37 m 4131832
+02:23:37 w Awake
+02:23:37 c VmRSS:=962704 VmSwap:=0 
+02:23:37 a VmRSS:=251864 VmSwap:=22192 
+02:23:37 l 10681 frames 3
+02:23:37 t 462499 
+02:23:37 g 
+Failed to write while dumping service power: Broken pipe
+02:23:44 f 1113600 1113600 768000 768000 
+02:23:44 m 4049552
+02:23:44 w Awake
+02:23:44 c VmRSS:=962704 VmSwap:=0 
+02:23:44 a VmRSS:=252760 VmSwap:=22192 
+02:23:44 l 10718 frames 3
+02:23:44 t 466662 
+02:23:44 g 
+Failed to write while dumping service power: Broken pipe
+02:23:50 f 1113600 1113600 768000 768000 
+02:23:50 m 4053364
+02:23:50 w Awake
+02:23:50 c VmRSS:=962704 VmSwap:=0 
+02:23:50 a VmRSS:=253400 VmSwap:=22192 
+02:23:50 l 10755 frames 3
+02:23:50 t 470383 
+02:23:50 g 
+Failed to write while dumping service power: Broken pipe
+02:23:56 f 1113600 1113600 768000 768000 
+02:23:56 m 4190180
+02:23:56 w Awake
+02:23:56 c VmRSS:=962704 VmSwap:=0 
+02:23:56 a VmRSS:=247744 VmSwap:=22192 
+02:23:56 l 10829 frames 3
+02:23:56 t 474232 
+02:23:56 g 
+Failed to write while dumping service power: Broken pipe
+02:24:02 f 1113600 1113600 768000 768000 
+02:24:02 m 4128144
+02:24:02 w Awake
+02:24:02 c VmRSS:=962704 VmSwap:=0 
+02:24:02 a VmRSS:=248512 VmSwap:=22192 
+02:24:02 l 10866 frames 3
+02:24:02 t 478146 
+02:24:02 g 
+Failed to write while dumping service power: Broken pipe
+02:24:08 f 1113600 1113600 768000 768000 
+02:24:08 m 4175704
+02:24:08 w Awake
+02:24:08 c VmRSS:=962704 VmSwap:=0 
+02:24:08 a VmRSS:=249152 VmSwap:=22192 
+02:24:08 l 10903 frames 3
+02:24:08 t 482274 
+02:24:08 g 
+Failed to write while dumping service power: Broken pipe
+02:24:14 f 1113600 1113600 768000 768000 
+02:24:14 m 4090340
+02:24:14 w Awake
+02:24:14 c VmRSS:=962704 VmSwap:=0 
+02:24:14 a VmRSS:=249920 VmSwap:=22192 
+02:24:14 l 10977 frames 3
+02:24:14 t 486313 
+02:24:14 g 
+Failed to write while dumping service power: Broken pipe
+02:24:20 f 1113600 1113600 768000 768000 
+02:24:20 m 4002332
+02:24:20 w Awake
+02:24:20 c VmRSS:=962704 VmSwap:=0 
+02:24:20 a VmRSS:=250560 VmSwap:=22192 
+02:24:20 l 11014 frames 3
+02:24:20 t 490059 
+02:24:20 g 
+Failed to write while dumping service power: Broken pipe
+02:24:26 f 1113600 1113600 768000 768000 
+02:24:26 m 4179620
+02:24:26 w Awake
+02:24:26 c VmRSS:=962704 VmSwap:=0 
+02:24:26 a VmRSS:=251456 VmSwap:=22192 
+02:24:26 l 11051 frames 3
+02:24:26 t 493903 
+02:24:26 g 
+Failed to write while dumping service power: Broken pipe
+02:24:32 f 1113600 1113600 768000 768000 
+02:24:32 m 4102192
+02:24:32 w Awake
+02:24:32 c VmRSS:=962704 VmSwap:=0 
+02:24:32 a VmRSS:=252224 VmSwap:=22192 
+02:24:32 l 11088 frames 3
+02:24:32 t 497842 
+02:24:32 g 
+Failed to write while dumping service power: Broken pipe
+02:24:38 f 1113600 1113600 768000 768000 
+02:24:38 m 4104576
+02:24:38 w Awake
+02:24:38 c VmRSS:=962704 VmSwap:=0 
+02:24:38 a VmRSS:=253120 VmSwap:=22192 
+02:24:38 l 11162 frames 3
+02:24:38 t 502254 
+02:24:38 g 
+Failed to write while dumping service power: Broken pipe
+02:24:44 f 1113600 1113600 768000 768000 
+02:24:44 m 4035052
+02:24:44 w Awake
+02:24:44 c VmRSS:=962704 VmSwap:=0 
+02:24:44 a VmRSS:=247672 VmSwap:=22192 
+02:24:44 l 11199 frames 3
+02:24:44 t 506238 
+02:24:44 g 
+Failed to write while dumping service power: Broken pipe
+02:24:51 f 1113600 1113600 768000 768000 
+02:24:51 m 4013452
+02:24:51 w Awake
+02:24:51 c VmRSS:=962704 VmSwap:=0 
+02:24:51 a VmRSS:=248568 VmSwap:=22192 
+02:24:51 l 11236 frames 3
+02:24:51 t 509771 
+02:24:51 g 
+Failed to write while dumping service power: Broken pipe
+02:24:56 f 1113600 1113600 768000 768000 
+02:24:56 m 4081496
+02:24:56 w Awake
+02:24:56 c VmRSS:=962704 VmSwap:=0 
+02:24:56 a VmRSS:=249208 VmSwap:=22192 
+02:24:56 l 11310 frames 3
+02:24:56 t 513588 
+02:24:56 g 
+Failed to write while dumping service power: Broken pipe
+02:25:02 f 1113600 1113600 768000 768000 
+02:25:02 m 4244380
+02:25:02 w Awake
+02:25:02 c VmRSS:=962704 VmSwap:=0 
+02:25:02 a VmRSS:=249976 VmSwap:=22192 
+02:25:02 l 11347 frames 3
+02:25:02 t 517362 
+02:25:02 g 
+Failed to write while dumping service power: Broken pipe
+02:25:08 f 1113600 1113600 768000 768000 
+02:25:08 m 4182124
+02:25:08 w Awake
+02:25:08 c VmRSS:=962704 VmSwap:=0 
+02:25:08 a VmRSS:=250872 VmSwap:=22192 
+02:25:08 l 11384 frames 3
+02:25:08 t 521572 
+02:25:08 g 
+Failed to write while dumping service power: Broken pipe
+02:25:14 f 1113600 1113600 768000 768000 
+02:25:14 m 4234332
+02:25:14 w Awake
+02:25:14 c VmRSS:=962704 VmSwap:=0 
+02:25:14 a VmRSS:=251640 VmSwap:=22192 
+02:25:14 l 11458 frames 3
+02:25:14 t 525763 
+02:25:14 g 
+Failed to write while dumping service power: Broken pipe
+02:25:21 f 1113600 1113600 768000 768000 
+02:25:21 m 4163324
+02:25:21 w Awake
+02:25:21 c VmRSS:=962704 VmSwap:=0 
+02:25:21 a VmRSS:=252664 VmSwap:=22192 
+02:25:21 l 11495 frames 3
+02:25:21 t 530182 
+02:25:21 g 
+Failed to write while dumping service power: Broken pipe
+02:25:28 f 1113600 1113600 768000 768000 
+02:25:28 m 4061520
+02:25:28 w Awake
+02:25:28 c VmRSS:=962704 VmSwap:=0 
+02:25:28 a VmRSS:=247092 VmSwap:=22192 
+02:25:28 l 11569 frames 3
+02:25:28 t 534721 
+02:25:28 g 
+Failed to write while dumping service power: Broken pipe
+02:25:34 f 1113600 1113600 768000 768000 
+02:25:34 m 4331984
+02:25:34 w Awake
+02:25:34 c VmRSS:=962704 VmSwap:=0 
+02:25:34 a VmRSS:=247860 VmSwap:=22192 
+02:25:34 l 11606 frames 3
+02:25:34 t 538462 
+02:25:34 g 
+Failed to write while dumping service power: Broken pipe
+02:25:40 f 1113600 1113600 768000 768000 
+02:25:40 m 4247584
+02:25:40 w Awake
+02:25:40 c VmRSS:=962704 VmSwap:=0 
+02:25:40 a VmRSS:=248628 VmSwap:=22192 
+02:25:40 l 11643 frames 3
+02:25:40 t 542865 
+02:25:40 g 
+Failed to write while dumping service power: Broken pipe
+02:25:46 f 1113600 1113600 768000 768000 
+02:25:46 m 4174968
+02:25:46 w Awake
+02:25:46 c VmRSS:=962704 VmSwap:=0 
+02:25:46 a VmRSS:=249524 VmSwap:=22192 
+02:25:46 l 11717 frames 3
+02:25:46 t 546871 
+02:25:46 g 
+Failed to write while dumping service power: Broken pipe
+02:25:53 f 1113600 1113600 768000 768000 
+02:25:53 m 4120312
+02:25:53 w Awake
+02:25:53 c VmRSS:=962704 VmSwap:=0 
+02:25:53 a VmRSS:=250548 VmSwap:=22192 
+02:25:53 l 11791 frames 3
+02:25:53 t 552820 
+02:25:53 g 
+Failed to write while dumping service power: Broken pipe
+02:26:02 f 1113600 1113600 768000 768000 
+02:26:02 m 4262716
+02:26:02 w Awake
+02:26:02 c VmRSS:=962704 VmSwap:=0 
+02:26:02 a VmRSS:=251828 VmSwap:=22192 
+02:26:02 l 11865 frames 3
+02:26:02 t 558955 
+02:26:02 g 
+Failed to write while dumping service power: Broken pipe
+02:26:11 f 1113600 1113600 768000 768000 
+02:26:11 m 4260068
+02:26:11 w Awake
+02:26:11 c VmRSS:=962704 VmSwap:=0 
+02:26:11 a VmRSS:=253236 VmSwap:=22192 
+02:26:11 l 11939 frames 3
+02:26:11 t 564916 
+02:26:11 g 
+Failed to write while dumping service power: Broken pipe
+02:26:20 f 1113600 1113600 768000 768000 
+02:26:20 m 4164892
+02:26:20 w Awake
+02:26:20 c VmRSS:=962704 VmSwap:=0 
+02:26:20 a VmRSS:=247996 VmSwap:=22192 
+02:26:20 l 12013 frames 3
+02:26:20 t 571160 
+02:26:20 g 
+Failed to write while dumping service power: Broken pipe
+02:26:30 f 1113600 1113600 768000 768000 
+02:26:30 m 4078512
+02:26:30 w Awake
+02:26:30 c VmRSS:=962704 VmSwap:=0 
+02:26:30 a VmRSS:=249404 VmSwap:=22192 
+02:26:30 l 12087 frames 3
+02:26:30 t 577426 
+02:26:30 g 
+Failed to write while dumping service power: Broken pipe
+02:26:39 f 1113600 1113600 768000 768000 
+02:26:39 m 4294772
+02:26:39 w Awake
+02:26:39 c VmRSS:=962704 VmSwap:=0 
+02:26:39 a VmRSS:=250556 VmSwap:=22192 
+02:26:39 l 12161 frames 3
+02:26:39 t 583523 
+02:26:39 g 
+Failed to write while dumping service power: Broken pipe
+02:26:49 f 1113600 1113600 768000 768000 
+02:26:49 m 4180328
+02:26:49 w Awake
+02:26:49 c VmRSS:=962704 VmSwap:=0 
+02:26:49 a VmRSS:=251708 VmSwap:=22192 
+02:26:49 l 12272 frames 3
+02:26:49 t 589844 
+02:26:49 g 
+Failed to write while dumping service power: Broken pipe
+02:26:58 f 1113600 1113600 768000 768000 
+02:26:58 m 4083300
+02:26:58 w Awake
+02:26:58 c VmRSS:=962704 VmSwap:=0 
+02:26:58 a VmRSS:=253116 VmSwap:=22192 
+02:26:58 l 12346 frames 3
+02:26:58 t 596156 
+02:26:58 g 
+Failed to write while dumping service power: Broken pipe
+02:27:08 f 1113600 1113600 768000 768000 
+02:27:08 m 4321020
+02:27:08 w Awake
+02:27:08 c VmRSS:=962704 VmSwap:=0 
+02:27:08 a VmRSS:=248068 VmSwap:=22192 
+02:27:08 l 12420 frames 3
+02:27:08 t 602256 
+02:27:08 g 
+Failed to write while dumping service power: Broken pipe
+02:27:17 f 1113600 1113600 768000 768000 
+02:27:17 m 4207100
+02:27:17 w Awake
+02:27:17 c VmRSS:=962704 VmSwap:=0 
+02:27:17 a VmRSS:=249476 VmSwap:=22192 
+02:27:17 l 12494 frames 3
+02:27:17 t 608688 
+02:27:17 g 
+Failed to write while dumping service power: Broken pipe
+02:27:26 f 1113600 1113600 768000 768000 
+02:27:26 m 4163584
+02:27:26 w Awake
+02:27:26 c VmRSS:=962704 VmSwap:=0 
+02:27:26 a VmRSS:=250756 VmSwap:=22192 
+02:27:26 l 12568 frames 3
+02:27:26 t 614631 
+02:27:26 g 
+Failed to write while dumping service power: Broken pipe
+02:27:36 f 1113600 1113600 768000 768000 
+02:27:36 m 4137956
+02:27:36 w Awake
+02:27:36 c VmRSS:=962704 VmSwap:=0 
+02:27:36 a VmRSS:=252420 VmSwap:=22192 
+02:27:36 l 12642 frames 3
+02:27:36 t 620775 
+02:27:36 g 
+Failed to write while dumping service power: Broken pipe
+02:27:45 f 1113600 1113600 768000 768000 
+02:27:45 m 4255088
+02:27:45 w Awake
+02:27:45 c VmRSS:=962704 VmSwap:=0 
+02:27:45 a VmRSS:=247424 VmSwap:=22192 
+02:27:45 l 12716 frames 3
+02:27:45 t 627184 
+02:27:45 g 
+Failed to write while dumping service power: Broken pipe
+02:27:54 f 1113600 1113600 768000 768000 
+02:27:54 m 4254576
+02:27:54 w Awake
+02:27:54 c VmRSS:=962704 VmSwap:=0 
+02:27:54 a VmRSS:=248656 VmSwap:=22192 
+02:27:54 l 12790 frames 3
+02:27:54 t 633340 
+02:27:54 g 
+Failed to write while dumping service power: Broken pipe
+02:28:04 f 1113600 1113600 768000 768000 
+02:28:04 m 4135168
+02:28:04 w Awake
+02:28:04 c VmRSS:=961460 VmSwap:=0 
+02:28:04 a VmRSS:=249808 VmSwap:=22192 
+02:28:04 l 12864 frames 4
+02:28:04 t 639230 
+02:28:04 g 
+Failed to write while dumping service power: Broken pipe
+02:28:12 f 1113600 1113600 768000 768000 
+02:28:12 m 4353412
+02:28:12 w Awake
+02:28:12 c VmRSS:=968296 VmSwap:=0 
+02:28:12 a VmRSS:=248012 VmSwap:=22192 
+02:28:12 l 13219 frames 4
+02:28:12 t 645160 
+02:28:12 g 
+Failed to write while dumping service power: Broken pipe
+02:28:22 f 1113600 1113600 768000 768000 
+02:28:22 m 4054408
+02:28:22 w Awake
+02:28:22 c VmRSS:=727016 VmSwap:=241408 
+02:28:22 a VmRSS:=242508 VmSwap:=28848 
+02:28:22 l 13256 frames 4
+02:28:22 t 650272 
+02:28:22 g 
+Failed to write while dumping service power: Broken pipe
+02:28:32 f 1113600 1113600 768000 768000 
+02:28:32 m 3978944
+02:28:32 w Awake
+02:28:32 c VmRSS:=720584 VmSwap:=247808 
+02:28:32 a VmRSS:=243532 VmSwap:=28976 
+02:28:32 l 13330 frames 4
+02:28:32 t 656054 
+02:28:32 g 
+Failed to write while dumping service power: Broken pipe
+02:28:41 f 1113600 1113600 768000 768000 
+02:28:41 m 4167752
+02:28:41 w Awake
+02:28:41 c VmRSS:=710728 VmSwap:=257792 
+02:28:41 a VmRSS:=244684 VmSwap:=29232 
+02:28:41 l 13404 frames 4
+02:28:41 t 662030 
+02:28:41 g 
+Failed to write while dumping service power: Broken pipe
+02:28:51 f 1113600 1113600 768000 768000 
+02:28:51 m 4012744
+02:28:51 w Awake
+02:28:51 c VmRSS:=710608 VmSwap:=257792 
+02:28:51 a VmRSS:=246348 VmSwap:=29232 
+02:28:51 l 13441 frames 4
+02:28:51 t 667664 
+02:28:51 g 
+Failed to write while dumping service power: Broken pipe
+02:29:00 f 1113600 1113600 768000 768000 
+02:29:00 m 3976164
+02:29:00 w Awake
+02:29:00 c VmRSS:=710608 VmSwap:=257792 
+02:29:00 a VmRSS:=241320 VmSwap:=29232 
+02:29:00 l 13515 frames 4
+02:29:00 t 673162 
+02:29:00 g 
+Failed to write while dumping service power: Broken pipe
+02:29:09 f 1113600 1113600 768000 768000 
+02:29:09 m 3912748
+02:29:09 w Awake
+02:29:09 c VmRSS:=710608 VmSwap:=257792 
+02:29:09 a VmRSS:=242728 VmSwap:=29232 
+02:29:09 l 13589 frames 4
+02:29:09 t 678912 
+02:29:09 g 
+Failed to write while dumping service power: Broken pipe
+02:29:18 f 998400 1113600 768000 768000 
+02:29:18 m 4039736
+02:29:18 w Awake
+02:29:18 c VmRSS:=710560 VmSwap:=257792 
+02:29:18 a VmRSS:=244008 VmSwap:=29232 
+02:29:18 l 13626 frames 4
+02:29:18 t 684666 
+02:29:18 g 
+Failed to write while dumping service power: Broken pipe
+02:29:28 f 1113600 1113600 768000 768000 
+02:29:28 m 4021592
+02:29:28 w Awake
+02:29:28 c VmRSS:=710560 VmSwap:=257792 
+02:29:28 a VmRSS:=245800 VmSwap:=29232 
+02:29:28 l 13700 frames 4
+02:29:28 t 691064 
+02:29:28 g 
+Failed to write while dumping service power: Broken pipe
+02:29:38 f 1113600 1113600 768000 768000 
+02:29:38 m 3990308
+02:29:38 w Awake
+02:29:38 c VmRSS:=710560 VmSwap:=257792 
+02:29:38 a VmRSS:=240416 VmSwap:=29232 
+02:29:38 l 13774 frames 4
+02:29:38 t 696911 
+02:29:38 g 
+Failed to write while dumping service power: Broken pipe
+02:29:48 f 1113600 1113600 768000 768000 
+02:29:48 m 4198092
+02:29:48 w Awake
+02:29:48 c VmRSS:=710560 VmSwap:=257792 
+02:29:48 a VmRSS:=241824 VmSwap:=29232 
+02:29:48 l 13848 frames 4
+02:29:48 t 702703 
+02:29:48 g 
+Failed to write while dumping service power: Broken pipe
+02:29:57 f 787200 1113600 768000 768000 
+02:29:57 m 4211672
+02:29:57 w Awake
+02:29:57 c VmRSS:=710560 VmSwap:=257792 
+02:29:57 a VmRSS:=243232 VmSwap:=29232 
+02:29:57 l 13885 frames 4
+02:29:57 t 707975 
+02:29:57 g 
+Failed to write while dumping service power: Broken pipe
+02:30:06 f 1113600 1113600 768000 768000 
+02:30:06 m 4117548
+02:30:06 w Awake
+02:30:06 c VmRSS:=710560 VmSwap:=257792 
+02:30:06 a VmRSS:=244896 VmSwap:=29232 
+02:30:06 l 13959 frames 4
+02:30:06 t 713416 
+02:30:06 g 
+Failed to write while dumping service power: Broken pipe
+02:30:15 f 1113600 1113600 768000 768000 
+02:30:15 m 3909480
+02:30:15 w Awake
+02:30:15 c VmRSS:=710560 VmSwap:=257792 
+02:30:15 a VmRSS:=245664 VmSwap:=29232 
+02:30:15 l 13996 frames 4
+02:30:15 t 718039 
+02:30:15 g 
+Failed to write while dumping service power: Broken pipe
+02:30:26 f 1113600 1113600 768000 768000 
+02:30:26 m 3904172
+02:30:26 w Awake
+02:30:26 c VmRSS:=710496 VmSwap:=257792 
+02:30:26 a VmRSS:=241324 VmSwap:=29232 
+02:30:26 l 14033 frames 4
+02:30:26 t 726478 
+02:30:26 g 
+Failed to write while dumping service power: Broken pipe
+02:30:42 f 1113600 1113600 768000 768000 
+02:30:42 m 4086676
+02:30:42 w Awake
+02:30:42 c VmRSS:=710496 VmSwap:=257792 
+02:30:42 a VmRSS:=243244 VmSwap:=29232 
+02:30:42 l 14107 frames 4
+02:30:42 t 732441 
+02:30:42 g 
+Failed to write while dumping service power: Broken pipe
+02:30:51 f 1113600 1113600 768000 768000 
+02:30:51 m 4154916
+02:30:51 w Awake
+02:30:51 c VmRSS:=710496 VmSwap:=257792 
+02:30:51 a VmRSS:=245164 VmSwap:=29232 
+02:30:51 l 14181 frames 4
+02:30:51 t 738717 
+02:30:51 g 
+Failed to write while dumping service power: Broken pipe
+02:31:02 f 1113600 1113600 768000 768000 
+02:31:02 m 4039220
+02:31:02 w Awake
+02:31:02 c VmRSS:=710496 VmSwap:=257792 
+02:31:02 a VmRSS:=239704 VmSwap:=29232 
+02:31:02 l 14255 frames 4
+02:31:02 t 745704 
+02:31:02 g 
+Failed to write while dumping service power: Broken pipe
+02:31:13 f 1113600 1113600 768000 768000 
+02:31:13 m 4218140
+02:31:13 w Awake
+02:31:13 c VmRSS:=710496 VmSwap:=257792 
+02:31:13 a VmRSS:=241368 VmSwap:=29232 
+02:31:13 l 14329 frames 4
+02:31:13 t 751710 
+02:31:13 g 
+Failed to write while dumping service power: Broken pipe
+02:31:23 f 1113600 1113600 768000 768000 
+02:31:23 m 4099540
+02:31:23 w Awake
+02:31:23 c VmRSS:=710496 VmSwap:=257792 
+02:31:23 a VmRSS:=243288 VmSwap:=29232 
+02:31:23 l 14403 frames 4
+02:31:23 t 758133 
+02:31:23 g 
+Failed to write while dumping service power: Broken pipe
+02:31:33 f 1113600 1113600 768000 768000 
+02:31:33 m 4087692
+02:31:33 w Awake
+02:31:33 c VmRSS:=710496 VmSwap:=257792 
+02:31:33 a VmRSS:=245080 VmSwap:=29232 
+02:31:33 l 14477 frames 4
+02:31:33 t 764822 
+02:31:33 g 
+Failed to write while dumping service power: Broken pipe
+02:31:44 f 1113600 1113600 768000 768000 
+02:31:44 m 4193988
+02:31:44 w Awake
+02:31:44 c VmRSS:=710496 VmSwap:=257792 
+02:31:44 a VmRSS:=239972 VmSwap:=29232 
+02:31:44 l 14551 frames 4
+02:31:44 t 771266 
+02:31:44 g 
+Failed to write while dumping service power: Broken pipe
+02:31:55 f 1113600 1113600 768000 768000 
+02:31:55 m 4185364
+02:31:55 w Awake
+02:31:55 c VmRSS:=710496 VmSwap:=257792 
+02:31:55 a VmRSS:=241764 VmSwap:=29232 
+02:31:55 l 14625 frames 4
+02:31:55 t 777518 
+02:31:55 g 
+Failed to write while dumping service power: Broken pipe
+02:32:06 f 1113600 1113600 768000 768000 
+02:32:06 m 4084776
+02:32:06 w Awake
+02:32:06 c VmRSS:=710496 VmSwap:=257792 
+02:32:06 a VmRSS:=243812 VmSwap:=29232 
+02:32:06 l 14699 frames 4
+02:32:06 t 784111 
+02:32:06 g 
+Failed to write while dumping service power: Broken pipe
+02:32:16 f 1113600 1113600 768000 768000 
+02:32:16 m 4180096
+02:32:16 w Awake
+02:32:16 c VmRSS:=710356 VmSwap:=257792 
+02:32:16 a VmRSS:=245476 VmSwap:=29232 
+02:32:16 l 14773 frames 4
+02:32:16 t 790715 
+02:32:16 g 
+Failed to write while dumping service power: Broken pipe
+02:32:27 f 1113600 1113600 768000 768000 
+02:32:27 m 4172872
+02:32:27 w Awake
+02:32:27 c VmRSS:=710356 VmSwap:=257792 
+02:32:27 a VmRSS:=240144 VmSwap:=29232 
+02:32:27 l 14810 frames 4
+02:32:27 t 795889 
+02:32:27 g 
+Failed to write while dumping service power: Broken pipe
+02:32:36 f 1113600 1113600 768000 768000 
+02:32:36 m 4054460
+02:32:36 w Awake
+02:32:36 c VmRSS:=710356 VmSwap:=257792 
+02:32:36 a VmRSS:=241680 VmSwap:=29232 
+02:32:36 l 14884 frames 4
+02:32:36 t 801552 
+02:32:36 g 
+Failed to write while dumping service power: Broken pipe
+02:32:45 f 1113600 1113600 768000 768000 
+02:32:45 m 4043488
+02:32:45 w Awake
+02:32:45 c VmRSS:=710356 VmSwap:=257792 
+02:32:45 a VmRSS:=243472 VmSwap:=29232 
+02:32:45 l 14958 frames 4
+02:32:45 t 807144 
+02:32:45 g 
+Failed to write while dumping service power: Broken pipe
+02:32:54 f 1113600 1113600 768000 768000 
+02:32:54 m 4161820
+02:32:54 w Awake
+02:32:54 c VmRSS:=710356 VmSwap:=257792 
+02:32:54 a VmRSS:=244880 VmSwap:=29232 
+02:32:54 l 14995 frames 4
+02:32:54 t 812565 
+02:32:54 g 
+Failed to write while dumping service power: Broken pipe
+02:33:03 f 1113600 1113600 768000 768000 
+02:33:03 m 4128976
+02:33:03 w Awake
+02:33:03 c VmRSS:=710356 VmSwap:=257792 
+02:33:03 a VmRSS:=239716 VmSwap:=29232 
+02:33:03 l 15069 frames 4
+02:33:03 t 818448 
+02:33:03 g 
+Failed to write while dumping service power: Broken pipe
+02:33:12 f 1113600 787200 768000 768000 
+02:33:12 m 4026412
+02:33:12 w Awake
+02:33:12 c VmRSS:=710356 VmSwap:=257792 
+02:33:12 a VmRSS:=241508 VmSwap:=29232 
+02:33:12 l 15143 frames 4
+02:33:12 t 824327 
+02:33:12 g 
+Failed to write while dumping service power: Broken pipe
+02:33:22 f 1113600 1113600 768000 768000 
+02:33:22 m 4178324
+02:33:22 w Awake
+02:33:22 c VmRSS:=710356 VmSwap:=257792 
+02:33:22 a VmRSS:=242916 VmSwap:=29232 
+02:33:22 l 15180 frames 4
+02:33:22 t 829934 
+02:33:22 g 
+Failed to write while dumping service power: Broken pipe
+02:33:31 f 1113600 1113600 768000 768000 
+02:33:31 m 4162936
+02:33:31 w Awake
+02:33:31 c VmRSS:=710356 VmSwap:=257792 
+02:33:31 a VmRSS:=244452 VmSwap:=29232 
+02:33:31 l 15254 frames 4
+02:33:31 t 835359 
+02:33:31 g 
+Failed to write while dumping service power: Broken pipe
+02:33:40 f 1113600 1113600 768000 768000 
+02:33:40 m 4051652
+02:33:40 w Awake
+02:33:40 c VmRSS:=710356 VmSwap:=257792 
+02:33:40 a VmRSS:=245988 VmSwap:=29232 
+02:33:40 l 15328 frames 4
+02:33:40 t 840993 
+02:33:40 g 
+Failed to write while dumping service power: Broken pipe
+02:33:49 f 1113600 1113600 768000 768000 
+02:33:49 m 4041252
+02:33:49 w Awake
+02:33:49 c VmRSS:=710356 VmSwap:=257792 
+02:33:49 a VmRSS:=240792 VmSwap:=29232 
+02:33:49 l 15365 frames 4
+02:33:49 t 846372 
+02:33:49 g 
+Failed to write while dumping service power: Broken pipe
+02:33:58 f 1113600 1113600 768000 768000 
+02:33:58 m 4165428
+02:33:58 w Awake
+02:33:58 c VmRSS:=710356 VmSwap:=257792 
+02:33:58 a VmRSS:=242200 VmSwap:=29232 
+02:33:58 l 15439 frames 4
+02:33:58 t 851875 
+02:33:58 g 
+Failed to write while dumping service power: Broken pipe
+02:34:07 f 1113600 1113600 768000 768000 
+02:34:07 m 4131304
+02:34:07 w Awake
+02:34:07 c VmRSS:=710356 VmSwap:=257792 
+02:34:07 a VmRSS:=243480 VmSwap:=29232 
+02:34:07 l 15476 frames 4
+02:34:07 t 857628 
+02:34:07 g 
+Failed to write while dumping service power: Broken pipe
+02:34:17 f 1113600 1113600 768000 768000 
+02:34:17 m 4024288
+02:34:17 w Awake
+02:34:17 c VmRSS:=710356 VmSwap:=257792 
+02:34:17 a VmRSS:=245144 VmSwap:=29232 
+02:34:17 l 15550 frames 4
+02:34:17 t 862931 
+02:34:17 g 
+Failed to write while dumping service power: Broken pipe
+02:34:25 f 1113600 1113600 768000 768000 
+02:34:25 m 4162872
+02:34:25 w Awake
+02:34:25 c VmRSS:=710356 VmSwap:=257792 
+02:34:25 a VmRSS:=240196 VmSwap:=29232 
+02:34:25 l 15624 frames 4
+02:34:25 t 868414 
+02:34:25 g 
+Failed to write while dumping service power: Broken pipe
+02:34:35 f 1113600 1113600 768000 768000 
+02:34:35 m 4146308
+02:34:35 w Awake
+02:34:35 c VmRSS:=710356 VmSwap:=257792 
+02:34:35 a VmRSS:=241604 VmSwap:=29232 
+02:34:35 l 15661 frames 4
+02:34:35 t 874053 
+02:34:35 g 
+Failed to write while dumping service power: Broken pipe
+02:34:44 f 1113600 1113600 768000 768000 
+02:34:44 m 4020244
+02:34:44 w Awake
+02:34:44 c VmRSS:=710356 VmSwap:=257792 
+02:34:44 a VmRSS:=243012 VmSwap:=29232 
+02:34:44 l 15735 frames 4
+02:34:44 t 879516 
+02:34:44 g 
+Failed to write while dumping service power: Broken pipe
+02:34:53 f 1113600 1113600 768000 768000 
+02:34:53 m 3999516
+02:34:53 w Awake
+02:34:53 c VmRSS:=710356 VmSwap:=257792 
+02:34:53 a VmRSS:=244676 VmSwap:=29232 
+02:34:53 l 15809 frames 4
+02:34:53 t 885403 
+02:34:53 g 
+Failed to write while dumping service power: Broken pipe
+02:35:02 f 1113600 1113600 768000 768000 
+02:35:02 m 4153320
+02:35:02 w Awake
+02:35:02 c VmRSS:=710356 VmSwap:=257792 
+02:35:02 a VmRSS:=246212 VmSwap:=29232 
+02:35:02 l 15846 frames 4
+02:35:02 t 891027 
+02:35:02 g 
+Failed to write while dumping service power: Broken pipe
+02:35:12 f 1113600 1113600 768000 768000 
+02:35:12 m 4069656
+02:35:12 w Awake
+02:35:12 c VmRSS:=710356 VmSwap:=257792 
+02:35:12 a VmRSS:=241024 VmSwap:=29232 
+02:35:12 l 15920 frames 4
+02:35:12 t 896453 
+02:35:12 g 
+Failed to write while dumping service power: Broken pipe
+02:35:20 f 1113600 1113600 768000 768000 
+02:35:20 m 4066636
+02:35:20 w Awake
+02:35:20 c VmRSS:=710356 VmSwap:=257792 
+02:35:20 a VmRSS:=242560 VmSwap:=29232 
+02:35:20 l 15994 frames 4
+02:35:20 t 902192 
+02:35:20 g 
+Failed to write while dumping service power: Broken pipe
+02:35:30 f 1113600 1113600 768000 768000 
+02:35:30 m 4194688
+02:35:30 w Awake
+02:35:30 c VmRSS:=710356 VmSwap:=257792 
+02:35:30 a VmRSS:=243968 VmSwap:=29232 
+02:35:30 l 16031 frames 4
+02:35:30 t 907829 
+02:35:30 g 
+Failed to write while dumping service power: Broken pipe
+02:35:39 f 1113600 1113600 768000 768000 
+02:35:39 m 4170112
+02:35:39 w Awake
+02:35:39 c VmRSS:=710356 VmSwap:=257792 
+02:35:39 a VmRSS:=245504 VmSwap:=29232 
+02:35:39 l 16105 frames 4
+02:35:39 t 913227 
+02:35:39 g 
+Failed to write while dumping service power: Broken pipe
+02:35:48 f 1113600 1113600 768000 768000 
+02:35:48 m 4017380
+02:35:48 w Awake
+02:35:48 c VmRSS:=710356 VmSwap:=257792 
+02:35:48 a VmRSS:=240620 VmSwap:=29232 
+02:35:48 l 16142 frames 4
+02:35:48 t 918664 
+02:35:48 g 
+Failed to write while dumping service power: Broken pipe
+02:35:57 f 1113600 1113600 768000 768000 
+02:35:57 m 3995660
+02:35:57 w Awake
+02:35:57 c VmRSS:=710356 VmSwap:=257792 
+02:35:57 a VmRSS:=242156 VmSwap:=29232 
+02:35:57 l 16216 frames 4
+02:35:57 t 924313 
+02:35:57 g 
+Failed to write while dumping service power: Broken pipe
+02:36:07 f 1113600 1113600 768000 768000 
+02:36:07 m 4124072
+02:36:07 w Awake
+02:36:07 c VmRSS:=710356 VmSwap:=257792 
+02:36:07 a VmRSS:=243820 VmSwap:=29232 
+02:36:07 l 16290 frames 4
+02:36:07 t 929695 
+02:36:07 g 
+Failed to write while dumping service power: Broken pipe
+02:36:15 f 1113600 1113600 768000 768000 
+02:36:15 m 4082932
+02:36:15 w Awake
+02:36:15 c VmRSS:=710356 VmSwap:=257792 
+02:36:15 a VmRSS:=245484 VmSwap:=29232 
+02:36:15 l 16327 frames 4
+02:36:15 t 935759 
+02:36:15 g 
+Failed to write while dumping service power: Broken pipe
+02:36:25 f 1113600 1113600 768000 768000 
+02:36:25 m 3976748
+02:36:25 w Awake
+02:36:25 c VmRSS:=710356 VmSwap:=257792 
+02:36:25 a VmRSS:=239848 VmSwap:=29232 
+02:36:25 l 16401 frames 4
+02:36:25 t 941765 
+02:36:25 g 
+Failed to write while dumping service power: Broken pipe
+02:36:35 f 1113600 1113600 768000 768000 
+02:36:35 m 4139588
+02:36:35 w Awake
+02:36:35 c VmRSS:=710356 VmSwap:=257792 
+02:36:35 a VmRSS:=241512 VmSwap:=29232 
+02:36:35 l 16475 frames 4
+02:36:35 t 947162 
+02:36:35 g 
+Failed to write while dumping service power: Broken pipe
+02:36:44 f 1113600 1113600 768000 768000 
+02:36:44 m 4100400
+02:36:44 w Awake
+02:36:44 c VmRSS:=710356 VmSwap:=257792 
+02:36:44 a VmRSS:=243304 VmSwap:=29232 
+02:36:44 l 16512 frames 4
+02:36:44 t 952824 
+02:36:44 g 
+Failed to write while dumping service power: Broken pipe
+02:36:53 f 1113600 1113600 768000 768000 
+02:36:53 m 4000088
+02:36:53 w Awake
+02:36:53 c VmRSS:=710356 VmSwap:=257792 
+02:36:53 a VmRSS:=245224 VmSwap:=29232 
+02:36:53 l 16586 frames 4
+02:36:53 t 958898 
+02:36:53 g 
+Failed to write while dumping service power: Broken pipe
+02:37:03 f 1113600 1113600 768000 768000 
+02:37:03 m 3961456
+02:37:03 w Awake
+02:37:03 c VmRSS:=710356 VmSwap:=257792 
+02:37:03 a VmRSS:=240116 VmSwap:=29232 
+02:37:03 l 16660 frames 4
+02:37:03 t 964343 
+02:37:03 g 
+Failed to write while dumping service power: Broken pipe
+02:37:12 f 1113600 1113600 768000 768000 
+02:37:12 m 4097896
+02:37:12 w Awake
+02:37:12 c VmRSS:=710356 VmSwap:=257792 
+02:37:12 a VmRSS:=241652 VmSwap:=29232 
+02:37:12 l 16734 frames 4
+02:37:12 t 970081 
+02:37:12 g 
+Failed to write while dumping service power: Broken pipe
+02:37:22 f 1113600 1113600 768000 768000 
+02:37:22 m 4000288
+02:37:22 w Awake
+02:37:22 c VmRSS:=710356 VmSwap:=257792 
+02:37:22 a VmRSS:=243444 VmSwap:=29232 
+02:37:22 l 16771 frames 4
+02:37:22 t 975836 
+02:37:22 g 
+Failed to write while dumping service power: Broken pipe
+02:37:31 f 1113600 1113600 768000 768000 
+02:37:31 m 3956492
+02:37:31 w Awake
+02:37:31 c VmRSS:=710356 VmSwap:=257792 
+02:37:31 a VmRSS:=245168 VmSwap:=29232 
+02:37:31 l 16845 frames 4
+02:37:31 t 981304 
+02:37:31 g 
+Failed to write while dumping service power: Broken pipe
+02:37:40 f 1113600 1113600 768000 768000 
+02:37:40 m 4105440
+02:37:40 w Awake
+02:37:40 c VmRSS:=715084 VmSwap:=257792 
+02:37:40 a VmRSS:=245148 VmSwap:=29232 
+02:37:40 l 17107 frames 5
+02:37:40 t 987441 
+02:37:40 g 
+Failed to write while dumping service power: Broken pipe
+02:37:50 f 1113600 1113600 768000 768000 
+02:37:50 m 4060840
+02:37:50 w Awake
+02:37:50 c VmRSS:=715792 VmSwap:=257792 
+02:37:50 a VmRSS:=246940 VmSwap:=29232 
+02:37:50 l 17237 frames 5
+02:37:50 t 992891 
+02:37:50 g 
+Failed to write while dumping service power: Broken pipe
+02:37:59 f 1113600 1113600 768000 768000 
+02:37:59 m 3956244
+02:37:59 w Awake
+02:37:59 c VmRSS:=715792 VmSwap:=257792 
+02:37:59 a VmRSS:=240288 VmSwap:=29232 
+02:37:59 l 17311 frames 5
+02:37:59 t 998144 
+02:37:59 g 
+Failed to write while dumping service power: Broken pipe
+02:38:09 f 1113600 1113600 768000 768000 
+02:38:09 m 4107372
+02:38:09 w Awake
+02:38:09 c VmRSS:=715792 VmSwap:=257792 
+02:38:09 a VmRSS:=242336 VmSwap:=29232 
+02:38:09 l 17348 frames 5
+02:38:09 t 1003838 
+02:38:09 g 
+Failed to write while dumping service power: Broken pipe
+02:38:19 f 1113600 1113600 768000 768000 
+02:38:19 m 4098012
+02:38:19 w Awake
+02:38:19 c VmRSS:=715792 VmSwap:=257792 
+02:38:19 a VmRSS:=243872 VmSwap:=29232 
+02:38:19 l 17422 frames 5
+02:38:19 t 1009497 
+02:38:19 g 
+Failed to write while dumping service power: Broken pipe
+02:38:29 f 1113600 1113600 768000 768000 
+02:38:29 m 4027816
+02:38:29 w Awake
+02:38:29 c VmRSS:=715792 VmSwap:=257792 
+02:38:29 a VmRSS:=245920 VmSwap:=29232 
+02:38:29 l 17459 frames 5
+02:38:29 t 1014530 
+02:38:29 g 
+Failed to write while dumping service power: Broken pipe
+02:38:38 f 1113600 1113600 768000 768000 
+02:38:38 m 3938364
+02:38:38 w Awake
+02:38:38 c VmRSS:=715792 VmSwap:=257792 
+02:38:38 a VmRSS:=240512 VmSwap:=29232 
+02:38:38 l 17496 frames 5
+02:38:38 t 1019909 
+02:38:38 g 
+Failed to write while dumping service power: Broken pipe
+02:38:47 f 1113600 1113600 768000 768000 
+02:38:47 m 4076360
+02:38:47 w Awake
+02:38:47 c VmRSS:=715792 VmSwap:=257792 
+02:38:47 a VmRSS:=242048 VmSwap:=29232 
+02:38:47 l 17570 frames 5
+02:38:47 t 1025279 
+02:38:47 g 
+Failed to write while dumping service power: Broken pipe
+02:38:57 f 1113600 1113600 768000 768000 
+02:38:57 m 4040776
+02:38:57 w Awake
+02:38:57 c VmRSS:=715792 VmSwap:=257792 
+02:38:57 a VmRSS:=243968 VmSwap:=29232 
+02:38:57 l 17607 frames 5
+02:38:57 t 1030552 
+02:38:57 g 
+Failed to write while dumping service power: Broken pipe
+02:39:06 f 1113600 1113600 768000 768000 
+02:39:06 m 3948800
+02:39:06 w Awake
+02:39:06 c VmRSS:=715792 VmSwap:=257792 
+02:39:06 a VmRSS:=245888 VmSwap:=29232 
+02:39:06 l 17681 frames 5
+02:39:06 t 1036025 
+02:39:06 g 
+Failed to write while dumping service power: Broken pipe
+02:39:16 f 1113600 1113600 768000 768000 
+02:39:16 m 4152968
+02:39:16 w Awake
+02:39:16 c VmRSS:=715792 VmSwap:=257792 
+02:39:16 a VmRSS:=240932 VmSwap:=29232 
+02:39:16 l 17718 frames 5
+02:39:16 t 1041472 
+02:39:16 g 
+Failed to write while dumping service power: Broken pipe
+02:39:25 f 1113600 1113600 768000 768000 
+02:39:25 m 4039292
+02:39:25 w Awake
+02:39:25 c VmRSS:=715744 VmSwap:=257792 
+02:39:25 a VmRSS:=242724 VmSwap:=29232 
+02:39:25 l 17792 frames 5
+02:39:25 t 1046572 
+02:39:25 g 
+Failed to write while dumping service power: Broken pipe
+02:39:35 f 998400 998400 768000 768000 
+02:39:35 m 3977412
+02:39:35 w Awake
+02:39:35 c VmRSS:=715744 VmSwap:=257792 
+02:39:35 a VmRSS:=244516 VmSwap:=29232 
+02:39:35 l 17829 frames 5
+02:39:35 t 1051798 
+02:39:35 g 
+Failed to write while dumping service power: Broken pipe
+02:39:44 f 1113600 1113600 768000 768000 
+02:39:44 m 3917356
+02:39:44 w Awake
+02:39:44 c VmRSS:=715744 VmSwap:=257792 
+02:39:44 a VmRSS:=246308 VmSwap:=29232 
+02:39:44 l 17866 frames 5
+02:39:44 t 1057658 
+02:39:44 g 
+Failed to write while dumping service power: Broken pipe
+02:39:55 f 1113600 1113600 768000 768000 
+02:39:55 m 3907240
+02:39:55 w Awake
+02:39:55 c VmRSS:=715704 VmSwap:=257792 
+02:39:55 a VmRSS:=241500 VmSwap:=29232 
+02:39:55 l 17940 frames 5
+02:39:55 t 1063349 
+02:39:55 g 
+Failed to write while dumping service power: Broken pipe
+02:40:04 f 1113600 1113600 768000 768000 
+02:40:04 m 3888624
+02:40:04 w Awake
+02:40:04 c VmRSS:=715704 VmSwap:=257792 
+02:40:04 a VmRSS:=243420 VmSwap:=29232 
+02:40:04 l 17977 frames 5
+02:40:04 t 1068581 
+02:40:04 g 
+Failed to write while dumping service power: Broken pipe
+02:40:14 f 1113600 1113600 768000 768000 
+02:40:14 m 3767644
+02:40:14 w Awake
+02:40:14 c VmRSS:=715704 VmSwap:=257792 
+02:40:14 a VmRSS:=244828 VmSwap:=29232 
+02:40:14 l 18051 frames 5
+02:40:14 t 1073907 
+02:40:14 g 
+Failed to write while dumping service power: Broken pipe
+02:40:23 f 1113600 1113600 768000 768000 
+02:40:23 m 3988116
+02:40:23 w Awake
+02:40:23 c VmRSS:=715704 VmSwap:=257792 
+02:40:23 a VmRSS:=246748 VmSwap:=29232 
+02:40:23 l 18088 frames 5
+02:40:23 t 1078858 
+02:40:23 g 
+Failed to write while dumping service power: Broken pipe
+02:40:32 f 1113600 1113600 768000 768000 
+02:40:32 m 3834504
+02:40:32 w Awake
+02:40:32 c VmRSS:=715704 VmSwap:=257792 
+02:40:32 a VmRSS:=241784 VmSwap:=29232 
+02:40:32 l 18125 frames 5
+02:40:32 t 1084045 
+02:40:32 g 
+Failed to write while dumping service power: Broken pipe
+02:40:41 f 1113600 1113600 768000 768000 
+02:40:41 m 3823908
+02:40:41 w Awake
+02:40:41 c VmRSS:=715704 VmSwap:=257792 
+02:40:41 a VmRSS:=243576 VmSwap:=29232 
+02:40:41 l 18199 frames 5
+02:40:41 t 1089371 
+02:40:41 g 
+Failed to write while dumping service power: Broken pipe
+02:40:50 f 1113600 1113600 768000 768000 
+02:40:50 m 4064224
+02:40:50 w Awake
+02:40:50 c VmRSS:=715704 VmSwap:=257792 
+02:40:50 a VmRSS:=245112 VmSwap:=29232 
+02:40:50 l 18236 frames 5
+02:40:50 t 1094365 
+02:40:50 g 
+Failed to write while dumping service power: Broken pipe
+02:41:00 f 1113600 1113600 768000 768000 
+02:41:00 m 4017220
+02:41:00 w Awake
+02:41:00 c VmRSS:=715704 VmSwap:=257792 
+02:41:00 a VmRSS:=247032 VmSwap:=29232 
+02:41:00 l 18273 frames 5
+02:41:00 t 1099546 
+02:41:00 g 
+Failed to write while dumping service power: Broken pipe
+02:41:08 f 1113600 1113600 768000 768000 
+02:41:08 m 3928064
+02:41:08 w Awake
+02:41:08 c VmRSS:=715704 VmSwap:=257792 
+02:41:08 a VmRSS:=241876 VmSwap:=29232 
+02:41:08 l 18347 frames 5
+02:41:08 t 1105030 
+02:41:08 g 
+Failed to write while dumping service power: Broken pipe
+02:41:18 f 1113600 1113600 768000 768000 
+02:41:18 m 3885264
+02:41:18 w Awake
+02:41:18 c VmRSS:=715704 VmSwap:=257792 
+02:41:18 a VmRSS:=243540 VmSwap:=29232 
+02:41:18 l 18384 frames 5
+02:41:18 t 1110063 
+02:41:18 g 
+Failed to write while dumping service power: Broken pipe
+02:41:27 f 1113600 1113600 768000 768000 
+02:41:27 m 4026292
+02:41:27 w Awake
+02:41:27 c VmRSS:=715704 VmSwap:=257792 
+02:41:27 a VmRSS:=245332 VmSwap:=29232 
+02:41:27 l 18458 frames 5
+02:41:27 t 1115110 
+02:41:27 g 
+Failed to write while dumping service power: Broken pipe
+02:41:36 f 1113600 1113600 768000 768000 
+02:41:36 m 3990996
+02:41:36 w Awake
+02:41:36 c VmRSS:=715704 VmSwap:=257792 
+02:41:36 a VmRSS:=246996 VmSwap:=29232 
+02:41:36 l 18495 frames 5
+02:41:36 t 1120514 
+02:41:36 g 
+Failed to write while dumping service power: Broken pipe
+02:41:46 f 1113600 1113600 768000 768000 
+02:41:46 m 3908936
+02:41:46 w Awake
+02:41:46 c VmRSS:=715704 VmSwap:=257792 
+02:41:46 a VmRSS:=241848 VmSwap:=29232 
+02:41:46 l 18532 frames 5
+02:41:46 t 1125605 
+02:41:46 g 
+Failed to write while dumping service power: Broken pipe
+02:41:55 f 1113600 1113600 768000 768000 
+02:41:55 m 3962476
+02:41:55 w Awake
+02:41:55 c VmRSS:=715704 VmSwap:=257792 
+02:41:55 a VmRSS:=243384 VmSwap:=29232 
+02:41:55 l 18606 frames 5
+02:41:55 t 1130239 
+02:41:55 g 
+Failed to write while dumping service power: Broken pipe
+02:42:03 f 1113600 1113600 768000 768000 
+02:42:03 m 3971180
+02:42:03 w Awake
+02:42:03 c VmRSS:=715704 VmSwap:=257792 
+02:42:03 a VmRSS:=244792 VmSwap:=29232 
+02:42:03 l 18643 frames 5
+02:42:03 t 1134333 
+02:42:03 g 
+Failed to write while dumping service power: Broken pipe
+02:42:10 f 1113600 1113600 768000 768000 
+02:42:10 m 3906884
+02:42:10 w Awake
+02:42:10 c VmRSS:=715704 VmSwap:=257792 
+02:42:10 a VmRSS:=246456 VmSwap:=29232 
+02:42:10 l 18680 frames 5
+02:42:10 t 1138968 
+02:42:10 g 
+Failed to write while dumping service power: Broken pipe
+02:42:18 f 1113600 1113600 768000 768000 
+02:42:18 m 3870468
+02:42:18 w Awake
+02:42:18 c VmRSS:=715704 VmSwap:=257792 
+02:42:18 a VmRSS:=240644 VmSwap:=29232 
+02:42:18 l 18717 frames 5
+02:42:18 t 1143305 
+02:42:18 g 
+Failed to write while dumping service power: Broken pipe
+02:42:26 f 1113600 1113600 768000 768000 
+02:42:26 m 3999404
+02:42:26 w Awake
+02:42:26 c VmRSS:=715704 VmSwap:=257792 
+02:42:26 a VmRSS:=242564 VmSwap:=29232 
+02:42:26 l 18754 frames 5
+02:42:26 t 1148401 
+02:42:26 g 
+Failed to write while dumping service power: Broken pipe
+02:42:35 f 1113600 1113600 768000 768000 
+02:42:35 m 3923216
+02:42:35 w Awake
+02:42:35 c VmRSS:=715704 VmSwap:=257792 
+02:42:35 a VmRSS:=244484 VmSwap:=29232 
+02:42:35 l 18828 frames 5
+02:42:35 t 1154063 
+02:42:35 g 
+Failed to write while dumping service power: Broken pipe
+02:42:45 f 1113600 1113600 768000 768000 
+02:42:45 m 3934852
+02:42:45 w Awake
+02:42:45 c VmRSS:=715704 VmSwap:=257792 
+02:42:45 a VmRSS:=246404 VmSwap:=29232 
+02:42:45 l 18865 frames 5
+02:42:45 t 1159317 
+02:42:45 g 
+Failed to write while dumping service power: Broken pipe
+02:42:54 f 1113600 1113600 768000 768000 
+02:42:54 m 3792752
+02:42:54 w Awake
+02:42:54 c VmRSS:=715704 VmSwap:=257792 
+02:42:54 a VmRSS:=241196 VmSwap:=29232 
+02:42:54 l 18939 frames 5
+02:42:54 t 1164454 
+02:42:54 g 
+Failed to write while dumping service power: Broken pipe
+02:43:04 f 1113600 1113600 768000 768000 
+02:43:04 m 4009480
+02:43:04 w Awake
+02:43:04 c VmRSS:=715704 VmSwap:=257792 
+02:43:04 a VmRSS:=242988 VmSwap:=29232 
+02:43:04 l 18976 frames 5
+02:43:04 t 1169745 
+02:43:04 g 
+Failed to write while dumping service power: Broken pipe
+02:43:13 f 1113600 998400 768000 768000 
+02:43:13 m 3892628
+02:43:13 w Awake
+02:43:13 c VmRSS:=715704 VmSwap:=257792 
+02:43:13 a VmRSS:=244652 VmSwap:=29232 
+02:43:13 l 19050 frames 5
+02:43:13 t 1174960 
+02:43:13 g 
+Failed to write while dumping service power: Broken pipe
+02:43:22 f 1113600 1113600 768000 768000 
+02:43:22 m 3869288
+02:43:22 w Awake
+02:43:22 c VmRSS:=715704 VmSwap:=257792 
+02:43:22 a VmRSS:=246444 VmSwap:=29232 
+02:43:22 l 19087 frames 5
+02:43:22 t 1180002 
+02:43:22 g 
+Failed to write while dumping service power: Broken pipe
+02:43:31 f 1113600 1113600 768000 768000 
+02:43:31 m 4036608
+02:43:31 w Awake
+02:43:31 c VmRSS:=715704 VmSwap:=257792 
+02:43:31 a VmRSS:=241184 VmSwap:=29232 
+02:43:31 l 19124 frames 5
+02:43:31 t 1184926 
+02:43:31 g 
+Failed to write while dumping service power: Broken pipe
+02:43:40 f 1113600 1113600 768000 768000 
+02:43:40 m 3911420
+02:43:40 w Awake
+02:43:40 c VmRSS:=715704 VmSwap:=257792 
+02:43:40 a VmRSS:=242848 VmSwap:=29232 
+02:43:40 l 19161 frames 5
+02:43:40 t 1189904 
+02:43:40 g 
+Failed to write while dumping service power: Broken pipe
+02:43:49 f 1113600 1113600 768000 768000 
+02:43:49 m 3911328
+02:43:49 w Awake
+02:43:49 c VmRSS:=715704 VmSwap:=257792 
+02:43:49 a VmRSS:=244512 VmSwap:=29232 
+02:43:49 l 19235 frames 5
+02:43:49 t 1194644 
+02:43:49 g 
+Failed to write while dumping service power: Broken pipe
+02:43:57 f 1113600 1113600 768000 768000 
+02:43:57 m 3822700
+02:43:57 w Awake
+02:43:57 c VmRSS:=715656 VmSwap:=257792 
+02:43:57 a VmRSS:=246304 VmSwap:=29232 
+02:43:57 l 19272 frames 5
+02:43:57 t 1199755 
+02:43:57 g 
+Failed to write while dumping service power: Broken pipe
+02:44:06 f 1113600 1113600 768000 768000 
+02:44:06 m 4034820
+02:44:06 w Awake
+02:44:06 c VmRSS:=715656 VmSwap:=257792 
+02:44:06 a VmRSS:=241228 VmSwap:=29232 
+02:44:06 l 19346 frames 5
+02:44:06 t 1204976 
+02:44:06 g 
+Failed to write while dumping service power: Broken pipe
+02:44:16 f 998400 1113600 768000 768000 
+02:44:16 m 3939352
+02:44:16 w Awake
+02:44:16 c VmRSS:=715656 VmSwap:=257792 
+02:44:16 a VmRSS:=243220 VmSwap:=29232 
+02:44:16 l 19383 frames 5
+02:44:16 t 1209973 
+02:44:16 g 
+Failed to write while dumping service power: Broken pipe
+02:44:24 f 1113600 1113600 768000 768000 
+02:44:24 m 3887576
+02:44:24 w Awake
+02:44:24 c VmRSS:=715656 VmSwap:=257792 
+02:44:24 a VmRSS:=245012 VmSwap:=29232 
+02:44:24 l 19420 frames 5
+02:44:24 t 1214871 
+02:44:24 g 
+Failed to write while dumping service power: Broken pipe
+02:44:33 f 1113600 1113600 768000 768000 
+02:44:33 m 3806068
+02:44:33 w Awake
+02:44:33 c VmRSS:=715656 VmSwap:=257792 
+02:44:33 a VmRSS:=246676 VmSwap:=29232 
+02:44:33 l 19494 frames 5
+02:44:33 t 1219753 
+02:44:33 g 
+Failed to write while dumping service power: Broken pipe
+02:44:42 f 1113600 1113600 768000 768000 
+02:44:42 m 3943220
+02:44:42 w Awake
+02:44:42 c VmRSS:=715656 VmSwap:=257792 
+02:44:42 a VmRSS:=241460 VmSwap:=29232 
+02:44:42 l 19531 frames 5
+02:44:42 t 1224951 
+02:44:42 g 
+Failed to write while dumping service power: Broken pipe
+02:44:51 f 998400 1113600 768000 768000 
+02:44:51 m 3940976
+02:44:51 w Awake
+02:44:51 c VmRSS:=715656 VmSwap:=257792 
+02:44:51 a VmRSS:=243124 VmSwap:=29232 
+02:44:51 l 19568 frames 5
+02:44:51 t 1230090 
+02:44:51 g 
+Failed to write while dumping service power: Broken pipe
+02:45:00 f 1113600 1113600 768000 768000 
+02:45:00 m 3809244
+02:45:00 w Awake
+02:45:00 c VmRSS:=715656 VmSwap:=257792 
+02:45:00 a VmRSS:=244276 VmSwap:=29232 
+02:45:00 l 19605 frames 5
+02:45:00 t 1233676 
+02:45:00 g 
+Failed to write while dumping service power: Broken pipe
+02:45:06 f 1113600 1113600 768000 768000 
+02:45:06 m 3852228
+02:45:06 w Awake
+02:45:06 c VmRSS:=715656 VmSwap:=257792 
+02:45:06 a VmRSS:=245428 VmSwap:=29232 
+02:45:06 l 19642 frames 5
+02:45:06 t 1236983 
+02:45:06 g 
+Failed to write while dumping service power: Broken pipe
+02:45:12 f 1113600 1113600 768000 768000 
+02:45:12 m 3985252
+02:45:12 w Awake
+02:45:12 c VmRSS:=715656 VmSwap:=257792 
+02:45:12 a VmRSS:=246452 VmSwap:=29232 
+02:45:12 l 19679 frames 5
+02:45:12 t 1240323 
+02:45:12 g 
+Failed to write while dumping service power: Broken pipe
+02:45:18 f 1113600 1113600 768000 768000 
+02:45:18 m 3929220
+02:45:18 w Awake
+02:45:18 c VmRSS:=715656 VmSwap:=257792 
+02:45:18 a VmRSS:=241164 VmSwap:=29232 
+02:45:18 l 19716 frames 5
+02:45:18 t 1243647 
+02:45:18 g 
+Failed to write while dumping service power: Broken pipe
+02:45:24 f 1113600 1113600 768000 768000 
+02:45:24 m 3926728
+02:45:24 w Awake
+02:45:24 c VmRSS:=715656 VmSwap:=257792 
+02:45:24 a VmRSS:=242188 VmSwap:=29232 
+02:45:24 l 19753 frames 5
+02:45:24 t 1246977 
+02:45:24 g 
+Failed to write while dumping service power: Broken pipe
+02:45:29 f 1113600 1113600 768000 768000 
+02:45:29 m 3858580
+02:45:29 w Awake
+02:45:29 c VmRSS:=715656 VmSwap:=257792 
+02:45:29 a VmRSS:=243340 VmSwap:=29232 
+02:45:29 l 19790 frames 5
+02:45:29 t 1250434 
+02:45:29 g 
+Failed to write while dumping service power: Broken pipe
+02:45:36 f 1113600 1113600 768000 768000 
+02:45:36 m 3783420
+02:45:36 w Awake
+02:45:36 c VmRSS:=715656 VmSwap:=257792 
+02:45:36 a VmRSS:=244364 VmSwap:=29232 
+02:45:36 l 19827 frames 5
+02:45:36 t 1253703 
+02:45:36 g 
+Failed to write while dumping service power: Broken pipe
+02:45:41 f 1113600 1113600 768000 768000 
+02:45:41 m 4011396
+02:45:41 w Awake
+02:45:41 c VmRSS:=715656 VmSwap:=257792 
+02:45:41 a VmRSS:=245644 VmSwap:=29232 
+02:45:41 l 19864 frames 5
+02:45:41 t 1257234 
+02:45:41 g 
+Failed to write while dumping service power: Broken pipe
+02:45:48 f 1113600 998400 768000 768000 
+02:45:48 m 3941976
+02:45:48 w Awake
+02:45:48 c VmRSS:=715656 VmSwap:=257792 
+02:45:48 a VmRSS:=247180 VmSwap:=29232 
+02:45:48 l 19901 frames 5
+02:45:48 t 1261674 
+02:45:48 g 
+Failed to write while dumping service power: Broken pipe
+02:45:56 f 1113600 1113600 768000 768000 
+02:45:56 m 3893508
+02:45:56 w Awake
+02:45:56 c VmRSS:=715656 VmSwap:=257792 
+02:45:56 a VmRSS:=241788 VmSwap:=29232 
+02:45:56 l 19938 frames 5
+02:45:56 t 1266624 
+02:45:56 g 
+Failed to write while dumping service power: Broken pipe
+02:46:05 f 1113600 1113600 768000 768000 
+02:46:05 m 3794396
+02:46:05 w Awake
+02:46:05 c VmRSS:=715656 VmSwap:=257792 
+02:46:05 a VmRSS:=243324 VmSwap:=29232 
+02:46:05 l 19975 frames 5
+02:46:05 t 1271665 
+02:46:05 g 
+Failed to write while dumping service power: Broken pipe
+02:46:14 f 1113600 1113600 768000 768000 
+02:46:14 m 4021692
+02:46:14 w Awake
+02:46:14 c VmRSS:=715656 VmSwap:=257792 
+02:46:14 a VmRSS:=245116 VmSwap:=29232 
+02:46:14 l 20049 frames 5
+02:46:14 t 1276643 
+02:46:14 g 
+Failed to write while dumping service power: Broken pipe
+02:46:22 f 1113600 1113600 768000 768000 
+02:46:22 m 3955932
+02:46:22 w Awake
+02:46:22 c VmRSS:=715656 VmSwap:=257792 
+02:46:22 a VmRSS:=246908 VmSwap:=29232 
+02:46:22 l 20086 frames 5
+02:46:22 t 1281680 
+02:46:22 g 
+Failed to write while dumping service power: Broken pipe
+02:46:31 f 1113600 1113600 768000 768000 
+02:46:31 m 3863600
+02:46:31 w Awake
+02:46:31 c VmRSS:=715656 VmSwap:=257792 
+02:46:31 a VmRSS:=241908 VmSwap:=29232 
+02:46:31 l 20123 frames 5
+02:46:31 t 1286780 
+02:46:31 g 
+Failed to write while dumping service power: Broken pipe
+02:46:41 f 1113600 1113600 768000 768000 
+02:46:41 m 3775788
+02:46:41 w Awake
+02:46:41 c VmRSS:=715656 VmSwap:=257792 
+02:46:41 a VmRSS:=243444 VmSwap:=29232 
+02:46:41 l 20197 frames 5
+02:46:41 t 1291876 
+02:46:41 g 
+Failed to write while dumping service power: Broken pipe
+02:46:50 f 1113600 1113600 768000 768000 
+02:46:50 m 3926552
+02:46:50 w Awake
+02:46:50 c VmRSS:=715656 VmSwap:=257792 
+02:46:50 a VmRSS:=245236 VmSwap:=29232 
+02:46:50 l 20234 frames 5
+02:46:50 t 1297160 
+02:46:50 g 
+Failed to write while dumping service power: Broken pipe
+02:46:59 f 1113600 1113600 768000 768000 
+02:46:59 m 3885148
+02:46:59 w Awake
+02:46:59 c VmRSS:=715656 VmSwap:=257792 
+02:46:59 a VmRSS:=247028 VmSwap:=29232 
+02:46:59 l 20271 frames 5
+02:46:59 t 1302930 
+02:46:59 g 
+Failed to write while dumping service power: Broken pipe
+02:47:09 f 1113600 1113600 768000 768000 
+02:47:09 m 3753504
+02:47:09 w Awake
+02:47:09 c VmRSS:=715656 VmSwap:=257792 
+02:47:09 a VmRSS:=241864 VmSwap:=29232 
+02:47:09 l 20345 frames 5
+02:47:09 t 1307916 
+02:47:09 g 
+Failed to write while dumping service power: Broken pipe
+02:47:18 f 1113600 1113600 768000 768000 
+02:47:18 m 3922992
+02:47:18 w Awake
+02:47:18 c VmRSS:=715656 VmSwap:=257792 
+02:47:18 a VmRSS:=243784 VmSwap:=29232 
+02:47:18 l 20382 frames 5
+02:47:18 t 1313117 
+02:47:18 g 
+Failed to write while dumping service power: Broken pipe
+02:47:27 f 1113600 1113600 768000 768000 
+02:47:27 m 3833656
+02:47:27 w Awake
+02:47:27 c VmRSS:=715656 VmSwap:=257792 
+02:47:27 a VmRSS:=245320 VmSwap:=29232 
+02:47:27 l 20456 frames 5
+02:47:27 t 1318037 
+02:47:27 g 
+Failed to write while dumping service power: Broken pipe
+02:47:36 f 787200 1113600 768000 768000 
+02:47:36 m 3757448
+02:47:36 w Awake
+02:47:36 c VmRSS:=715656 VmSwap:=257792 
+02:47:36 a VmRSS:=247368 VmSwap:=29232 
+02:47:36 l 20493 frames 5
+02:47:36 t 1323087 
+02:47:36 g 
+Failed to write while dumping service power: Broken pipe
+02:47:45 f 1113600 1113600 768000 768000 
+02:47:45 m 3731752
+02:47:45 w Awake
+02:47:45 c VmRSS:=715656 VmSwap:=257792 
+02:47:45 a VmRSS:=242412 VmSwap:=29232 
+02:47:45 l 20530 frames 5
+02:47:45 t 1328400 
+02:47:45 g 
+Failed to write while dumping service power: Broken pipe
+02:47:54 f 1113600 1113600 768000 768000 
+02:47:54 m 3960048
+02:47:54 w Awake
+02:47:54 c VmRSS:=715656 VmSwap:=257792 
+02:47:54 a VmRSS:=244332 VmSwap:=29232 
+02:47:54 l 20604 frames 5
+02:47:54 t 1333510 
+02:47:54 g 
+Failed to write while dumping service power: Broken pipe
+02:48:04 f 1113600 1113600 768000 768000 
+02:48:04 m 3876392
+02:48:04 w Awake
+02:48:04 c VmRSS:=715656 VmSwap:=257792 
+02:48:04 a VmRSS:=246252 VmSwap:=29232 
+02:48:04 l 20641 frames 5
+02:48:04 t 1338384 
+02:48:04 g 
+Failed to write while dumping service power: Broken pipe
+02:48:12 f 1113600 1113600 768000 768000 
+02:48:12 m 3736980
+02:48:12 w Awake
+02:48:12 c VmRSS:=715656 VmSwap:=257792 
+02:48:12 a VmRSS:=240924 VmSwap:=29232 
+02:48:12 l 20678 frames 5
+02:48:12 t 1343649 
+02:48:12 g 
+Failed to write while dumping service power: Broken pipe
+02:48:21 f 1113600 1113600 768000 768000 
+02:48:21 m 3943248
+02:48:21 w Awake
+02:48:21 c VmRSS:=715656 VmSwap:=257792 
+02:48:21 a VmRSS:=242588 VmSwap:=29232 
+02:48:21 l 20752 frames 5
+02:48:21 t 1348785 
+02:48:21 g 
+Failed to write while dumping service power: Broken pipe
+02:48:31 f 1113600 1113600 768000 768000 
+02:48:31 m 3887784
+02:48:31 w Awake
+02:48:31 c VmRSS:=715656 VmSwap:=257792 
+02:48:31 a VmRSS:=244508 VmSwap:=29232 
+02:48:31 l 20789 frames 5
+02:48:31 t 1353627 
+02:48:31 g 
+Failed to write while dumping service power: Broken pipe
+02:48:39 f 1113600 1113600 768000 768000 
+02:48:39 m 3783240
+02:48:39 w Awake
+02:48:39 c VmRSS:=715656 VmSwap:=257792 
+02:48:39 a VmRSS:=246428 VmSwap:=29232 
+02:48:39 l 20826 frames 5
+02:48:39 t 1358678 
+02:48:39 g 
+Failed to write while dumping service power: Broken pipe
+02:48:48 f 1113600 1113600 768000 768000 
+02:48:48 m 3770364
+02:48:48 w Awake
+02:48:48 c VmRSS:=715656 VmSwap:=257792 
+02:48:48 a VmRSS:=241512 VmSwap:=29232 
+02:48:48 l 20863 frames 5
+02:48:48 t 1363037 
+02:48:48 g 
+Failed to write while dumping service power: Broken pipe
+02:48:55 f 1113600 1113600 768000 768000 
+02:48:55 m 3929316
+02:48:55 w Awake
+02:48:55 c VmRSS:=720356 VmSwap:=257792 
+02:48:55 a VmRSS:=248168 VmSwap:=29232 
+02:48:55 l 21125 frames 6
+02:48:55 t 1367441 
+02:48:55 g 
+Failed to write while dumping service power: Broken pipe
+02:49:02 f 1113600 1113600 768000 768000 
+02:49:02 m 3821000
+02:49:02 w Awake
+02:49:02 c VmRSS:=720356 VmSwap:=257792 
+02:49:02 a VmRSS:=249320 VmSwap:=29232 
+02:49:02 l 21125 frames 6
+02:49:02 t 1370381 
+02:49:02 g 
+Failed to write while dumping service power: Broken pipe
+02:49:08 f 1113600 1113600 768000 768000 
+02:49:08 m 3830204
+02:49:08 w Awake
+02:49:08 c VmRSS:=721112 VmSwap:=257792 
+02:49:08 a VmRSS:=241872 VmSwap:=29232 
+02:49:08 l 21255 frames 6
+02:49:08 t 1373734 
+02:49:08 g 
+Failed to write while dumping service power: Broken pipe
+02:49:14 f 1113600 1113600 768000 768000 
+02:49:14 m 3771988
+02:49:14 w Awake
+02:49:14 c VmRSS:=721068 VmSwap:=257792 
+02:49:14 a VmRSS:=243024 VmSwap:=29232 
+02:49:14 l 21292 frames 6
+02:49:14 t 1376684 
+02:49:14 g 
+Failed to write while dumping service power: Broken pipe
+02:49:20 f 883200 998400 768000 768000 
+02:49:20 m 3747344
+02:49:20 w Awake
+02:49:20 c VmRSS:=721068 VmSwap:=257792 
+02:49:20 a VmRSS:=244432 VmSwap:=29232 
+02:49:20 l 21329 frames 6
+02:49:20 t 1380005 
+02:49:20 g 
+Failed to write while dumping service power: Broken pipe
+02:49:26 f 1113600 1113600 768000 768000 
+02:49:26 m 3905256
+02:49:26 w Awake
+02:49:26 c VmRSS:=721068 VmSwap:=257792 
+02:49:26 a VmRSS:=245456 VmSwap:=29232 
+02:49:26 l 21366 frames 6
+02:49:26 t 1382885 
+02:49:26 g 
+Failed to write while dumping service power: Broken pipe
+02:49:31 f 1113600 1113600 768000 768000 
+02:49:31 m 3931688
+02:49:31 w Awake
+02:49:31 c VmRSS:=721024 VmSwap:=257792 
+02:49:31 a VmRSS:=246864 VmSwap:=29232 
+02:49:31 l 21366 frames 6
+02:49:31 t 1386072 
+02:49:31 g 
+Failed to write while dumping service power: Broken pipe
+02:49:37 f 1113600 1113600 768000 768000 
+02:49:37 m 3901080
+02:49:37 w Awake
+02:49:37 c VmRSS:=721024 VmSwap:=257792 
+02:49:37 a VmRSS:=241396 VmSwap:=29232 
+02:49:37 l 21403 frames 6
+02:49:37 t 1389025 
+02:49:37 g 
+Failed to write while dumping service power: Broken pipe
+02:49:43 f 1113600 1113600 768000 768000 
+02:49:43 m 3805812
+02:49:43 w Awake
+02:49:43 c VmRSS:=720980 VmSwap:=257792 
+02:49:43 a VmRSS:=242676 VmSwap:=29232 
+02:49:43 l 21440 frames 6
+02:49:43 t 1392144 
+02:49:43 g 
+Failed to write while dumping service power: Broken pipe
+02:49:49 f 1113600 1113600 768000 768000 
+02:49:49 m 3759432
+02:49:49 w Awake
+02:49:49 c VmRSS:=720980 VmSwap:=257792 
+02:49:49 a VmRSS:=243956 VmSwap:=29232 
+02:49:49 l 21440 frames 6
+02:49:49 t 1395162 
+02:49:49 g 
+Failed to write while dumping service power: Broken pipe
+02:49:54 f 1113600 1113600 768000 768000 
+02:49:54 m 3706376
+02:49:54 w Awake
+02:49:54 c VmRSS:=720980 VmSwap:=257792 
+02:49:54 a VmRSS:=245364 VmSwap:=29232 
+02:49:54 l 21477 frames 6
+02:49:54 t 1398953 
+02:49:54 g 
+Failed to write while dumping service power: Broken pipe
+02:50:02 f 1113600 1113600 768000 768000 
+02:50:02 m 3910288
+02:50:02 w Awake
+02:50:02 c VmRSS:=720980 VmSwap:=257792 
+02:50:02 a VmRSS:=247156 VmSwap:=29232 
+02:50:02 l 21514 frames 6
+02:50:02 t 1403885 
+02:50:02 g 
+Failed to write while dumping service power: Broken pipe
+02:50:11 f 1113600 1113600 768000 768000 
+02:50:11 m 3836432
+02:50:11 w Awake
+02:50:11 c VmRSS:=720980 VmSwap:=257792 
+02:50:11 a VmRSS:=242100 VmSwap:=29232 
+02:50:11 l 21588 frames 6
+02:50:11 t 1409010 
+02:50:11 g 
+Failed to write while dumping service power: Broken pipe
+02:50:21 f 1113600 1113600 768000 768000 
+02:50:21 m 3721516
+02:50:21 w Awake
+02:50:21 c VmRSS:=720980 VmSwap:=257792 
+02:50:21 a VmRSS:=244148 VmSwap:=29232 
+02:50:21 l 21625 frames 6
+02:50:21 t 1413760 
+02:50:21 g 
+Failed to write while dumping service power: Broken pipe
+02:50:30 f 1113600 1113600 768000 768000 
+02:50:30 m 3943740
+02:50:30 w Awake
+02:50:30 c VmRSS:=720980 VmSwap:=257792 
+02:50:30 a VmRSS:=245812 VmSwap:=29232 
+02:50:30 l 21662 frames 6
+02:50:30 t 1418260 
+02:50:30 g 
+Failed to write while dumping service power: Broken pipe
+02:50:38 f 1113600 1113600 768000 768000 
+02:50:38 m 3828420
+02:50:38 w Awake
+02:50:38 c VmRSS:=720980 VmSwap:=257792 
+02:50:38 a VmRSS:=241804 VmSwap:=29232 
+02:50:38 l 21736 frames 6
+02:50:38 t 1425212 
+02:50:38 g 
+Failed to write while dumping service power: Broken pipe
+02:50:51 f 1113600 1113600 768000 768000 
+02:50:51 m 3788140
+02:50:51 w Awake
+02:50:51 c VmRSS:=720948 VmSwap:=257792 
+02:50:51 a VmRSS:=243724 VmSwap:=29232 
+02:50:51 l 21773 frames 6
+02:50:51 t 1429848 
+02:50:51 g 
+Failed to write while dumping service power: Broken pipe
+02:51:00 f 1113600 1113600 768000 768000 
+02:51:00 m 3939956
+02:51:00 w Awake
+02:51:00 c VmRSS:=720948 VmSwap:=257792 
+02:51:00 a VmRSS:=246284 VmSwap:=29872 
+02:51:00 l 21847 frames 6
+02:51:00 t 1437928 
+02:51:00 g 
+Failed to write while dumping service power: Broken pipe
+02:51:15 f 1113600 1113600 768000 768000 
+02:51:15 m 4330908
+02:51:15 w Awake
+02:51:15 c VmRSS:=719924 VmSwap:=258688 
+02:51:15 a VmRSS:=240924 VmSwap:=29872 
+02:51:15 l 21884 frames 6
+02:51:15 t 1442441 
+02:51:15 g 
+Failed to write while dumping service power: Broken pipe
+02:51:24 f 1113600 1113600 768000 768000 
+02:51:24 m 4171060
+02:51:24 w Awake
+02:51:24 c VmRSS:=719768 VmSwap:=258688 
+02:51:24 a VmRSS:=242716 VmSwap:=30000 
+02:51:24 l 21921 frames 6
+02:51:24 t 1447107 
+02:51:24 g 
+Failed to write while dumping service power: Broken pipe
+02:51:33 f 1113600 1113600 768000 768000 
+02:51:33 m 4345532
+02:51:33 w Awake
+02:51:33 c VmRSS:=719768 VmSwap:=258688 
+02:51:33 a VmRSS:=244764 VmSwap:=30000 
+02:51:33 l 21958 frames 6
+02:51:33 t 1452211 
+02:51:33 g 
+Failed to write while dumping service power: Broken pipe
+02:51:42 f 1113600 1113600 768000 768000 
+02:51:42 m 4309128
+02:51:42 w Awake
+02:51:42 c VmRSS:=719768 VmSwap:=258688 
+02:51:42 a VmRSS:=246684 VmSwap:=30000 
+02:51:42 l 21995 frames 6
+02:51:42 t 1456769 
+02:51:42 g 
+Failed to write while dumping service power: Broken pipe
+02:51:51 f 998400 1113600 768000 768000 
+02:51:51 m 4266204
+02:51:51 w Awake
+02:51:51 c VmRSS:=719768 VmSwap:=258688 
+02:51:51 a VmRSS:=241896 VmSwap:=30000 
+02:51:51 l 22032 frames 6
+02:51:51 t 1461542 
+02:51:51 g 
+Failed to write while dumping service power: Broken pipe
+02:52:00 f 1113600 1113600 768000 768000 
+02:52:00 m 4199332
+02:52:00 w Awake
+02:52:00 c VmRSS:=719624 VmSwap:=258688 
+02:52:00 a VmRSS:=243816 VmSwap:=30000 
+02:52:00 l 22069 frames 6
+02:52:00 t 1466404 
+02:52:00 g 
+Failed to write while dumping service power: Broken pipe
+02:52:09 f 1113600 1113600 768000 768000 
+02:52:09 m 4353968
+02:52:09 w Awake
+02:52:09 c VmRSS:=719624 VmSwap:=258688 
+02:52:09 a VmRSS:=245608 VmSwap:=30000 
+02:52:09 l 22106 frames 6
+02:52:09 t 1471049 
+02:52:09 g 
+Failed to write while dumping service power: Broken pipe
+02:52:18 f 1113600 1113600 768000 768000 
+02:52:18 m 4266968
+02:52:18 w Awake
+02:52:18 c VmRSS:=719624 VmSwap:=258688 
+02:52:18 a VmRSS:=240812 VmSwap:=30000 
+02:52:18 l 22180 frames 6
+02:52:18 t 1475991 
+02:52:18 g 
+Failed to write while dumping service power: Broken pipe
+02:52:27 f 998400 1113600 768000 768000 
+02:52:27 m 4162248
+02:52:27 w Awake
+02:52:27 c VmRSS:=719624 VmSwap:=258688 
+02:52:27 a VmRSS:=242988 VmSwap:=30000 
+02:52:27 l 22217 frames 6
+02:52:27 t 1480774 
+02:52:27 g 
+Failed to write while dumping service power: Broken pipe
+02:52:36 f 1113600 1113600 768000 768000 
+02:52:36 m 4399240
+02:52:36 w Awake
+02:52:36 c VmRSS:=719624 VmSwap:=258688 
+02:52:36 a VmRSS:=244652 VmSwap:=30000 
+02:52:36 l 22254 frames 6
+02:52:36 t 1485453 
+02:52:36 g 
+Failed to write while dumping service power: Broken pipe
+02:52:46 f 1113600 1113600 768000 768000 
+02:52:46 m 4290524
+02:52:46 w Awake
+02:52:46 c VmRSS:=719624 VmSwap:=258688 
+02:52:46 a VmRSS:=246956 VmSwap:=30000 
+02:52:46 l 22291 frames 6
+02:52:46 t 1490428 
+02:52:46 g 
+Failed to write while dumping service power: Broken pipe
+02:52:55 f 1113600 787200 768000 768000 
+02:52:55 m 4274088
+02:52:55 w Awake
+02:52:55 c VmRSS:=719624 VmSwap:=258688 
+02:52:55 a VmRSS:=241900 VmSwap:=30000 
+02:52:55 l 22328 frames 6
+02:52:55 t 1495268 
+02:52:55 g 
+Failed to write while dumping service power: Broken pipe
+02:53:04 f 998400 1113600 768000 768000 
+02:53:04 m 4174420
+02:53:04 w Awake
+02:53:04 c VmRSS:=719624 VmSwap:=258688 
+02:53:04 a VmRSS:=243820 VmSwap:=30000 
+02:53:04 l 22402 frames 6
+02:53:04 t 1500237 
+02:53:04 g 
+Failed to write while dumping service power: Broken pipe
+02:53:13 f 1113600 1113600 768000 768000 
+02:53:13 m 4305660
+02:53:13 w Awake
+02:53:13 c VmRSS:=719624 VmSwap:=258688 
+02:53:13 a VmRSS:=245996 VmSwap:=30000 
+02:53:13 l 22439 frames 6
+02:53:13 t 1505293 
+02:53:13 g 
+Failed to write while dumping service power: Broken pipe
+02:53:23 f 1113600 1113600 768000 768000 
+02:53:23 m 4228752
+02:53:23 w Awake
+02:53:23 c VmRSS:=719624 VmSwap:=258688 
+02:53:23 a VmRSS:=240688 VmSwap:=30000 
+02:53:23 l 22476 frames 6
+02:53:23 t 1510287 
+02:53:23 g 
+Failed to write while dumping service power: Broken pipe
+02:53:32 f 1113600 1113600 768000 768000 
+02:53:32 m 4143380
+02:53:32 w Awake
+02:53:32 c VmRSS:=719624 VmSwap:=258688 
+02:53:32 a VmRSS:=242608 VmSwap:=30000 
+02:53:32 l 22513 frames 6
+02:53:32 t 1515141 
+02:53:32 g 
+Failed to write while dumping service power: Broken pipe
+02:53:41 f 883200 1113600 768000 768000 
+02:53:41 m 4297396
+02:53:41 w Awake
+02:53:41 c VmRSS:=719624 VmSwap:=258688 
+02:53:41 a VmRSS:=244400 VmSwap:=30000 
+02:53:41 l 22550 frames 6
+02:53:41 t 1519989 
+02:53:41 g 
+Failed to write while dumping service power: Broken pipe
+02:53:51 f 1113600 1113600 768000 768000 
+02:53:51 m 4279836
+02:53:51 w Awake
+02:53:51 c VmRSS:=719624 VmSwap:=258688 
+02:53:51 a VmRSS:=246576 VmSwap:=30000 
+02:53:51 l 22624 frames 6
+02:53:51 t 1524939 
+02:53:51 g 
+Failed to write while dumping service power: Broken pipe
+02:54:00 f 1113600 1113600 768000 768000 
+02:54:00 m 4188160
+02:54:00 w Awake
+02:54:00 c VmRSS:=719624 VmSwap:=258688 
+02:54:00 a VmRSS:=241932 VmSwap:=30000 
+02:54:00 l 22661 frames 6
+02:54:00 t 1530017 
+02:54:00 g 
+Failed to write while dumping service power: Broken pipe
+02:54:09 f 1113600 1113600 768000 768000 
+02:54:09 m 4073148
+02:54:09 w Awake
+02:54:09 c VmRSS:=719624 VmSwap:=258688 
+02:54:09 a VmRSS:=243852 VmSwap:=30000 
+02:54:09 l 22698 frames 6
+02:54:09 t 1534608 
+02:54:09 g 
+Failed to write while dumping service power: Broken pipe
+02:54:18 f 1113600 1113600 768000 768000 
+02:54:18 m 4331776
+02:54:18 w Awake
+02:54:18 c VmRSS:=719624 VmSwap:=258688 
+02:54:18 a VmRSS:=245900 VmSwap:=30000 
+02:54:18 l 22735 frames 6
+02:54:18 t 1539432 
+02:54:18 g 
+Failed to write while dumping service power: Broken pipe
+02:54:27 f 1113600 1113600 768000 768000 
+02:54:27 m 4251104
+02:54:27 w Awake
+02:54:27 c VmRSS:=719624 VmSwap:=258688 
+02:54:27 a VmRSS:=240744 VmSwap:=30000 
+02:54:27 l 22772 frames 6
+02:54:27 t 1544157 
+02:54:27 g 
+Failed to write while dumping service power: Broken pipe
+02:54:36 f 1113600 787200 768000 768000 
+02:54:36 m 4139200
+02:54:36 w Awake
+02:54:36 c VmRSS:=719624 VmSwap:=258688 
+02:54:36 a VmRSS:=242776 VmSwap:=30000 
+02:54:36 l 22846 frames 6
+02:54:36 t 1548910 
+02:54:36 g 
+Failed to write while dumping service power: Broken pipe
+02:54:45 f 1113600 1113600 768000 768000 
+02:54:45 m 4344784
+02:54:45 w Awake
+02:54:45 c VmRSS:=719624 VmSwap:=258688 
+02:54:45 a VmRSS:=244824 VmSwap:=30000 
+02:54:45 l 22883 frames 6
+02:54:45 t 1553685 
+02:54:45 g 
+Failed to write while dumping service power: Broken pipe
+02:54:54 f 1113600 1113600 768000 768000 
+02:54:54 m 4257144
+02:54:54 w Awake
+02:54:54 c VmRSS:=719624 VmSwap:=258688 
+02:54:54 a VmRSS:=246744 VmSwap:=30000 
+02:54:54 l 22920 frames 6
+02:54:54 t 1558408 
+02:54:54 g 
+Failed to write while dumping service power: Broken pipe
+02:55:03 f 1113600 1113600 768000 768000 
+02:55:03 m 4086932
+02:55:03 w Awake
+02:55:03 c VmRSS:=719624 VmSwap:=258688 
+02:55:03 a VmRSS:=241716 VmSwap:=30000 
+02:55:03 l 22957 frames 6
+02:55:03 t 1563187 
+02:55:03 g 
+Failed to write while dumping service power: Broken pipe
+02:55:12 f 1113600 1113600 768000 768000 
+02:55:12 m 4073828
+02:55:12 w Awake
+02:55:12 c VmRSS:=719624 VmSwap:=258688 
+02:55:12 a VmRSS:=243636 VmSwap:=30000 
+02:55:12 l 22994 frames 6
+02:55:12 t 1568213 
+02:55:12 g 
+Failed to write while dumping service power: Broken pipe
+02:55:21 f 1113600 1113600 768000 768000 
+02:55:21 m 4211360
+02:55:21 w Awake
+02:55:21 c VmRSS:=719624 VmSwap:=258688 
+02:55:21 a VmRSS:=245684 VmSwap:=30000 
+02:55:21 l 23031 frames 6
+02:55:21 t 1573104 
+02:55:21 g 
+Failed to write while dumping service power: Broken pipe
+02:55:31 f 1113600 1113600 768000 768000 
+02:55:31 m 4141820
+02:55:31 w Awake
+02:55:31 c VmRSS:=719624 VmSwap:=258688 
+02:55:31 a VmRSS:=240648 VmSwap:=30000 
+02:55:31 l 23105 frames 6
+02:55:31 t 1578056 
+02:55:31 g 
+Failed to write while dumping service power: Broken pipe
+02:55:40 f 1113600 1113600 768000 768000 
+02:55:40 m 4099292
+02:55:40 w Awake
+02:55:40 c VmRSS:=719624 VmSwap:=258688 
+02:55:40 a VmRSS:=242696 VmSwap:=30000 
+02:55:40 l 23142 frames 6
+02:55:40 t 1582971 
+02:55:40 g 
+Failed to write while dumping service power: Broken pipe
+02:55:49 f 1113600 1113600 768000 768000 
+02:55:49 m 4258040
+02:55:49 w Awake
+02:55:49 c VmRSS:=719624 VmSwap:=258688 
+02:55:49 a VmRSS:=244872 VmSwap:=30000 
+02:55:49 l 23179 frames 6
+02:55:49 t 1587830 
+02:55:49 g 
+Failed to write while dumping service power: Broken pipe
+02:55:59 f 1113600 1113600 768000 768000 
+02:55:59 m 4139048
+02:55:59 w Awake
+02:55:59 c VmRSS:=719624 VmSwap:=258688 
+02:55:59 a VmRSS:=246664 VmSwap:=30000 
+02:55:59 l 23216 frames 6
+02:55:59 t 1592530 
+02:55:59 g 
+Failed to write while dumping service power: Broken pipe
+02:56:08 f 1113600 1113600 768000 768000 
+02:56:08 m 4131392
+02:56:08 w Awake
+02:56:08 c VmRSS:=719624 VmSwap:=258688 
+02:56:08 a VmRSS:=241704 VmSwap:=30000 
+02:56:08 l 23253 frames 6
+02:56:08 t 1597476 
+02:56:08 g 
+Failed to write while dumping service power: Broken pipe
+02:56:17 f 1113600 1113600 768000 768000 
+02:56:17 m 4036668
+02:56:17 w Awake
+02:56:17 c VmRSS:=719624 VmSwap:=258688 
+02:56:17 a VmRSS:=243752 VmSwap:=30000 
+02:56:17 l 23327 frames 6
+02:56:17 t 1602499 
+02:56:17 g 
+Failed to write while dumping service power: Broken pipe
+02:56:26 f 1113600 1113600 768000 768000 
+02:56:26 m 4171812
+02:56:26 w Awake
+02:56:26 c VmRSS:=719624 VmSwap:=258688 
+02:56:26 a VmRSS:=246056 VmSwap:=30000 
+02:56:26 l 23364 frames 6
+02:56:26 t 1607289 
+02:56:26 g 
+Failed to write while dumping service power: Broken pipe
+02:56:35 f 1113600 1113600 768000 768000 
+02:56:35 m 4160928
+02:56:35 w Awake
+02:56:35 c VmRSS:=719624 VmSwap:=258688 
+02:56:35 a VmRSS:=240936 VmSwap:=30000 
+02:56:35 l 23401 frames 6
+02:56:35 t 1612326 
+02:56:35 g 
+Failed to write while dumping service power: Broken pipe
+02:56:45 f 883200 787200 768000 768000 
+02:56:45 m 4051768
+02:56:45 w Awake
+02:56:45 c VmRSS:=719624 VmSwap:=258688 
+02:56:45 a VmRSS:=242856 VmSwap:=30000 
+02:56:45 l 23438 frames 6
+02:56:45 t 1617325 
+02:56:45 g 
+Failed to write while dumping service power: Broken pipe
+02:56:54 f 1113600 1113600 768000 768000 
+02:56:54 m 4176908
+02:56:54 w Awake
+02:56:54 c VmRSS:=719624 VmSwap:=258688 
+02:56:54 a VmRSS:=245032 VmSwap:=30000 
+02:56:54 l 23512 frames 6
+02:56:54 t 1622231 
+02:56:54 g 
+Failed to write while dumping service power: Broken pipe
+02:57:04 f 998400 1113600 768000 768000 
+02:57:04 m 4179392
+02:57:04 w Awake
+02:57:04 c VmRSS:=719624 VmSwap:=258688 
+02:57:04 a VmRSS:=240156 VmSwap:=30000 
+02:57:04 l 23549 frames 6
+02:57:04 t 1626970 
+02:57:04 g 
+Failed to write while dumping service power: Broken pipe
+02:57:13 f 1113600 1113600 768000 768000 
+02:57:13 m 4106968
+02:57:13 w Awake
+02:57:13 c VmRSS:=719624 VmSwap:=258688 
+02:57:13 a VmRSS:=242204 VmSwap:=30000 
+02:57:13 l 23586 frames 6
+02:57:13 t 1631949 
+02:57:13 g 
+Failed to write while dumping service power: Broken pipe
+02:57:22 f 1113600 1113600 768000 768000 
+02:57:22 m 4004968
+02:57:22 w Awake
+02:57:22 c VmRSS:=719624 VmSwap:=258688 
+02:57:22 a VmRSS:=244124 VmSwap:=30000 
+02:57:22 l 23623 frames 6
+02:57:22 t 1636800 
+02:57:22 g 
+Failed to write while dumping service power: Broken pipe
+02:57:31 f 1113600 1113600 768000 768000 
+02:57:31 m 4209544
+02:57:31 w Awake
+02:57:31 c VmRSS:=719624 VmSwap:=258688 
+02:57:31 a VmRSS:=246172 VmSwap:=30000 
+02:57:31 l 23660 frames 6
+02:57:31 t 1641657 
+02:57:31 g 
+Failed to write while dumping service power: Broken pipe
+02:57:40 f 1113600 1113600 768000 768000 
+02:57:40 m 4089740
+02:57:40 w Awake
+02:57:40 c VmRSS:=719624 VmSwap:=258688 
+02:57:40 a VmRSS:=241312 VmSwap:=30000 
+02:57:40 l 23734 frames 6
+02:57:40 t 1646803 
+02:57:40 g 
+Failed to write while dumping service power: Broken pipe
+02:57:50 f 1113600 1113600 768000 768000 
+02:57:50 m 4086460
+02:57:50 w Awake
+02:57:50 c VmRSS:=719624 VmSwap:=258688 
+02:57:50 a VmRSS:=243104 VmSwap:=30000 
+02:57:50 l 23771 frames 6
+02:57:50 t 1651430 
+02:57:50 g 
+Failed to write while dumping service power: Broken pipe
+02:57:59 f 1113600 1113600 768000 768000 
+02:57:59 m 4193428
+02:57:59 w Awake
+02:57:59 c VmRSS:=719624 VmSwap:=258688 
+02:57:59 a VmRSS:=245024 VmSwap:=30000 
+02:57:59 l 23808 frames 6
+02:57:59 t 1656132 
+02:57:59 g 
+Failed to write while dumping service power: Broken pipe
+02:58:08 f 1113600 1113600 768000 768000 
+02:58:08 m 4135004
+02:58:08 w Awake
+02:58:08 c VmRSS:=719624 VmSwap:=258688 
+02:58:08 a VmRSS:=240480 VmSwap:=30000 
+02:58:08 l 23845 frames 6
+02:58:08 t 1660870 
+02:58:08 g 
+Failed to write while dumping service power: Broken pipe
+02:58:17 f 1113600 1113600 768000 768000 
+02:58:17 m 4133940
+02:58:17 w Awake
+02:58:17 c VmRSS:=719624 VmSwap:=258688 
+02:58:17 a VmRSS:=242240 VmSwap:=30000 
+02:58:17 l 23882 frames 6
+02:58:17 t 1665521 
+02:58:17 g 
+Failed to write while dumping service power: Broken pipe
+02:58:25 f 1113600 1113600 768000 768000 
+02:58:25 m 4042244
+02:58:25 w Awake
+02:58:25 c VmRSS:=719624 VmSwap:=258688 
+02:58:25 a VmRSS:=244032 VmSwap:=30000 
+02:58:25 l 23919 frames 6
+02:58:25 t 1670300 
+02:58:25 g 
+Failed to write while dumping service power: Broken pipe
+02:58:34 f 1113600 1113600 768000 768000 
+02:58:34 m 4187272
+02:58:34 w Awake
+02:58:34 c VmRSS:=719624 VmSwap:=258688 
+02:58:34 a VmRSS:=246208 VmSwap:=30000 
+02:58:34 l 23993 frames 6
+02:58:34 t 1675033 
+02:58:34 g 
+Failed to write while dumping service power: Broken pipe
+02:58:43 f 1113600 1113600 768000 768000 
+02:58:43 m 4117844
+02:58:43 w Awake
+02:58:43 c VmRSS:=719624 VmSwap:=258688 
+02:58:43 a VmRSS:=240680 VmSwap:=30000 
+02:58:43 l 24030 frames 6
+02:58:43 t 1679731 
+02:58:43 g 
+Failed to write while dumping service power: Broken pipe
+02:58:52 f 1113600 1113600 768000 768000 
+02:58:52 m 4098512
+02:58:52 w Awake
+02:58:52 c VmRSS:=719624 VmSwap:=258688 
+02:58:52 a VmRSS:=242728 VmSwap:=30000 
+02:58:52 l 24067 frames 6
+02:58:52 t 1684219 
+02:58:52 g 
+Failed to write while dumping service power: Broken pipe
+02:59:01 f 1113600 1113600 768000 768000 
+02:59:01 m 4008624
+02:59:01 w Awake
+02:59:01 c VmRSS:=719624 VmSwap:=258688 
+02:59:01 a VmRSS:=244648 VmSwap:=30000 
+02:59:01 l 24104 frames 6
+02:59:01 t 1689145 
+02:59:01 g 
+Failed to write while dumping service power: Broken pipe
+02:59:10 f 1113600 1113600 768000 768000 
+02:59:10 m 4118536
+02:59:10 w Awake
+02:59:10 c VmRSS:=719624 VmSwap:=258688 
+02:59:10 a VmRSS:=246440 VmSwap:=30000 
+02:59:10 l 24141 frames 6
+02:59:10 t 1693649 
+02:59:10 g 
+Failed to write while dumping service power: Broken pipe
+02:59:18 f 1113600 1113600 768000 768000 
+02:59:18 m 4161480
+02:59:18 w Awake
+02:59:18 c VmRSS:=719624 VmSwap:=258688 
+02:59:18 a VmRSS:=241308 VmSwap:=30000 
+02:59:18 l 24178 frames 6
+02:59:18 t 1696866 
+02:59:18 g 
+Failed to write while dumping service power: Broken pipe
+02:59:24 f 1113600 1113600 768000 768000 
+02:59:24 m 4063956
+02:59:24 w Awake
+02:59:24 c VmRSS:=719624 VmSwap:=258688 
+02:59:24 a VmRSS:=242588 VmSwap:=30000 
+02:59:24 l 24215 frames 6
+02:59:24 t 1700121 
+02:59:24 g 
+Failed to write while dumping service power: Broken pipe
+02:59:30 f 1113600 1113600 768000 768000 
+02:59:30 m 4004648
+02:59:30 w Awake
+02:59:30 c VmRSS:=719624 VmSwap:=258688 
+02:59:30 a VmRSS:=243996 VmSwap:=30000 
+02:59:30 l 24252 frames 6
+02:59:30 t 1703388 
+02:59:30 g 
+Failed to write while dumping service power: Broken pipe
+02:59:36 f 1113600 1113600 768000 768000 
+02:59:36 m 4256312
+02:59:36 w Awake
+02:59:36 c VmRSS:=719624 VmSwap:=258688 
+02:59:36 a VmRSS:=245404 VmSwap:=30000 
+02:59:36 l 24252 frames 6
+02:59:36 t 1707265 
+02:59:36 g 
+Failed to write while dumping service power: Broken pipe
+02:59:44 f 1113600 1113600 768000 768000 
+02:59:44 m 4163584
+02:59:44 w Awake
+02:59:44 c VmRSS:=719624 VmSwap:=258688 
+02:59:44 a VmRSS:=240460 VmSwap:=30000 
+02:59:44 l 24289 frames 6
+02:59:44 t 1711800 
+02:59:44 g 
+Failed to write while dumping service power: Broken pipe
+02:59:53 f 1113600 1113600 768000 768000 
+02:59:53 m 4077472
+02:59:53 w Awake
+02:59:53 c VmRSS:=719624 VmSwap:=258688 
+02:59:53 a VmRSS:=241868 VmSwap:=30000 
+02:59:53 l 24363 frames 6
+02:59:53 t 1716712 
+02:59:53 g 
+Failed to write while dumping service power: Broken pipe
+03:00:02 f 1113600 1113600 768000 768000 
+03:00:02 m 4024588
+03:00:02 w Awake
+03:00:02 c VmRSS:=719624 VmSwap:=258688 
+03:00:02 a VmRSS:=244044 VmSwap:=30000 
+03:00:02 l 24400 frames 6
+03:00:02 t 1721161 
+03:00:02 g 
+Failed to write while dumping service power: Broken pipe
+03:00:10 f 1113600 1113600 768000 768000 
+03:00:10 m 4174988
+03:00:10 w Awake
+03:00:10 c VmRSS:=719624 VmSwap:=258688 
+03:00:10 a VmRSS:=245708 VmSwap:=30000 
+03:00:10 l 24437 frames 6
+03:00:10 t 1724428 
+03:00:10 g 
+Failed to write while dumping service power: Broken pipe
+03:00:16 f 1113600 1113600 768000 768000 
+03:00:16 m 4089124
+03:00:16 w Awake
+03:00:16 c VmRSS:=719624 VmSwap:=258688 
+03:00:16 a VmRSS:=246988 VmSwap:=30000 
+03:00:16 l 24437 frames 6
+03:00:16 t 1727639 
+03:00:16 g 
+Failed to write while dumping service power: Broken pipe
+03:00:22 f 1113600 1113600 768000 768000 
+03:00:22 m 4118880
+03:00:22 w Awake
+03:00:22 c VmRSS:=719624 VmSwap:=258688 
+03:00:22 a VmRSS:=241324 VmSwap:=30000 
+03:00:22 l 24474 frames 6
+03:00:22 t 1731209 
+03:00:22 g 
+Failed to write while dumping service power: Broken pipe
+03:00:29 f 1113600 1113600 768000 768000 
+03:00:29 m 4016524
+03:00:29 w Awake
+03:00:29 c VmRSS:=719624 VmSwap:=258688 
+03:00:29 a VmRSS:=243244 VmSwap:=30000 
+03:00:29 l 24511 frames 6
+03:00:29 t 1735352 
+03:00:29 g 
+Failed to write while dumping service power: Broken pipe
+03:00:37 f 1113600 1113600 768000 768000 
+03:00:37 m 4173932
+03:00:37 w Awake
+03:00:37 c VmRSS:=719624 VmSwap:=258688 
+03:00:37 a VmRSS:=244396 VmSwap:=30000 
+03:00:37 l 24548 frames 6
+03:00:37 t 1738420 
+03:00:37 g 
+Failed to write while dumping service power: Broken pipe
+03:00:42 f 1113600 1113600 768000 768000 
+03:00:42 m 4191196
+03:00:42 w Awake
+03:00:42 c VmRSS:=719624 VmSwap:=258688 
+03:00:42 a VmRSS:=245932 VmSwap:=30000 
+03:00:42 l 24585 frames 6
+03:00:42 t 1741405 
+03:00:42 g 
+Failed to write while dumping service power: Broken pipe
+03:00:48 f 1113600 1113600 768000 768000 
+03:00:48 m 4104496
+03:00:48 w Awake
+03:00:48 c VmRSS:=719624 VmSwap:=258688 
+03:00:48 a VmRSS:=240188 VmSwap:=30000 
+03:00:48 l 24585 frames 6
+03:00:48 t 1744822 
+03:00:48 g 
+Failed to write while dumping service power: Broken pipe
+03:00:54 f 1113600 1113600 768000 768000 
+03:00:54 m 4023024
+03:00:54 w Awake
+03:00:54 c VmRSS:=719624 VmSwap:=258688 
+03:00:54 a VmRSS:=241724 VmSwap:=30000 
+03:00:54 l 24622 frames 6
+03:00:54 t 1747965 
+03:00:54 g 
+Failed to write while dumping service power: Broken pipe
+03:01:00 f 1113600 1113600 768000 768000 
+03:01:00 m 4033232
+03:01:00 w Awake
+03:01:00 c VmRSS:=719624 VmSwap:=258688 
+03:01:00 a VmRSS:=243132 VmSwap:=30000 
+03:01:00 l 24659 frames 6
+03:01:00 t 1751317 
+03:01:00 g 
+Failed to write while dumping service power: Broken pipe
+03:01:07 f 1113600 1113600 768000 768000 
+03:01:07 m 3964448
+03:01:07 w Awake
+03:01:07 c VmRSS:=719624 VmSwap:=258688 
+03:01:07 a VmRSS:=244540 VmSwap:=30000 
+03:01:07 l 24696 frames 6
+03:01:07 t 1754526 
+03:01:07 g 
+Failed to write while dumping service power: Broken pipe
+03:01:13 f 883200 1113600 768000 768000 
+03:01:13 m 4109304
+03:01:13 w Awake
+03:01:13 c VmRSS:=719624 VmSwap:=258688 
+03:01:13 a VmRSS:=245948 VmSwap:=30000 
+03:01:13 l 24733 frames 6
+03:01:13 t 1757877 
+03:01:13 g 
+Failed to write while dumping service power: Broken pipe
+03:01:19 f 998400 1113600 768000 768000 
+03:01:19 m 4142884
+03:01:19 w Awake
+03:01:19 c VmRSS:=719624 VmSwap:=258688 
+03:01:19 a VmRSS:=240716 VmSwap:=30000 
+03:01:19 l 24733 frames 6
+03:01:19 t 1761211 
+03:01:19 g 
+Failed to write while dumping service power: Broken pipe
+03:01:25 f 1113600 1113600 768000 768000 
+03:01:25 m 4057444
+03:01:25 w Awake
+03:01:25 c VmRSS:=719624 VmSwap:=258688 
+03:01:25 a VmRSS:=242636 VmSwap:=30000 
+03:01:25 l 24807 frames 6
+03:01:25 t 1766148 
+03:01:25 g 
+Failed to write while dumping service power: Broken pipe
+03:01:35 f 1113600 1113600 768000 768000 
+03:01:35 m 3950492
+03:01:35 w Awake
+03:01:35 c VmRSS:=719624 VmSwap:=258688 
+03:01:35 a VmRSS:=244684 VmSwap:=30000 
+03:01:35 l 24844 frames 6
+03:01:35 t 1770336 
+03:01:35 g 
+Failed to write while dumping service power: Broken pipe
+03:01:43 f 1113600 1113600 768000 768000 
+03:01:43 m 4200220
+03:01:43 w Awake
+03:01:43 c VmRSS:=719624 VmSwap:=258688 
+03:01:43 a VmRSS:=246348 VmSwap:=30000 
+03:01:43 l 24844 frames 6
+03:01:43 t 1773778 
+03:01:43 g 
+Failed to write while dumping service power: Broken pipe
+03:01:49 f 1113600 1113600 768000 768000 
+03:01:49 m 4151900
+03:01:49 w Awake
+03:01:49 c VmRSS:=719624 VmSwap:=258688 
+03:01:49 a VmRSS:=240972 VmSwap:=30000 
+03:01:49 l 24918 frames 6
+03:01:49 t 1779065 
+03:01:49 g 
+Failed to write while dumping service power: Broken pipe
+03:01:58 f 1113600 1113600 768000 768000 
+03:01:58 m 4113984
+03:01:58 w Awake
+03:01:58 c VmRSS:=724768 VmSwap:=258688 
+03:01:58 a VmRSS:=248140 VmSwap:=30000 
+03:01:58 l 25143 frames 7
+03:01:58 t 1782835 
+03:01:58 g 
+Failed to write while dumping service power: Broken pipe
+03:02:05 f 1113600 1113600 768000 768000 
+03:02:05 m 4010712
+03:02:05 w Awake
+03:02:05 c VmRSS:=725728 VmSwap:=258688 
+03:02:05 a VmRSS:=241236 VmSwap:=30000 
+03:02:05 l 25273 frames 7
+03:02:05 t 1785833 
+03:02:05 g 
+Failed to write while dumping service power: Broken pipe
+03:02:11 f 1113600 1113600 768000 768000 
+03:02:11 m 3966444
+03:02:11 w Awake
+03:02:11 c VmRSS:=725728 VmSwap:=258688 
+03:02:11 a VmRSS:=242644 VmSwap:=30000 
+03:02:11 l 25273 frames 7
+03:02:11 t 1788996 
+03:02:11 g 
+Failed to write while dumping service power: Broken pipe
+03:02:17 f 1113600 1113600 768000 768000 
+03:02:17 m 4132648
+03:02:17 w Awake
+03:02:17 c VmRSS:=725776 VmSwap:=258688 
+03:02:17 a VmRSS:=244180 VmSwap:=30000 
+03:02:17 l 25310 frames 7
+03:02:17 t 1792175 
+03:02:17 g 
+Failed to write while dumping service power: Broken pipe
+03:02:23 f 1113600 883200 768000 768000 
+03:02:23 m 4147604
+03:02:23 w Awake
+03:02:23 c VmRSS:=725776 VmSwap:=258688 
+03:02:23 a VmRSS:=245588 VmSwap:=30000 
+03:02:23 l 25347 frames 7
+03:02:23 t 1795060 
+03:02:23 g 
+Failed to write while dumping service power: Broken pipe
+03:02:29 f 1113600 1113600 768000 768000 
+03:02:29 m 4081556
+03:02:29 w Awake
+03:02:29 c VmRSS:=725776 VmSwap:=258688 
+03:02:29 a VmRSS:=247252 VmSwap:=30000 
+03:02:29 l 25347 frames 7
+03:02:29 t 1797978 
+03:02:29 g 
+Failed to write while dumping service power: Broken pipe
+03:02:35 f 1113600 1113600 768000 768000 
+03:02:35 m 4029652
+03:02:35 w Awake
+03:02:35 c VmRSS:=725816 VmSwap:=258688 
+03:02:35 a VmRSS:=241428 VmSwap:=30000 
+03:02:35 l 25384 frames 7
+03:02:35 t 1801152 
+03:02:35 g 
+Failed to write while dumping service power: Broken pipe
+03:02:41 f 998400 1113600 768000 768000 
+03:02:41 m 4002272
+03:02:41 w Awake
+03:02:41 c VmRSS:=725816 VmSwap:=258688 
+03:02:41 a VmRSS:=242708 VmSwap:=30000 
+03:02:41 l 25421 frames 7
+03:02:41 t 1804349 
+03:02:41 g 
+Failed to write while dumping service power: Broken pipe
+03:02:47 f 1113600 1113600 768000 768000 
+03:02:47 m 4177380
+03:02:47 w Awake
+03:02:47 c VmRSS:=725816 VmSwap:=258688 
+03:02:47 a VmRSS:=244244 VmSwap:=30000 
+03:02:47 l 25421 frames 7
+03:02:47 t 1807300 
+03:02:47 g 
+Failed to write while dumping service power: Broken pipe
+03:02:53 f 1113600 1113600 768000 768000 
+03:02:53 m 4155580
+03:02:53 w Awake
+03:02:53 c VmRSS:=725816 VmSwap:=258688 
+03:02:53 a VmRSS:=245652 VmSwap:=30000 
+03:02:53 l 25458 frames 7
+03:02:53 t 1810323 
+03:02:53 g 
+Failed to write while dumping service power: Broken pipe
+03:02:59 f 1113600 1113600 768000 768000 
+03:02:59 m 4117288
+03:02:59 w Awake
+03:02:59 c VmRSS:=725924 VmSwap:=258688 
+03:02:59 a VmRSS:=247060 VmSwap:=30000 
+03:02:59 l 25495 frames 7
+03:02:59 t 1813332 
+03:02:59 g 
+Failed to write while dumping service power: Broken pipe
+03:03:05 f 998400 787200 768000 768000 
+03:03:05 m 4030248
+03:03:05 w Awake
+03:03:05 c VmRSS:=725924 VmSwap:=258688 
+03:03:05 a VmRSS:=242012 VmSwap:=30000 
+03:03:05 l 25495 frames 7
+03:03:05 t 1816792 
+03:03:05 g 
+Failed to write while dumping service power: Broken pipe
+03:03:12 f 1113600 1113600 768000 768000 
+03:03:12 m 4038436
+03:03:12 w Awake
+03:03:12 c VmRSS:=725924 VmSwap:=258688 
+03:03:12 a VmRSS:=243420 VmSwap:=30000 
+03:03:12 l 25532 frames 7
+03:03:12 t 1820040 
+03:03:12 g 
+Failed to write while dumping service power: Broken pipe
+03:03:18 f 1113600 1113600 768000 768000 
+03:03:18 m 4224128
+03:03:18 w Awake
+03:03:18 c VmRSS:=725932 VmSwap:=258688 
+03:03:18 a VmRSS:=245084 VmSwap:=30000 
+03:03:18 l 25569 frames 7
+03:03:18 t 1823577 
+03:03:18 g 
+Failed to write while dumping service power: Broken pipe
+03:03:25 f 1113600 1113600 768000 768000 
+03:03:25 m 4131796
+03:03:25 w Awake
+03:03:25 c VmRSS:=725932 VmSwap:=258688 
+03:03:25 a VmRSS:=246364 VmSwap:=30000 
+03:03:25 l 25606 frames 7
+03:03:25 t 1826443 
+03:03:25 g 
+Failed to write while dumping service power: Broken pipe
+03:03:31 f 1113600 1113600 768000 768000 
+03:03:31 m 4129976
+03:03:31 w Awake
+03:03:31 c VmRSS:=725932 VmSwap:=258688 
+03:03:31 a VmRSS:=248028 VmSwap:=30000 
+03:03:31 l 25606 frames 7
+03:03:31 t 1829420 
+03:03:31 g 
+Failed to write while dumping service power: Broken pipe
+03:03:37 f 1113600 1113600 768000 768000 
+03:03:37 m 4072112
+03:03:37 w Awake
+03:03:37 c VmRSS:=725984 VmSwap:=258688 
+03:03:37 a VmRSS:=241896 VmSwap:=30000 
+03:03:37 l 25643 frames 7
+03:03:37 t 1832290 
+03:03:37 g 
+Failed to write while dumping service power: Broken pipe
+03:03:42 f 1113600 1113600 768000 768000 
+03:03:42 m 3984732
+03:03:42 w Awake
+03:03:42 c VmRSS:=725856 VmSwap:=258944 
+03:03:42 a VmRSS:=243304 VmSwap:=30128 
+03:03:42 l 25680 frames 7
+03:03:42 t 1835246 
+03:03:42 g 
+Failed to write while dumping service power: Broken pipe
+03:03:48 f 1113600 1113600 768000 768000 
+03:03:48 m 4087308
+03:03:48 w Awake
+03:03:48 c VmRSS:=725856 VmSwap:=258944 
+03:03:48 a VmRSS:=244584 VmSwap:=30128 
+03:03:48 l 25680 frames 7
+03:03:48 t 1838059 
+03:03:48 g 
+Failed to write while dumping service power: Broken pipe
+03:03:54 f 1113600 1113600 768000 768000 
+03:03:54 m 4254180
+03:03:54 w Awake
+03:03:54 c VmRSS:=725756 VmSwap:=258944 
+03:03:54 a VmRSS:=246248 VmSwap:=30128 
+03:03:54 l 25717 frames 7
+03:03:54 t 1841303 
+03:03:54 g 
+Failed to write while dumping service power: Broken pipe
+03:04:00 f 1113600 1113600 768000 768000 
+03:04:00 m 4185416
+03:04:00 w Awake
+03:04:00 c VmRSS:=725756 VmSwap:=258944 
+03:04:00 a VmRSS:=247784 VmSwap:=30128 
+03:04:00 l 25754 frames 7
+03:04:00 t 1844409 
+03:04:00 g 
+Failed to write while dumping service power: Broken pipe
+03:04:06 f 1113600 1113600 768000 768000 
+03:04:06 m 4176112
+03:04:06 w Awake
+03:04:06 c VmRSS:=725756 VmSwap:=258944 
+03:04:06 a VmRSS:=242340 VmSwap:=30128 
+03:04:06 l 25754 frames 7
+03:04:06 t 1847493 
+03:04:06 g 
+Failed to write while dumping service power: Broken pipe
+03:04:13 f 1113600 1113600 768000 768000 
+03:04:13 m 4214308
+03:04:13 w Awake
+03:04:13 c VmRSS:=718844 VmSwap:=265856 
+03:04:13 a VmRSS:=242084 VmSwap:=31664 
+03:04:13 l 25791 frames 7
+03:04:13 t 1850209 
+03:04:13 g 
+Failed to write while dumping service power: Broken pipe
+03:04:18 f 1113600 1113600 768000 768000 
+03:04:18 m 4150640
+03:04:18 w Awake
+03:04:18 c VmRSS:=718844 VmSwap:=265856 
+03:04:18 a VmRSS:=243492 VmSwap:=31664 
+03:04:18 l 25791 frames 7
+03:04:18 t 1853031 
+03:04:18 g 
+Failed to write while dumping service power: Broken pipe
+03:04:24 f 1113600 1113600 768000 768000 
+03:04:24 m 4412732
+03:04:24 w Awake
+03:04:24 c VmRSS:=718844 VmSwap:=265856 
+03:04:24 a VmRSS:=244900 VmSwap:=31664 
+03:04:24 l 25828 frames 7
+03:04:24 t 1856118 
+03:04:24 g 
+Failed to write while dumping service power: Broken pipe
+03:04:30 f 1113600 1113600 768000 768000 
+03:04:30 m 4329164
+03:04:30 w Awake
+03:04:30 c VmRSS:=718844 VmSwap:=265856 
+03:04:30 a VmRSS:=239076 VmSwap:=31664 
+03:04:30 l 25865 frames 7
+03:04:30 t 1859098 
+03:04:30 g 
+Failed to write while dumping service power: Broken pipe
+03:04:36 f 1113600 1113600 768000 768000 
+03:04:36 m 4355324
+03:04:36 w Awake
+03:04:36 c VmRSS:=718844 VmSwap:=265856 
+03:04:36 a VmRSS:=240484 VmSwap:=31664 
+03:04:36 l 25865 frames 7
+03:04:36 t 1861982 
+03:04:36 g 
+Failed to write while dumping service power: Broken pipe
+03:04:41 f 1113600 1113600 768000 768000 
+03:04:41 m 4299884
+03:04:41 w Awake
+03:04:41 c VmRSS:=718844 VmSwap:=265856 
+03:04:41 a VmRSS:=241764 VmSwap:=31664 
+03:04:41 l 25902 frames 7
+03:04:41 t 1865049 
+03:04:41 g 
+Failed to write while dumping service power: Broken pipe
+03:04:47 f 1113600 1113600 768000 768000 
+03:04:47 m 4253640
+03:04:47 w Awake
+03:04:47 c VmRSS:=718844 VmSwap:=265856 
+03:04:47 a VmRSS:=243300 VmSwap:=31664 
+03:04:47 l 25939 frames 7
+03:04:47 t 1868051 
+03:04:47 g 
+Failed to write while dumping service power: Broken pipe
+03:04:53 f 1113600 1113600 768000 768000 
+03:04:53 m 4380824
+03:04:53 w Awake
+03:04:53 c VmRSS:=718844 VmSwap:=265856 
+03:04:53 a VmRSS:=244836 VmSwap:=31664 
+03:04:53 l 25939 frames 7
+03:04:53 t 1871104 
+03:04:53 g 
+Failed to write while dumping service power: Broken pipe
+03:04:59 f 1113600 1113600 768000 768000 
+03:04:59 m 4367252
+03:04:59 w Awake
+03:04:59 c VmRSS:=718844 VmSwap:=265856 
+03:04:59 a VmRSS:=239136 VmSwap:=31664 
+03:04:59 l 25976 frames 7
+03:04:59 t 1873993 
+03:04:59 g 
+Failed to write while dumping service power: Broken pipe
+03:05:05 f 1113600 787200 768000 768000 
+03:05:05 m 4312360
+03:05:05 w Awake
+03:05:05 c VmRSS:=718844 VmSwap:=265856 
+03:05:05 a VmRSS:=240288 VmSwap:=31664 
+03:05:05 l 25976 frames 7
+03:05:05 t 1876954 
+03:05:05 g 
+Failed to write while dumping service power: Broken pipe
+03:05:11 f 1113600 1113600 768000 768000 
+03:05:11 m 4225452
+03:05:11 w Awake
+03:05:11 c VmRSS:=718844 VmSwap:=265856 
+03:05:11 a VmRSS:=242080 VmSwap:=31664 
+03:05:11 l 26013 frames 7
+03:05:11 t 1879952 
+03:05:11 g 
+Failed to write while dumping service power: Broken pipe
+03:05:17 f 1113600 1113600 768000 768000 
+03:05:17 m 4244464
+03:05:17 w Awake
+03:05:17 c VmRSS:=718844 VmSwap:=265856 
+03:05:17 a VmRSS:=243360 VmSwap:=31664 
+03:05:17 l 26050 frames 7
+03:05:17 t 1883138 
+03:05:17 g 
+Failed to write while dumping service power: Broken pipe
+03:05:23 f 1113600 1113600 768000 768000 
+03:05:23 m 4169536
+03:05:23 w Awake
+03:05:23 c VmRSS:=718844 VmSwap:=265856 
+03:05:23 a VmRSS:=245024 VmSwap:=31664 
+03:05:23 l 26087 frames 7
+03:05:23 t 1886551 
+03:05:23 g 
+Failed to write while dumping service power: Broken pipe
+03:05:30 f 1113600 1113600 768000 768000 
+03:05:30 m 4405132
+03:05:30 w Awake
+03:05:30 c VmRSS:=718844 VmSwap:=265856 
+03:05:30 a VmRSS:=239236 VmSwap:=31664 
+03:05:30 l 26087 frames 7
+03:05:30 t 1889431 
+03:05:30 g 
+Failed to write while dumping service power: Broken pipe
+03:05:36 f 1113600 1113600 768000 768000 
+03:05:36 m 4326024
+03:05:36 w Awake
+03:05:36 c VmRSS:=718844 VmSwap:=265856 
+03:05:36 a VmRSS:=240516 VmSwap:=31664 
+03:05:36 l 26124 frames 7
+03:05:36 t 1892749 
+03:05:36 g 
+Failed to write while dumping service power: Broken pipe
+03:05:42 f 1113600 1113600 768000 768000 
+03:05:42 m 4262060
+03:05:42 w Awake
+03:05:42 c VmRSS:=718844 VmSwap:=265856 
+03:05:42 a VmRSS:=242180 VmSwap:=31664 
+03:05:42 l 26161 frames 7
+03:05:42 t 1895669 
+03:05:42 g 
+Failed to write while dumping service power: Broken pipe
+03:05:48 f 1113600 1113600 768000 768000 
+03:05:48 m 4263540
+03:05:48 w Awake
+03:05:48 c VmRSS:=718844 VmSwap:=265856 
+03:05:48 a VmRSS:=243716 VmSwap:=31664 
+03:05:48 l 26161 frames 7
+03:05:48 t 1898979 
+03:05:48 g 
+Failed to write while dumping service power: Broken pipe
+03:05:54 f 1113600 1113600 768000 768000 
+03:05:54 m 4219960
+03:05:54 w Awake
+03:05:54 c VmRSS:=718844 VmSwap:=265856 
+03:05:54 a VmRSS:=245380 VmSwap:=31664 
+03:05:54 l 26198 frames 7
+03:05:54 t 1902341 
+03:05:54 g 
+Failed to write while dumping service power: Broken pipe
+03:06:01 f 1113600 998400 768000 768000 
+03:06:01 m 4392416
+03:06:01 w Awake
+03:06:01 c VmRSS:=718844 VmSwap:=265856 
+03:06:01 a VmRSS:=239556 VmSwap:=31664 
+03:06:01 l 26235 frames 7
+03:06:01 t 1905386 
+03:06:01 g 
+Failed to write while dumping service power: Broken pipe
+03:06:07 f 998400 1113600 768000 768000 
+03:06:07 m 4391392
+03:06:07 w Awake
+03:06:07 c VmRSS:=718844 VmSwap:=265856 
+03:06:07 a VmRSS:=241220 VmSwap:=31664 
+03:06:07 l 26272 frames 7
+03:06:07 t 1908692 
+03:06:07 g 
+Failed to write while dumping service power: Broken pipe
+03:06:14 f 1113600 1113600 768000 768000 
+03:06:14 m 4320840
+03:06:14 w Awake
+03:06:14 c VmRSS:=718844 VmSwap:=265856 
+03:06:14 a VmRSS:=242756 VmSwap:=31664 
+03:06:14 l 26272 frames 7
+03:06:14 t 1911781 
+03:06:14 g 
+Failed to write while dumping service power: Broken pipe
+03:06:20 f 1113600 1113600 768000 768000 
+03:06:20 m 4240444
+03:06:20 w Awake
+03:06:20 c VmRSS:=718844 VmSwap:=265856 
+03:06:20 a VmRSS:=244292 VmSwap:=31664 
+03:06:20 l 26309 frames 7
+03:06:20 t 1914765 
+03:06:20 g 
+Failed to write while dumping service power: Broken pipe
+03:06:26 f 1113600 1113600 768000 768000 
+03:06:26 m 4226576
+03:06:26 w Awake
+03:06:26 c VmRSS:=718844 VmSwap:=265856 
+03:06:26 a VmRSS:=246084 VmSwap:=31664 
+03:06:26 l 26346 frames 7
+03:06:26 t 1918598 
+03:06:26 g 
+Failed to write while dumping service power: Broken pipe
+03:06:33 f 787200 1113600 768000 768000 
+03:06:33 m 4386576
+03:06:33 w Awake
+03:06:33 c VmRSS:=718844 VmSwap:=265856 
+03:06:33 a VmRSS:=240700 VmSwap:=31664 
+03:06:33 l 26346 frames 7
+03:06:33 t 1921908 
+03:06:33 g 
+Failed to write while dumping service power: Broken pipe
+03:06:40 f 1113600 1113600 768000 768000 
+03:06:40 m 4315384
+03:06:40 w Awake
+03:06:40 c VmRSS:=718776 VmSwap:=265856 
+03:06:40 a VmRSS:=242108 VmSwap:=31664 
+03:06:40 l 26383 frames 7
+03:06:40 t 1924989 
+03:06:40 g 
+Failed to write while dumping service power: Broken pipe
+03:06:46 f 1113600 1113600 768000 768000 
+03:06:46 m 4318504
+03:06:46 w Awake
+03:06:46 c VmRSS:=718776 VmSwap:=265856 
+03:06:46 a VmRSS:=243900 VmSwap:=31664 
+03:06:46 l 26420 frames 7
+03:06:46 t 1929402 
+03:06:46 g 
+Failed to write while dumping service power: Broken pipe
+03:06:55 f 1113600 1113600 768000 768000 
+03:06:55 m 4207360
+03:06:55 w Awake
+03:06:55 c VmRSS:=718776 VmSwap:=265856 
+03:06:55 a VmRSS:=239268 VmSwap:=31664 
+03:06:55 l 26457 frames 7
+03:06:55 t 1934332 
+03:06:55 g 
+Failed to write while dumping service power: Broken pipe
+03:07:05 f 1113600 1113600 768000 768000 
+03:07:05 m 4348560
+03:07:05 w Awake
+03:07:05 c VmRSS:=718776 VmSwap:=265856 
+03:07:05 a VmRSS:=241444 VmSwap:=31664 
+03:07:05 l 26494 frames 7
+03:07:05 t 1938919 
+03:07:05 g 
+Failed to write while dumping service power: Broken pipe
+03:07:14 f 1113600 1113600 768000 768000 
+03:07:14 m 4350968
+03:07:14 w Awake
+03:07:14 c VmRSS:=718776 VmSwap:=265856 
+03:07:14 a VmRSS:=243748 VmSwap:=31664 
+03:07:14 l 26531 frames 7
+03:07:14 t 1943586 
+03:07:14 g 
+Failed to write while dumping service power: Broken pipe
+03:07:23 f 1113600 1113600 768000 768000 
+03:07:23 m 4241880
+03:07:23 w Awake
+03:07:23 c VmRSS:=718776 VmSwap:=265856 
+03:07:23 a VmRSS:=245924 VmSwap:=31664 
+03:07:23 l 26568 frames 7
+03:07:23 t 1948184 
+03:07:23 g 
+Failed to write while dumping service power: Broken pipe
+03:07:32 f 1113600 1113600 768000 768000 
+03:07:32 m 4218956
+03:07:32 w Awake
+03:07:32 c VmRSS:=718776 VmSwap:=265856 
+03:07:32 a VmRSS:=240964 VmSwap:=31664 
+03:07:32 l 26605 frames 7
+03:07:32 t 1952715 
+03:07:32 g 
+Failed to write while dumping service power: Broken pipe
+03:07:41 f 883200 998400 768000 768000 
+03:07:41 m 4335988
+03:07:41 w Awake
+03:07:41 c VmRSS:=718776 VmSwap:=265856 
+03:07:41 a VmRSS:=243140 VmSwap:=31664 
+03:07:41 l 26642 frames 7
+03:07:41 t 1957194 
+03:07:41 g 
+Failed to write while dumping service power: Broken pipe
+03:07:50 f 1113600 1113600 768000 768000 
+03:07:50 m 4272952
+03:07:50 w Awake
+03:07:50 c VmRSS:=718776 VmSwap:=265856 
+03:07:50 a VmRSS:=245316 VmSwap:=31664 
+03:07:50 l 26679 frames 7
+03:07:50 t 1961734 
+03:07:50 g 
+Failed to write while dumping service power: Broken pipe
+03:07:59 f 1113600 1113600 768000 768000 
+03:07:59 m 4202888
+03:07:59 w Awake
+03:07:59 c VmRSS:=718776 VmSwap:=265856 
+03:07:59 a VmRSS:=240632 VmSwap:=31664 
+03:07:59 l 26753 frames 7
+03:07:59 t 1966087 
+03:07:59 g 
+Failed to write while dumping service power: Broken pipe
+03:08:08 f 1113600 1113600 768000 768000 
+03:08:08 m 4365208
+03:08:08 w Awake
+03:08:08 c VmRSS:=718776 VmSwap:=265856 
+03:08:08 a VmRSS:=242808 VmSwap:=31664 
+03:08:08 l 26753 frames 7
+03:08:08 t 1970476 
+03:08:08 g 
+Failed to write while dumping service power: Broken pipe
+03:08:16 f 1113600 1113600 768000 768000 
+03:08:16 m 4280636
+03:08:16 w Awake
+03:08:16 c VmRSS:=718776 VmSwap:=265856 
+03:08:16 a VmRSS:=244984 VmSwap:=31664 
+03:08:16 l 26790 frames 7
+03:08:16 t 1974899 
+03:08:16 g 
+Failed to write while dumping service power: Broken pipe
+03:08:25 f 1113600 1113600 768000 768000 
+03:08:25 m 4218132
+03:08:25 w Awake
+03:08:25 c VmRSS:=718776 VmSwap:=265856 
+03:08:25 a VmRSS:=239540 VmSwap:=31664 
+03:08:25 l 26827 frames 7
+03:08:25 t 1979212 
+03:08:25 g 
+Failed to write while dumping service power: Broken pipe
+03:08:34 f 1113600 1113600 768000 768000 
+03:08:34 m 4233132
+03:08:34 w Awake
+03:08:34 c VmRSS:=718776 VmSwap:=265856 
+03:08:34 a VmRSS:=241716 VmSwap:=31664 
+03:08:34 l 26864 frames 7
+03:08:34 t 1983523 
+03:08:34 g 
+Failed to write while dumping service power: Broken pipe
+03:08:42 f 1113600 1113600 768000 768000 
+03:08:42 m 4363780
+03:08:42 w Awake
+03:08:42 c VmRSS:=718776 VmSwap:=265856 
+03:08:42 a VmRSS:=244148 VmSwap:=31664 
+03:08:42 l 26901 frames 7
+03:08:42 t 1987947 
+03:08:42 g 
+Failed to write while dumping service power: Broken pipe
+03:08:51 f 1113600 1113600 768000 768000 
+03:08:51 m 4258584
+03:08:51 w Awake
+03:08:51 c VmRSS:=718776 VmSwap:=265856 
+03:08:51 a VmRSS:=246068 VmSwap:=31664 
+03:08:51 l 26938 frames 7
+03:08:51 t 1992569 
+03:08:51 g 
+Failed to write while dumping service power: Broken pipe
+03:09:00 f 1113600 1113600 768000 768000 
+03:09:00 m 4240208
+03:09:00 w Awake
+03:09:00 c VmRSS:=718776 VmSwap:=265856 
+03:09:00 a VmRSS:=241168 VmSwap:=31664 
+03:09:00 l 26975 frames 7
+03:09:00 t 1997139 
+03:09:00 g 
+Failed to write while dumping service power: Broken pipe
+03:09:09 f 1113600 1113600 768000 768000 
+03:09:09 m 4329924
+03:09:09 w Awake
+03:09:09 c VmRSS:=718776 VmSwap:=265856 
+03:09:09 a VmRSS:=243600 VmSwap:=31664 
+03:09:09 l 27012 frames 7
+03:09:09 t 2001773 
+03:09:09 g 
+Failed to write while dumping service power: Broken pipe
+03:09:18 f 1113600 1113600 768000 768000 
+03:09:18 m 4287156
+03:09:18 w Awake
+03:09:18 c VmRSS:=718776 VmSwap:=265856 
+03:09:18 a VmRSS:=245904 VmSwap:=31664 
+03:09:18 l 27086 frames 7
+03:09:18 t 2006444 
+03:09:18 g 
+Failed to write while dumping service power: Broken pipe
+03:09:28 f 1113600 1113600 768000 768000 
+03:09:28 m 4266396
+03:09:28 w Awake
+03:09:28 c VmRSS:=718776 VmSwap:=265856 
+03:09:28 a VmRSS:=240700 VmSwap:=31664 
+03:09:28 l 27086 frames 7
+03:09:28 t 2010959 
+03:09:28 g 
+Failed to write while dumping service power: Broken pipe
+03:09:37 f 1113600 1113600 768000 768000 
+03:09:37 m 4150192
+03:09:37 w Awake
+03:09:37 c VmRSS:=718776 VmSwap:=265856 
+03:09:37 a VmRSS:=242748 VmSwap:=31664 
+03:09:37 l 27160 frames 7
+03:09:37 t 2015316 
+03:09:37 g 
+Failed to write while dumping service power: Broken pipe
+03:09:45 f 883200 1113600 768000 768000 
+03:09:45 m 4294196
+03:09:45 w Awake
+03:09:45 c VmRSS:=718776 VmSwap:=265856 
+03:09:45 a VmRSS:=245052 VmSwap:=31536 
+03:09:45 l 27197 frames 7
+03:09:45 t 2019706 
+03:09:45 g 
+Failed to write while dumping service power: Broken pipe
+03:09:54 f 1113600 1113600 768000 768000 
+03:09:54 m 4305224
+03:09:54 w Awake
+03:09:54 c VmRSS:=718776 VmSwap:=265856 
+03:09:54 a VmRSS:=239920 VmSwap:=31536 
+03:09:54 l 27197 frames 7
+03:09:54 t 2024007 
+03:09:54 g 
+Failed to write while dumping service power: Broken pipe
+03:10:02 f 1113600 1113600 768000 768000 
+03:10:02 m 4225836
+03:10:02 w Awake
+03:10:02 c VmRSS:=718776 VmSwap:=265856 
+03:10:02 a VmRSS:=242224 VmSwap:=31536 
+03:10:02 l 27271 frames 7
+03:10:02 t 2028420 
+03:10:02 g 
+Failed to write while dumping service power: Broken pipe
+03:10:11 f 1113600 1113600 768000 768000 
+03:10:11 m 4164696
+03:10:11 w Awake
+03:10:11 c VmRSS:=718776 VmSwap:=265856 
+03:10:11 a VmRSS:=244528 VmSwap:=31536 
+03:10:11 l 27308 frames 7
+03:10:11 t 2033135 
+03:10:11 g 
+Failed to write while dumping service power: Broken pipe
+03:10:20 f 1113600 1113600 768000 768000 
+03:10:20 m 4353768
+03:10:20 w Awake
+03:10:20 c VmRSS:=718776 VmSwap:=265856 
+03:10:20 a VmRSS:=239388 VmSwap:=31536 
+03:10:20 l 27345 frames 7
+03:10:20 t 2037505 
+03:10:20 g 
+Failed to write while dumping service power: Broken pipe
+03:10:29 f 1113600 1113600 768000 768000 
+03:10:29 m 4269392
+03:10:29 w Awake
+03:10:29 c VmRSS:=718776 VmSwap:=265856 
+03:10:29 a VmRSS:=241180 VmSwap:=31536 
+03:10:29 l 27382 frames 7
+03:10:29 t 2041757 
+03:10:29 g 
+Failed to write while dumping service power: Broken pipe
+03:10:38 f 1113600 1113600 768000 768000 
+03:10:38 m 4230944
+03:10:38 w Awake
+03:10:38 c VmRSS:=718776 VmSwap:=265856 
+03:10:38 a VmRSS:=243484 VmSwap:=31536 
+03:10:38 l 27419 frames 7
+03:10:38 t 2046622 
+03:10:38 g 
+Failed to write while dumping service power: Broken pipe
+03:10:48 f 1113600 1113600 768000 768000 
+03:10:48 m 4343848
+03:10:48 w Awake
+03:10:48 c VmRSS:=718776 VmSwap:=265856 
+03:10:48 a VmRSS:=238968 VmSwap:=31536 
+03:10:48 l 27456 frames 7
+03:10:48 t 2051366 
+03:10:48 g 
+Failed to write while dumping service power: Broken pipe
+03:10:56 f 1113600 1113600 768000 768000 
+03:10:56 m 4254556
+03:10:56 w Awake
+03:10:56 c VmRSS:=718776 VmSwap:=265856 
+03:10:56 a VmRSS:=240376 VmSwap:=31536 
+03:10:56 l 27456 frames 7
+03:10:56 t 2054105 
+03:10:56 g 
+Failed to write while dumping service power: Broken pipe
+03:11:02 f 1113600 1113600 768000 768000 
+03:11:02 m 4276616
+03:11:02 w Awake
+03:11:02 c VmRSS:=718776 VmSwap:=265856 
+03:11:02 a VmRSS:=241784 VmSwap:=31536 
+03:11:02 l 27493 frames 7
+03:11:02 t 2057121 
+03:11:02 g 
+Failed to write while dumping service power: Broken pipe
+03:11:08 f 1113600 1113600 768000 768000 
+03:11:08 m 4204048
+03:11:08 w Awake
+03:11:08 c VmRSS:=718776 VmSwap:=265856 
+03:11:08 a VmRSS:=243064 VmSwap:=31536 
+03:11:08 l 27530 frames 7
+03:11:08 t 2059931 
+03:11:08 g 
+Failed to write while dumping service power: Broken pipe
+03:11:13 f 1113600 1113600 768000 768000 
+03:11:13 m 4221688
+03:11:13 w Awake
+03:11:13 c VmRSS:=718520 VmSwap:=265856 
+03:11:13 a VmRSS:=244472 VmSwap:=31536 
+03:11:13 l 27530 frames 7
+03:11:13 t 2062877 
+03:11:13 g 
+Failed to write while dumping service power: Broken pipe
+03:11:19 f 1113600 1113600 768000 768000 
+03:11:19 m 4364200
+03:11:19 w Awake
+03:11:19 c VmRSS:=718520 VmSwap:=265856 
+03:11:19 a VmRSS:=238600 VmSwap:=31536 
+03:11:19 l 27567 frames 7
+03:11:19 t 2066144 
+03:11:19 g 
+Failed to write while dumping service power: Broken pipe
+03:11:25 f 1113600 883200 768000 768000 
+03:11:25 m 4312760
+03:11:25 w Awake
+03:11:25 c VmRSS:=718520 VmSwap:=265856 
+03:11:25 a VmRSS:=240264 VmSwap:=31536 
+03:11:25 l 27604 frames 7
+03:11:25 t 2069310 
+03:11:25 g 
+Failed to write while dumping service power: Broken pipe
+03:11:32 f 1113600 1113600 768000 768000 
+03:11:32 m 4326192
+03:11:32 w Awake
+03:11:32 c VmRSS:=718520 VmSwap:=265856 
+03:11:32 a VmRSS:=241800 VmSwap:=31536 
+03:11:32 l 27604 frames 7
+03:11:32 t 2072289 
+03:11:32 g 
+Failed to write while dumping service power: Broken pipe
+03:11:38 f 1113600 1113600 768000 768000 
+03:11:38 m 4240812
+03:11:38 w Awake
+03:11:38 c VmRSS:=718520 VmSwap:=265856 
+03:11:38 a VmRSS:=243336 VmSwap:=31536 
+03:11:38 l 27641 frames 7
+03:11:38 t 2075402 
+03:11:38 g 
+Failed to write while dumping service power: Broken pipe
+03:11:44 f 1113600 1113600 768000 768000 
+03:11:44 m 4161468
+03:11:44 w Awake
+03:11:44 c VmRSS:=718520 VmSwap:=265856 
+03:11:44 a VmRSS:=244872 VmSwap:=31536 
+03:11:44 l 27678 frames 7
+03:11:44 t 2078319 
+03:11:44 g 
+Failed to write while dumping service power: Broken pipe
+03:11:50 f 1113600 1113600 768000 768000 
+03:11:50 m 4159204
+03:11:50 w Awake
+03:11:50 c VmRSS:=718520 VmSwap:=265856 
+03:11:50 a VmRSS:=239376 VmSwap:=31536 
+03:11:50 l 27678 frames 7
+03:11:50 t 2081360 
+03:11:50 g 
+Failed to write while dumping service power: Broken pipe
+03:11:56 f 1113600 1113600 768000 768000 
+03:11:56 m 4324092
+03:11:56 w Awake
+03:11:56 c VmRSS:=718520 VmSwap:=265856 
+03:11:56 a VmRSS:=241040 VmSwap:=31536 
+03:11:56 l 27715 frames 7
+03:11:56 t 2085491 
+03:11:56 g 
+Failed to write while dumping service power: Broken pipe
+03:12:04 f 1113600 1113600 768000 768000 
+03:12:04 m 4244088
+03:12:04 w Awake
+03:12:04 c VmRSS:=718520 VmSwap:=265856 
+03:12:04 a VmRSS:=243088 VmSwap:=31536 
+03:12:04 l 27752 frames 7
+03:12:04 t 2089277 
+03:12:04 g 
+Failed to write while dumping service power: Broken pipe
+03:12:11 f 1113600 1113600 768000 768000 
+03:12:11 m 4231588
+03:12:11 w Awake
+03:12:11 c VmRSS:=718520 VmSwap:=265856 
+03:12:11 a VmRSS:=244496 VmSwap:=31536 
+03:12:11 l 27789 frames 7
+03:12:11 t 2092314 
+03:12:11 g 
+Failed to write while dumping service power: Broken pipe
+03:12:18 f 1113600 1113600 768000 768000 
+03:12:18 m 4058668
+03:12:18 w Awake
+03:12:18 c VmRSS:=718520 VmSwap:=265856 
+03:12:18 a VmRSS:=238892 VmSwap:=31536 
+03:12:18 l 27826 frames 7
+03:12:18 t 2095455 
+03:12:18 g 
+Failed to write while dumping service power: Broken pipe
+03:12:24 f 1113600 1113600 768000 768000 
+03:12:24 m 4267064
+03:12:24 w Awake
+03:12:24 c VmRSS:=718520 VmSwap:=265856 
+03:12:24 a VmRSS:=240556 VmSwap:=31536 
+03:12:24 l 27826 frames 7
+03:12:24 t 2098350 
+03:12:24 g 
+Failed to write while dumping service power: Broken pipe
+03:12:29 f 1113600 1113600 768000 768000 
+03:12:29 m 4200436
+03:12:29 w Awake
+03:12:29 c VmRSS:=718520 VmSwap:=265856 
+03:12:29 a VmRSS:=241964 VmSwap:=31536 
+03:12:29 l 27863 frames 7
+03:12:29 t 2101298 
+03:12:29 g 
+Failed to write while dumping service power: Broken pipe
+03:12:35 f 1113600 1113600 768000 768000 
+03:12:35 m 4134596
+03:12:35 w Awake
+03:12:35 c VmRSS:=718520 VmSwap:=265856 
+03:12:35 a VmRSS:=243500 VmSwap:=31536 
+03:12:35 l 27900 frames 7
+03:12:35 t 2104129 
+03:12:35 g 
+Failed to write while dumping service power: Broken pipe
+03:12:41 f 787200 998400 768000 768000 
+03:12:41 m 4114668
+03:12:41 w Awake
+03:12:41 c VmRSS:=718520 VmSwap:=265856 
+03:12:41 a VmRSS:=244780 VmSwap:=31536 
+03:12:41 l 27900 frames 7
+03:12:41 t 2107135 
+03:12:41 g 
+Failed to write while dumping service power: Broken pipe
+03:12:47 f 883200 1113600 768000 768000 
+03:12:47 m 4075792
+03:12:47 w Awake
+03:12:47 c VmRSS:=718520 VmSwap:=265856 
+03:12:47 a VmRSS:=239296 VmSwap:=31536 
+03:12:47 l 27937 frames 7
+03:12:47 t 2109891 
+03:12:47 g 
+Failed to write while dumping service power: Broken pipe
+03:12:52 f 1113600 1113600 768000 768000 
+03:12:52 m 4016060
+03:12:52 w Awake
+03:12:52 c VmRSS:=718520 VmSwap:=265856 
+03:12:52 a VmRSS:=239936 VmSwap:=31536 
+03:12:52 l 27937 frames 7
+03:12:52 t 2112703 
+03:12:52 g 
+Failed to write while dumping service power: Broken pipe
+03:12:58 f 1113600 1113600 768000 768000 
+03:12:58 m 4233196
+03:12:58 w Awake
+03:12:58 c VmRSS:=718520 VmSwap:=265856 
+03:12:58 a VmRSS:=241472 VmSwap:=31536 
+03:12:58 l 27974 frames 7
+03:12:58 t 2115555 
+03:12:58 g 
+Failed to write while dumping service power: Broken pipe
+03:13:04 f 1113600 787200 768000 768000 
+03:13:04 m 4160288
+03:13:04 w Awake
+03:13:04 c VmRSS:=718520 VmSwap:=265856 
+03:13:04 a VmRSS:=243136 VmSwap:=31536 
+03:13:04 l 28011 frames 7
+03:13:04 t 2118607 
+03:13:04 g 
+Failed to write while dumping service power: Broken pipe
+03:13:09 f 1113600 1113600 768000 768000 
+03:13:09 m 4122316
+03:13:09 w Awake
+03:13:09 c VmRSS:=718520 VmSwap:=265856 
+03:13:09 a VmRSS:=244544 VmSwap:=31536 
+03:13:09 l 28011 frames 7
+03:13:09 t 2121727 
+03:13:09 g 
+Failed to write while dumping service power: Broken pipe
+03:13:16 f 1113600 1113600 768000 768000 
+03:13:16 m 4043932
+03:13:16 w Awake
+03:13:16 c VmRSS:=718520 VmSwap:=265856 
+03:13:16 a VmRSS:=245952 VmSwap:=31536 
+03:13:16 l 28048 frames 7
+03:13:16 t 2124574 
+03:13:16 g 
+Failed to write while dumping service power: Broken pipe
+03:13:21 f 1113600 1113600 768000 768000 
+03:13:21 m 4028372
+03:13:21 w Awake
+03:13:21 c VmRSS:=718520 VmSwap:=265856 
+03:13:21 a VmRSS:=240068 VmSwap:=31536 
+03:13:21 l 28085 frames 7
+03:13:21 t 2127595 
+03:13:21 g 
+Failed to write while dumping service power: Broken pipe
+03:13:27 f 1113600 1113600 768000 768000 
+03:13:27 m 4243120
+03:13:27 w Awake
+03:13:27 c VmRSS:=718520 VmSwap:=265856 
+03:13:27 a VmRSS:=241732 VmSwap:=31536 
+03:13:27 l 28085 frames 7
+03:13:27 t 2130822 
+03:13:27 g 
+Failed to write while dumping service power: Broken pipe
+03:13:34 f 1113600 787200 768000 768000 
+03:13:34 m 4195136
+03:13:34 w Awake
+03:13:34 c VmRSS:=718520 VmSwap:=265856 
+03:13:34 a VmRSS:=243396 VmSwap:=31536 
+03:13:34 l 28122 frames 7
+03:13:34 t 2133813 
+03:13:34 g 
+Failed to write while dumping service power: Broken pipe
+03:13:39 f 1113600 1113600 768000 768000 
+03:13:39 m 4178016
+03:13:39 w Awake
+03:13:39 c VmRSS:=718520 VmSwap:=265856 
+03:13:39 a VmRSS:=245188 VmSwap:=31536 
+03:13:39 l 28159 frames 7
+03:13:39 t 2137925 
+03:13:39 g 
+Failed to write while dumping service power: Broken pipe
+03:13:48 f 1113600 1113600 768000 768000 
+03:13:48 m 4125980
+03:13:48 w Awake
+03:13:48 c VmRSS:=718520 VmSwap:=265856 
+03:13:48 a VmRSS:=240224 VmSwap:=31536 
+03:13:48 l 28196 frames 7
+03:13:48 t 2142487 
+03:13:48 g 
+Failed to write while dumping service power: Broken pipe
+03:13:57 f 1113600 1113600 768000 768000 
+03:13:57 m 4030852
+03:13:57 w Awake
+03:13:57 c VmRSS:=718520 VmSwap:=265856 
+03:13:57 a VmRSS:=242272 VmSwap:=31536 
+03:13:57 l 28233 frames 7
+03:13:57 t 2147091 
+03:13:57 g 
+Failed to write while dumping service power: Broken pipe
+03:14:06 f 1113600 1113600 768000 768000 
+03:14:06 m 4254172
+03:14:06 w Awake
+03:14:06 c VmRSS:=718520 VmSwap:=265856 
+03:14:06 a VmRSS:=244704 VmSwap:=31536 
+03:14:06 l 28270 frames 7
+03:14:06 t 2151556 
+03:14:06 g 
+Failed to write while dumping service power: Broken pipe
+03:14:15 f 1113600 1113600 768000 768000 
+03:14:15 m 4152656
+03:14:15 w Awake
+03:14:15 c VmRSS:=718520 VmSwap:=265856 
+03:14:15 a VmRSS:=239476 VmSwap:=31536 
+03:14:15 l 28307 frames 7
+03:14:15 t 2156144 
+03:14:15 g 
+Failed to write while dumping service power: Broken pipe
+03:14:24 f 1113600 1113600 768000 768000 
+03:14:24 m 4088800
+03:14:24 w Awake
+03:14:24 c VmRSS:=718520 VmSwap:=265856 
+03:14:24 a VmRSS:=241652 VmSwap:=31536 
+03:14:24 l 28344 frames 7
+03:14:24 t 2160397 
+03:14:24 g 
+Failed to write while dumping service power: Broken pipe
+03:14:32 f 1113600 1113600 768000 768000 
+03:14:32 m 4082384
+03:14:32 w Awake
+03:14:32 c VmRSS:=718520 VmSwap:=265856 
+03:14:32 a VmRSS:=243700 VmSwap:=31536 
+03:14:32 l 28381 frames 7
+03:14:32 t 2164386 
+03:14:32 g 
+Failed to write while dumping service power: Broken pipe
+03:14:40 f 1113600 1113600 768000 768000 
+03:14:40 m 3977724
+03:14:40 w Awake
+03:14:40 c VmRSS:=718520 VmSwap:=265856 
+03:14:40 a VmRSS:=238924 VmSwap:=31536 
+03:14:40 l 28418 frames 7
+03:14:40 t 2168989 
+03:14:40 g 
+Failed to write while dumping service power: Broken pipe
+03:14:49 f 1113600 1113600 768000 768000 
+03:14:49 m 3962836
+03:14:49 w Awake
+03:14:49 c VmRSS:=718520 VmSwap:=265856 
+03:14:49 a VmRSS:=240844 VmSwap:=31536 
+03:14:49 l 28455 frames 7
+03:14:49 t 2173412 
+03:14:49 g 
+Failed to write while dumping service power: Broken pipe
+03:14:58 f 1113600 1113600 768000 768000 
+03:14:58 m 3903596
+03:14:58 w Awake
+03:14:58 c VmRSS:=718520 VmSwap:=265856 
+03:14:58 a VmRSS:=243148 VmSwap:=31536 
+03:14:58 l 28492 frames 7
+03:14:58 t 2177754 
+03:14:58 g 
+Failed to write while dumping service power: Broken pipe
+03:15:07 f 1113600 1113600 768000 768000 
+03:15:07 m 4083740
+03:15:07 w Awake
+03:15:07 c VmRSS:=718520 VmSwap:=265856 
+03:15:07 a VmRSS:=245452 VmSwap:=31536 
+03:15:07 l 28529 frames 7
+03:15:07 t 2182135 
+03:15:07 g 
+Failed to write while dumping service power: Broken pipe
+03:15:16 f 998400 1113600 768000 768000 
+03:15:16 m 4011388
+03:15:16 w Awake
+03:15:16 c VmRSS:=718520 VmSwap:=265856 
+03:15:16 a VmRSS:=239948 VmSwap:=31536 
+03:15:16 l 28566 frames 7
+03:15:16 t 2186418 
+03:15:16 g 
+Failed to write while dumping service power: Broken pipe
+03:15:24 f 1113600 1113600 768000 768000 
+03:15:24 m 3908792
+03:15:24 w Awake
+03:15:24 c VmRSS:=718520 VmSwap:=265856 
+03:15:24 a VmRSS:=242380 VmSwap:=31536 
+03:15:24 l 28603 frames 7
+03:15:24 t 2190688 
+03:15:24 g 
+Failed to write while dumping service power: Broken pipe
+03:15:33 f 1113600 1113600 768000 768000 
+03:15:33 m 3905020
+03:15:33 w Awake
+03:15:33 c VmRSS:=718520 VmSwap:=265856 
+03:15:33 a VmRSS:=244428 VmSwap:=31536 
+03:15:33 l 28640 frames 7
+03:15:33 t 2194944 
+03:15:33 g 
+Failed to write while dumping service power: Broken pipe
+03:15:41 f 1113600 1113600 768000 768000 
+03:15:41 m 4019568
+03:15:41 w Awake
+03:15:41 c VmRSS:=718520 VmSwap:=265856 
+03:15:41 a VmRSS:=239188 VmSwap:=31536 
+03:15:41 l 28677 frames 7
+03:15:41 t 2199030 
+03:15:41 g 
+Failed to write while dumping service power: Broken pipe
+03:15:49 f 1113600 1113600 768000 768000 
+03:15:49 m 3993532
+03:15:49 w Awake
+03:15:49 c VmRSS:=718520 VmSwap:=265856 
+03:15:49 a VmRSS:=241364 VmSwap:=31536 
+03:15:49 l 28714 frames 7
+03:15:49 t 2203474 
+03:15:49 g 
+Failed to write while dumping service power: Broken pipe
+03:15:58 f 1113600 1113600 768000 768000 
+03:15:58 m 3888160
+03:15:58 w Awake
+03:15:58 c VmRSS:=718520 VmSwap:=265856 
+03:15:58 a VmRSS:=243668 VmSwap:=31536 
+03:15:58 l 28751 frames 7
+03:15:58 t 2207657 
+03:15:58 g 
+Failed to write while dumping service power: Broken pipe
+03:16:06 f 998400 1113600 768000 768000 
+03:16:06 m 3862084
+03:16:06 w Awake
+03:16:06 c VmRSS:=718520 VmSwap:=265856 
+03:16:06 a VmRSS:=245716 VmSwap:=31536 
+03:16:06 l 28751 frames 7
+03:16:06 t 2211564 
+03:16:06 g 
+Failed to write while dumping service power: Broken pipe
+03:16:14 f 1113600 1113600 768000 768000 
+03:16:14 m 3982540
+03:16:14 w Awake
+03:16:14 c VmRSS:=718520 VmSwap:=265856 
+03:16:14 a VmRSS:=241060 VmSwap:=31536 
+03:16:14 l 28788 frames 7
+03:16:14 t 2216187 
+03:16:14 g 
+Failed to write while dumping service power: Broken pipe
+03:16:23 f 1113600 787200 768000 768000 
+03:16:23 m 3884768
+03:16:23 w Awake
+03:16:23 c VmRSS:=718520 VmSwap:=265856 
+03:16:23 a VmRSS:=243236 VmSwap:=31536 
+03:16:23 l 28825 frames 7
+03:16:23 t 2220470 
+03:16:23 g 
+Failed to write while dumping service power: Broken pipe
+03:16:32 f 1113600 1113600 768000 768000 
+03:16:32 m 3885000
+03:16:32 w Awake
+03:16:32 c VmRSS:=718520 VmSwap:=265856 
+03:16:32 a VmRSS:=245540 VmSwap:=31536 
+03:16:32 l 28862 frames 7
+03:16:32 t 2224700 
+03:16:32 g 
+Failed to write while dumping service power: Broken pipe
+03:16:40 f 1113600 1113600 768000 768000 
+03:16:40 m 4042208
+03:16:40 w Awake
+03:16:40 c VmRSS:=718520 VmSwap:=265856 
+03:16:40 a VmRSS:=240888 VmSwap:=31536 
+03:16:40 l 28899 frames 7
+03:16:40 t 2229376 
+03:16:40 g 
+Failed to write while dumping service power: Broken pipe
+03:16:49 f 1113600 1113600 768000 768000 
+03:16:49 m 7498832
+03:16:49 w Awake
+03:16:49 c 
+03:16:49 a VmRSS:=240980 VmSwap:=31536 
+03:16:49 l 29184 frames 8
+03:16:49 t 
+03:16:49 g 
+Failed to write while dumping service power: Broken pipe
+096 
+03:16:07 g 
+Failed to write while dumping service power: Broken pipe
+03:16:15 f 998400 1113600 768000 768000 
+03:16:15 m 3959440
+03:16:15 w Awake
+03:16:15 c VmRSS:=718520 VmSwap:=265856 
+03:16:15 a VmRSS:=241060 VmSwap:=31536 
+03:16:15 l 28825 frames 7
+03:16:15 t 2216545 
+03:16:15 g 
+Failed to write while dumping service power: Broken pipe
+03:16:24 f 1113600 1113600 768000 768000 
+03:16:24 m 3881100
+03:16:24 w Awake
+03:16:24 c VmRSS:=718520 VmSwap:=265856 
+03:16:24 a VmRSS:=243492 VmSwap:=31536 
+03:16:24 l 28862 frames 7
+03:16:24 t 2220952 
+03:16:24 g 
+Failed to write while dumping service power: Broken pipe
+03:16:33 f 1113600 1113600 768000 768000 
+03:16:33 m 3871660
+03:16:33 w Awake
+03:16:33 c VmRSS:=718520 VmSwap:=265856 
+03:16:33 a VmRSS:=245924 VmSwap:=31536 
+03:16:33 l 28862 frames 7
+03:16:33 t 2225146 
+03:16:33 g 
+Failed to write while dumping service power: Broken pipe
+03:16:41 f 1113600 1113600 768000 768000 
+03:16:41 m 4004140
+03:16:41 w Awake
+03:16:41 c VmRSS:=718520 VmSwap:=265856 
+03:16:41 a VmRSS:=241016 VmSwap:=31536 
+03:16:41 l 28899 frames 7
+03:16:41 t 2230052 
+03:16:41 g 
+Failed to write while dumping service power: Broken pipe
+03:16:50 f 998400 1113600 768000 768000 
+03:16:50 m 7492468
+03:16:50 w Awake
+03:16:50 c 
+03:16:50 a VmRSS:=241236 VmSwap:=31536 
+03:16:50 l 29184 frames 8
+03:16:50 t 
+03:16:50 g 
+Failed to write while dumping service power: Broken pipe

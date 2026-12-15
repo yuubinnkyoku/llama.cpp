@@ -1,0 +1,164 @@
+Remote PTY will not be allocated because stdin is not a terminal.
+Use multiple -t options to force remote PTY allocation.
+ggml-hex: Loading driver libcdsprpc.so
+ggml-hex: FASTRPC_GET_DOMAINS[0]: type 1 id 1000 name 'nsp1000' status 1 instance-id 0
+ggml-hex: using CDSP domain: instance-id 0 id 1000 name 'nsp1000'
+ggml-hex: Hexagon backend (experimental) : allocating new registry : ndev 1
+ggml-hex: Hexagon Arch version v81, DMA64 enabled
+ggml-hex: device 0: HTP0 (phys=0, virt=0, domain=nsp1000:1000)
+ggml-hex: HTP0 allocating new session : domain 1000 phys-idx 0 virt-idx 0
+ggml-hex: HTP0 hwinfo: threads 8, hvx 8, hmx 1, vtcm 8 MB
+ggml-hex: HTP0 new session : session-id 0 domain-id 100000 uri file:///libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=nsp1000&_session=0 handle 0xb400007ba3609a50
+ggml-hex: HTP0 op batching: n-bufs 16 n-tensors 8192 n-ops 1280 vmem 3311845376
+oasis: htp device HTP0
+threads 8, frames 8, steps 100
+step                  max_abs        rel        rms          cos 
+oasis: htp matmul nodes 166 of 1949
+frame f01: no per step reference, steps are not compared
+progress f01/07 s001/100   2786.5 ms
+progress f01/07 s002/100   1468.0 ms
+progress f01/07 s003/100   2125.9 ms
+progress f01/07 s004/100   1580.1 ms
+progress f01/07 s005/100   1923.4 ms
+progress f01/07 s006/100   2073.9 ms
+progress f01/07 s007/100   1625.1 ms
+progress f01/07 s008/100   2058.3 ms
+progress f01/07 s009/100   1997.5 ms
+progress f01/07 s010/100   1754.3 ms
+progress f01/07 s011/100   2136.9 ms
+progress f01/07 s012/100   1906.2 ms
+progress f01/07 s013/100   2167.5 ms
+progress f01/07 s014/100   1720.9 ms
+progress f01/07 s015/100   2069.2 ms
+progress f01/07 s016/100   2031.0 ms
+progress f01/07 s017/100   1827.6 ms
+progress f01/07 s018/100   2809.2 ms
+progress f01/07 s019/100   1974.6 ms
+progress f01/07 s020/100   1904.8 ms
+progress f01/07 s021/100   2069.4 ms
+progress f01/07 s022/100   2429.6 ms
+progress f01/07 s023/100   1778.0 ms
+progress f01/07 s024/100   2227.3 ms
+progress f01/07 s025/100   1872.6 ms
+progress f01/07 s026/100   1909.5 ms
+progress f01/07 s027/100   1894.6 ms
+progress f01/07 s028/100   2141.0 ms
+progress f01/07 s029/100   2165.0 ms
+progress f01/07 s030/100   2355.5 ms
+progress f01/07 s031/100   3633.0 ms
+progress f01/07 s032/100   2217.9 ms
+progress f01/07 s033/100   1964.2 ms
+progress f01/07 s034/100   1957.6 ms
+progress f01/07 s035/100   1893.5 ms
+progress f01/07 s036/100   1954.1 ms
+progress f01/07 s037/100   1964.9 ms
+progress f01/07 s038/100   1878.7 ms
+progress f01/07 s039/100   2488.5 ms
+progress f01/07 s040/100   1990.6 ms
+progress f01/07 s041/100   1842.3 ms
+progress f01/07 s042/100   2046.8 ms
+progress f01/07 s043/100   1884.2 ms
+progress f01/07 s044/100   1993.9 ms
+progress f01/07 s045/100   1847.8 ms
+progress f01/07 s046/100   1983.9 ms
+progress f01/07 s047/100   2044.4 ms
+progress f01/07 s048/100   1810.8 ms
+progress f01/07 s049/100   1977.2 ms
+progress f01/07 s050/100   2229.8 ms
+progress f01/07 s051/100   1824.1 ms
+progress f01/07 s052/100   2052.5 ms
+progress f01/07 s053/100   2563.1 ms
+progress f01/07 s054/100   1855.3 ms
+progress f01/07 s055/100   2045.6 ms
+progress f01/07 s056/100   1967.0 ms
+progress f01/07 s057/100   1893.6 ms
+progress f01/07 s058/100   1956.5 ms
+progress f01/07 s059/100   1900.9 ms
+progress f01/07 s060/100   2399.0 ms
+progress f01/07 s061/100   1930.8 ms
+progress f01/07 s062/100   2344.8 ms
+progress f01/07 s063/100   2026.3 ms
+progress f01/07 s064/100   2378.5 ms
+progress f01/07 s065/100   2451.5 ms
+progress f01/07 s066/100   1887.6 ms
+progress f01/07 s067/100   1957.5 ms
+progress f01/07 s068/100   1906.6 ms
+progress f01/07 s069/100   2010.5 ms
+progress f01/07 s070/100   2782.4 ms
+progress f01/07 s071/100   2805.1 ms
+progress f01/07 s072/100   3326.6 ms
+progress f01/07 s073/100   2851.0 ms
+progress f01/07 s074/100   3572.5 ms
+progress f01/07 s075/100   2718.4 ms
+progress f01/07 s076/100   2113.2 ms
+progress f01/07 s077/100   2975.0 ms
+progress f01/07 s078/100   2113.1 ms
+progress f01/07 s079/100   2959.0 ms
+progress f01/07 s080/100   2979.8 ms
+progress f01/07 s081/100   3686.7 ms
+progress f01/07 s082/100   2770.6 ms
+progress f01/07 s083/100   3349.8 ms
+progress f01/07 s084/100   2832.7 ms
+progress f01/07 s085/100   2330.2 ms
+progress f01/07 s086/100   2991.8 ms
+progress f01/07 s087/100   2362.0 ms
+progress f01/07 s088/100   2552.9 ms
+progress f01/07 s089/100   3446.9 ms
+progress f01/07 s090/100   2485.5 ms
+progress f01/07 s091/100   3031.5 ms
+progress f01/07 s092/100   4337.2 ms
+progress f01/07 s093/100   3563.5 ms
+progress f01/07 s094/100   4017.9 ms
+progress f01/07 s095/100   2708.3 ms
+progress f01/07 s096/100   2312.5 ms
+progress f01/07 s097/100   2859.4 ms
+progress f01/07 s098/100   2425.5 ms
+progress f01/07 s099/100   2594.5 ms
+progress f01/07 s100/100   2797.4 ms
+frame f01 wall  232496.3 ms host    104.4 ms
+window f01 T=02 100 forwards  232391.9 ms total   2323.9 ms/forward  15762.3 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949
+frame f02: no per step reference, steps are not compared
+progress f02/07 s001/100   3535.9 ms
+progress f02/07 s002/100   3609.2 ms
+progress f02/07 s003/100   4208.2 ms
+progress f02/07 s004/100   3657.2 ms
+progress f02/07 s005/100   3705.3 ms
+progress f02/07 s006/100   3713.6 ms
+progress f02/07 s007/100   4592.8 ms
+progress f02/07 s008/100  10534.8 ms
+progress f02/07 s009/100   3380.5 ms
+progress f02/07 s010/100   3079.2 ms
+progress f02/07 s011/100   7946.7 ms
+progress f02/07 s012/100  10561.2 ms
+progress f02/07 s013/100  10690.3 ms
+progress f02/07 s014/100  10018.3 ms
+progress f02/07 s015/100  10670.3 ms
+progress f02/07 s016/100  11690.2 ms
+progress f02/07 s017/100  10678.2 ms
+progress f02/07 s018/100  10098.0 ms
+progress f02/07 s019/100  10078.3 ms
+progress f02/07 s020/100   7268.2 ms
+progress f02/07 s021/100   4681.6 ms
+progress f02/07 s022/100   3574.8 ms
+progress f02/07 s023/100   4074.1 ms
+progress f02/07 s024/100   3644.6 ms
+progress f02/07 s025/100   3650.8 ms
+progress f02/07 s026/100   3949.5 ms
+progress f02/07 s027/100   3537.3 ms
+progress f02/07 s028/100   5476.1 ms
+progress f02/07 s029/100   3802.7 ms
+progress f02/07 s030/100   6605.1 ms
+progress f02/07 s031/100   5288.6 ms
+progress f02/07 s032/100   4758.2 ms
+progress f02/07 s033/100   3943.7 ms
+progress f02/07 s034/100   3402.2 ms
+progress f02/07 s035/100   3629.6 ms
+progress f02/07 s036/100   3391.3 ms
+progress f02/07 s037/100   3808.9 ms
+progress f02/07 s038/100   3646.9 ms
+progress f02/07 s039/100   3960.1 ms
+progress f02/07 s040/100   3427.2 ms
+progress f02/07 s041/100   4390.0 ms
+progress f02/07 s042/100   6838.3 ms
+progress f02/07 s043/100   5940.4 ms

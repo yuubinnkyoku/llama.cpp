@@ -33,8 +33,21 @@ Phase ごとの指示書は差分のみを Canvas 化する。測定規約と端
 | 3 | HTP オフロード (matmul -> attention) | `codex/w3-htp` | **完了 (negative)**。内訳は matmul 83.5% (8 スレッド) / 90.9% (1 スレッド)。HTP matmul は f32 ゲートに PASS (rel 3.3e-06、画素 124.6 dB) だが本番 100 step で 1.47 倍遅い。切替 1 回あたり約 21 ms が支配的で、op 単位のオフロードは成立しない。attention (Task C) は同じ理由で不成立 |
 | 4 | 切替コストの解剖と HTP 再判定 | `codex/w4-switchcost` | **PASS (positive)**。W3 の「切替 1 回 21 ms」は切替ではなく、CLI が CPU バックエンドにスレッドプールを渡していないことによる graph ごとのプール生成 (実測 13.8 ms/segment)。プロセスで 1 つのプールにすると HTP アームは 1597 ms/forward で CPU アーム 2525 ms に勝つ (1.61 倍)。HTP の dispatch 自体は 0.09-0.14 ms |
 | 5 | 量子化 matmul (32x4 資産) で DSP 56% を削る | `codex/w5-quant` | **本番 A/B と継続測定 (8 frame 自己回帰 / q8) 完了、採用判定待ち**。mix-q6 は 2 frame で 1.68 倍、8 frame で 1.85-1.96 倍 (DSP 1128.1 -> 426.6 ms)。画素は 2 frame 47.329 dB、8 frame の q6 対 f32 は f01 48.958 -> f07 36.806 dB と単調に開く (2 run 完全一致)。q8 混成は 2 frame 56.384 dB・速度は q6 と同等、8 frame は 53.014 -> 39.487 dB。f32 は 124.610 dB。判定基準 1 (横ばい 45 dB) と 2 (q8 安定) は不成立 |
+| 6 | Box アプリ化 (案A: CLI 同梱ラッパー) | `codex/w6-app` | **完了 (8 frame bit 一致)。** APK に `liboasis_cli.so` (md5 91d6eb61) と自前 skel を同梱し、HTP skel は assets から `filesDir/oasis/htp` へ展開。CLI に出力専用 2 フラグ (`--progress` / `--frame-stream`) を追加 (host で frame hash 不変を 3 通り確認)。アプリ内 8 frame x 100 step は W5 タスク D f32 と全 8 ハッシュ一致 (f00 200c66cd ... f07 a42deaa7)、DiT 合計 64.0 分 (W5 59.5 分の 1.08 倍)、MemAvailable 最小 3.53 GB、VmSwap 0。速度は weights を外部 (FUSE) に置くと 12 倍遅くなるため、アプリが `filesDir` へ 1 回コピーする |
 
-現在地: **W5 継続測定完了、採用判定待ち。** 続行指示書の 2 タスクを実測した。タスク E は q8 混成
+現在地: **W6 完了 (app の 8 frame が W5 f32 と bit 一致)。** 案 A で Box に Oasis 画面を追加し、CLI を
+子プロセスとして動かした。APK の `lib/arm64/liboasis_cli.so` は md5 91d6eb61 で strip 無し、skel は
+assets から `filesDir` へ展開して `ADSP_LIBRARY_PATH` で渡す。アプリ内の 8 frame x 100 step は W5
+タスク D f32 と全 8 ハッシュ一致 (f00 200c66cd / f01 61a20df9 / f02 99ce07f9 / f03 77a155c0 /
+f04 fa392a20 / f05 2307dd02 / f06 7c2bdf9a / f07 a42deaa7)、ms/forward は f01 1754.1 -> f07 8878.7
+で W5 の 1.03-1.12 倍、DiT 合計 64.0 分。VmSwap 0、MemAvailable 最小 3.53 GB、再起動なし。
+途中で 20-25 s/forward まで落ちた原因は、weights を外部 (`/sdcard` = FUSE) に置いていたこと。
+page cache から落ちると毎 forward 3.3 GB を FUSE 経由で読み直す。`filesDir` へ 1 回コピーして解消。
+CLI の md5 は W5 記録 (2bd276ee) と一致しない: `__FILE__` の path 文字列 119 個を含むため別 worktree
+では再現せず、加えて本 phase の 1 コミットが入る。等価性はフレームハッシュで示した。
+詳細は `phase06-app/01-box-app.md`。
+
+以前の現在地 (W5): **W5 継続測定完了、採用判定待ち。** 続行指示書の 2 タスクを実測した。タスク E は q8 混成
 (全 2-D テンソル Q8_0、617.2 MB、MAC 重み付け rel 5.525e-03) で、本番 100 step x 2 frame の画素は
 56.384 dB / SSIM 0.9998 (4 run 同一ハッシュ)、速度は 1242.0-1310.6 ms/forward で q6 と同等
 (DSP 399.1 対 426.7 ms)、f32 の 1.5-1.6 倍。タスク D は 8 frame x 100 step を 3 アームで回し、

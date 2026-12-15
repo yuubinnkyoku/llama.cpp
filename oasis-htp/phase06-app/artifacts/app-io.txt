@@ -1,0 +1,29 @@
+[gate] MemAvailable=4GB >= 4GB OK
+== before
+cli procs 26084
+mem 4.49 GB
+== force stop the app
+cli procs after 
+/system/bin/sh: pidof com.box.gallery.qwen4: inaccessible or not found
+app procs after 
+mem 7.54 GB
+== read 512 MB from the sdcard path
+536870912 bytes (512 M) copied, 0.370 s, 1.3 G/s
+== read 512 MB from the internal path
+536870912 bytes (512 M) copied, 0.367 s, 1.3 G/s
+== again, sdcard
+536870912 bytes (512 M) copied, 0.260 s, 1.9 G/s
+== again, internal
+536870912 bytes (512 M) copied, 0.827 s, 619 M/s
+== mounts
+/dev/fuse on /storage/emulated type fuse (rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other)
+== the forward times the run produced
+progress f01/07 s001/100   1609.2 ms
+progress f01/07 s002/100   1606.3 ms
+progress f01/07 s003/100   1652.0 ms
+mem end 7.66 GB
+== NPU gate status 2026-12-16 01:12:27 ==
+lock:   HELD project=oasis pid=17727 since=2026-12-16 01:08:05 age=1s src=heartbeat
+token:  oasis pid=17727 at=2026-12-16 01:08:05
+mem:    MemAvailable=7 GB (7940548 kB)
+== done

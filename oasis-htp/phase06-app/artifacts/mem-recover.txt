@@ -1,0 +1,66 @@
+== state
+uptime 244516.03 1139572.97
+mem 4.20 GB
+Failed to write while dumping service activity: Broken pipe
+fg     topResumedActivity=ActivityRecord{256760338 u0 com.twitter.android.piko/com.x.android.main.MainActivity t5992}
+== top processes by pss
+Total PSS by process:
+    697,810K: app.morphe.android.youtube (pid 15059 / activities)
+    643,506K: com.twitter.android.piko (pid 15660 / activities)
+    615,713K: system (pid 3644)
+    549,299K: app.alextran.immich (pid 14672)
+    513,994K: com.google.android.apps.maps (pid 31534 / activities)
+    399,327K: com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:24582_0 (pid 24683)
+    385,177K: com.android.systemui (pid 4807)
+    323,749K: com.vivi.vivimusic (pid 25633 / activities)
+    315,836K: de.mm20.launcher2.nightly (pid 2332 / activities)
+    307,105K: com.facebook.aura (pid 648 / activities)
+    298,301K: com.google.android.gms (pid 11917)
+    278,696K: com.google.android.googlequicksearchbox:googleapp (pid 24582 / activities)
+    273,036K: ai.sakana.app (pid 14080 / activities)
+    272,182K: jp.naver.line.android (pid 17824)
+    259,205K: net.waterfox.android.release (pid 21925 / activities)
+== top packages by pss
+Total PSS by OOM adjustment:
+    937,054K: Native
+        212,774K: vendor.qti.camera.provider-service_64 (pid 3642)
+        173,309K: surfaceflinger (pid 2466)
+         24,745K: audiohalservice.qti (pid 2402)
+         24,330K: android.hardware.bluetooth@aidl-service-qti (pid 2364)
+         23,852K: vendor.qti.hardware.display.composer-service (pid 2428)
+         23,274K: mediaserver (pid 2863)
+         20,458K: media.metrics (pid 2861)
+         17,343K: audioserver (pid 2459)
+         15,548K: media.hwcodec (pid 2437)
+         13,768K: media.swcodec (pid 2923)
+         12,344K: cameraserver (pid 2833)
+         12,129K: qcrilNrd (pid 5965)
+         11,685K: keystore2 (pid 1130)
+== kill background processes
+mem after kill-all 7.58 GB
+Failed to write while dumping service activity: Broken pipe
+fg     topResumedActivity=ActivityRecord{256760338 u0 com.twitter.android.piko/com.x.android.main.MainActivity t5992}
+== top processes after
+Total PSS by process:
+    768,412K: com.twitter.android.piko (pid 15660 / activities)
+    703,839K: app.morphe.android.youtube (pid 15059 / activities)
+    557,572K: system (pid 3644)
+    373,767K: com.android.systemui (pid 4807)
+    325,582K: com.google.android.gms (pid 11917)
+    320,740K: de.mm20.launcher2.nightly (pid 2332 / activities)
+    317,514K: com.vivi.vivimusic (pid 25633 / activities)
+    315,633K: com.facebook.aura (pid 648 / activities)
+    213,054K: vendor.qti.camera.provider-service_64 (pid 3642)
+    198,573K: surfaceflinger (pid 2466)
+Failed to write while dumping service activity: Broken pipe
+fg package com.twitter.android.piko
+mem after force-stop 7.49 GB
+Failed to write while dumping service activity: Broken pipe
+fg     topResumedActivity=ActivityRecord{240233695 u0 com.vivi.vivimusic/com.music.vivi.MainActivity t5981}
+mem end 7.48 GB
+== NPU gate status 2026-12-16 00:15:47 ==
+lock:   HELD project=oasis pid=9078 since=2026-12-16 00:15:10 age=1s src=heartbeat
+token:  oasis pid=9078 at=2026-12-16 00:15:10
+mem:    MemAvailable=7 GB (7834928 kB)
+== done
+MEM_RC=0

@@ -1,0 +1,171 @@
+[gate] MemAvailable=7GB >= 7GB OK
+serial 192.168.55.28:5555 apk /d/tmp/oasis-w6/app-debug.apk limit 5400s
+== preflight awake
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+battery   level: 90   temperature: 390   Capacity level: -1 
+uptime start 251450.46 1179553.30
+df data /dev/block/dm-64 454G 422G   32G  93% /data/user/0
+== NPU gate status 2026-12-16 02:10:48 ==
+lock:   HELD project=oasis pid=3174 since=2026-12-16 02:08:33 age=0s src=heartbeat
+token:  oasis pid=3174 at=2026-12-16 02:08:34
+mem:    MemAvailable=7 GB (7477272 kB)
+== free memory for the run
+mem 1 7.13 GB
+== install apk 249719505 bytes md5 e945496f040c0bd3ffec07ba7f2ece70
+Performing Streamed Install
+Success
+pm path package:/data/app/~~dIBWPIRUMXVqYyr-9KKTwg==/com.box.gallery.qwen4-IwGnP5xtFoez3kZQ8obXbQ==/base.apk
+Failed to write while dumping service package: Broken pipe
+nativeLibraryDir /data/app/~~dIBWPIRUMXVqYyr-9KKTwg==/com.box.gallery.qwen4-IwGnP5xtFoez3kZQ8obXbQ==/lib
+cli lib /data/app/~~dIBWPIRUMXVqYyr-9KKTwg==/com.box.gallery.qwen4-IwGnP5xtFoez3kZQ8obXbQ==/lib/arm64/liboasis_cli.so
+cli lib md5 91d6eb612feaa6add703667621f55cdd want 91d6eb612feaa6add703667621f55cdd
+== deploy weights into the app external dir
+present oasis-dit-f32.gguf 2431796992
+present oasis-vae-f32.gguf 916999424
+== sha256 device
+88cd510c342e5f550a70cfb5b75d5feea24c1eee03e77d7143cddf0aded4137e  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis/oasis-dit-f32.gguf
+cd94f87edb14d2f83df667c926fce946b5c5447831f839918c957450d903ac01  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis/oasis-vae-f32.gguf
+dit 88cd510c342e5f550a70cfb5b75d5feea24c1eee03e77d7143cddf0aded4137e want 88cd510c342e5f550a70cfb5b75d5feea24c1eee03e77d7143cddf0aded4137e
+vae cd94f87edb14d2f83df667c926fce946b5c5447831f839918c957450d903ac01 want cd94f87edb14d2f83df667c926fce946b5c5447831f839918c957450d903ac01
+== start com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity at 02:12:13 mem MemAvailable: 8111684 kB
+Starting: Intent { cmp=com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+TotalTime: 550
+WaitTime: 551
+Complete
+t=10s frames=2 cli=16425 progress: progress f01/07 s002/100   1658.5 ms
+shot shot-2.png top 
+shot shot-2.png skipped, the Oasis screen is not in front
+shot shot-1.png top 
+shot shot-1.png skipped, the Oasis screen is not in front
+t=120s frames=2 cli=16425 progress: progress f01/07 s090/100   1761.2 ms
+t=240s frames=2 cli=16425 progress: progress f02/07 s046/100   3070.6 ms
+t=360s frames=2 cli=16425 progress: progress f02/07 s099/100   3197.7 ms
+t=480s frames=3 cli=16425 progress: progress f03/07 s032/100   4475.6 ms
+t=600s frames=3 cli=16425 progress: progress f03/07 s067/100   4533.2 ms
+t=720s frames=4 cli=16425 progress: progress f04/07 s002/100   5546.1 ms
+t=840s frames=4 cli=16425 progress: progress f04/07 s031/100   5436.0 ms
+t=960s frames=4 cli=16425 progress: progress f04/07 s062/100   5566.4 ms
+t=1080s frames=4 cli=16425 progress: progress f04/07 s092/100   5483.0 ms
+t=1200s frames=5 cli=16425 progress: progress f05/07 s018/100   6600.1 ms
+t=1320s frames=5 cli=16425 progress: progress f05/07 s043/100   6773.0 ms
+t=1440s frames=5 cli=16425 progress: progress f05/07 s067/100   7036.7 ms
+t=1560s frames=5 cli=16425 progress: progress f05/07 s092/100   6723.4 ms
+t=1680s frames=6 cli=16425 progress: progress f06/07 s012/100   7972.9 ms
+t=1800s frames=6 cli=16425 progress: progress f06/07 s034/100   7897.2 ms
+t=1920s frames=6 cli=16425 progress: progress f06/07 s055/100   7663.2 ms
+t=2040s frames=6 cli=16425 progress: progress f06/07 s076/100   7627.3 ms
+t=2160s frames=6 cli=16425 progress: progress f06/07 s096/100   7813.4 ms
+t=2280s frames=7 cli=16425 progress: progress f07/07 s013/100   8974.8 ms
+t=2400s frames=7 cli=16425 progress: progress f07/07 s029/100   8986.2 ms
+t=2520s frames=7 cli=16425 progress: progress f07/07 s048/100   8682.0 ms
+t=2640s frames=7 cli=16425 progress: progress f07/07 s066/100   8702.0 ms
+t=2760s frames=7 cli=16425 progress: progress f07/07 s082/100   8786.1 ms
+t=2880s frames=8 cli=none progress: progress f07/07 s100/100   8888.3 ms
+run finished: PASS: 0 failing steps
+shot shot-end.png top 
+shot shot-end.png skipped, the Oasis screen is not in front
+== log tail
+progress f07/07 s077/100   9179.0 ms
+progress f07/07 s078/100   8937.5 ms
+progress f07/07 s079/100   8995.9 ms
+progress f07/07 s080/100   8696.0 ms
+progress f07/07 s081/100   8776.8 ms
+progress f07/07 s082/100   8786.1 ms
+progress f07/07 s083/100   8882.8 ms
+progress f07/07 s084/100   8637.1 ms
+progress f07/07 s085/100   9767.2 ms
+progress f07/07 s086/100   8641.1 ms
+progress f07/07 s087/100   8700.9 ms
+progress f07/07 s088/100   8862.7 ms
+progress f07/07 s089/100   8695.8 ms
+progress f07/07 s090/100   8578.3 ms
+progress f07/07 s091/100   8664.4 ms
+progress f07/07 s092/100   8855.6 ms
+progress f07/07 s093/100   8669.0 ms
+progress f07/07 s094/100   9044.1 ms
+progress f07/07 s095/100   8780.8 ms
+progress f07/07 s096/100   9180.0 ms
+progress f07/07 s097/100   8657.9 ms
+progress f07/07 s098/100   8864.4 ms
+progress f07/07 s099/100   8682.9 ms
+progress f07/07 s100/100   8888.3 ms
+frame f07 wall  888440.0 ms host    572.6 ms
+window f07 T=08 100 forwards  887867.4 ms total   8878.7 ms/forward  44853.4 ms cpu/forward
+f07              0.120159   0.837616      0.000     4079.0    30895.4
+image f07 written
+
+PASS: 0 failing steps
+== device frame md5
+200c66cd3d51a26ffa853d44ab2e0efa  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis-out/frame_f00.bin
+9e632c52b40ae0ed2714245e196b4595  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis-out/frame_f01.bin
+99ce07f963a41ddb51b62931ec93938d  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis-out/frame_f02.bin
+77a155c010718d93545bf600f1f6bb0c  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis-out/frame_f03.bin
+fa392a2079867d201b3424baf695f681  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis-out/frame_f04.bin
+2307dd023ea26f9d0469a613615d7467  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis-out/frame_f05.bin
+7c2bdf9a256de486688a6243b0164cc7  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis-out/frame_f06.bin
+a42deaa7c6e7372bd0f345c174cbb04d  /sdcard/Android/data/com.box.gallery.qwen4/files/oasis-out/frame_f07.bin
+got  200c66cd3d51a26ffa853d44ab2e0efa 9e632c52b40ae0ed2714245e196b4595 99ce07f963a41ddb51b62931ec93938d 77a155c010718d93545bf600f1f6bb0c fa392a2079867d201b3424baf695f681 2307dd023ea26f9d0469a613615d7467 7c2bdf9a256de486688a6243b0164cc7 a42deaa7c6e7372bd0f345c174cbb04d 
+want 200c66cd3d51a26ffa853d44ab2e0efa 61a20df96f6a6ca65938521c9721856a 99ce07f963a41ddb51b62931ec93938d 77a155c010718d93545bf600f1f6bb0c fa392a2079867d201b3424baf695f681 2307dd023ea26f9d0469a613615d7467 7c2bdf9a256de486688a6243b0164cc7 a42deaa7c6e7372bd0f345c174cbb04d
+FRAMES DIFFER from the W5 task D f32 arm
+pull frame_f00.bin rc 0 size 2764800
+pull frame_f00.png rc 0 size 261173
+pull frame_f01.bin rc 0 size 2764800
+pull frame_f01.png rc 0 size 303268
+pull frame_f02.bin rc 0 size 2764800
+pull frame_f02.png rc 0 size 296898
+pull frame_f03.bin rc 0 size 2764800
+pull frame_f03.png rc 0 size 302051
+pull frame_f04.bin rc 0 size 2764800
+pull frame_f04.png rc 0 size 306446
+pull frame_f05.bin rc 0 size 2764800
+pull frame_f05.png rc 0 size 314978
+pull frame_f06.bin rc 0 size 2764800
+pull frame_f06.png rc 0 size 316691
+pull frame_f07.bin rc 0 size 2764800
+pull frame_f07.png rc 0 size 324042
+200c66cd3d51a26ffa853d44ab2e0efa */d/tmp/oasis-w6/app-frames/frame_f00.bin
+9e632c52b40ae0ed2714245e196b4595 */d/tmp/oasis-w6/app-frames/frame_f01.bin
+99ce07f963a41ddb51b62931ec93938d */d/tmp/oasis-w6/app-frames/frame_f02.bin
+77a155c010718d93545bf600f1f6bb0c */d/tmp/oasis-w6/app-frames/frame_f03.bin
+fa392a2079867d201b3424baf695f681 */d/tmp/oasis-w6/app-frames/frame_f04.bin
+2307dd023ea26f9d0469a613615d7467 */d/tmp/oasis-w6/app-frames/frame_f05.bin
+7c2bdf9a256de486688a6243b0164cc7 */d/tmp/oasis-w6/app-frames/frame_f06.bin
+a42deaa7c6e7372bd0f345c174cbb04d */d/tmp/oasis-w6/app-frames/frame_f07.bin
+== memory
+MemAvailable min 3.53 GB
+cli VmSwap max 0 kB
+mem end MemAvailable: 7470912 kB
+procs 0
+uptime end 255453.54 1186929.39
+battery end   level: 70   temperature: 460   Capacity level: -1 
+== NPU gate status 2026-12-16 03:17:31 ==
+lock:   HELD project=oasis pid=3174 since=2026-12-16 02:08:33 age=1s src=heartbeat
+token:  oasis pid=3174 at=2026-12-16 02:08:34
+mem:    MemAvailable=7 GB (7343440 kB)
+== done
+[gate] GATE_LOST: 実行中にロックを回収されました。このrunの結果は無効として破棄し報告してください
+GATE_RC=0
+GATE_RC=74
