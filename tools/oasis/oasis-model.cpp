@@ -280,6 +280,21 @@ ggml_backend_t oasis_htp_backend_init() {
     return nullptr;
 }
 
+// The HTP host buffer type is shared memory: the DSP reads and writes it in place, so an
+// activation in it crosses a backend switch without a copy.
+ggml_backend_buffer_type_t oasis_htp_host_buft() {
+    for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
+        ggml_backend_dev_t dev = ggml_backend_dev_get(i);
+        ggml_backend_dev_props props;
+        ggml_backend_dev_get_props(dev, &props);
+        if (strstr(props.name, "HTP") == nullptr) {
+            continue;
+        }
+        return ggml_backend_dev_host_buffer_type(dev);
+    }
+    return nullptr;
+}
+
 oasis_model * oasis_model_load(const char * path) {
     ggml_backend_load_all();
 
@@ -318,6 +333,22 @@ oasis_model * oasis_model_load(const char * path) {
                 throw std::runtime_error("oasis: GGML_OASIS_HTP_MM is set but there is no HTP backend");
             }
             m->htp_mm = true;
+            const char * str_htp_shared = getenv("GGML_OASIS_HTP_SHARED");
+            if (str_htp_shared != nullptr && atoi(str_htp_shared) > 0) {
+                m->buft_shared = oasis_htp_host_buft();
+                if (m->buft_shared == nullptr) {
+                    throw std::runtime_error("oasis: GGML_OASIS_HTP_SHARED needs GGML_HEXAGON_HOSTBUF=1");
+                }
+                printf("oasis: activations in shared memory\n");
+            }
+            const char * str_htp_plan = getenv("GGML_OASIS_HTP_PLAN");
+            if (str_htp_plan != nullptr) {
+                if (strcmp(str_htp_plan, "all") == 0) {
+                    m->htp_plan = 0x1ff;
+                } else {
+                    m->htp_plan = (int) strtol(str_htp_plan, nullptr, 0);
+                }
+            }
         }
         // With the gate on, the weights live in HTP memory: a matmul that had to upload its
         // weight every step would measure the copy, not the kernel.
@@ -333,12 +364,11 @@ oasis_model * oasis_model_load(const char * path) {
         std::vector<ggml_backend_buffer_type_t> bufts;
         if (m->htp_mm) {
             backends.push_back(m->backend_htp);
+            bufts.push_back(m->buft_shared != nullptr ? m->buft_shared : ggml_backend_get_default_buffer_type(m->backend_htp));
         }
         backends.push_back(m->backend_cpu);
         // the CPU is the lowest priority backend, so it goes last
-        for (auto * b : backends) {
-            bufts.push_back(ggml_backend_get_default_buffer_type(b));
-        }
+        bufts.push_back(m->buft_shared != nullptr ? m->buft_shared : ggml_backend_get_default_buffer_type(m->backend_cpu));
         m->sched = ggml_backend_sched_new(backends.data(), bufts.data(), (int) backends.size(), 8192, false, false);
         if (m->sched == nullptr) {
             throw std::runtime_error("oasis: failed to create the scheduler");

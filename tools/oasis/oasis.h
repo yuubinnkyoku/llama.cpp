@@ -60,6 +60,10 @@ struct oasis_model {
     // HTP offload of the DiT matmuls, enabled by GGML_OASIS_HTP_MM=1
     ggml_backend_t       backend_htp = nullptr;
     bool                 htp_mm      = false;
+    // op class mask for the DSP plan, 0 keeps the matmul only plan of W3 to W6
+    int                  htp_plan    = 0;
+    // shared memory buffer for the activations, so a backend switch needs no copy
+    ggml_backend_buffer_type_t buft_shared = nullptr;
 
     // rope frequencies from the checkpoint: shared across blocks in the reference
     std::vector<float> rope_freq_spatial;
@@ -81,6 +85,10 @@ int oasis_cpu_thread_count();
 
 // The first HTP device as a backend, or nullptr when the backend is not built in.
 ggml_backend_t oasis_htp_backend_init();
+
+// The HTP device host buffer type: shared memory the DSP reads and writes directly. Null until
+// GGML_HEXAGON_HOSTBUF is on.
+ggml_backend_buffer_type_t oasis_htp_host_buft();
 
 // Switch cost driver: one matmul per dispatch at several shapes and idle gaps.
 int oasis_htp_sweep(int iters);

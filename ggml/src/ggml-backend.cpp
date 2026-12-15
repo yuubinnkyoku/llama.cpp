@@ -1826,6 +1826,22 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
         ggml_backend_t split_backend = sched->backends[split_backend_id];
         const int64_t t_split = split_timing_every > 0 ? ggml_time_us() : 0;
 
+        // GGML_SCHED_SPLIT_TRACE=1 prints the split plan as it runs, so a crash inside a split
+        // still says which split it was
+        static const char * GGML_SCHED_SPLIT_TRACE = getenv("GGML_SCHED_SPLIT_TRACE");
+        if (GGML_SCHED_SPLIT_TRACE != nullptr) {
+            fprintf(stderr, "split %d/%d %s nodes %d inputs %d:", split_id, sched->n_splits,
+                    ggml_backend_name(split_backend), split->graph.n_nodes, split->n_inputs);
+            for (int i = 0; i < split->graph.n_nodes && i < 8; i++) {
+                fprintf(stderr, " %s", ggml_op_name(split->graph.nodes[i]->op));
+            }
+            for (int i = 0; i < split->n_inputs; i++) {
+                fprintf(stderr, " | in %s %zu", ggml_op_name(split->inputs[i]->op), ggml_nbytes(split->inputs[i]));
+            }
+            fprintf(stderr, "\n");
+            fflush(stderr);
+        }
+
         // ensure the previous split's async work has completed before we start
         // this split, the allocator may have reused buffer regions across splits
         if (split->n_inputs == 0 && prev_backend_id >= 0 && prev_backend_id != split_backend_id) {
@@ -1967,6 +1983,10 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
             enum ggml_status ec = ggml_backend_graph_compute_async(split_backend, &split->graph);
             if (ec != GGML_STATUS_SUCCESS) {
                 return ec;
+            }
+            if (GGML_SCHED_SPLIT_TRACE != nullptr) {
+                fprintf(stderr, "split %d done\n", split_id);
+                fflush(stderr);
             }
         } else {
             // similar to ggml_backend_compare_graph_backend

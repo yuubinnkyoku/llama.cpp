@@ -318,22 +318,109 @@ static bool htp_matmul(const oasis_model * m, const ggml_tensor * node) {
     return node->src[0]->ne[0] >= 16;
 }
 
+// Plan matmul keeps the gate of W3 to W6. A mask gives the DSP one op class more, so a block is
+// one dispatch instead of one per matmul, and only the ops the DSP rejects stay on the cpu.
+// Bits: 0 matmul, 1 norm family, 2 binary, 3 unary, 4 rope, 5 concat, 6 cont and cpy,
+// 7 everything else, 8 the 2x2 rotation matmuls as well.
+static int op_class_bit(const ggml_tensor * node) {
+    switch (node->op) {
+        case GGML_OP_NORM:
+        case GGML_OP_RMS_NORM:
+        case GGML_OP_L2_NORM:
+        case GGML_OP_SCALE:
+        case GGML_OP_CLAMP:
+        case GGML_OP_SQR:
+        case GGML_OP_SQRT:
+        case GGML_OP_LOG:
+            return 1 << 1;
+        case GGML_OP_MUL:
+        case GGML_OP_ADD:
+        case GGML_OP_SUB:
+        case GGML_OP_DIV:
+            return 1 << 2;
+        case GGML_OP_UNARY:
+            return 1 << 3;
+        case GGML_OP_ROPE:
+            return 1 << 4;
+        case GGML_OP_CONCAT:
+            return 1 << 5;
+        case GGML_OP_CONT:
+        case GGML_OP_CPY:
+            return 1 << 6;
+        default:
+            return 1 << 7;
+    }
+}
+
+static bool htp_node(const oasis_model * m, const ggml_tensor * node) {
+    if (m->htp_plan == 0) {
+        return htp_matmul(m, node);
+    }
+    if (node->op == GGML_OP_MUL_MAT) {
+        if ((m->htp_plan & (1 << 0)) == 0) {
+            return false;
+        }
+        if ((m->htp_plan & (1 << 8)) == 0 && node->src[0]->ne[0] < 16) {
+            return false;
+        }
+        return ggml_backend_supports_op(m->backend_htp, node);
+    }
+    if ((m->htp_plan & op_class_bit(node)) == 0) {
+        return false;
+    }
+    return ggml_backend_supports_op(m->backend_htp, node);
+}
+
+// Host side diagnosis of the plan: what the graph is made of, without a device.
+static void dump_op_histogram(oasis_dit_window * w) {
+    const int n = ggml_graph_n_nodes(w->gf);
+    std::map<std::string, int> hist;
+    for (int i = 0; i < n; ++i) {
+        hist[ggml_op_name(ggml_graph_node(w->gf, i)->op)]++;
+    }
+    printf("oasis: graph %d nodes\n", n);
+    for (const auto & kv : hist) {
+        printf("oasis:   %-16s %4d\n", kv.first.c_str(), kv.second);
+    }
+}
+
 static void place_dit_nodes(oasis_model * m, oasis_dit_window * w) {
+    if (getenv("GGML_OASIS_PLAN_DUMP") != nullptr) {
+        dump_op_histogram(w);
+    }
     if (!m->htp_mm) {
         return;
     }
     const int n = ggml_graph_n_nodes(w->gf);
     int n_htp = 0;
+    int n_run = 0;
+    bool prev = false;
     for (int i = 0; i < n; ++i) {
         ggml_tensor * node = ggml_graph_node(w->gf, i);
-        const bool offload = htp_matmul(m, node);
+        // A view aliases its source and computes nothing. It has to report the source backend, or
+        // the scheduler takes the alias for a device tensor and skips the copy. The matmul plan
+        // keeps the views on the cpu, which is where it always put them.
+        if (node->op == GGML_OP_VIEW || node->op == GGML_OP_RESHAPE ||
+            node->op == GGML_OP_PERMUTE || node->op == GGML_OP_TRANSPOSE) {
+            const bool src_htp = m->htp_plan > 0 && node->view_src != nullptr &&
+                ggml_backend_sched_get_tensor_backend(m->sched, node->view_src) == m->backend_htp;
+            ggml_backend_sched_set_tensor_backend(m->sched, node, src_htp ? m->backend_htp : m->backend_cpu);
+            continue;
+        }
+        const bool offload = htp_node(m, node);
         ggml_backend_sched_set_tensor_backend(m->sched, node, offload ? m->backend_htp : m->backend_cpu);
         n_htp += offload ? 1 : 0;
+        n_run += (n_run == 0 || offload != prev) ? 1 : 0;
+        prev = offload;
     }
     for (ggml_tensor * t : { w->in_x, w->in_tfreq, w->in_actions, w->in_cos_t, w->in_sin_t, w->in_mask }) {
         ggml_backend_sched_set_tensor_backend(m->sched, t, m->backend_cpu);
     }
-    printf("oasis: htp matmul nodes %d of %d\n", n_htp, n);
+    if (m->htp_plan > 0) {
+        printf("oasis: htp nodes %d of %d (plan %#x, %d runs)\n", n_htp, n, m->htp_plan, n_run);
+    } else {
+        printf("oasis: htp matmul nodes %d of %d (%d runs)\n", n_htp, n, n_run);
+    }
 }
 
 oasis_dit_window * oasis_dit_window_new(oasis_model * m, int32_t n_frames, bool capture) {
