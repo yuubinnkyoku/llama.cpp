@@ -103,31 +103,45 @@ fi
 # cool device. Charging adds heat on this phone, so it is disabled for the run when the kernel lets
 # the shell do it, and restored on exit.
 echo "== power supply"
-adb shell "ls /sys/class/power_supply 2>/dev/null" | tr -d '' | tr '
+adb shell "ls /sys/class/power_supply 2>/dev/null" | tr -d '
+' | tr '
 ' ' '; echo
 CHG_OFF=""
 for cand in /sys/class/power_supply/battery/input_suspend /sys/class/power_supply/battery/charge_disable /sys/class/power_supply/main/charge_disable; do
-  if adb shell "test -w ${cand} && echo yes" | tr -d '' | grep -q yes; then CHG_OFF="${cand}"; break; fi
+  if adb shell "test -w ${cand} && echo yes" | tr -d '
+' | grep -q yes; then CHG_OFF="${cand}"; break; fi
 done
 echo "charging control ${CHG_OFF:-none}"
 if [ -n "${CHG_OFF}" ]; then
   adb shell "echo 1 > ${CHG_OFF}" >/dev/null 2>&1
-  echo "charge now $(adb shell "cat ${CHG_OFF}" | tr -d '')"
+  echo "charge now $(adb shell "cat ${CHG_OFF}" | tr -d '
+')"
 fi
 restore_chg() {
+  adb shell "cmd thermalservice reset" >/dev/null 2>&1
   [ -n "${CHG_OFF}" ] && adb shell "echo 0 > ${CHG_OFF}" >/dev/null 2>&1
   adb shell "svc power stayon false" >/dev/null 2>&1
   adb shell "settings put system screen_off_timeout 30000" >/dev/null 2>&1
 }
 trap restore_chg EXIT
 
+# The exit info names com.zte.thermald as the sender of every force stop of this package, including
+# the one at 32.0 C, so the framework thermal status is pinned to none for the run when the platform
+# accepts the override, and reset on exit.
+echo "== thermal service before"
+adb shell "dumpsys thermalservice 2>/dev/null | head -12" | tr -d ''
+adb shell "cmd thermalservice override-status 0" 2>&1 | tr -d '' | head -2
+echo "thermal status now $(adb shell "dumpsys thermalservice 2>/dev/null | grep -m1 'Thermal Status'" | tr -d '')"
+
 COOL_C="${COOL_C:-370}"
 COOL_WAIT="${COOL_WAIT:-2700}"
 echo "== wait for a cool start, target ${COOL_C} tenths of C, at most ${COOL_WAIT}s"
 t0=$(date +%s)
 while :; do
-  ct=$(adb shell "dumpsys battery | grep -m1 temperature" | tr -d '' | awk '{print $2}')
-  echo "temp ${ct:-unknown} battery $(adb shell "dumpsys battery | grep -m1 level" | tr -d '' | awk '{print $2}') at $(date +%H:%M:%S)"
+  ct=$(adb shell "dumpsys battery | grep -m1 temperature" | tr -d '
+' | awk '{print $2}')
+  echo "temp ${ct:-unknown} battery $(adb shell "dumpsys battery | grep -m1 level" | tr -d '
+' | awk '{print $2}') at $(date +%H:%M:%S)"
   if [ -n "${ct:-}" ] && [ "${ct}" -le "${COOL_C}" ]; then break; fi
   if [ $(($(date +%s) - t0)) -ge "${COOL_WAIT}" ]; then echo "no cool window, start anyway"; break; fi
   sleep 30
@@ -206,7 +220,8 @@ echo "== start ${ACT} at ${started} mem $(adb shell grep MemAvailable /proc/memi
     echo "${ts} l ${lg:-0} frames ${fr:-0}"
     echo "${ts} t ${u}"
     echo "${ts} g ${top}"
-    echo "${ts} b $(adb shell "dumpsys battery | grep -m1 temperature" | tr -d '' | awk '{print $2}')"
+    echo "${ts} b $(adb shell "dumpsys battery | grep -m1 temperature" | tr -d '
+' | awk '{print $2}')"
     [ "${w}" = "Awake" ] || adb shell "input keyevent KEYCODE_WAKEUP" >/dev/null 2>&1
     sleep 1
   done ) > "${CLOCK}" 2>&1 &

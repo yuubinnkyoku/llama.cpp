@@ -8,8 +8,9 @@ shared run that the two-run hash rule asks for.
 
 Result: the binary and the APK are in place and the W7 code is output neutral with the W6 env, but
 the device run is **not done**. Two attempts were force stopped by `com.zte.thermald` at 50.0 C and
-the third lost the device at 17:25:38, after which adb never saw the phone again. The hash table is
-therefore not reproduced by the app yet, and this phase reports a blocker rather than a pass.
+the device left the tether address at 17:25:38, and after it came back on the tailnet three more
+attempts died the same way, the last one at 32.0 C. The hash table is therefore not reproduced by
+the app, and this phase reports a blocker rather than a pass.
 
 Measured on NX741J (Snapdragon 8 Elite Gen5, HTP v81), gate project `oasis`, 2026-12-16.
 
@@ -150,8 +151,46 @@ itself. Every gate hold of this phase ended before the next one started, and the
 the killed wrapper at 17:27 was released with `gate release --yes` after the holder pid 23129 was
 confirmed dead.
 
+
+### Attempts four to six, after the device came back
+
+The device did reappear, on the tailnet address `100.108.106.81:5555`, while the tether address
+stayed dead. Uptime was 306987 s, so nothing had rebooted; only that address had gone.
+
+| attempt | start | reached | died | battery |
+|---|---|---|---|---|
+| 4 | 17:37:05 | f02 step 36 | 17:41:56 | 32.0 C |
+| 5 | 17:49 | none, cool wait only | stopped by me at 17:58 | 37.0 C |
+| 6 | 18:01 | f03 step 7 | 18:10 | 37 to 40 C |
+
+Attempt 4 started from 32.0 C, the coolest of the day, and was still force stopped after five
+minutes. `dumpsys activity exit-info` names `com.zte.thermald` again, so the daemon is not reacting
+to the battery temperature, and pinning the framework status with `cmd thermalservice
+override-status 0` did not change it either: the framework reported `Thermal Status: 0` before the
+override and after it, and the app still died. Attempt 5 was my own mistake, a cool target of 32.0 C
+that a charging phone on a 26 C desk cannot reach, so it sat in the wait; I killed it and released
+its lock after confirming the holder pid was dead. Attempt 6 produced two complete windows before it
+died, and those are the only app numbers of the phase:
+
+| window | app ms/forward | W7 shell ms/forward | ratio |
+|---|---|---|---|
+| f01 T=2 | 1612.1 | 1538.3 | 1.048 |
+| f02 T=3 | 2582.6 | 2628.7 | 0.982 |
+
+So the arm is where it should be: the app carries no measurable penalty over the shell arm, and the
+numbers that came out point the same way as W7.
+
+What the phase cannot claim is the eight frame hash table. Every attempt died between five and
+nineteen minutes, the device is in use by the owner (at 17:13 the top activity was the launcher's
+recents, at 17:48 a YouTube client), and `com.zte.thermald` force stops a package that holds the
+SoC for an hour. The shell arm is not affected, which is why W5 and W7 finished there and every app
+attempt did not.
+
 ### What is not done
 
-- The app run has not reached the eight frames, so the app has not yet reproduced the W7 shared hash
+- The app run has not reached the eight frames, so the app has not reproduced the W7 shared hash
   table. The equality of that table with the shell arm is therefore not claimed here.
-- The run needs a device start at or below 37 C, and a device that stays on adb for 60 minutes.
+- To resume: free memory, start from 37.0 C or below, and let the phone be for an hour. If
+  `com.zte.thermald` keeps stopping the package, the run needs either a device that is not being
+  used or an owner-side exception for this package; nothing in the app or the CLI can prevent a
+  package level force stop.

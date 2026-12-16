@@ -1,0 +1,204 @@
+[gate] MemAvailable=7GB >= 2GB OK
+serial 100.108.106.81:5555 apk /d/tmp/oasis-w6/app-w71.apk limit 7200s
+== preflight awake
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+battery   level: 90   temperature: 320   Capacity level: -1 
+uptime start 306987.68 1423444.04
+== NPU gate status 2026-12-16 17:36:25 ==
+lock:   HELD project=oasis pid=25368 since=2026-12-16 17:35:52 age=1s src=heartbeat
+token:  oasis pid=25368 at=2026-12-16 17:35:52
+mem:    MemAvailable=7 GB (8062796 kB)
+== free memory for the run
+mem 1 7.68 GB
+== power supply
+battery policy ucsi-source-psy-soc:pmic-glink:ucsi-glink1 usb wireless 
+charging control none
+== wait for a cool start, target 370 tenths of C, at most 2700s
+temp 320 battery 90 at 17:36:31
+== install apk 255529728 bytes md5 83159aa83308c5bf76b2aee39b43f4c4
+Performing Streamed Install
+Success
+pm path package:/data/app/~~-gn_JP40EeMRL8UcrIku8g==/com.box.gallery.qwen4-VB6MO-O0MObieVoS8AIlHA==/base.apk
+Failed to write while dumping service package: Broken pipe
+nativeLibraryDir /data/app/~~-gn_JP40EeMRL8UcrIku8g==/com.box.gallery.qwen4-VB6MO-O0MObieVoS8AIlHA==/lib
+cli lib /data/app/~~-gn_JP40EeMRL8UcrIku8g==/com.box.gallery.qwen4-VB6MO-O0MObieVoS8AIlHA==/lib/arm64/liboasis_cli.so
+cli lib md5 553fbe5c8bfb96757339e6fb10e46a14 want 553fbe5c8bfb96757339e6fb10e46a14
+== deploy weights check
+deployed oasis-dit-f32.gguf 2431796992 (want 2431796992)
+deployed oasis-vae-f32.gguf 916999424 (want 916999424)
+dit 88cd510c342e5f550a70cfb5b75d5feea24c1eee03e77d7143cddf0aded4137e want 88cd510c342e5f550a70cfb5b75d5feea24c1eee03e77d7143cddf0aded4137e
+vae cd94f87edb14d2f83df667c926fce946b5c5447831f839918c957450d903ac01 want cd94f87edb14d2f83df667c926fce946b5c5447831f839918c957450d903ac01
+== start com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity at 17:37:05 mem MemAvailable: 8194244 kB
+Starting: Intent { cmp=com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+TotalTime: 427
+WaitTime: 428
+Complete
+== shared memory line: oasis: activations in shared memory
+t=10s frames=1 cli=32717 app=32677 progress: progress f01/07 s023/100   1706.8 ms
+Failed to write while dumping service activity: Broken pipe
+shot shot-1.png top     topResumedActivity=ActivityRecord{232809935 u0 com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity t6169}
+shot shot-1.png size 1437178
+t=120s frames=2 cli=32717 app=32677 progress: progress f02/07 s003/100   2873.9 ms
+Failed to write while dumping service activity: Broken pipe
+shot shot-2.png top     topResumedActivity=ActivityRecord{21486233 u0 app.morphe.android.youtube/.morphe_black_3 t6168}
+shot shot-2.png skipped, the Oasis screen is not in front
+t=240s frames=2 cli=none app=none progress: progress f02/07 s036/100   3027.0 ms
+app and cli gone for six samples, run over
+Failed to write while dumping service activity: Broken pipe
+shot shot-end.png top     topResumedActivity=ActivityRecord{21486233 u0 app.morphe.android.youtube/.morphe_black_3 t6168}
+shot shot-end.png skipped, the Oasis screen is not in front
+== htp session lines
+ggml-hex: HTP0 new session : session-id 0 domain-id 100000 uri file:///libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=nsp1000&_session=0 handle 0xb400007d3f6082d0
+oasis: activations in shared memory
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+== window times
+window f01 T=02 100 forwards  179716.5 ms total   1797.2 ms/forward  11700.4 ms cpu/forward
+== log tail
+9.0 ms
+progress f01/07 s065/100   2487.4 ms
+progress f01/07 s066/100   2119.9 ms
+progress f01/07 s067/100   1814.1 ms
+progress f01/07 s068/100   1855.1 ms
+progress f01/07 s069/100   1835.6 ms
+progress f01/07 s070/100   1854.2 ms
+progress f01/07 s071/100   1806.0 ms
+progress f01/07 s072/100   1838.5 ms
+progress f01/07 s073/100   1876.7 ms
+progress f01/07 s074/100   1824.2 ms
+progress f01/07 s075/100   2042.9 ms
+progress f01/07 s076/100   1957.9 ms
+progress f01/07 s077/100   1977.9 ms
+progress f01/07 s078/100   1860.5 ms
+progress f01/07 s079/100   1776.8 ms
+progress f01/07 s080/100   1859.3 ms
+progress f01/07 s081/100   1907.9 ms
+progress f01/07 s082/100   1867.6 ms
+progress f01/07 s083/100   1891.4 ms
+progress f01/07 s084/100   1807.6 ms
+progress f01/07 s085/100   1823.6 ms
+progress f01/07 s086/100   1819.4 ms
+progress f01/07 s087/100   1878.2 ms
+progress f01/07 s088/100   1830.3 ms
+progress f01/07 s089/100   1861.8 ms
+progress f01/07 s090/100   1822.8 ms
+progress f01/07 s091/100   1801.1 ms
+progress f01/07 s092/100   1833.5 ms
+progress f01/07 s093/100   1858.1 ms
+progress f01/07 s094/100   1807.8 ms
+progress f01/07 s095/100   1854.4 ms
+progress f01/07 s096/100   1844.4 ms
+progress f01/07 s097/100   1909.4 ms
+progress f01/07 s098/100   1815.4 ms
+progress f01/07 s099/100   1816.6 ms
+progress f01/07 s100/100   1934.6 ms
+frame f01 wall  179810.8 ms host     94.3 ms
+window f01 T=02 100 forwards  179716.5 ms total   1797.2 ms/forward  11700.4 ms cpu/forward
+f01              0.125851   0.832000     11.889     3120.1    23126.8
+image f01 written
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+frame f02: no per step reference, steps are not compared
+progress f02/07 s001/100   2830.9 ms
+progress f02/07 s002/100   2778.1 ms
+progress f02/07 s003/100   2873.9 ms
+progress f02/07 s004/100   2776.7 ms
+progress f02/07 s005/100   2816.8 ms
+progress f02/07 s006/100   2852.1 ms
+progress f02/07 s007/100   2858.9 ms
+progress f02/07 s008/100   2770.1 ms
+progress f02/07 s009/100   2873.6 ms
+progress f02/07 s010/100   2798.1 ms
+progress f02/07 s011/100   2749.2 ms
+progress f02/07 s012/100   2950.8 ms
+progress f02/07 s013/100   2730.5 ms
+progress f02/07 s014/100   2806.2 ms
+progress f02/07 s015/100   2867.9 ms
+progress f02/07 s016/100   2813.6 ms
+progress f02/07 s017/100   2754.2 ms
+progress f02/07 s018/100   2879.4 ms
+progress f02/07 s019/100   3178.8 ms
+progress f02/07 s020/100   2791.8 ms
+progress f02/07 s021/100   2811.2 ms
+progress f02/07 s022/100   2806.6 ms
+progress f02/07 s023/100   2811.2 ms
+progress f02/07 s024/100   2860.5 ms
+progress f02/07 s025/100   2847.0 ms
+progress f02/07 s026/100   2800.0 ms
+progress f02/07 s027/100   2821.7 ms
+progress f02/07 s028/100   2850.8 ms
+progress f02/07 s029/100   2879.1 ms
+progress f02/07 s030/100   2802.0 ms
+progress f02/07 s031/100   2835.7 ms
+progress f02/07 s032/100   2884.3 ms
+progress f02/07 s033/100   2901.4 ms
+progress f02/07 s034/100   2814.8 ms
+progress f02/07 s035/100   2802.5 ms
+progress f02/07 s036/100   3027.0 ms
+== frame times
+-rw------- 1 u0_a1165 u0_a1165 2764800 2026-12-16 17:37 frame_f00.bin
+-rw------- 1 u0_a1165 u0_a1165 2764800 2026-12-16 17:40 frame_f01.bin
+== device frame md5
+md5sum: files/oasis/frames/frame_f02.bin: No such file or directory
+md5sum: files/oasis/frames/frame_f03.bin: No such file or directory
+md5sum: files/oasis/frames/frame_f04.bin: No such file or directory
+md5sum: files/oasis/frames/frame_f05.bin: No such file or directory
+md5sum: files/oasis/frames/frame_f06.bin: No such file or directory
+md5sum: files/oasis/frames/frame_f07.bin: No such file or directory
+got  200c66cd3d51a26ffa853d44ab2e0efa e06f7ff6828e869edbfb879b70609371 
+want 200c66cd3d51a26ffa853d44ab2e0efa e06f7ff6828e869edbfb879b70609371 4bb9cf7872c52303967d53725ef438b7 40cfb8aaa961429af9f0531a9ecc749a b43709bf3f6b65e451a900ac1cf6a0a1 91c2d223a3067c37dd87e85533897443 728b497d462e33b7afc29cad53bdc062 74a1ba35c5d7212c4fdd7c91d7b0377f
+FRAMES DIFFER from the W7 shared arm
+pull f00 rc 0 size 2764800
+pull f01 rc 0 size 2764800
+pull f02 rc 0 size 65
+pull f03 rc 0 size 65
+pull f04 rc 0 size 65
+pull f05 rc 0 size 65
+pull f06 rc 0 size 65
+pull f07 rc 0 size 65
+200c66cd3d51a26ffa853d44ab2e0efa */d/tmp/oasis-w71/app-frames/frame_f00.bin
+e06f7ff6828e869edbfb879b70609371 */d/tmp/oasis-w71/app-frames/frame_f01.bin
+4abfa8184745d1b1ff1594ca9056ebe6 */d/tmp/oasis-w71/app-frames/frame_f02.bin
+dcd74eccb0c8018ae29302c48acf4055 */d/tmp/oasis-w71/app-frames/frame_f03.bin
+3b0c805778454f0380c599129070fa30 */d/tmp/oasis-w71/app-frames/frame_f04.bin
+bbf88884d6d738252493fe4446443245 */d/tmp/oasis-w71/app-frames/frame_f05.bin
+960fe27d7339c48bff337bc3f18a8752 */d/tmp/oasis-w71/app-frames/frame_f06.bin
+6d229f1e7f6dd2570aded49124e7c0a7 */d/tmp/oasis-w71/app-frames/frame_f07.bin
+== memory
+MemAvailable min 4.37 GB (adb-down samples 1)
+cli VmSwap max 0 kB
+mWakefulness Awake 48 of 49 samples
+battery temp min 32.0 C max 43.0 C over 48 samples
+mem samples 49
+clock samples 49
+mem end MemAvailable: 9390060 kB
+procs 0
+uptime end 307412.01 1424602.40
+battery end   level: 90   temperature: 430   Capacity level: -1 
+== NPU gate status 2026-12-16 17:43:30 ==
+lock:   HELD project=oasis pid=25368 since=2026-12-16 17:35:52 age=1s src=heartbeat
+token:  oasis pid=25368 at=2026-12-16 17:35:52
+mem:    MemAvailable=8 GB (9389004 kB)
+== done
+GATE_RC=0
