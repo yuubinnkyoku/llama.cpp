@@ -1,0 +1,66 @@
+          timestamp=2026-12-16 17:07:26.005 pid=17908 realUid=10523 packageUid=10523 definingUid=10523 user=0
+          process=com.google.earth reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=1.1GB description=stop com.google.earth due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.943 pid=17955 realUid=11023 packageUid=11023 definingUid=11023 user=0
+          process=com.kazumaproject.markdownhelperkeyboard.npu reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=235MB description=stop com.kazumaproject.markdownhelperkeyboard.npu due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 18:07:14.609 pid=8983 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=285MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 17:41:56.437 pid=32677 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=248MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 17:12:46.804 pid=20393 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=280MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.442 pid=11952 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=249MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.622 pid=3805 realUid=11074 packageUid=11074 definingUid=11074 user=0
+          process=dev.shiggy.cord reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=149MB description=stop dev.shiggy.cord due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 17:07:26.052 pid=17010 realUid=10510 packageUid=10510 definingUid=10510 user=0
+          process=com.google.android.apps.tasks reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=221MB description=stop com.google.android.apps.tasks due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 17:07:26.033 pid=17288 realUid=11109 packageUid=11109 definingUid=11109 user=0
+          process=com.facebook.aura reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=348MB description=stop com.facebook.aura due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.668 pid=23901 realUid=11109 packageUid=11109 definingUid=11109 user=0
+          process=com.facebook.aura reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=285MB description=stop com.facebook.aura due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 17:41:56.501 pid=29632 realUid=10630 packageUid=10630 definingUid=10630 user=0
+          process=app.alextran.immich reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=484MB description=stop app.alextran.immich due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.553 pid=18556 realUid=11120 packageUid=11120 definingUid=11120 user=0
+          process=app.morphe.android.youtube reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=308MB description=stop app.morphe.android.youtube due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.516 pid=3316 realUid=10625 packageUid=10625 definingUid=10625 user=0
+          process=org.thoughtcrime.securesms reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=157MB description=stop org.thoughtcrime.securesms due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.645 pid=12020 realUid=10711 packageUid=10711 definingUid=10711 user=0
+          process=io.homeassistant.companion.android reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=214MB description=stop io.homeassistant.companion.android due to from pid 9647 (com.zte.thermald) state=71 bytes trace=null
+          timestamp=2026-12-16 16:49:40.491 pid=3980 realUid=11123 packageUid=11123 definingUid=11123 user=0
+          process=com.twitter.android.piko reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=185MB description=stop com.twitter.android.piko due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.907 pid=30404 realUid=10374 packageUid=10374 definingUid=10374 user=0
+          process=com.android.vending:background reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=230 pss=0.00 rss=103MB description=stop com.android.vending due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.899 pid=13501 realUid=10374 packageUid=10374 definingUid=10374 user=0
+          process=com.android.vending reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=187MB description=stop com.android.vending due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 18:07:14.580 pid=4008 realUid=10878 packageUid=10878 definingUid=10878 user=0
+          process=de.mm20.launcher2.nightly reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=109MB description=stop de.mm20.launcher2.nightly due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 17:41:56.457 pid=24745 realUid=10878 packageUid=10878 definingUid=10878 user=0
+          process=de.mm20.launcher2.nightly reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=122MB description=stop de.mm20.launcher2.nightly due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 17:07:25.960 pid=15560 realUid=10878 packageUid=10878 definingUid=10878 user=0
+          process=de.mm20.launcher2.nightly reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=371MB description=stop de.mm20.launcher2.nightly due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 16:49:40.247 pid=10647 realUid=10878 packageUid=10878 definingUid=10878 user=0
+          process=de.mm20.launcher2.nightly reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=299MB description=stop de.mm20.launcher2.nightly due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-13 22:32:50.729 pid=18350 realUid=10878 packageUid=10878 definingUid=10878 user=0
+          process=de.mm20.launcher2.nightly reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=85MB description=stop de.mm20.launcher2.nightly due to from pid 9647 (com.zte.thermald) state=empty trace=null

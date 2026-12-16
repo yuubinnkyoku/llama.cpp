@@ -12,6 +12,9 @@ the device left the tether address at 17:25:38, and after it came back on the ta
 attempts died the same way, the last one at 32.0 C. The hash table is therefore not reproduced by
 the app, and this phase reports a blocker rather than a pass.
 
+W7.2 continues this phase: `phase072-thermald/01-thermald-and-retry.md` diagnoses why the package is
+force stopped, spends one retry with the W6 conditions, and reports the three frame partial match.
+
 Measured on NX741J (Snapdragon 8 Elite Gen5, HTP v81), gate project `oasis`, 2026-12-16.
 
 ## Task A: the binary and the APK

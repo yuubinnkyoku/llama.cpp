@@ -1,0 +1,23 @@
+test for 11165 com.box.gallery.qwen4
+test for system = false
+test for getLockApp false
+test for isKillableApp at night return false
+test for isKillableApp at daytime return false
+test for isprotectapp = false
+test for topUsed = false
+test for top = false
+test notification = true
+test for isUploadingOrDownloading = false
+test for mWifiUsageHistory = null
+test for mMobileUsageHistory = null
+test for wakeupSensor = false
+test for isForegroundNow = false
+test for isTopApp = false
+test for getBackgroundRealTime = 1222007
+test for isGpsRunningOrShortPause = false
+test for isAudioRunningOrShortPause = false
+test for transfer = false
+ uid is getAppType11165 getAppType = 
+test for isHeldSensorNow = falsefalse
+getAPOPT = 2
+i = 4 WIFI running

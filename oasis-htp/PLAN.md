@@ -35,13 +35,13 @@ Phase ごとの指示書は差分のみを Canvas 化する。測定規約と端
 | 5 | 量子化 matmul (32x4 資産) で DSP 56% を削る | `codex/w5-quant` | **本番 A/B と継続測定 (8 frame 自己回帰 / q8) 完了、採用判定待ち**。mix-q6 は 2 frame で 1.68 倍、8 frame で 1.85-1.96 倍 (DSP 1128.1 -> 426.6 ms)。画素は 2 frame 47.329 dB、8 frame の q6 対 f32 は f01 48.958 -> f07 36.806 dB と単調に開く (2 run 完全一致)。q8 混成は 2 frame 56.384 dB・速度は q6 と同等、8 frame は 53.014 -> 39.487 dB。f32 は 124.610 dB。判定基準 1 (横ばい 45 dB) と 2 (q8 安定) は不成立 |
 | 6 | Box アプリ化 (案A: CLI 同梱ラッパー) | `codex/w6-app` | **完了 (8 frame bit 一致)。** APK に `liboasis_cli.so` (md5 91d6eb61) と自前 skel を同梱し、HTP skel は assets から `filesDir/oasis/htp` へ展開。CLI に出力専用 2 フラグ (`--progress` / `--frame-stream`) を追加 (host で frame hash 不変を 3 通り確認)。アプリ内 8 frame x 100 step は W5 タスク D f32 と全 8 ハッシュ一致 (f00 200c66cd ... f07 a42deaa7)、DiT 合計 64.0 分 (W5 59.5 分の 1.08 倍)、MemAvailable 最小 3.53 GB、VmSwap 0。速度は weights を外部 (FUSE) に置くと 12 倍遅くなるため、アプリが `filesDir` へ 1 回コピーする |
 | 7.1 | Box アプリを共有バッファへ切り替え | `codex/w7-speed` | **阻塞 (端末)。** CLI 553fbe5c と env 2 つ (`GGML_OASIS_HTP_SHARED` / `GGML_HEXAGON_HOSTBUF`) を Box に載せ、APK 83159aa8 をビルド、host 短 run は W6 hash と一致、アプリは `oasis: activations in shared memory` を出して f01 1561.9 / f02 2664.5 / f03 3464.5 / f04 4309.8 ms まで進行。ただし 2 回は `com.zte.thermald` が 50.0 C で強制停止し、3 回目は 17:25:38 に端末が adb から消えて復帰せず。8 frame hash の照合は未達 |
+| 7.2 | 端末ポリシーの診断と条件を揃えた再試行 1 回 | `codex/w7-speed` | **完了。** `dumpsys activity exit-info` の全 packages を見ると、thermald の強制停止は 16:49-18:07 の 4 回で 14 パッケージ 22 プロセスに及び、ランチャーは 5 回、こちらは 4 回。温度しきい値ではなくパッケージ単位の掃除で、framework の Thermal Status は 0 のまま、vendor の thermal-engine.conf はクロック降下のみ。再試行は充電なし・39.0 C 起点・画面 Awake で 11.5 分走り、f00 200c66cd / f01 e06f7ff6 / f02 4bb9cf78 が W7 shared 表と完全一致、その後 system server が強制停止 (f03 s042)。ベクトルコアは 101.5 C、skin 52.7 C、cpu0 1.79 -> 1.11 GHz。Box は W6 構成へ戻して 8909068 |
 
 | 7 | 順方向の内訳と高速化 (配置 / バッファ) | `codex/w7-speed` | **PASS。** T=8 の順方向は DSP gemm 69% / ホスト 31% で、両エンジンは重ならない。DSP に elementwise も渡す案 (65 run) は 2 frame で 3.0 倍遅い (DSP の elementwise は約 640 MB/s、CPU 8 スレッドは約 10 GB/s)。採用は activation を HTP 共有バッファに置く案のみ: コピーが消えて 2 frame 1.10 倍、8 frame 1.23 倍 (DiT 62.5 -> 50.7 分)。画素は f32 アームに対し 130.8 dB (max 3.1e-05)、8 bit では全フレーム 1 段差で、蓄積しない |
-現在地: **W7.1 は端末で阻塞。** アプリを共有バッファへ切り替える変更 (CLI 553fbe5c + env 2 つ) は
-入ってビルドも通り、host 短 run は W6 hash と一致したが、端末 run は 3 回とも完走しなかった。1 回目は
-host の adb 断で監視が誤判定、2 回目は `com.zte.thermald` が 50.0 C で強制停止、3 回目は冷却待ちの
-途中で端末が adb から消えた (ping は通るが TCP 5555 閉塞、USB も現れず)。詳細と再開手順は
-`phase071-app-shared/01-app-shared.md`。
+現在地: **W7.2 完了 (診断と再試行 1 回)。** thermald は電池温度ではなくパッケージ単位の掃除で止めており、
+同じ時刻にランチャーや他 13 パッケージも停止していた。条件を揃えた再試行 (充電なし・39.0 C 起点) は
+11.5 分走って f00-f02 の 3 枚が W7 shared 表と完全一致し、そのあと system server の電力系が強制停止した。
+アプリは W6 検証済み構成へ戻して commit 8909068。詳細は `phase072-thermald/01-thermald-and-retry.md`。
 
 以前の現在地 (W7): **W7 完了 (順方向の内訳を測定し、共有バッファで 1.23 倍)。** f32 アームの順方向は T=8 で
 DSP gemm 約 4.2 s とホスト側約 1.9 s の直列で、2 つのエンジンは重ならない。配置を広げて切替を

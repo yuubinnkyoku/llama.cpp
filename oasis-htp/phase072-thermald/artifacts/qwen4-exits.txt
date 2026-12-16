@@ -1,0 +1,68 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-16 18:29:28.569
+  package: com.box.gallery.qwen4
+    Historical Process Exit for uid=11165
+        ApplicationExitInfo #0:
+          timestamp=2026-12-16 18:53:20.921 pid=29398 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=150MB description=stop com.box.gallery.qwen4 due to from pid 3644 (system) state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-16 18:07:14.609 pid=8983 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=285MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-12-16 17:41:56.437 pid=32677 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=248MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-12-16 17:12:46.804 pid=20393 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=280MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-12-16 16:49:40.442 pid=11952 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=249MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-12-16 08:51:15.156 pid=11761 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=22 (REMOVE TASK) status=0
+          importance=400 pss=0.00 rss=174MB description=remove task state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-12-16 03:30:24.120 pid=10671 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=325 pss=0.00 rss=260MB description=stop com.box.gallery.qwen4 due to from pid 11573 state=empty trace=null
+        ApplicationExitInfo #7:
+          timestamp=2026-12-16 03:23:20.977 pid=16379 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=325 pss=0.00 rss=265MB description=stop com.box.gallery.qwen4 due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #8:
+          timestamp=2026-12-16 02:11:52.294 pid=15676 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=125 pss=0.00 rss=0.00 description=stop com.box.gallery.qwen4 due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #9:
+          timestamp=2026-12-16 02:01:03.594 pid=20099 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=136MB description=stop com.box.gallery.qwen4 due to from pid 1382 state=empty trace=null
+        ApplicationExitInfo #10:
+          timestamp=2026-12-16 01:12:15.057 pid=26028 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=249MB description=stop com.box.gallery.qwen4 due to from pid 5367 state=empty trace=null
+        ApplicationExitInfo #11:
+          timestamp=2026-12-16 00:54:29.059 pid=17969 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=265MB description=stop com.box.gallery.qwen4 due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #12:
+          timestamp=2026-12-16 00:42:37.070 pid=14217 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=243MB description=stop com.box.gallery.qwen4 due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #13:
+          timestamp=2026-12-16 00:28:07.238 pid=2091 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=267MB description=stop com.box.gallery.qwen4 due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #14:
+          timestamp=2026-12-15 23:51:25.317 pid=15384 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=129MB description=stop com.box.gallery.qwen4 due to from pid 3644 (system) state=empty trace=null
+        ApplicationExitInfo #15:
+          timestamp=2026-12-08 00:50:37.779 pid=9317 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.box.gallery.qwen4 due to from pid 14801 state=empty trace=null

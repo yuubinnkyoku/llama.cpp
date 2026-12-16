@@ -1,0 +1,15 @@
+skin-msm-therm 42370
+batt-therm 25402
+nsphvx-0 46300
+nsphvx-1 46300
+nsphmx-0 45900
+ddr 48200
+cpu-0-0-1 47300
+  AC powered: false
+  USB powered: false
+  status: 3
+  level: 81
+  temperature: 420
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1

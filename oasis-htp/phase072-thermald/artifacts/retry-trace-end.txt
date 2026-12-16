@@ -1,0 +1,4 @@
+19:19:21 bt=480 lv=71 st=Discharging skin=48454 battz=25405 nspv=52100 nsph=51700 ddr=53600 cpu0z=53100 f0=787200 f6=768000 ma=7726548 l1=0 l3=0 cli= app=
+19:19:21 wake=Awake top=jp.nicovideo.android/.MainProcessActivity
+19:19:22 bt=480 lv=71 st=Discharging skin=48433 battz=25405 nspv=52100 nsph=51700 ddr=53600 cpu0z=53900 f0=1113600 f6=768000 ma=7711244 l1=0 l3=0 cli= app=
+19:19:24 bt=480 lv=71 st=Discharging skin=48375 battz=25399 nspv=52100 nsph=51700 ddr=53600 cpu0z=52700 f0=787200 f6=768000 ma=7714072 l1=0 l3=0 cli= app=
