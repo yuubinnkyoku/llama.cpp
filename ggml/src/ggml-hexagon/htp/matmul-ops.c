@@ -86,6 +86,12 @@ struct htp_mm_context {
          const void * restrict vx0, const void * restrict vx1,
          const void * restrict vy0, const void * restrict vy1);
 
+    void (*vec_dot_2x4)(const uint32_t n, float * restrict s0, float * restrict s1,
+         float * restrict s2, float * restrict s3,
+         const void * restrict vx0, const void * restrict vx1,
+         const void * restrict vy0, const void * restrict vy1,
+         const void * restrict vy2, const void * restrict vy3);
+
     void (*vec_dot_32x1)(const uint32_t n, float * restrict s,
          const void * restrict vx,
          const void * restrict vy, uint32_t valid_rows,
@@ -1341,8 +1347,22 @@ static void hvx_mm_2d(unsigned int nth, unsigned int ith, void * data) {
         const uint8_t * ss0 = (void *) dma_queue_pop(dma_q).dst;
 
         htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_COMP, ir0);
-        // Process src1 columns in pairs (2x2 tiling)
         uint32_t ir1 = 0;
+        // The 2x4 tile reads the two weight vectors once for four token rows
+        if (mmctx->vec_dot_2x4) {
+            for (; ir1 + 3 < src1_nrows; ir1 += 4) {
+                const uint8_t * restrict c0 = (const uint8_t *) (src1_data + (ir1+0) * src1_stride);
+                const uint8_t * restrict c1 = (const uint8_t *) (src1_data + (ir1+1) * src1_stride);
+                const uint8_t * restrict c2 = (const uint8_t *) (src1_data + (ir1+2) * src1_stride);
+                const uint8_t * restrict c3 = (const uint8_t *) (src1_data + (ir1+3) * src1_stride);
+                float * restrict d0 = (float *) (dst->data + ((cur_m_start + ir1+0) * dst_row_size));
+                float * restrict d1 = (float *) (dst->data + ((cur_m_start + ir1+1) * dst_row_size));
+                float * restrict d2 = (float *) (dst->data + ((cur_m_start + ir1+2) * dst_row_size));
+                float * restrict d3 = (float *) (dst->data + ((cur_m_start + ir1+3) * dst_row_size));
+                mmctx->vec_dot_2x4(ne00, &d0[ir0], &d1[ir0], &d2[ir0], &d3[ir0], ss0, ss0 + src0_stride, c0, c1, c2, c3);
+            }
+        }
+        // Process the remaining src1 columns in pairs (2x2 tiling)
         for (; ir1 + 1 < src1_nrows; ir1 += 2) {
             const uint8_t * restrict src1_col0 = (const uint8_t *) (src1_data + (ir1+0) * src1_stride);
             const uint8_t * restrict src1_col1 = (const uint8_t *) (src1_data + (ir1+1) * src1_stride);
@@ -2236,6 +2256,8 @@ static int hvx_mm_matmul(struct htp_ops_context * octx) {
             mmctx->vec_dot_1x1     = vec_dot_f32_f32_aa_1x1;
             mmctx->vec_dot_2x1     = vec_dot_f32_f32_aa_2x1;
             mmctx->vec_dot_2x2     = vec_dot_f32_f32_aa_2x2;
+            // pipeline carries the tile flag here: 2 means the 2x4 form, and no HMX path sets 2
+            mmctx->vec_dot_2x4     = (kparams->pipeline == 2) ? vec_dot_f32_f32_aa_2x4 : NULL;
             src1_row_size          = hex_round_up(ne10 * 4, 128);
             break;
 

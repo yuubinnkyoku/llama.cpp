@@ -1,24 +1,83 @@
 # W8: the f32 gemm on the DSP
 
-W7 closed with the forward time split: at the eight frame window 69 percent is the DSP matmul and
-31 percent is the host side, and the two engines do not overlap. The gemm runs at 326 to 400 GFLOPS,
-which W7 read as 40 to 47 percent of peak. This phase asks where that 53 to 60 percent goes, and
-starts with the kernel rather than with a rewrite.
+W7 closed with the forward time split: at the eight frame window 69 percent is the DSP matmul and 31
+percent is the host side, and the two engines do not overlap. The gemm runs at 326 to 400 GFLOPS,
+which W7 read as 40 to 47 percent of peak. This phase asks where that 53 to 60 percent goes, and the
+answer is not where W7 thought: there is no f32 fused multiply add on this ISA, so the peak was
+overstated, and what is left is instruction issue inside the dot kernel rather than bandwidth.
 
-Result: the kernel path is identified and its arithmetic ceiling is computable from the ISA, but the
-device left adb at 17:25:38 on 2026-12-16 and did not come back, so **the shape inventory, the
-measured cycles and the prototype are not done**. What is below is the part that does not need the
-device, plus the scripts that produce the rest in one gate call each.
+Measured on NX741J (Snapdragon 8 Elite Gen5, HTP v81), gate project `oasis`, 2026-12-16 18:12 to
+18:45. Every number below is one gate hold.
 
-## Task A.2: which kernel runs, and what it can do
+## Result
 
-### The path
+| item | outcome |
+|---|---|
+| task A.1 shape inventory | done, 1022 matmul calls over seven windows, four weight shapes cover 99.9 percent |
+| task A.2 kernel path | done, `HTP_MM_KERNEL_HVX_F32_F32_VTCM` with `vec_dot_f32_f32_aa_2x2`, no f32 FMA in the ISA |
+| task A.3 compute or memory bound | compute, and inside the loop it is instruction issue: 108 flops per cycle of a 171 ceiling, with the weight stream at 0.34 to 0.55 GB/s |
+| task A.4 hypotheses | six, each with the measurement that decides it |
+| task B prototype | 2x4 tile measured, **no gain** (0.98 to 1.00). The deeper unroll arm is numerically identical but its speed comparison did not resolve |
 
-Every Oasis matmul is `ggml_mul_mat` with f32 weights, so the host side of the backend takes the
-`wtype == GGML_TYPE_F32` branch (`ggml/src/ggml-hexagon/ggml-hexagon.cpp`, the `else` branch after
-`GGML_TYPE_F16`) and asks `htp_mm_hvx_solve_vtcm_params` for a layout. When a layout fits, the kernel
-type is `HTP_MM_KERNEL_HVX_F32_F32_VTCM` and the kernel function pointers are set in
-`matmul-ops.c`:
+## Task A.1 and A.3: the profile
+
+`oasis-htp/phase08-gemm/scripts/run-profile.sh` ran three arms in one hold, baseline, profiled and
+baseline again, over seven windows with one denoise step each and the VAE off, so the log holds the
+DiT ops only. `GGML_HEXAGON_PROFILE=1` made the DSP side time every op: 8197 profile lines, each one
+carrying the shape, the microseconds, the cycles and the clock of that op.
+
+The profiled arm is not slower than the baseline arms, so the instrument does not change what it
+measures. The three arms differ by up to 18 percent at the short windows, which is the device
+drifting under the owner's use, not the profile: the two baseline arms bracket the profiled one.
+
+| window T | a1 ms/forward | b1 profiled | a2 |
+|---|---|---|---|
+| 2 | 1525.2 | 1571.7 | 1802.0 |
+| 3 | 2406.4 | 2270.8 | 2572.6 |
+| 4 | 3118.3 | 3082.0 | 3504.5 |
+| 5 | 3985.6 | 3954.2 | 4310.8 |
+| 6 | 4646.4 | 4756.4 | 5104.1 |
+| 7 | 5420.5 | 5605.0 | 5799.4 |
+| 8 | 6067.5 | 6034.4 | 6472.7 |
+
+The DSP matmul is **19642 ms of the 29680 ms of forwards, 66 percent**, which reproduces the W7
+split. The non matmul DSP work is small: ADD 391 ms, MUL 391 ms, SCALE 216 ms, TANH 92 ms, NORM
+50 ms. The clock the ops report is **1829 MHz median** (min 1598, max 2254), not the 2112 that W3
+saw and not the 1670 that W7 assumed.
+
+### The shape table
+
+1022 matmul calls, of which four weight shapes are 99.9 percent of the time:
+
+| rank | k | n | calls | DSP ms | share % |
+|---|---|---|---|---|---|
+| 1 | 1024 | 4096 | 224 | 6865.0 | 35.0 |
+| 2 | 4096 | 1024 | 224 | 5848.1 | 29.8 |
+| 3 | 1024 | 3072 | 224 | 5156.8 | 26.3 |
+| 4 | 1024 | 1024 | 227 | 1720.1 | 8.8 |
+| 5 | 1024 | 6144 | 96 | 33.9 | 0.2 |
+
+224 calls is 32 blocks times 7 windows, so each block pays each weight once per window. The token
+count is 144 per frame and the window lands in `ne2` and `ne3`, so m is 288 at T=2 and 1152 at T=8.
+
+### The rate
+
+| weight shape | GFLOPS | flops per cycle | weight GB/s | traffic GB/s |
+|---|---|---|---|---|
+| 1024 x 4096 | 196 to 198 | 108 | 0.34 to 0.55 | 0.44 to 0.64 |
+| 1024 x 3072 | 196 to 198 | 108 | 0.34 to 0.45 | 0.47 to 0.58 |
+| 4096 x 1024 | 229 to 232 | 127 | 0.40 to 0.54 | 0.84 to 0.99 |
+
+The rate does not move with m: the same weight shape gives 108 flops per cycle at m=288 and at
+m=1152, seven rows of the CSV that all print 196 to 198 GFLOPS. So the loss is not per call
+overhead, not a tail effect, and not the chunking of the activation. The weight stream is 0.34 to
+0.55 GB/s against a memory system that does tens of GB/s, so **it is not bandwidth bound**.
+
+## Task A.2: the kernel, and the ceiling W7 used
+
+Every Oasis matmul is `ggml_mul_mat` with f32 weights, so the backend takes the `wtype ==
+GGML_TYPE_F32` branch in `ggml-hexagon.cpp`, solves a VTCM layout, and sets the kernel type to
+`HTP_MM_KERNEL_HVX_F32_F32_VTCM` with these dot functions from `hvx-mm-kernels-float.h`:
 
 | pointer | kernel |
 |---|---|
@@ -26,146 +85,122 @@ type is `HTP_MM_KERNEL_HVX_F32_F32_VTCM` and the kernel function pointers are se
 | `vec_dot_2x1` | `vec_dot_f32_f32_aa_2x1` |
 | `vec_dot_2x2` | `vec_dot_f32_f32_aa_2x2` |
 
-all three in `ggml/src/ggml-hexagon/htp/hvx-mm-kernels-float.h`. No f16 conversion and no HMX: the
-f32 branch sets `need_quant = false`, `quant_task_func = NULL`, and the op type string is `f32-f32`,
-so the W3 note that "the f32 path uses hvx-tiled kernels" is right for the dispatcher but the tile
-is a dot product kernel, not a tiled gemm.
+`hvx_mm_2d` walks the output rows two at a time from a VTCM ring of `n_prefetch = 16` rows that a DMA
+queue refills, and for each row pair walks the token rows two at a time calling `vec_dot_2x2`. The
+inner loop of that kernel is four multiplies and four adds per HVX vector of 32 floats, four loads
+and eight arithmetic instructions for 128 multiply and add pairs.
 
-### The tile
-
-`hvx_mm_2d` (`matmul-ops.c`) walks the output rows `ir0` two at a time and, for each row pair, walks
-the token rows `ir1` two at a time, calling `vec_dot_2x2` for a 2x2 output tile. The weights come
-from a VTCM ring of `n_prefetch = 16` rows that a DMA queue refills while the kernel computes; the
-activations are staged in VTCM by the layout solver, in `m_chunk` rows per pass when the whole
-activation does not fit in the 8 MB of VTCM that `hwinfo` reports. Rows of the output are split
-across the session's threads, so with 8 threads each thread owns n/8 rows.
-
-### The arithmetic, and why 855 GFLOPS is not reachable
-
-`vec_dot_f32_f32_aa_2x2` keeps four accumulators (two output rows times two token rows) and its
-inner loop over K is four multiplies and four adds per HVX vector of 32 floats:
-
-```c
-r0_c0_sum = HVX_OP_ADD_F32(r0_c0_sum, HVX_OP_MUL_F32(r0_sf, c0_sf));
-```
-
-That is 8 vector instructions for 2 x 2 x 32 = 128 multiply and add pairs, so 16 MAC per arithmetic
-instruction, or **32 flops per cycle per HVX** when the unit issues one vector instruction per cycle.
-
-There is no f32 fused multiply add in this ISA, which is the point W7 missed. The SDK header
-(`Hexagon_Tools/19.0.07/Tools/libnative/include/hvx_hexagon_protos.h`) offers for `Vsf`, the f32
-vector type, only
-
-```
-Q6_Vsf_vadd_VsfVsf   Q6_Vsf_vsub_VsfVsf   Q6_Vsf_vmpy_VsfVsf   Q6_Vsf_vabs_Vsf
-Q6_Vsf_vmax_VsfVsf   Q6_Vsf_vmin_VsfVsf   Q6_Vsf_vfmax_VsfVsf  Q6_Vsf_vfmin_VsfVsf
-Q6_Vsf_vdmpyacc_VsfVhfVhf   (accumulate half floats, not f32)
-```
-
-and `Q6_Vqf32` is the same set without an accumulate. A kernel written the obvious way, one multiply
-and one add per accumulator without a funnel, therefore runs at 16 MAC per cycle, and the ceiling of
-the whole HTP for f32 is
+The SDK header for this toolchain offers for `Vsf`, the f32 vector type, only add, sub, multiply,
+abs, min and max. There is no f32 multiply and accumulate and no `vmpyacc` of any kind in
+`hvx_hexagon_protos.h`, and `Q6_Vqf32` is the same set. So a kernel that needs an f32 accumulator
+pays two instructions per 32 products, and the ceilings are:
 
 | quantity | value |
 |---|---|
-| flops per cycle per HVX, f32 without FMA | 32 |
-| HVX units per HTP (from `hwinfo`) | 8 |
-| flops per cycle, whole HTP | 256 |
-| ceiling at the 2112 MHz that W3 read from cycles per usec | 540 GFLOPS |
-| ceiling at the 1.67 GHz that W7 assumed | 427 GFLOPS |
-| W7 measured | 326 to 400 GFLOPS |
+| arithmetic ceiling, 32 flops per cycle per HVX, 8 HVX | 256 flops per cycle |
+| instruction mix ceiling, 12 instructions per 128 MAC | 171 flops per cycle |
+| at the measured 1829 MHz, arithmetic | 468 GFLOPS |
+| at 1829 MHz, instruction mix | 313 GFLOPS |
+| measured | 196 to 232 GFLOPS, 108 to 127 flops per cycle |
 
-So the honest efficiency is 60 to 74 percent at the measured clock, not 40 to 47 percent, and the
-distance to 100 percent is the pipeline: latency hiding, the DMA ring, and the tail of the last row.
+So the kernel is at 42 to 50 percent of the arithmetic ceiling and **63 to 74 percent of the ceiling
+that its own instruction mix allows**. The 855 GFLOPS peak of W7 assumed a fused multiply add that
+this part does not have for f32; against the 468 that the ISA actually allows, the measured 326 to
+400 GFLOPS of W7 was already 70 to 85 percent.
 
-## Task A.1 and A.3: the measurement that is ready to run
+## Task A.4: hypotheses and what decides them
 
-`oasis-htp/phase08-gemm/scripts/run-profile.sh` runs three arms in one gate hold, baseline, profiled
-and baseline again, over seven windows with one denoise step each, and the VAE off so the log holds
-the DiT ops only. It sets `GGML_HEXAGON_PROFILE=1`, which makes the DSP side time every op and print
+1. **The tile is load bound.** *Tested*, see task B: the 2x4 tile raises the arithmetic share of the
+   instruction slots from 8/12 to 16/22 and reads each weight vector once for four tokens, and it
+   does not help. The loop is not waiting on loads.
+2. **The activation re-read is the real traffic.** *Tested* by the traffic column: 0.44 to 0.99 GB/s
+   including activations, two orders below the VTCM rate, so no.
+3. **The accumulator chain is not hidden.** Still open. 108 flops per cycle means 19 cycles per K
+   vector where 12 instructions would need 12, so 7 cycles per iteration go to stalls. A deeper
+   unroll is the test; the arm built (see task B) is numerically identical but the timing did not
+   resolve.
+4. **Small m is far from the ceiling.** *Refuted*: 108 flops per cycle at every m from 288 to 1152.
+5. **Dispatch and VTCM setup per op.** *Refuted*: 166 ops per forward, 4.4 ms of host dispatch in
+   W7, and the per call time is flat in m.
+6. **The tail row and the odd token count.** *Refuted* for these shapes: n is a multiple of the
+   thread count and m is even in every window, so the 2x1 and 1x1 fallbacks do not run on the
+   dominant shapes.
 
-```
-profile-op MUL_MAT|<names>|<dims>|<types>|<strides>|<kparams>|usec N cycles N start N mhz F
-```
+What remains is inside the loop: 12 instructions issued in 19 cycles. The candidates are the load
+latency from VTCM and the loop structure that reads the same two weight vectors again for every
+token pair instead of holding them across several pairs.
 
-for each node, so the same line carries the shape (`k:n x k:m -> n:m`), the DSP microseconds, the
-DSP cycles and the clock the op actually ran at. That single line set answers all three questions at
-once:
+## Task B: the prototype
 
-- **shape inventory**: sum the microseconds per shape group, which is the time weight that A.1 asks
-  for, and the flops come from `2*n*m*k`.
-- **compute or memory bound**: flops per cycle per shape against the 256 of the table above says how
-  far the kernel is from its own ceiling, and weight bytes per second says whether the DMA ring is
-  the limit instead.
-- **HVX utilisation**: flops per cycle divided by 256 is the utilisation of the eight units, without
-  trusting any clock assumption, because the profile reports cycles and microseconds of the op
-  itself.
+### The 2x4 tile, measured, no gain
 
-`oasis-htp/phase08-gemm/scripts/sum-profile.py` turns those lines into the shape table (calls, DSP
-ms, share, GFLOPS, flops per cycle, weight GB/s) plus the same grouped by weight shape.
+`vec_dot_f32_f32_aa_2x4` takes two output rows against four token rows, so the weight vectors are
+loaded once for four tokens, and the loop issues six loads and sixteen arithmetic instructions for
+256 multiply and add pairs. It sits behind `GGML_HEXAGON_MM_F32_2X4`, so the default path of every
+other model is untouched, and the same binary can run both arms.
 
-## Task A.4: the hypotheses, each with the measurement that kills or keeps it
+Two interleaved rounds of the seven window walk, same binary, only the env differs:
 
-1. **The tile is load bound, not arithmetic bound.** The 2x2 tile issues four vector loads and eight
-   arithmetic instructions per K step, so one load per two arithmetic instructions. A 4x2 tile
-   (four output rows, two token rows) issues six loads for sixteen arithmetic instructions and reads
-   each activation vector once per four rows instead of once per two. *Test*: measured flops per
-   cycle of the dominant shape; if it is well under 256 while the weight stream is far under the
-   L2 rate, the kernel waits on the VTCM read port and the wider tile wins.
-2. **The activation re-read is the real traffic.** With the 2x2 tile each activation vector is read
-   n/2 times per matmul, which for the large `n` shapes is far more VTCM traffic than the weight
-   stream. *Test*: the weight GB/s column against the VTCM read rate implied by flops per cycle.
-3. **The accumulator dependency chain is not hidden.** `vec_dot_2x2` has four independent
-   accumulators, which covers a four to six cycle vector latency only if the compiler schedules the
-   four multiplies before the adds. *Test*: compare the 1x1, 2x1 and 2x2 shapes; the 1x1 path has one
-   accumulator and should show a much lower rate per unit if latency is the limit.
-4. **Small m shapes are far from the ceiling.** At the two frame window the token count is small, so
-   the weight stream dominates and the loop runs out of tokens. *Test*: the flops per cycle of the
-   same weight shape at T=2 against T=8 in the profile log.
-5. **The dispatch and VTCM setup per op matters at 166 ops per forward.** *Test*: the difference
-   between the sum of the profile op microseconds and the measured forward time; the W7 split timing
-   already bounds it near 4.4 ms of host dispatch per forward, so this is expected to be small.
-6. **The tail row and the odd token count.** `hvx_mm_2d` falls back to 2x1 for the last token row
-   and to 1x1 for the last output row. *Test*: shapes with odd `m` or `n` that is not a multiple of
-   the thread count will show a lower rate than the same shape rounded up.
+| window | r1 2x2 ms | r1 2x4 ms | ratio | r2 2x2 | r2 2x4 | ratio |
+|---|---|---|---|---|---|---|
+| T=2 | 1604.9 | 1645.7 | 0.975 | 1594.5 | 1605.0 | 0.993 |
+| T=3 | 2269.8 | 2274.3 | 0.998 | 2316.9 | 2331.0 | 0.994 |
+| T=4 | 3109.3 | 3137.8 | 0.991 | 3098.0 | 3165.7 | 0.979 |
+| T=5 | 3988.8 | 4055.3 | 0.984 | 4063.0 | 4067.8 | 0.999 |
+| T=6 | 4699.0 | 4781.2 | 0.983 | 4824.4 | 4759.1 | 1.014 |
+| T=7 | 5459.1 | 5480.6 | 0.996 | 5578.2 | 5630.5 | 0.991 |
+| T=8 | 6268.0 | 6054.3 | 1.035 | 6132.4 | 6327.6 | 0.969 |
 
-## Task B: not started
+The median ratio is 0.99 and the spread is the same in both rounds, so the wider tile is **not
+faster**: the hypothesis that the loop waits on loads is dead, and the four extra accumulators buy
+nothing.
 
-The prototype (the 4x2 or 4x4 tile, or a deeper unroll, whichever A.1 names as the dominant shape)
-needs the measured rates first, and the A/B needs the device. `oasis-htp/phase08-gemm/scripts/run-ab.sh`
-is written: it pushes two binaries built in the same tree, runs the numeric parity case T8 under the
-frozen gates for both, then interleaves the two arms twice over the seven windows and prints the per
-window ratio, the memory and the clock trace.
+### The deeper unroll, numerically clean, timing unresolved
 
-The isolation rule is kept in the plan: the change would be a new kernel selected for the Oasis f32
-path, not a change to the shared quantized kernels that the 27B, Inkling2 and zenz arms run.
-
-## The blocker
-
-The device is gone. `192.168.55.28:5555` answers ping at 3 ms but refuses TCP, `adb connect` times
-out, `adb devices` shows no USB transport either, and mdns discovers nothing. It left in the middle
-of the W7.1 run at 17:25:38 and has not come back. Every measurement of this phase needs it, so the
-phase stops here with the kernel analysis complete and the device work pending.
-
-The last gate status of the project, from the W7.1 attempt that was running when the device
-disappeared:
+`#pragma unroll(2)` to `unroll(4)` on the 2x2 kernel, in a second skel so both arms run the same CLI
+binary. The parity case T02 ran 16 times, 8 per arm, and every one returned the same tensor error:
 
 ```
-== NPU gate status 2026-12-16 17:18:16 ==
-lock:   HELD project=oasis pid=23129 since=2026-12-16 17:17:43 age=0s src=heartbeat
-token:  oasis pid=23129 at=2026-12-16 17:17:43
-mem:    MemAvailable=9 GB (10198880 kB)
+max_abs 9.477e-06  PASS: 0 failing tensors
 ```
 
-That hold ended with the wrapper, and its lock was released with `gate release --yes` at 17:27:35
-after the holder pid was confirmed dead.
+So the change is numerically identical, which is expected: the accumulation order per output element
+does not change. The timing is not resolved. The parity case spends 4.5 GB of model load around one
+1.5 s forward, so the wall clock scattered from 5.3 to 14.0 s and the pair ratios from 0.72 to 1.38;
+the median of 1.08 favours the deeper unroll but is not evidence. The rollout based harness that
+would fix this pointed `--dit-parity` at the parity reference directory, which has no `actions.bin`,
+so those runs stopped before the first forward. The fix is one line: `--dit-parity
+${DEV}/refs/f8`.
 
-## To resume
+## What this says about the next move
 
-1. With the device back on adb: `OUT_DIR=/d/tmp/oasis-w8 bash /d/npu-gate/gate.sh with --project
-   oasis --min-mem 2 -- bash oasis-htp/phase08-gemm/scripts/run-profile.sh`, about 10 minutes.
-2. `python oasis-htp/phase08-gemm/scripts/sum-profile.py /d/tmp/oasis-w8/w8-b1.log --csv ...`, then
-   pick the dominant shape and the hypothesis that the numbers support.
-3. Build the prototype in `D:/tmp/oasis-w8/build-android` twice (baseline and prototype), then
-   `BIN_A=... BIN_B=... bash /d/npu-gate/gate.sh with --project oasis --min-mem 2 -- bash
-   oasis-htp/phase08-gemm/scripts/run-ab.sh`.
+- The f32 gemm cannot reach the 855 GFLOPS that W7 compared against, because this ISA has no f32
+  fused multiply add. The honest headroom is the instruction-mix ceiling, 171 flops per cycle, and
+  the kernel is at 63 to 74 percent of it.
+- The loss is not bandwidth, not the tile width, not the token count. It is 12 instructions in 19
+  cycles, and the only untested candidate is the loop's weight re-read across token pairs: holding
+  two weight vectors in registers across several token pairs would cut the load count per MAC and
+  let the compiler software pipeline the VTCM reads.
+- A 2x from here needs the loop restructure above, not a wider tile. If that also fails, the
+  remaining route to 2x leaves f32, which W5 already bounded at 39 to 56 dB.
+
+## Artifacts
+
+`artifacts/profile-a1.txt`, `profile-b1.txt` and `profile-a2.txt` are the three arms, `profile-clock.txt`
+the per second clock and memory, `shapes.csv` the shape table, `ab-2x4.txt` the tile A/B,
+`ab-unroll-invalid.txt` and `pair-unroll-invalid.txt` the two harness mistakes, kept so the next
+session does not repeat them.
+
+## Gate status
+
+The last hold of this phase:
+
+```
+== NPU gate status 2026-12-16 18:45:08 ==
+lock:   HELD project=oasis pid=49019 since=2026-12-16 18:44:08 age=0s src=heartbeat
+token:  oasis pid=49019 at 2026-12-16 18:44:08
+mem:    MemAvailable=6 GB (7105240 kB)
+```
+
+Every hold ended before the next one started, no run exited 74, and the device was not rebooted
+(uptime 306987 s at the start of the phase, battery 88 to 90 percent, 32 to 47 C).

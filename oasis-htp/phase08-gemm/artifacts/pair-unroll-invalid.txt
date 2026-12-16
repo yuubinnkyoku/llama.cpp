@@ -1,0 +1,8 @@
+1 a 5226 none none
+1 b 4911 none none
+2 a 4386 none none
+2 b 4751 none none
+3 a 4865 none none
+3 b 5013 none none
+4 a 5265 none none
+4 b 5349 none none

@@ -1,0 +1,130 @@
+[gate] MemAvailable=7GB >= 2GB OK
+serial 100.108.106.81:5555 frames 8 steps 1 reps 2 at 18:32:18
+== NPU gate status 2026-12-16 18:32:19 ==
+lock:   HELD project=oasis pid=44624 since=2026-12-16 18:32:16 age=1s src=heartbeat
+token:  oasis pid=44624 at=2026-12-16 18:32:16
+mem:    MemAvailable=7 GB (7429352 kB)
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+mkdir: '/d/tmp': No such file or directory
+mkdir: '/d/tmp': No such file or directory
+adb: error: failed to copy 'D:/tmp/oasis-w8/skel-a/libggml-htp-v81.so' to '/d/tmp/oasis-w8/skel-a/libggml-htp-v81.so': remote secure_mkdirs() failed: No such file or directory
+D:/tmp/oasis-w8/skel-a/libggml-htp-v81.so: 1 file pushed, 0 skipped. 20.3 MB/s (1094920 bytes in 0.051s)
+adb: error: failed to copy 'D:/tmp/oasis-w8/skel-b/libggml-htp-v81.so' to '/d/tmp/oasis-w8/skel-b/libggml-htp-v81.so': remote secure_mkdirs() failed: No such file or directory
+D:/tmp/oasis-w8/skel-b/libggml-htp-v81.so: 1 file pushed, 0 skipped. 19.1 MB/s (1094920 bytes in 0.055s)
+md5sum: /d/tmp/oasis-w8/skel-a/libggml-htp-v81.so: No such file or directory
+md5sum: /d/tmp/oasis-w8/skel-b/libggml-htp-v81.so: No such file or directory
+skel a  b 
+D:/tmp/oasis-w8/build-android/bin/llama-oasis: 1 file pushed, 0 skipped. 38.6 MB/s (21188328 bytes in 0.523s)
+D:/tmp/oasis-w8/build-android/bin/llama-oasis: 1 file pushed, 0 skipped. 37.1 MB/s (21188328 bytes in 0.545s)
+a local c233108db12460058b2e3cb968cbe7d6 device c233108db12460058b2e3cb968cbe7d6
+b local c233108db12460058b2e3cb968cbe7d6 device c233108db12460058b2e3cb968cbe7d6
+== numeric arm, parity case T8
+oasis-htp/phase08-gemm/scripts/run-ab.sh: line 86: skel: unbound variable
+-- a rc 1
+oasis-htp/phase08-gemm/scripts/run-ab.sh: line 86: skel: unbound variable
+-- b rc 1
+== arm r1a (a) rc 0 at 18:33:32
+window f01 T=02 1 forwards 1890.3 ms total 1890.3 ms/forward 10564.1 ms cpu/forward
+window f02 T=03 1 forwards 2384.5 ms total 2384.5 ms/forward 11696.9 ms cpu/forward
+window f03 T=04 1 forwards 3795.9 ms total 3795.9 ms/forward 14887.9 ms cpu/forward
+window f04 T=05 1 forwards 4379.9 ms total 4379.9 ms/forward 17602.7 ms cpu/forward
+window f05 T=06 1 forwards 6062.0 ms total 6062.0 ms/forward 23651.5 ms cpu/forward
+window f06 T=07 1 forwards 5682.6 ms total 5682.6 ms/forward 19883.7 ms cpu/forward
+window f07 T=08 1 forwards 6357.9 ms total 6357.9 ms/forward 19298.7 ms cpu/forward
+== arm r1b (b) rc 0 at 18:34:07
+window f01 T=02 1 forwards 1712.8 ms total 1712.8 ms/forward 10807.9 ms cpu/forward
+window f02 T=03 1 forwards 2494.2 ms total 2494.2 ms/forward 13547.4 ms cpu/forward
+window f03 T=04 1 forwards 3339.8 ms total 3339.8 ms/forward 16023.6 ms cpu/forward
+window f04 T=05 1 forwards 4523.8 ms total 4523.8 ms/forward 21416.4 ms cpu/forward
+window f05 T=06 1 forwards 5764.9 ms total 5764.9 ms/forward 23381.5 ms cpu/forward
+window f06 T=07 1 forwards 6095.5 ms total 6095.5 ms/forward 19567.5 ms cpu/forward
+window f07 T=08 1 forwards 7214.0 ms total 7214.0 ms/forward 24517.8 ms cpu/forward
+== arm r2a (a) rc 0 at 18:34:47
+window f01 T=02 1 forwards 2015.3 ms total 2015.3 ms/forward 11848.2 ms cpu/forward
+window f02 T=03 1 forwards 2915.4 ms total 2915.4 ms/forward 16994.2 ms cpu/forward
+window f03 T=04 1 forwards 4743.0 ms total 4743.0 ms/forward 24137.5 ms cpu/forward
+window f04 T=05 1 forwards 5322.5 ms total 5322.5 ms/forward 22889.3 ms cpu/forward
+window f05 T=06 1 forwards 6132.2 ms total 6132.2 ms/forward 26158.0 ms cpu/forward
+window f06 T=07 1 forwards 7460.9 ms total 7460.9 ms/forward 31307.1 ms cpu/forward
+window f07 T=08 1 forwards 7543.3 ms total 7543.3 ms/forward 29163.2 ms cpu/forward
+== arm r2b (b) rc 0 at 18:35:24
+window f01 T=02 1 forwards 2308.1 ms total 2308.1 ms/forward 14621.4 ms cpu/forward
+window f02 T=03 1 forwards 3889.2 ms total 3889.2 ms/forward 23576.7 ms cpu/forward
+window f03 T=04 1 forwards 3535.5 ms total 3535.5 ms/forward 19098.6 ms cpu/forward
+window f04 T=05 1 forwards 4448.6 ms total 4448.6 ms/forward 20338.9 ms cpu/forward
+window f05 T=06 1 forwards 5484.5 ms total 5484.5 ms/forward 22845.2 ms cpu/forward
+window f06 T=07 1 forwards 6254.0 ms total 6254.0 ms/forward 23874.0 ms cpu/forward
+window f07 T=08 1 forwards 6979.0 ms total 6979.0 ms/forward 25174.4 ms cpu/forward
+== per window ms per forward
+-- r1a
+f01 1890.3
+f02 2384.5
+f03 3795.9
+f04 4379.9
+f05 6062.0
+f06 5682.6
+f07 6357.9
+-- r1b
+f01 1712.8
+f02 2494.2
+f03 3339.8
+f04 4523.8
+f05 5764.9
+f06 6095.5
+f07 7214.0
+-- r2a
+f01 2015.3
+f02 2915.4
+f03 4743.0
+f04 5322.5
+f05 6132.2
+f06 7460.9
+f07 7543.3
+-- r2b
+f01 2308.1
+f02 3889.2
+f03 3535.5
+f04 4448.6
+f05 5484.5
+f06 6254.0
+f07 6979.0
+== ratios per window (b/a)
+1890.3 1712.8 1.1036
+2384.5 2494.2 0.9560
+3795.9 3339.8 1.1366
+4379.9 4523.8 0.9682
+6062.0 5764.9 1.0515
+5682.6 6095.5 0.9323
+6357.9 7214.0 0.8813
+== memory
+MemAvailable min 4.39 GB
+mWakefulness Awake 48 of 48
+== procs 0
+== mem end MemAvailable: 7730256 kB
+uptime end 310530.01 1442856.50
+battery end   level: 89   temperature: 440   Capacity level: -1 
+== NPU gate status 2026-12-16 18:35:28 ==
+lock:   HELD project=oasis pid=44624 since=2026-12-16 18:32:16 age=1s src=heartbeat
+token:  oasis pid=44624 at=2026-12-16 18:32:16
+mem:    MemAvailable=7 GB (7710984 kB)
+== done
+GATE_RC=0

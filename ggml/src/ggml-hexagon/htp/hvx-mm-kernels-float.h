@@ -196,6 +196,74 @@ static inline void vec_dot_f32_f32_aa_2x2(const uint32_t n, float * restrict s0,
     hvx_vec_store_u(s1, 8, r0_r1_c1_sum);
 }
 
+// Two output rows against four token rows: six loads and sixteen arithmetic instructions per K
+// vector for 256 multiply and add pairs, where the 2x2 form needs four loads and eight for 128.
+// The weight vectors are loaded once for four tokens instead of two, so the fraction of the
+// instruction slots that arithmetic gets rises from 8/12 to 16/22. Costs eight accumulators.
+static inline void vec_dot_f32_f32_aa_2x4(const uint32_t n,
+                                float * restrict s0, float * restrict s1, float * restrict s2, float * restrict s3,
+                                const void * restrict vx0, const void * restrict vx1,
+                                const void * restrict vy0, const void * restrict vy1,
+                                const void * restrict vy2, const void * restrict vy3) {
+    const HVX_Vector * restrict x0 = (const HVX_Vector *) vx0;
+    const HVX_Vector * restrict x1 = (const HVX_Vector *) vx1;
+    const HVX_Vector * restrict y0 = (const HVX_Vector *) vy0;
+    const HVX_Vector * restrict y1 = (const HVX_Vector *) vy1;
+    const HVX_Vector * restrict y2 = (const HVX_Vector *) vy2;
+    const HVX_Vector * restrict y3 = (const HVX_Vector *) vy3;
+
+    uint32_t nvec = n / VLEN_FP32;
+    uint32_t nloe = n % VLEN_FP32;
+
+    HVX_Vector r00 = Q6_V_vzero(), r01 = Q6_V_vzero(), r02 = Q6_V_vzero(), r03 = Q6_V_vzero();
+    HVX_Vector r10 = Q6_V_vzero(), r11 = Q6_V_vzero(), r12 = Q6_V_vzero(), r13 = Q6_V_vzero();
+
+    uint32_t i = 0;
+
+    #pragma unroll(2)
+    for (i = 0; i < nvec; i++) {
+        HVX_Vector a0_sf = x0[i];
+        HVX_Vector a1_sf = x1[i];
+        HVX_Vector b0_sf = y0[i];
+        HVX_Vector b1_sf = y1[i];
+        HVX_Vector b2_sf = y2[i];
+        HVX_Vector b3_sf = y3[i];
+
+        r00 = HVX_OP_ADD_F32(r00, HVX_OP_MUL_F32(a0_sf, b0_sf));
+        r01 = HVX_OP_ADD_F32(r01, HVX_OP_MUL_F32(a0_sf, b1_sf));
+        r02 = HVX_OP_ADD_F32(r02, HVX_OP_MUL_F32(a0_sf, b2_sf));
+        r03 = HVX_OP_ADD_F32(r03, HVX_OP_MUL_F32(a0_sf, b3_sf));
+        r10 = HVX_OP_ADD_F32(r10, HVX_OP_MUL_F32(a1_sf, b0_sf));
+        r11 = HVX_OP_ADD_F32(r11, HVX_OP_MUL_F32(a1_sf, b1_sf));
+        r12 = HVX_OP_ADD_F32(r12, HVX_OP_MUL_F32(a1_sf, b2_sf));
+        r13 = HVX_OP_ADD_F32(r13, HVX_OP_MUL_F32(a1_sf, b3_sf));
+    }
+
+    if (nloe) {
+        HVX_VectorPred bmask = Q6_Q_vsetq_R(nloe * 4);
+        HVX_Vector a0_sf = Q6_V_vand_QV(bmask, x0[i]);
+        HVX_Vector a1_sf = Q6_V_vand_QV(bmask, x1[i]);
+        HVX_Vector b0_sf = Q6_V_vand_QV(bmask, y0[i]);
+        HVX_Vector b1_sf = Q6_V_vand_QV(bmask, y1[i]);
+        HVX_Vector b2_sf = Q6_V_vand_QV(bmask, y2[i]);
+        HVX_Vector b3_sf = Q6_V_vand_QV(bmask, y3[i]);
+
+        r00 = HVX_OP_ADD_F32(r00, HVX_OP_MUL_F32(a0_sf, b0_sf));
+        r01 = HVX_OP_ADD_F32(r01, HVX_OP_MUL_F32(a0_sf, b1_sf));
+        r02 = HVX_OP_ADD_F32(r02, HVX_OP_MUL_F32(a0_sf, b2_sf));
+        r03 = HVX_OP_ADD_F32(r03, HVX_OP_MUL_F32(a0_sf, b3_sf));
+        r10 = HVX_OP_ADD_F32(r10, HVX_OP_MUL_F32(a1_sf, b0_sf));
+        r11 = HVX_OP_ADD_F32(r11, HVX_OP_MUL_F32(a1_sf, b1_sf));
+        r12 = HVX_OP_ADD_F32(r12, HVX_OP_MUL_F32(a1_sf, b2_sf));
+        r13 = HVX_OP_ADD_F32(r13, HVX_OP_MUL_F32(a1_sf, b3_sf));
+    }
+
+    hvx_vec_store_u(s0, 8, hvx_vec_reduce_sum_f32x2(r00, r10));
+    hvx_vec_store_u(s1, 8, hvx_vec_reduce_sum_f32x2(r01, r11));
+    hvx_vec_store_u(s2, 8, hvx_vec_reduce_sum_f32x2(r02, r12));
+    hvx_vec_store_u(s3, 8, hvx_vec_reduce_sum_f32x2(r03, r13));
+}
+
 #undef HVX_OP_ADD_F32
 #undef HVX_OP_MUL_F32
 

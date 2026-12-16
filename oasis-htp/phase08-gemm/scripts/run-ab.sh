@@ -15,6 +15,12 @@ FRAMES="${FRAMES:-8}"
 STEPS="${STEPS:-1}"
 REPS="${REPS:-2}"
 BASE="OASIS_THREADS=8 GGML_OASIS_HTP_MM=1 GGML_OASIS_CPU_POOL=1 GGML_OASIS_HTP_SHARED=1 GGML_HEXAGON_HOSTBUF=1"
+# The prototype is behind an env gate in the same binary, so arm b only adds these.
+EXTRA_A="${EXTRA_A:-}"
+EXTRA_B="${EXTRA_B:-}"
+# A kernel change lives in the skel, not in the CLI, so each arm can name its own skel directory.
+SKEL_A="${SKEL_A:-${DEV}}"
+SKEL_B="${SKEL_B:-${DEV}}"
 
 SERIAL=$(adb devices | awk 'NR>1 && $2=="device" {print $1; exit}')
 if [ -z "${SERIAL:-}" ]; then echo "no device"; exit 4; fi
@@ -46,6 +52,12 @@ for i in $(seq 1 10); do
   sleep 2
 done
 
+if [ "${SKEL_A}" != "${DEV}" ] && [ "${SKEL_B}" != "${DEV}" ]; then
+  adb shell "mkdir -p ${SKEL_A} ${SKEL_B}"
+  adb push "$(win "${SKEL_A}/libggml-htp-v81.so")" "${SKEL_A}/libggml-htp-v81.so" >/dev/null
+  adb push "$(win "${SKEL_B}/libggml-htp-v81.so")" "${SKEL_B}/libggml-htp-v81.so" >/dev/null
+  echo "skel a $(adb shell "md5sum ${SKEL_A}/libggml-htp-v81.so" | tr -d '' | awk '{print $1}') b $(adb shell "md5sum ${SKEL_B}/libggml-htp-v81.so" | tr -d '' | awk '{print $1}')"
+fi
 adb push "$(win "${BIN_A}")" "${DEV}/llama-oasis-a" >/dev/null
 adb push "$(win "${BIN_B}")" "${DEV}/llama-oasis-b" >/dev/null
 adb shell "chmod 755 ${DEV}/llama-oasis-a ${DEV}/llama-oasis-b"
@@ -69,14 +81,18 @@ SAMP=$!
 
 echo "== numeric arm, parity case T8"
 for arm in a b; do
-  adb shell -t "cd ${DEV} && ADSP_LIBRARY_PATH=${DEV} ${BASE} timeout 900 ./llama-oasis-${arm} --model ${DEV}/models/oasis-dit-f32.gguf --dit-parity ${DEV}/refs/ditref --cases T8 --rel 3e-4 --cos 0.999999" 2>&1 | tr -d '\r' > "${OUT}/ab-num-${arm}.log"
+  extra="${EXTRA_A}"; SKEL_ARM="${SKEL_A}"
+  if [ "${arm}" = b ]; then extra="${EXTRA_B}"; SKEL_ARM="${SKEL_B}"; fi
+  adb shell -t "cd ${DEV} && ADSP_LIBRARY_PATH=${skel} ${BASE} ${extra} timeout 900 ./llama-oasis-${arm} --model ${DEV}/models/oasis-dit-f32.gguf --dit-parity ${DEV}/refs/ditref --cases T8 --rel 3e-4 --cos 0.999999" 2>&1 | tr -d '\r' > "${OUT}/ab-num-${arm}.log"
   echo "-- ${arm} rc ${PIPESTATUS[0]}"
   grep -E "^(===|step|PASS|FAIL)" "${OUT}/ab-num-${arm}.log" | tail -6
 done
 
 run_arm() {  # $1 tag, $2 binary suffix
   local tag=$1 which=$2 rc
-  adb shell -t "cd ${DEV} && ADSP_LIBRARY_PATH=${DEV} ${BASE} timeout 1800 ./llama-oasis-${which} --model ${DEV}/models/oasis-dit-f32.gguf --dit-parity ${DEV}/refs/f8 --rollout --frames ${FRAMES} --steps ${STEPS} --seed 1234 --rel 3e-4 --cos 0.999999" 2>&1 | tr -d '\r' > "${OUT}/ab-${tag}.log"
+  local extra="${EXTRA_A}" skel="${SKEL_A}"
+  if [ "${which}" = b ]; then extra="${EXTRA_B}"; skel="${SKEL_B}"; fi
+  adb shell -t "cd ${DEV} && ADSP_LIBRARY_PATH=${skel} ${BASE} ${extra} timeout 1800 ./llama-oasis-${which} --model ${DEV}/models/oasis-dit-f32.gguf --dit-parity ${DEV}/refs/f8 --rollout --frames ${FRAMES} --steps ${STEPS} --seed 1234 --rel 3e-4 --cos 0.999999" 2>&1 | tr -d '\r' > "${OUT}/ab-${tag}.log"
   rc=${PIPESTATUS[0]}
   echo "== arm ${tag} (${which}) rc ${rc} at $(date +%H:%M:%S)"
   grep -E "^window " "${OUT}/ab-${tag}.log" | sed 's/  */ /g'

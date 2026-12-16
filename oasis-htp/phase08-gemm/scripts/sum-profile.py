@@ -15,7 +15,8 @@ TAIL = re.compile(r"usec (\d+) cycles (\d+) start (\d+) mhz ([\d.]+)")
 
 
 def parse_matmul_dims(dims):
-    # "k:n x k:m -> n:m"
+    # "k:n[:b:b] x k:m[:b:b] -> ...". A frame window lands in ne2 and ne3, so both sides are
+    # folded into the effective row and token counts.
     parts = dims.split(" x ")
     if len(parts) != 2:
         return None
@@ -24,6 +25,10 @@ def parse_matmul_dims(dims):
     if len(a) < 2 or len(b) < 2:
         return None
     k, n, m = int(a[0]), int(a[1]), int(b[1])
+    for v in a[2:]:
+        n *= int(v)
+    for v in b[2:]:
+        m *= int(v)
     if k <= 0 or n <= 0 or m <= 0:
         return None
     return k, n, m
@@ -93,12 +98,12 @@ def main():
 
     rows = []
     for (k, n, m), e in mm.items():
-        flops = 2.0 * n * m * k
+        flops = 2.0 * n * m * k * e["calls"]
         usec = e["usec"]
         gflops = flops / (usec * 1e3) if usec else 0.0
         flops_per_cycle = flops / e["cycles"] if e["cycles"] else 0.0
-        wbytes = k * n * 4.0
-        abytes = k * m * 4.0
+        wbytes = k * n * 4.0 * e["calls"]
+        abytes = k * m * 4.0 * e["calls"]
         wrate = wbytes / (usec * 1e3) if usec else 0.0    # GB/s
         trate = (wbytes + abytes) / (usec * 1e3) if usec else 0.0
         rows.append({

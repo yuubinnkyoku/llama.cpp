@@ -45,6 +45,9 @@ done
 echo "battery $(adb shell dumpsys battery | grep -E 'level|temperature' | tr -d '\r' | tr '\n' ' ')"
 echo "uptime start $(adb shell cat /proc/uptime | tr -d '\r')"
 bash /d/npu-gate/gate.sh status
+echo "== thermal status $(adb shell "dumpsys thermalservice 2>/dev/null | grep -m1 'Thermal Status'" | tr -d '')"
+echo "== last app exits"
+adb shell "dumpsys activity exit-info com.box.gallery.qwen4 2>/dev/null | grep -E 'timestamp|description' | head -6" | tr -d ''
 
 adb push "$(win "${BUILD}/bin/llama-oasis")" "${DEV}/llama-oasis" >/dev/null
 adb shell "chmod 755 ${DEV}/llama-oasis"

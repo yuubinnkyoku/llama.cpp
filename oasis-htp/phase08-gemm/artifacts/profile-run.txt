@@ -1,0 +1,136 @@
+[gate] MemAvailable=8GB >= 2GB OK
+serial 100.108.106.81:5555 frames 8 steps 1 at 18:13:08
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+battery   level: 90   temperature: 420   Capacity level: -1 
+uptime start 309219.38 1434970.44
+== NPU gate status 2026-12-16 18:13:37 ==
+lock:   HELD project=oasis pid=41510 since=2026-12-16 18:13:06 age=1s src=heartbeat
+token:  oasis pid=41510 at=2026-12-16 18:13:06
+mem:    MemAvailable=9 GB (9716344 kB)
+== thermal status Thermal Status: 0
+== last app exits
+          timestamp=2026-12-16 18:07:14.609 pid=8983 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          importance=125 pss=0.00 rss=285MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 17:41:56.437 pid=32677 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          importance=125 pss=0.00 rss=248MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+          timestamp=2026-12-16 17:12:46.804 pid=20393 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          importance=100 pss=0.00 rss=280MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+D:/tmp/oasis-w6/build-android/bin/llama-oasis: 1 file pushed, 0 skipped. 14.9 MB/s (21187856 bytes in 1.356s)
+bin local 553fbe5c8bfb96757339e6fb10e46a14 device 553fbe5c8bfb96757339e6fb10e46a14
+== arm a1 start 18:13:42 extra [] mem MemAvailable: 9713492 kB
+== arm a1 rc 0 end 18:14:13 bytes 2631
+oasis: htp device HTP0
+ggml-hex: HTP0 hwinfo: threads 8, hvx 8, hmx 1, vtcm 8 MB
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f01 T=02  1 forwards    1525.2 ms total   1525.2 ms/forward  10016.2 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f02 T=03  1 forwards    2406.4 ms total   2406.4 ms/forward  13944.0 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f03 T=04  1 forwards    3118.3 ms total   3118.3 ms/forward  16298.4 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f04 T=05  1 forwards    3985.6 ms total   3985.6 ms/forward  19231.9 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f05 T=06  1 forwards    4646.4 ms total   4646.4 ms/forward  20271.0 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f06 T=07  1 forwards    5420.5 ms total   5420.5 ms/forward  21819.6 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f07 T=08  1 forwards    6067.5 ms total   6067.5 ms/forward  22304.8 ms cpu/forward
+PASS: 0 failing steps
+== arm a1 profile-op lines 0
+== arm b1 start 18:14:14 extra [GGML_HEXAGON_PROFILE=1] mem MemAvailable: 9710244 kB
+== arm b1 rc 0 end 18:14:45 bytes 1878991
+oasis: htp device HTP0
+ggml-hex: HTP0 hwinfo: threads 8, hvx 8, hmx 1, vtcm 8 MB
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f01 T=02  1 forwards    1571.7 ms total   1571.7 ms/forward  10273.8 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f02 T=03  1 forwards    2270.8 ms total   2270.8 ms/forward  13397.4 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f03 T=04  1 forwards    3082.0 ms total   3082.0 ms/forward  15781.5 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f04 T=05  1 forwards    3954.2 ms total   3954.2 ms/forward  17953.0 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f05 T=06  1 forwards    4756.4 ms total   4756.4 ms/forward  20141.4 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f06 T=07  1 forwards    5605.0 ms total   5605.0 ms/forward  21498.9 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f07 T=08  1 forwards    6034.4 ms total   6034.4 ms/forward  21655.8 ms cpu/forward
+PASS: 0 failing steps
+== arm b1 profile-op lines 8197
+== arm a2 start 18:14:45 extra [] mem MemAvailable: 9486348 kB
+== arm a2 rc 0 end 18:15:20 bytes 2631
+oasis: htp device HTP0
+ggml-hex: HTP0 hwinfo: threads 8, hvx 8, hmx 1, vtcm 8 MB
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f01 T=02  1 forwards    1802.0 ms total   1802.0 ms/forward  11839.6 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f02 T=03  1 forwards    2572.6 ms total   2572.6 ms/forward  16470.8 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f03 T=04  1 forwards    3504.5 ms total   3504.5 ms/forward  19693.3 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f04 T=05  1 forwards    4310.8 ms total   4310.8 ms/forward  21735.7 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f05 T=06  1 forwards    5104.1 ms total   5104.1 ms/forward  23271.7 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f06 T=07  1 forwards    5799.4 ms total   5799.4 ms/forward  24353.5 ms cpu/forward
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+window f07 T=08  1 forwards    6472.7 ms total   6472.7 ms/forward  25538.6 ms cpu/forward
+PASS: 0 failing steps
+== arm a2 profile-op lines 0
+== summary
+-- a1
+window f01 T=02 1 forwards 1525.2 ms total 1525.2 ms/forward 10016.2 ms cpu/forward
+window f02 T=03 1 forwards 2406.4 ms total 2406.4 ms/forward 13944.0 ms cpu/forward
+window f03 T=04 1 forwards 3118.3 ms total 3118.3 ms/forward 16298.4 ms cpu/forward
+window f04 T=05 1 forwards 3985.6 ms total 3985.6 ms/forward 19231.9 ms cpu/forward
+window f05 T=06 1 forwards 4646.4 ms total 4646.4 ms/forward 20271.0 ms cpu/forward
+window f06 T=07 1 forwards 5420.5 ms total 5420.5 ms/forward 21819.6 ms cpu/forward
+window f07 T=08 1 forwards 6067.5 ms total 6067.5 ms/forward 22304.8 ms cpu/forward
+-- b1
+window f01 T=02 1 forwards 1571.7 ms total 1571.7 ms/forward 10273.8 ms cpu/forward
+window f02 T=03 1 forwards 2270.8 ms total 2270.8 ms/forward 13397.4 ms cpu/forward
+window f03 T=04 1 forwards 3082.0 ms total 3082.0 ms/forward 15781.5 ms cpu/forward
+window f04 T=05 1 forwards 3954.2 ms total 3954.2 ms/forward 17953.0 ms cpu/forward
+window f05 T=06 1 forwards 4756.4 ms total 4756.4 ms/forward 20141.4 ms cpu/forward
+window f06 T=07 1 forwards 5605.0 ms total 5605.0 ms/forward 21498.9 ms cpu/forward
+window f07 T=08 1 forwards 6034.4 ms total 6034.4 ms/forward 21655.8 ms cpu/forward
+-- a2
+window f01 T=02 1 forwards 1802.0 ms total 1802.0 ms/forward 11839.6 ms cpu/forward
+window f02 T=03 1 forwards 2572.6 ms total 2572.6 ms/forward 16470.8 ms cpu/forward
+window f03 T=04 1 forwards 3504.5 ms total 3504.5 ms/forward 19693.3 ms cpu/forward
+window f04 T=05 1 forwards 4310.8 ms total 4310.8 ms/forward 21735.7 ms cpu/forward
+window f05 T=06 1 forwards 5104.1 ms total 5104.1 ms/forward 23271.7 ms cpu/forward
+window f06 T=07 1 forwards 5799.4 ms total 5799.4 ms/forward 24353.5 ms cpu/forward
+window f07 T=08 1 forwards 6472.7 ms total 6472.7 ms/forward 25538.6 ms cpu/forward
+== memory
+MemAvailable min 6.61 GB
+cli VmSwap max 0 kB
+mWakefulness Awake 28 of 28 samples
+== procs 0
+== mem end MemAvailable: 9537212 kB
+battery end   level: 90   temperature: 430   Capacity level: -1 
+== NPU gate status 2026-12-16 18:15:24 ==
+lock:   HELD project=oasis pid=41510 since=2026-12-16 18:13:06 age=1s src=heartbeat
+token:  oasis pid=41510 at=2026-12-16 18:13:06
+mem:    MemAvailable=9 GB (9548384 kB)
+== done
+GATE_RC=0

@@ -1,0 +1,121 @@
+[gate] MemAvailable=8GB >= 2GB OK
+serial 100.108.106.81:5555 frames 8 steps 1 reps 2 at 18:24:26
+== NPU gate status 2026-12-16 18:24:27 ==
+lock:   HELD project=oasis pid=42956 since=2026-12-16 18:24:24 age=1s src=heartbeat
+token:  oasis pid=42956 at=2026-12-16 18:24:24
+mem:    MemAvailable=8 GB (9134824 kB)
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+D:/tmp/oasis-w8/build-android/bin/llama-oasis: 1 file pushed, 0 skipped. 12.0 MB/s (21188328 bytes in 1.689s)
+D:/tmp/oasis-w8/build-android/bin/llama-oasis: 1 file pushed, 0 skipped. 19.0 MB/s (21188328 bytes in 1.064s)
+a local c233108db12460058b2e3cb968cbe7d6 device c233108db12460058b2e3cb968cbe7d6
+b local c233108db12460058b2e3cb968cbe7d6 device c233108db12460058b2e3cb968cbe7d6
+== numeric arm, parity case T8
+-- a rc 1
+=== T8 (T=8) ===
+-- b rc 1
+=== T8 (T=8) ===
+== arm r1a (a) rc 0 at 18:25:41
+window f01 T=02 1 forwards 1604.9 ms total 1604.9 ms/forward 10394.6 ms cpu/forward
+window f02 T=03 1 forwards 2269.8 ms total 2269.8 ms/forward 13276.9 ms cpu/forward
+window f03 T=04 1 forwards 3109.3 ms total 3109.3 ms/forward 15889.8 ms cpu/forward
+window f04 T=05 1 forwards 3988.8 ms total 3988.8 ms/forward 18474.7 ms cpu/forward
+window f05 T=06 1 forwards 4699.0 ms total 4699.0 ms/forward 19777.1 ms cpu/forward
+window f06 T=07 1 forwards 5459.1 ms total 5459.1 ms/forward 21375.5 ms cpu/forward
+window f07 T=08 1 forwards 6268.0 ms total 6268.0 ms/forward 22815.5 ms cpu/forward
+== arm r1b (b) rc 0 at 18:26:11
+window f01 T=02 1 forwards 1645.7 ms total 1645.7 ms/forward 10678.0 ms cpu/forward
+window f02 T=03 1 forwards 2274.3 ms total 2274.3 ms/forward 13184.3 ms cpu/forward
+window f03 T=04 1 forwards 3137.8 ms total 3137.8 ms/forward 15913.4 ms cpu/forward
+window f04 T=05 1 forwards 4055.3 ms total 4055.3 ms/forward 18538.9 ms cpu/forward
+window f05 T=06 1 forwards 4781.2 ms total 4781.2 ms/forward 19827.2 ms cpu/forward
+window f06 T=07 1 forwards 5480.6 ms total 5480.6 ms/forward 20785.3 ms cpu/forward
+window f07 T=08 1 forwards 6054.3 ms total 6054.3 ms/forward 21267.8 ms cpu/forward
+== arm r2a (a) rc 0 at 18:26:42
+window f01 T=02 1 forwards 1594.5 ms total 1594.5 ms/forward 10353.6 ms cpu/forward
+window f02 T=03 1 forwards 2316.9 ms total 2316.9 ms/forward 13499.0 ms cpu/forward
+window f03 T=04 1 forwards 3098.0 ms total 3098.0 ms/forward 15688.0 ms cpu/forward
+window f04 T=05 1 forwards 4063.0 ms total 4063.0 ms/forward 18467.7 ms cpu/forward
+window f05 T=06 1 forwards 4824.4 ms total 4824.4 ms/forward 19926.7 ms cpu/forward
+window f06 T=07 1 forwards 5578.2 ms total 5578.2 ms/forward 21056.6 ms cpu/forward
+window f07 T=08 1 forwards 6132.4 ms total 6132.4 ms/forward 20766.4 ms cpu/forward
+== arm r2b (b) rc 0 at 18:27:13
+window f01 T=02 1 forwards 1605.0 ms total 1605.0 ms/forward 10358.3 ms cpu/forward
+window f02 T=03 1 forwards 2331.0 ms total 2331.0 ms/forward 13521.3 ms cpu/forward
+window f03 T=04 1 forwards 3165.7 ms total 3165.7 ms/forward 15565.9 ms cpu/forward
+window f04 T=05 1 forwards 4067.8 ms total 4067.8 ms/forward 17968.0 ms cpu/forward
+window f05 T=06 1 forwards 4759.1 ms total 4759.1 ms/forward 18607.7 ms cpu/forward
+window f06 T=07 1 forwards 5630.5 ms total 5630.5 ms/forward 20500.0 ms cpu/forward
+window f07 T=08 1 forwards 6327.6 ms total 6327.6 ms/forward 21445.0 ms cpu/forward
+== per window ms per forward
+-- r1a
+f01 1604.9
+f02 2269.8
+f03 3109.3
+f04 3988.8
+f05 4699.0
+f06 5459.1
+f07 6268.0
+-- r1b
+f01 1645.7
+f02 2274.3
+f03 3137.8
+f04 4055.3
+f05 4781.2
+f06 5480.6
+f07 6054.3
+-- r2a
+f01 1594.5
+f02 2316.9
+f03 3098.0
+f04 4063.0
+f05 4824.4
+f06 5578.2
+f07 6132.4
+-- r2b
+f01 1605.0
+f02 2331.0
+f03 3165.7
+f04 4067.8
+f05 4759.1
+f06 5630.5
+f07 6327.6
+== ratios per window (b/a)
+1604.9 1645.7 0.9752
+2269.8 2274.3 0.9980
+3109.3 3137.8 0.9909
+3988.8 4055.3 0.9836
+4699.0 4781.2 0.9828
+5459.1 5480.6 0.9961
+6268.0 6054.3 1.0353
+== memory
+MemAvailable min 6.15 GB
+mWakefulness Awake 37 of 37
+== procs 0
+== mem end MemAvailable: 9049272 kB
+uptime end 310039.90 1440195.53
+battery end   level: 90   temperature: 390   Capacity level: -1 
+== NPU gate status 2026-12-16 18:27:18 ==
+lock:   HELD project=oasis pid=42956 since=2026-12-16 18:24:24 age=1s src=heartbeat
+token:  oasis pid=42956 at=2026-12-16 18:24:24
+mem:    MemAvailable=8 GB (9043444 kB)
+== done
+GATE_RC=0
