@@ -209,7 +209,9 @@ token:  oasis pid=60916 at 2026-12-16 19:55:59
 mem:    MemAvailable=7 GB (8281136 kB)
 ```
 
-No run exited 74, no reboot, and the lock was released before the next call in every case.
+No run exited 74, the lock was released before the next call in every case, and the device was not
+rebooted: uptime 311844 s at the start of the phase and 315882 s at the close, battery 62 to 44
+percent, 39 to 51 C, no CLI process left behind.
 
 ## Incidents and traps
 
