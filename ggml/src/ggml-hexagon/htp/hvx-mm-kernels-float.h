@@ -196,6 +196,123 @@ static inline void vec_dot_f32_f32_aa_2x2(const uint32_t n, float * restrict s0,
     hvx_vec_store_u(s1, 8, r0_r1_c1_sum);
 }
 
+// The same dot products with the accumulator kept in qf32. A sf32 multiply returns qf32 and a qf32
+// add keeps it, so the loop issues two instructions per product pair where the sf32 form issues
+// four, and the conversion back to sf32 runs once per output instead of once per instruction.
+static inline void vec_dot_f32_f32_aa_1x1_qf32(const uint32_t n, float * restrict s, const void * restrict vx, const void * restrict vy) {
+    const HVX_Vector * restrict x = (const HVX_Vector *) vx;
+    const HVX_Vector * restrict y = (const HVX_Vector *) vy;
+
+    uint32_t nvec = n / VLEN_FP32;
+    uint32_t nloe = n % VLEN_FP32;
+
+    HVX_Vector rsum = Q6_V_vzero();
+
+    uint32_t i = 0;
+
+    #pragma unroll(4)
+    for (i = 0; i < nvec; i++) {
+        rsum = Q6_Vqf32_vadd_Vqf32Vqf32(rsum, Q6_Vqf32_vmpy_VsfVsf(x[i], y[i]));
+    }
+
+    if (nloe) {
+        HVX_VectorPred bmask = Q6_Q_vsetq_R(nloe * 4);
+        HVX_Vector x_sf = Q6_V_vand_QV(bmask, x[i]);
+        HVX_Vector y_sf = Q6_V_vand_QV(bmask, y[i]);
+        rsum = Q6_Vqf32_vadd_Vqf32Vqf32(rsum, Q6_Vqf32_vmpy_VsfVsf(x_sf, y_sf));
+    }
+
+    *s = hvx_vec_get_f32(hvx_vec_reduce_sum_f32(Q6_Vsf_equals_Vqf32(rsum)));
+}
+
+static inline void vec_dot_f32_f32_aa_2x1_qf32(const uint32_t n, float * restrict s0,
+                                const void * restrict vx0, const void * restrict vx1,
+                                const void * restrict vy0) {
+    const HVX_Vector * restrict x0 = (const HVX_Vector *) vx0;
+    const HVX_Vector * restrict x1 = (const HVX_Vector *) vx1;
+    const HVX_Vector * restrict y  = (const HVX_Vector *) vy0;
+
+    uint32_t nvec = n / VLEN_FP32;
+    uint32_t nloe = n % VLEN_FP32;
+
+    HVX_Vector rsum0 = Q6_V_vzero();
+    HVX_Vector rsum1 = Q6_V_vzero();
+
+    uint32_t i = 0;
+
+    #pragma unroll(2)
+    for (i = 0; i < nvec; i++) {
+        HVX_Vector y_sf = y[i];
+        rsum0 = Q6_Vqf32_vadd_Vqf32Vqf32(rsum0, Q6_Vqf32_vmpy_VsfVsf(x0[i], y_sf));
+        rsum1 = Q6_Vqf32_vadd_Vqf32Vqf32(rsum1, Q6_Vqf32_vmpy_VsfVsf(x1[i], y_sf));
+    }
+
+    if (nloe) {
+        HVX_VectorPred bmask = Q6_Q_vsetq_R(nloe * 4);
+        HVX_Vector y_sf  = Q6_V_vand_QV(bmask, y[i]);
+        HVX_Vector x0_sf = Q6_V_vand_QV(bmask, x0[i]);
+        HVX_Vector x1_sf = Q6_V_vand_QV(bmask, x1[i]);
+        rsum0 = Q6_Vqf32_vadd_Vqf32Vqf32(rsum0, Q6_Vqf32_vmpy_VsfVsf(x0_sf, y_sf));
+        rsum1 = Q6_Vqf32_vadd_Vqf32Vqf32(rsum1, Q6_Vqf32_vmpy_VsfVsf(x1_sf, y_sf));
+    }
+
+    HVX_Vector rsum = hvx_vec_reduce_sum_f32x2(Q6_Vsf_equals_Vqf32(rsum0), Q6_Vsf_equals_Vqf32(rsum1));
+    hvx_vec_store_u(s0, 8, rsum);
+}
+
+static inline void vec_dot_f32_f32_aa_2x2_qf32(const uint32_t n, float * restrict s0, float * restrict s1,
+                                const void * restrict vx0, const void * restrict vx1,
+                                const void * restrict vy0, const void * restrict vy1) {
+    const HVX_Vector * restrict x0 = (const HVX_Vector *) vx0;
+    const HVX_Vector * restrict x1 = (const HVX_Vector *) vx1;
+    const HVX_Vector * restrict y0 = (const HVX_Vector *) vy0;
+    const HVX_Vector * restrict y1 = (const HVX_Vector *) vy1;
+
+    uint32_t nvec = n / VLEN_FP32;
+    uint32_t nloe = n % VLEN_FP32;
+
+    HVX_Vector r0_c0_sum = Q6_V_vzero();
+    HVX_Vector r0_c1_sum = Q6_V_vzero();
+    HVX_Vector r1_c0_sum = Q6_V_vzero();
+    HVX_Vector r1_c1_sum = Q6_V_vzero();
+
+    uint32_t i = 0;
+
+    #pragma unroll(2)
+    for (i = 0; i < nvec; i++) {
+        HVX_Vector r0_sf = x0[i];
+        HVX_Vector r1_sf = x1[i];
+        HVX_Vector c0_sf = y0[i];
+        HVX_Vector c1_sf = y1[i];
+
+        r0_c0_sum = Q6_Vqf32_vadd_Vqf32Vqf32(r0_c0_sum, Q6_Vqf32_vmpy_VsfVsf(r0_sf, c0_sf));
+        r0_c1_sum = Q6_Vqf32_vadd_Vqf32Vqf32(r0_c1_sum, Q6_Vqf32_vmpy_VsfVsf(r0_sf, c1_sf));
+        r1_c0_sum = Q6_Vqf32_vadd_Vqf32Vqf32(r1_c0_sum, Q6_Vqf32_vmpy_VsfVsf(r1_sf, c0_sf));
+        r1_c1_sum = Q6_Vqf32_vadd_Vqf32Vqf32(r1_c1_sum, Q6_Vqf32_vmpy_VsfVsf(r1_sf, c1_sf));
+    }
+
+    if (nloe) {
+        HVX_VectorPred bmask = Q6_Q_vsetq_R(nloe * 4);
+
+        HVX_Vector r0_sf = Q6_V_vand_QV(bmask, x0[i]);
+        HVX_Vector r1_sf = Q6_V_vand_QV(bmask, x1[i]);
+        HVX_Vector c0_sf = Q6_V_vand_QV(bmask, y0[i]);
+        HVX_Vector c1_sf = Q6_V_vand_QV(bmask, y1[i]);
+
+        r0_c0_sum = Q6_Vqf32_vadd_Vqf32Vqf32(r0_c0_sum, Q6_Vqf32_vmpy_VsfVsf(r0_sf, c0_sf));
+        r0_c1_sum = Q6_Vqf32_vadd_Vqf32Vqf32(r0_c1_sum, Q6_Vqf32_vmpy_VsfVsf(r0_sf, c1_sf));
+        r1_c0_sum = Q6_Vqf32_vadd_Vqf32Vqf32(r1_c0_sum, Q6_Vqf32_vmpy_VsfVsf(r1_sf, c0_sf));
+        r1_c1_sum = Q6_Vqf32_vadd_Vqf32Vqf32(r1_c1_sum, Q6_Vqf32_vmpy_VsfVsf(r1_sf, c1_sf));
+    }
+
+    // Reduce and store results
+    HVX_Vector r0_r1_c0_sum = hvx_vec_reduce_sum_f32x2(Q6_Vsf_equals_Vqf32(r0_c0_sum), Q6_Vsf_equals_Vqf32(r1_c0_sum));
+    HVX_Vector r0_r1_c1_sum = hvx_vec_reduce_sum_f32x2(Q6_Vsf_equals_Vqf32(r0_c1_sum), Q6_Vsf_equals_Vqf32(r1_c1_sum));
+
+    hvx_vec_store_u(s0, 8, r0_r1_c0_sum);
+    hvx_vec_store_u(s1, 8, r0_r1_c1_sum);
+}
+
 // Two output rows against four token rows: six loads and sixteen arithmetic instructions per K
 // vector for 256 multiply and add pairs, where the 2x2 form needs four loads and eight for 128.
 // The weight vectors are loaded once for four tokens instead of two, so the fraction of the

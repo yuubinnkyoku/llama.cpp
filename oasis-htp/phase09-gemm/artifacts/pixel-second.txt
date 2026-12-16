@@ -1,0 +1,16 @@
+# second run of the qf32 arm
+window f01 T=02 100 forwards 152257.2 ms total 1522.6 ms/forward 10349.7 ms cpu/forward
+window f02 T=03 100 forwards 217635.7 ms total 2176.4 ms/forward 14825.3 ms cpu/forward
+f00 0.096032 0.806379 145.018 4031.4 29790.2
+f01 0.125851 0.832000 10.967 3971.2 30040.9
+f02 0.175527 0.702615 10.479 4255.6 30884.2
+PASS: 0 failing steps
+
+run1 200c66cd3d51a26ffa853d44ab2e0efa e06f7ff6828e869edbfb879b70609371 4bb9cf7872c52303967d53725ef438b7 
+run2 200c66cd3d51a26ffa853d44ab2e0efa e06f7ff6828e869edbfb879b70609371 4bb9cf7872c52303967d53725ef438b7 
+base 200c66cd3d51a26ffa853d44ab2e0efa e06f7ff6828e869edbfb879b70609371 4bb9cf7872c52303967d53725ef438b7 
+== NPU gate status 2026-12-16 20:02:33 ==
+lock:   HELD project=oasis pid=60916 since=2026-12-16 19:55:59 age=2s src=heartbeat
+token:  oasis pid=60916 at=2026-12-16 19:55:59
+mem:    MemAvailable=7 GB (8281136 kB)
+== done

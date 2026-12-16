@@ -1,0 +1,29 @@
+# hexagon-clang -O2 -mv81 -mhvx=v81 on the two accumulator forms, __HVX_ARCH__ = 81
+#define __HVX_ARCH__ 81
+
+
+00000000 <f_sf>:
+       0: { 	loop0(0x18,#0x20)
+       4:   	v0 = vxor(v0,v0)
+       8:   	v2 = vmem(r0+#0x0) } 
+       c: { 	v4.qf32 = vmpy(v2.sf,v3.sf)
+      10:   	v3.cur = vmem(r1+#0x0) } 
+      14: { 	v1.sf = v4.qf32 } 
+      18: { 	v5.qf32 = vadd(v0.sf,v1.sf) } 
+      1c: { 	nop
+      20:   	v0.sf = v5.qf32 }  :endloop0
+      24: { 	jumpr r31
+      28:   	vmem(r2+#0x0) = v0 } 
+      2c: { 	nop } 
+
+00000030 <f_qf32>:
+      30: { 	loop0(0x44,#0x20)
+      34:   	v0 = vxor(v0,v0)
+      38:   	v2 = vmem(r0+#0x0) } 
+      3c: { 	v1.qf32 = vmpy(v2.sf,v3.sf)
+      40:   	v3.cur = vmem(r1+#0x0) } 
+      44: { 	nop
+      48:   	v0.qf32 = vadd(v0.qf32,v1.qf32) }  :endloop0
+      4c: { 	v4.sf = v0.qf32
+      50:   	jumpr r31
+      54:   	vmem(r2+#0x0) = v4.new } 

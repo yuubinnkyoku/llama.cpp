@@ -123,6 +123,7 @@ static int opt_opbatch  = 1280; // max number of ops in a batch
 static int opt_opqueue  = 32;   // max number of pending batches
 static int opt_optrace  = 0;    // trace buffer size per thread (0 means default)
 static int opt_mm_f32_2x4 = 0;  // f32 dot kernels use the 2 rows by 4 tokens tile
+static int opt_mm_f32_qf32 = 0; // f32 dot kernels keep the accumulator in qf32
 static int opt_oppoll   = 0;    // polling for batch completions
 static int opt_opfusion = 1;    // enable/disable op fusion
 
@@ -6027,8 +6028,9 @@ static void ggml_hexagon_precompute_hvx_mm_params(
                 dst->nb[1], src0->nb[1], src1->nb[1], src2_row_size, 16, vtcm_budget,
                 &L, &m_chunk)) {
             kparams->kernel_type = HTP_MM_KERNEL_HVX_F32_F32_VTCM;
-            // pipeline carries the tile flag for this kernel type: 2 is the 2x4 dot tile
-            kparams->pipeline = opt_mm_f32_2x4 ? 2 : 0;
+            // pipeline carries the dot kernel flag for this kernel type: 2 is the 2x4 tile,
+            // 3 is the qf32 accumulator
+            kparams->pipeline = opt_mm_f32_2x4 ? 2 : (opt_mm_f32_qf32 ? 3 : 0);
             kparams->m_chunk = (m_chunk < (uint32_t) src1_nrows) ? m_chunk : 0;
             kparams->src1_row_size = hex_round_up(ne10 * 4, 128);
             kparams->vtcm_size = L.total_bytes;
@@ -9493,6 +9495,7 @@ static void ggml_hexagon_init(ggml_backend_reg * reg) {
     const char * str_mbuf     = getenv("GGML_HEXAGON_MBUF");
     const char * str_optrace  = getenv("GGML_HEXAGON_OPTRACE");
     const char * str_mm_f32_2x4 = getenv("GGML_HEXAGON_MM_F32_2X4");
+    const char * str_mm_f32_qf32 = getenv("GGML_HEXAGON_MM_F32_QF32");
     const char * str_hostbuf  = getenv("GGML_HEXAGON_HOSTBUF");
     const char * str_dma64    = getenv("GGML_HEXAGON_DMA64");
     const char * str_iq2s_gather = getenv("GGML_HEXAGON_IQ2S_GATHER");
@@ -9536,6 +9539,7 @@ static void ggml_hexagon_init(ggml_backend_reg * reg) {
     opt_opqueue   = str_opqueue  ? strtoul(str_opqueue, NULL, 0)          : opt_opqueue;
     opt_optrace   = str_optrace  ? strtoul(str_optrace, NULL, 0)          : (opt_opbatch * 256);
     opt_mm_f32_2x4 = str_mm_f32_2x4 ? atoi(str_mm_f32_2x4) : 0;
+    opt_mm_f32_qf32 = str_mm_f32_qf32 ? atoi(str_mm_f32_qf32) : 0;
     opt_oppoll    = str_oppoll   ? strtoul(str_oppoll,  NULL, 0)          : opt_oppoll;
     opt_opfusion  = str_opfusion ? atoi(str_opfusion)                     : opt_opfusion;
     opt_profile   = str_profile  ? atoi(str_profile)                      : 0;

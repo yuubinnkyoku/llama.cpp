@@ -2256,7 +2256,13 @@ static int hvx_mm_matmul(struct htp_ops_context * octx) {
             mmctx->vec_dot_1x1     = vec_dot_f32_f32_aa_1x1;
             mmctx->vec_dot_2x1     = vec_dot_f32_f32_aa_2x1;
             mmctx->vec_dot_2x2     = vec_dot_f32_f32_aa_2x2;
-            // pipeline carries the tile flag here: 2 means the 2x4 form, and no HMX path sets 2
+            // pipeline carries the dot kernel flag here: 2 means the 2x4 form, 3 the qf32
+            // accumulator, and no HMX path sets either
+            if (kparams->pipeline == 3) {
+                mmctx->vec_dot_1x1 = vec_dot_f32_f32_aa_1x1_qf32;
+                mmctx->vec_dot_2x1 = vec_dot_f32_f32_aa_2x1_qf32;
+                mmctx->vec_dot_2x2 = vec_dot_f32_f32_aa_2x2_qf32;
+            }
             mmctx->vec_dot_2x4     = (kparams->pipeline == 2) ? vec_dot_f32_f32_aa_2x4 : NULL;
             src1_row_size          = hex_round_up(ne10 * 4, 128);
             break;

@@ -1,0 +1,40 @@
+-- p
+window f01 T=02 1 forwards 2164.6 ms total 2164.6 ms/forward 14005.0 ms cpu/forward
+window f02 T=03 1 forwards 3714.5 ms total 3714.5 ms/forward 22965.4 ms cpu/forward
+window f03 T=04 1 forwards 4115.0 ms total 4115.0 ms/forward 25036.5 ms cpu/forward
+window f04 T=05 1 forwards 4986.1 ms total 4986.1 ms/forward 27128.7 ms cpu/forward
+window f05 T=06 1 forwards 5919.7 ms total 5919.7 ms/forward 29215.8 ms cpu/forward
+window f06 T=07 1 forwards 6318.6 ms total 6318.6 ms/forward 28517.4 ms cpu/forward
+window f07 T=08 1 forwards 7375.2 ms total 7375.2 ms/forward 31486.4 ms cpu/forward
+-- a1
+window f01 T=02 1 forwards 1927.3 ms total 1927.3 ms/forward 12698.3 ms cpu/forward
+window f02 T=03 1 forwards 2803.9 ms total 2803.9 ms/forward 18075.5 ms cpu/forward
+window f03 T=04 1 forwards 3649.9 ms total 3649.9 ms/forward 20553.4 ms cpu/forward
+window f04 T=05 1 forwards 4664.6 ms total 4664.6 ms/forward 25283.1 ms cpu/forward
+window f05 T=06 1 forwards 5366.0 ms total 5366.0 ms/forward 27119.9 ms cpu/forward
+window f06 T=07 1 forwards 6161.0 ms total 6161.0 ms/forward 28465.8 ms cpu/forward
+window f07 T=08 1 forwards 7066.1 ms total 7066.1 ms/forward 29480.8 ms cpu/forward
+-- b1
+window f01 T=02 1 forwards 1736.2 ms total 1736.2 ms/forward 10997.8 ms cpu/forward
+window f02 T=03 1 forwards 2169.2 ms total 2169.2 ms/forward 14572.4 ms cpu/forward
+window f03 T=04 1 forwards 2821.6 ms total 2821.6 ms/forward 18590.3 ms cpu/forward
+window f04 T=05 1 forwards 3552.5 ms total 3552.5 ms/forward 21735.1 ms cpu/forward
+window f05 T=06 1 forwards 4189.4 ms total 4189.4 ms/forward 24582.1 ms cpu/forward
+window f06 T=07 1 forwards 5247.0 ms total 5247.0 ms/forward 27847.0 ms cpu/forward
+window f07 T=08 1 forwards 5411.3 ms total 5411.3 ms/forward 25561.7 ms cpu/forward
+-- a2
+window f01 T=02 1 forwards 1932.4 ms total 1932.4 ms/forward 12810.2 ms cpu/forward
+window f02 T=03 1 forwards 2769.8 ms total 2769.8 ms/forward 18962.7 ms cpu/forward
+window f03 T=04 1 forwards 3566.0 ms total 3566.0 ms/forward 22459.2 ms cpu/forward
+window f04 T=05 1 forwards 4441.8 ms total 4441.8 ms/forward 25118.7 ms cpu/forward
+window f05 T=06 1 forwards 5249.9 ms total 5249.9 ms/forward 26291.2 ms cpu/forward
+window f06 T=07 1 forwards 6056.2 ms total 6056.2 ms/forward 27672.4 ms cpu/forward
+window f07 T=08 1 forwards 6963.4 ms total 6963.4 ms/forward 29840.4 ms cpu/forward
+-- b2
+window f01 T=02 1 forwards 1522.6 ms total 1522.6 ms/forward 10000.1 ms cpu/forward
+window f02 T=03 1 forwards 2070.9 ms total 2070.9 ms/forward 14455.0 ms cpu/forward
+window f03 T=04 1 forwards 2640.3 ms total 2640.3 ms/forward 18272.3 ms cpu/forward
+window f04 T=05 1 forwards 3550.9 ms total 3550.9 ms/forward 21440.3 ms cpu/forward
+window f05 T=06 1 forwards 4141.9 ms total 4141.9 ms/forward 23402.5 ms cpu/forward
+window f06 T=07 1 forwards 5513.1 ms total 5513.1 ms/forward 28378.6 ms cpu/forward
+window f07 T=08 1 forwards 5471.8 ms total 5471.8 ms/forward 28885.7 ms cpu/forward

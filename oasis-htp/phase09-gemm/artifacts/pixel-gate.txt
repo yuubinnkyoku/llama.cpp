@@ -1,0 +1,13 @@
+# base arm vs refs/frames3
+window f01 T=02 100 forwards 265623.7 ms total 2656.2 ms/forward 17083.6 ms cpu/forward
+window f02 T=03 100 forwards 292713.1 ms total 2927.1 ms/forward 19551.6 ms cpu/forward
+f00 0.096032 0.806379 145.018 4047.2 30432.6
+f01 0.125851 0.832000 10.967 4129.3 30578.0
+f02 0.175527 0.702615 10.479 4056.1 30535.8
+
+# qf32 arm vs refs/frames3
+window f01 T=02 100 forwards 162548.8 ms total 1625.5 ms/forward 10851.5 ms cpu/forward
+window f02 T=03 100 forwards 210947.8 ms total 2109.5 ms/forward 14522.2 ms cpu/forward
+f00 0.096032 0.806379 145.018 3926.0 29679.5
+f01 0.125851 0.832000 10.967 3898.8 29789.4
+f02 0.175527 0.702615 10.479 3834.2 29517.0
