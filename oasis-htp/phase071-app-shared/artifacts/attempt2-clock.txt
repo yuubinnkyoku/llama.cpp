@@ -1,0 +1,1223 @@
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:58:28 f 2496000 2496000 2668800 2668800 
+16:58:28 m 5574344
+16:58:28 w Awake
+16:58:28 c VmRSS:=737928 VmSwap:=0 
+16:58:28 a VmRSS:=277744 VmSwap:=23920 
+16:58:28 l 774 frames 0
+16:58:28 t 1853 
+16:58:28 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:58:36 f 1785600 1785600 1497600 1497600 
+16:58:36 m 5112956
+16:58:36 w Awake
+16:58:36 c VmRSS:=941632 VmSwap:=0 
+16:58:36 a VmRSS:=248328 VmSwap:=21964 
+16:58:36 l 1249 frames 1
+16:58:36 t 6568 
+16:58:36 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:58:44 f 1785600 1785600 1497600 1497600 
+16:58:44 m 5034796
+16:58:44 w Awake
+16:58:44 c VmRSS:=941632 VmSwap:=0 
+16:58:44 a VmRSS:=248716 VmSwap:=21964 
+16:58:44 l 1434 frames 1
+16:58:44 t 10956 
+16:58:44 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:58:50 f 1785600 1785600 1497600 1497600 
+16:58:50 m 5096748
+16:58:50 w Awake
+16:58:50 c VmRSS:=941632 VmSwap:=0 
+16:58:50 a VmRSS:=249100 VmSwap:=21964 
+16:58:50 l 1582 frames 1
+16:58:50 t 15854 
+16:58:50 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:58:57 f 1785600 1785600 1497600 1497600 
+16:58:57 m 5016948
+16:58:57 w Awake
+16:58:57 c VmRSS:=941632 VmSwap:=0 
+16:58:57 a VmRSS:=249612 VmSwap:=21964 
+16:58:57 l 1767 frames 1
+16:58:57 t 20648 
+16:58:57 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:59:05 f 1785600 1785600 1497600 1497600 
+16:59:05 m 5145068
+16:59:05 w Awake
+16:59:05 c VmRSS:=941632 VmSwap:=0 
+16:59:05 a VmRSS:=249996 VmSwap:=21964 
+16:59:05 l 1915 frames 1
+16:59:05 t 25098 
+16:59:05 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:59:11 f 1785600 1785600 1497600 1497600 
+16:59:11 m 5117312
+16:59:11 w Awake
+16:59:11 c VmRSS:=941632 VmSwap:=0 
+16:59:11 a VmRSS:=250116 VmSwap:=21964 
+16:59:11 l 2100 frames 1
+16:59:11 t 29901 
+16:59:11 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:59:18 f 1785600 1785600 1497600 1497600 
+16:59:18 m 5066724
+16:59:18 w Awake
+16:59:18 c VmRSS:=941632 VmSwap:=0 
+16:59:18 a VmRSS:=250628 VmSwap:=21964 
+16:59:18 l 2248 frames 1
+16:59:18 t 34498 
+16:59:18 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:59:25 f 1670400 1670400 768000 768000 
+16:59:25 m 5036320
+16:59:25 w Awake
+16:59:25 c VmRSS:=941632 VmSwap:=0 
+16:59:25 a VmRSS:=251268 VmSwap:=21964 
+16:59:25 l 2433 frames 1
+16:59:25 t 40353 
+16:59:25 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:59:34 f 1670400 1670400 768000 768000 
+16:59:34 m 4983368
+16:59:34 w Awake
+16:59:34 c VmRSS:=941632 VmSwap:=0 
+16:59:34 a VmRSS:=251780 VmSwap:=21964 
+16:59:34 l 2581 frames 1
+16:59:34 t 45182 
+16:59:34 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:59:41 f 1670400 1670400 768000 768000 
+16:59:41 m 4948100
+16:59:41 w Awake
+16:59:41 c VmRSS:=941632 VmSwap:=0 
+16:59:41 a VmRSS:=252420 VmSwap:=21964 
+16:59:41 l 2692 frames 1
+16:59:41 t 50594 
+16:59:41 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:59:50 f 1670400 1670400 768000 768000 
+16:59:50 m 4892496
+16:59:50 w Awake
+16:59:50 c VmRSS:=941632 VmSwap:=0 
+16:59:50 a VmRSS:=253060 VmSwap:=21964 
+16:59:50 l 2840 frames 1
+16:59:50 t 55598 
+16:59:50 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+16:59:58 f 1670400 1670400 768000 768000 
+16:59:58 m 4856816
+16:59:58 w Awake
+16:59:58 c VmRSS:=941632 VmSwap:=0 
+16:59:58 a VmRSS:=253700 VmSwap:=21964 
+16:59:58 l 2988 frames 1
+16:59:58 t 60831 
+16:59:58 g com.google.earth/com.google.android.apps.earth.flutter.EarthFlutterActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:00:06 f 1670400 1670400 768000 768000 
+17:00:06 m 4976608
+17:00:06 w Awake
+17:00:06 c VmRSS:=941632 VmSwap:=0 
+17:00:06 a VmRSS:=249108 VmSwap:=21964 
+17:00:06 l 3136 frames 1
+17:00:06 t 66669 
+17:00:06 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:00:15 f 1555200 1555200 1382400 1382400 
+17:00:15 m 5034096
+17:00:15 w Awake
+17:00:15 c VmRSS:=941632 VmSwap:=0 
+17:00:15 a VmRSS:=251568 VmSwap:=21964 
+17:00:15 l 3284 frames 1
+17:00:15 t 71631 
+17:00:15 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:00:22 f 1555200 1555200 768000 768000 
+17:00:22 m 5028448
+17:00:22 w Awake
+17:00:22 c VmRSS:=941632 VmSwap:=0 
+17:00:22 a VmRSS:=252196 VmSwap:=21964 
+17:00:22 l 3432 frames 1
+17:00:22 t 77689 
+17:00:22 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:00:32 f 1555200 1555200 768000 768000 
+17:00:32 m 5094268
+17:00:32 w Awake
+17:00:32 c VmRSS:=941632 VmSwap:=0 
+17:00:32 a VmRSS:=253092 VmSwap:=21964 
+17:00:32 l 3654 frames 1
+17:00:32 t 85000 
+17:00:32 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:00:43 f 1555200 1555200 768000 768000 
+17:00:43 m 5093072
+17:00:43 w Awake
+17:00:43 c VmRSS:=941632 VmSwap:=0 
+17:00:43 a VmRSS:=253860 VmSwap:=21964 
+17:00:43 l 3913 frames 1
+17:00:43 t 93351 
+17:00:43 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:00:54 f 1555200 1555200 768000 768000 
+17:00:54 m 5068796
+17:00:54 w Awake
+17:00:54 c VmRSS:=941632 VmSwap:=0 
+17:00:54 a VmRSS:=254756 VmSwap:=21964 
+17:00:54 l 4172 frames 1
+17:00:54 t 101355 
+17:00:54 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:01:05 f 1555200 1555200 768000 768000 
+17:01:05 m 5053232
+17:01:05 w Awake
+17:01:05 c VmRSS:=941632 VmSwap:=0 
+17:01:05 a VmRSS:=249656 VmSwap:=21964 
+17:01:05 l 4394 frames 1
+17:01:05 t 108103 
+17:01:05 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+17:01:16 f 1555200 1555200 768000 768000 
+17:01:16 m 4996932
+17:01:16 w Awake
+17:01:16 c VmRSS:=941632 VmSwap:=0 
+17:01:16 a VmRSS:=250272 VmSwap:=21964 
+17:01:16 l 4653 frames 1
+17:01:16 t 116323 
+17:01:16 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:01:27 f 1555200 1555200 768000 768000 
+17:01:27 m 5044552
+17:01:27 w Awake
+17:01:27 c VmRSS:=941632 VmSwap:=0 
+17:01:27 a VmRSS:=250664 VmSwap:=21964 
+17:01:27 l 4875 frames 1
+17:01:27 t 125549 
+17:01:27 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:01:40 f 1113600 1113600 768000 768000 
+17:01:40 m 5071508
+17:01:40 w Awake
+17:01:40 c VmRSS:=941760 VmSwap:=0 
+17:01:40 a VmRSS:=258088 VmSwap:=21964 
+17:01:40 l 5315 frames 2
+17:01:40 t 132958 
+17:01:40 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:01:51 f 1113600 1113600 768000 768000 
+17:01:51 m 5034068
+17:01:51 w Awake
+17:01:51 c VmRSS:=941760 VmSwap:=0 
+17:01:51 a VmRSS:=259240 VmSwap:=21964 
+17:01:51 l 5463 frames 2
+17:01:51 t 141261 
+17:01:51 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:02:04 f 1113600 1113600 768000 768000 
+17:02:04 m 5061648
+17:02:04 w Awake
+17:02:04 c VmRSS:=941760 VmSwap:=0 
+17:02:04 a VmRSS:=260136 VmSwap:=21964 
+17:02:04 l 5685 frames 2
+17:02:04 t 149994 
+17:02:04 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:02:15 f 1113600 1113600 768000 768000 
+17:02:15 m 5085288
+17:02:15 w Awake
+17:02:15 c VmRSS:=941760 VmSwap:=0 
+17:02:15 a VmRSS:=261032 VmSwap:=21964 
+17:02:15 l 5796 frames 2
+17:02:15 t 155519 
+17:02:15 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:02:23 f 1113600 1113600 768000 768000 
+17:02:23 m 5043880
+17:02:23 w Awake
+17:02:23 c VmRSS:=941760 VmSwap:=0 
+17:02:23 a VmRSS:=261800 VmSwap:=21964 
+17:02:23 l 5907 frames 2
+17:02:23 t 160666 
+17:02:23 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:02:30 f 1113600 1113600 768000 768000 
+17:02:30 m 5045836
+17:02:30 w Awake
+17:02:30 c VmRSS:=941760 VmSwap:=0 
+17:02:30 a VmRSS:=262568 VmSwap:=21964 
+17:02:30 l 6018 frames 2
+17:02:30 t 166093 
+17:02:30 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:02:38 f 1113600 1113600 768000 768000 
+17:02:38 m 5036976
+17:02:38 w Awake
+17:02:38 c VmRSS:=941760 VmSwap:=0 
+17:02:38 a VmRSS:=263336 VmSwap:=21964 
+17:02:38 l 6129 frames 2
+17:02:38 t 171728 
+17:02:38 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:02:46 f 1113600 1113600 768000 768000 
+17:02:46 m 5099908
+17:02:46 w Awake
+17:02:46 c VmRSS:=941760 VmSwap:=0 
+17:02:46 a VmRSS:=264104 VmSwap:=21964 
+17:02:46 l 6203 frames 2
+17:02:46 t 176835 
+17:02:46 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:02:54 f 1113600 1113600 768000 768000 
+17:02:54 m 5038128
+17:02:54 w Awake
+17:02:54 c VmRSS:=941760 VmSwap:=0 
+17:02:54 a VmRSS:=264968 VmSwap:=21964 
+17:02:54 l 6314 frames 2
+17:02:54 t 181681 
+17:02:54 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:03:01 f 1113600 1113600 768000 768000 
+17:03:01 m 5039212
+17:03:01 w Awake
+17:03:01 c VmRSS:=941760 VmSwap:=0 
+17:03:01 a VmRSS:=265864 VmSwap:=21964 
+17:03:01 l 6425 frames 2
+17:03:01 t 186917 
+17:03:01 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:03:08 f 1113600 1113600 768000 768000 
+17:03:08 m 5024284
+17:03:08 w Awake
+17:03:08 c VmRSS:=941760 VmSwap:=0 
+17:03:08 a VmRSS:=266636 VmSwap:=21964 
+17:03:08 l 6536 frames 2
+17:03:08 t 192097 
+17:03:08 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:03:16 f 1113600 1113600 768000 768000 
+17:03:16 m 4981552
+17:03:16 w Awake
+17:03:16 c VmRSS:=941760 VmSwap:=0 
+17:03:16 a VmRSS:=267532 VmSwap:=21964 
+17:03:16 l 6647 frames 2
+17:03:16 t 197383 
+17:03:16 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:03:24 f 1113600 1113600 768000 768000 
+17:03:24 m 4971316
+17:03:24 w Awake
+17:03:24 c VmRSS:=941760 VmSwap:=0 
+17:03:24 a VmRSS:=267432 VmSwap:=21964 
+17:03:24 l 6758 frames 2
+17:03:24 t 202619 
+17:03:24 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+17:03:31 f 1113600 1113600 768000 768000 
+17:03:31 m 4974376
+17:03:31 w Awake
+17:03:31 c VmRSS:=941760 VmSwap:=0 
+17:03:31 a VmRSS:=268328 VmSwap:=21964 
+17:03:31 l 6832 frames 2
+17:03:31 t 207652 
+17:03:31 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:03:39 f 1113600 1113600 768000 768000 
+17:03:39 m 5031160
+17:03:39 w Awake
+17:03:39 c VmRSS:=941760 VmSwap:=0 
+17:03:39 a VmRSS:=268968 VmSwap:=21964 
+17:03:39 l 6943 frames 2
+17:03:39 t 212587 
+17:03:39 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:03:45 f 1113600 1113600 768000 768000 
+17:03:45 m 4985924
+17:03:45 w Awake
+17:03:45 c VmRSS:=941760 VmSwap:=0 
+17:03:45 a VmRSS:=269864 VmSwap:=21964 
+17:03:45 l 7054 frames 2
+17:03:45 t 217230 
+17:03:45 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:03:52 f 1113600 1113600 768000 768000 
+17:03:52 m 4954720
+17:03:52 w Awake
+17:03:52 c VmRSS:=941760 VmSwap:=0 
+17:03:52 a VmRSS:=250092 VmSwap:=21964 
+17:03:52 l 7128 frames 2
+17:03:52 t 221769 
+17:03:52 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+17:03:59 f 1113600 1113600 768000 768000 
+17:03:59 m 4944440
+17:03:59 w Awake
+17:03:59 c VmRSS:=941760 VmSwap:=0 
+17:03:59 a VmRSS:=250732 VmSwap:=21964 
+17:03:59 l 7239 frames 2
+17:03:59 t 226704 
+17:03:59 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:04:06 f 1113600 1113600 768000 768000 
+17:04:06 m 4989504
+17:04:06 w Awake
+17:04:06 c VmRSS:=941760 VmSwap:=0 
+17:04:06 a VmRSS:=251500 VmSwap:=21964 
+17:04:06 l 7350 frames 2
+17:04:06 t 231779 
+17:04:06 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:04:13 f 1113600 1113600 768000 768000 
+17:04:13 m 5028848
+17:04:13 w Awake
+17:04:13 c VmRSS:=941760 VmSwap:=0 
+17:04:13 a VmRSS:=252396 VmSwap:=21964 
+17:04:13 l 7424 frames 2
+17:04:13 t 235523 
+17:04:13 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:04:19 f 1113600 1113600 768000 768000 
+17:04:19 m 4992312
+17:04:19 w Awake
+17:04:19 c VmRSS:=941760 VmSwap:=0 
+17:04:19 a VmRSS:=252908 VmSwap:=21964 
+17:04:19 l 7498 frames 2
+17:04:19 t 239341 
+17:04:19 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:04:24 f 1113600 1113600 768000 768000 
+17:04:24 m 4999444
+17:04:24 w Awake
+17:04:24 c VmRSS:=941760 VmSwap:=0 
+17:04:24 a VmRSS:=253420 VmSwap:=21964 
+17:04:24 l 7572 frames 2
+17:04:24 t 244080 
+17:04:24 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:04:31 f 1113600 1113600 768000 768000 
+17:04:31 m 4953528
+17:04:31 w Awake
+17:04:31 c VmRSS:=941760 VmSwap:=0 
+17:04:31 a VmRSS:=254316 VmSwap:=21964 
+17:04:31 l 7683 frames 2
+17:04:31 t 249604 
+17:04:31 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:04:40 f 1113600 1113600 768000 768000 
+17:04:40 m 4939752
+17:04:40 w Awake
+17:04:40 c VmRSS:=941760 VmSwap:=0 
+17:04:40 a VmRSS:=255468 VmSwap:=21964 
+17:04:40 l 7831 frames 2
+17:04:40 t 257328 
+17:04:40 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:04:51 f 1113600 1113600 768000 768000 
+17:04:51 m 5000296
+17:04:51 w Awake
+17:04:51 c VmRSS:=941760 VmSwap:=0 
+17:04:51 a VmRSS:=256620 VmSwap:=21964 
+17:04:51 l 8016 frames 2
+17:04:51 t 265067 
+17:04:51 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:05:02 f 1113600 1113600 768000 768000 
+17:05:02 m 5003448
+17:05:02 w Awake
+17:05:02 c VmRSS:=941760 VmSwap:=0 
+17:05:02 a VmRSS:=257772 VmSwap:=21964 
+17:05:02 l 8164 frames 2
+17:05:02 t 272556 
+17:05:02 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:05:13 f 1113600 1113600 768000 768000 
+17:05:13 m 5028608
+17:05:13 w Awake
+17:05:13 c VmRSS:=941760 VmSwap:=0 
+17:05:13 a VmRSS:=259052 VmSwap:=21964 
+17:05:13 l 8312 frames 2
+17:05:13 t 280772 
+17:05:13 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:05:25 f 1113600 1113600 768000 768000 
+17:05:25 m 5022208
+17:05:25 w Awake
+17:05:25 c VmRSS:=941760 VmSwap:=0 
+17:05:25 a VmRSS:=260332 VmSwap:=21964 
+17:05:25 l 8497 frames 2
+17:05:25 t 289260 
+17:05:25 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:05:38 f 1113600 1113600 768000 768000 
+17:05:38 m 4951128
+17:05:38 w Awake
+17:05:38 c VmRSS:=941760 VmSwap:=0 
+17:05:38 a VmRSS:=261996 VmSwap:=21964 
+17:05:38 l 8682 frames 2
+17:05:38 t 297466 
+17:05:38 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:05:50 f 1113600 1113600 768000 768000 
+17:05:50 m 5004800
+17:05:50 w Awake
+17:05:50 c VmRSS:=941760 VmSwap:=0 
+17:05:50 a VmRSS:=263524 VmSwap:=21964 
+17:05:50 l 8830 frames 2
+17:05:50 t 306504 
+17:05:50 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:06:02 f 1113600 1113600 1132800 1132800 
+17:06:02 m 4936132
+17:06:02 w Awake
+17:06:02 c VmRSS:=940168 VmSwap:=0 
+17:06:02 a VmRSS:=271460 VmSwap:=21964 
+17:06:02 l 9270 frames 3
+17:06:02 t 314512 
+17:06:02 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:06:14 f 1113600 1113600 768000 768000 
+17:06:14 m 4998400
+17:06:14 w Awake
+17:06:14 c VmRSS:=940648 VmSwap:=0 
+17:06:14 a VmRSS:=272612 VmSwap:=21964 
+17:06:14 l 9381 frames 3
+17:06:14 t 319401 
+17:06:14 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:06:21 f 1113600 1113600 768000 768000 
+17:06:21 m 5011852
+17:06:21 w Awake
+17:06:21 c VmRSS:=940648 VmSwap:=0 
+17:06:21 a VmRSS:=252224 VmSwap:=21964 
+17:06:21 l 9455 frames 3
+17:06:21 t 323935 
+17:06:21 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:06:28 f 1113600 1113600 768000 768000 
+17:06:28 m 4996344
+17:06:28 w Awake
+17:06:28 c VmRSS:=940648 VmSwap:=0 
+17:06:28 a VmRSS:=253120 VmSwap:=21964 
+17:06:28 l 9529 frames 3
+17:06:28 t 328566 
+17:06:28 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:06:36 f 1113600 1113600 768000 768000 
+17:06:36 m 4977640
+17:06:36 w Awake
+17:06:36 c VmRSS:=940648 VmSwap:=0 
+17:06:36 a VmRSS:=254144 VmSwap:=21964 
+17:06:36 l 9603 frames 3
+17:06:36 t 334379 
+17:06:36 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:06:45 f 1113600 1113600 768000 768000 
+17:06:45 m 5027648
+17:06:45 w Awake
+17:06:45 c VmRSS:=940648 VmSwap:=0 
+17:06:45 a VmRSS:=255296 VmSwap:=21964 
+17:06:45 l 9714 frames 3
+17:06:45 t 339336 
+17:06:45 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:06:53 f 1113600 1113600 768000 768000 
+17:06:53 m 4976116
+17:06:53 w Awake
+17:06:53 c VmRSS:=940648 VmSwap:=0 
+17:06:53 a VmRSS:=256192 VmSwap:=21964 
+17:06:53 l 9788 frames 3
+17:06:53 t 343577 
+17:06:53 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:06:59 f 1113600 1113600 768000 768000 
+17:06:59 m 4959960
+17:06:59 w Awake
+17:06:59 c VmRSS:=940648 VmSwap:=0 
+17:06:59 a VmRSS:=257088 VmSwap:=21964 
+17:06:59 l 9862 frames 3
+17:06:59 t 348270 
+17:06:59 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:07:07 f 1113600 1113600 768000 768000 
+17:07:07 m 5012144
+17:07:07 w Awake
+17:07:07 c VmRSS:=940648 VmSwap:=0 
+17:07:07 a VmRSS:=257984 VmSwap:=21964 
+17:07:07 l 9936 frames 3
+17:07:07 t 352901 
+17:07:07 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:07:14 f 1113600 1113600 768000 768000 
+17:07:14 m 4986556
+17:07:14 w Awake
+17:07:14 c VmRSS:=940648 VmSwap:=0 
+17:07:14 a VmRSS:=259136 VmSwap:=21964 
+17:07:14 l 10047 frames 3
+17:07:14 t 359267 
+17:07:14 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:07:24 f 1113600 1113600 768000 768000 
+17:07:24 m 4987516
+17:07:24 w Awake
+17:07:24 c VmRSS:=940648 VmSwap:=0 
+17:07:24 a VmRSS:=260288 VmSwap:=21964 
+17:07:24 l 10121 frames 3
+17:07:24 t 364537 
+17:07:24 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+17:07:32 f 1113600 1113600 768000 768000 
+17:07:32 m 6430796
+17:07:32 w Awake
+17:07:32 c VmRSS:=940648 VmSwap:=0 
+17:07:32 a VmRSS:=261440 VmSwap:=21964 
+17:07:32 l 10195 frames 3
+17:07:32 t 368921 
+17:07:32 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:07:39 f 1113600 1113600 768000 768000 
+17:07:39 m 6459772
+17:07:39 w Awake
+17:07:39 c VmRSS:=940648 VmSwap:=0 
+17:07:39 a VmRSS:=262424 VmSwap:=21964 
+17:07:39 l 10306 frames 3
+17:07:39 t 373758 
+17:07:39 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:07:47 f 1113600 1113600 768000 768000 
+17:07:47 m 6449912
+17:07:47 w Awake
+17:07:47 c VmRSS:=940648 VmSwap:=0 
+17:07:47 a VmRSS:=262924 VmSwap:=21964 
+17:07:47 l 10380 frames 3
+17:07:47 t 378199 
+17:07:47 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:07:54 f 1113600 1113600 768000 768000 
+17:07:54 m 6405972
+17:07:54 w Awake
+17:07:54 c VmRSS:=940648 VmSwap:=0 
+17:07:54 a VmRSS:=263564 VmSwap:=21964 
+17:07:54 l 10454 frames 3
+17:07:54 t 382650 
+17:07:54 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:01 f 1113600 1113600 768000 768000 
+17:08:01 m 6510332
+17:08:01 w Awake
+17:08:01 c VmRSS:=940648 VmSwap:=0 
+17:08:01 a VmRSS:=264460 VmSwap:=21964 
+17:08:01 l 10528 frames 3
+17:08:01 t 386852 
+17:08:01 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:07 f 1113600 1113600 768000 768000 
+17:08:07 m 6473480
+17:08:07 w Awake
+17:08:07 c VmRSS:=940648 VmSwap:=0 
+17:08:07 a VmRSS:=265100 VmSwap:=21964 
+17:08:07 l 10565 frames 3
+17:08:07 t 390207 
+17:08:07 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:12 f 1113600 1113600 768000 768000 
+17:08:12 m 6425012
+17:08:12 w Awake
+17:08:12 c VmRSS:=940648 VmSwap:=0 
+17:08:12 a VmRSS:=265740 VmSwap:=21964 
+17:08:12 l 10639 frames 3
+17:08:12 t 393466 
+17:08:12 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:17 f 1113600 1113600 768000 768000 
+17:08:17 m 6433608
+17:08:17 w Awake
+17:08:17 c VmRSS:=940648 VmSwap:=0 
+17:08:17 a VmRSS:=266892 VmSwap:=21964 
+17:08:17 l 10713 frames 3
+17:08:17 t 397929 
+17:08:17 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:25 f 1113600 1113600 768000 768000 
+17:08:25 m 6499036
+17:08:25 w Awake
+17:08:25 c VmRSS:=940648 VmSwap:=0 
+17:08:25 a VmRSS:=267916 VmSwap:=21964 
+17:08:25 l 10787 frames 3
+17:08:25 t 402482 
+17:08:25 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:32 f 1113600 1113600 768000 768000 
+17:08:32 m 6456192
+17:08:32 w Awake
+17:08:32 c VmRSS:=940648 VmSwap:=0 
+17:08:32 a VmRSS:=268684 VmSwap:=21964 
+17:08:32 l 10861 frames 3
+17:08:32 t 406894 
+17:08:32 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:39 f 1113600 1113600 768000 768000 
+17:08:39 m 6478868
+17:08:39 w Awake
+17:08:39 c VmRSS:=940648 VmSwap:=0 
+17:08:39 a VmRSS:=269580 VmSwap:=21964 
+17:08:39 l 10935 frames 3
+17:08:39 t 411203 
+17:08:39 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:45 f 1113600 1113600 768000 768000 
+17:08:45 m 6440404
+17:08:45 w Awake
+17:08:45 c VmRSS:=940648 VmSwap:=0 
+17:08:45 a VmRSS:=270604 VmSwap:=21964 
+17:08:45 l 11009 frames 3
+17:08:45 t 415752 
+17:08:45 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:53 f 1113600 1113600 768000 768000 
+17:08:53 m 6541428
+17:08:53 w Awake
+17:08:53 c VmRSS:=940648 VmSwap:=0 
+17:08:53 a VmRSS:=252376 VmSwap:=21964 
+17:08:53 l 11083 frames 3
+17:08:53 t 419929 
+17:08:53 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:08:59 f 1113600 1113600 768000 768000 
+17:08:59 m 6536528
+17:08:59 w Awake
+17:08:59 c VmRSS:=940648 VmSwap:=0 
+17:08:59 a VmRSS:=253272 VmSwap:=21964 
+17:08:59 l 11157 frames 3
+17:08:59 t 424041 
+17:08:59 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:09:06 f 1113600 1113600 768000 768000 
+17:09:06 m 6552556
+17:09:06 w Awake
+17:09:06 c VmRSS:=940648 VmSwap:=0 
+17:09:06 a VmRSS:=254168 VmSwap:=21964 
+17:09:06 l 11231 frames 3
+17:09:06 t 428611 
+17:09:06 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:09:13 f 1113600 1113600 768000 768000 
+17:09:13 m 6565716
+17:09:13 w Awake
+17:09:13 c VmRSS:=940648 VmSwap:=0 
+17:09:13 a VmRSS:=255064 VmSwap:=21964 
+17:09:13 l 11305 frames 3
+17:09:13 t 433508 
+17:09:13 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+17:09:20 f 1113600 1113600 768000 768000 
+17:09:20 m 6582320
+17:09:20 w Awake
+17:09:20 c VmRSS:=940648 VmSwap:=0 
+17:09:20 a VmRSS:=256088 VmSwap:=21964 
+17:09:20 l 11379 frames 3
+17:09:20 t 438280 
+17:09:20 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:09:28 f 1113600 1113600 768000 768000 
+17:09:28 m 6583904
+17:09:28 w Awake
+17:09:28 c VmRSS:=940648 VmSwap:=0 
+17:09:28 a VmRSS:=256984 VmSwap:=21964 
+17:09:28 l 11453 frames 3
+17:09:28 t 442591 
+17:09:28 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:09:35 f 1113600 1113600 768000 768000 
+17:09:35 m 6525372
+17:09:35 w Awake
+17:09:35 c VmRSS:=940648 VmSwap:=0 
+17:09:35 a VmRSS:=257752 VmSwap:=21964 
+17:09:35 l 11527 frames 3
+17:09:35 t 446903 
+17:09:35 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:09:41 f 1113600 1113600 768000 768000 
+17:09:41 m 6534360
+17:09:41 w Awake
+17:09:41 c VmRSS:=940648 VmSwap:=0 
+17:09:41 a VmRSS:=258776 VmSwap:=21964 
+17:09:41 l 11601 frames 3
+17:09:41 t 451502 
+17:09:41 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:09:49 f 1113600 1113600 768000 768000 
+17:09:49 m 6553852
+17:09:49 w Awake
+17:09:49 c VmRSS:=940648 VmSwap:=0 
+17:09:49 a VmRSS:=259544 VmSwap:=21964 
+17:09:49 l 11675 frames 3
+17:09:49 t 455562 
+17:09:49 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:09:55 f 1113600 1113600 768000 768000 
+17:09:55 m 6563312
+17:09:55 w Awake
+17:09:55 c VmRSS:=940648 VmSwap:=0 
+17:09:55 a VmRSS:=261080 VmSwap:=21964 
+17:09:55 l 11786 frames 3
+17:09:55 t 461382 
+17:09:55 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:10:04 f 1113600 1113600 768000 768000 
+17:10:04 m 6552996
+17:10:04 w Awake
+17:10:04 c VmRSS:=940648 VmSwap:=0 
+17:10:04 a VmRSS:=261848 VmSwap:=21964 
+17:10:04 l 11860 frames 3
+17:10:04 t 465952 
+17:10:04 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:10:11 f 1113600 1113600 768000 768000 
+17:10:11 m 6511036
+17:10:11 w Awake
+17:10:11 c VmRSS:=940648 VmSwap:=0 
+17:10:11 a VmRSS:=263000 VmSwap:=21964 
+17:10:11 l 11934 frames 3
+17:10:11 t 470546 
+17:10:11 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:10:19 f 1113600 1113600 768000 768000 
+17:10:19 m 6578420
+17:10:19 w Awake
+17:10:19 c VmRSS:=940648 VmSwap:=0 
+17:10:19 a VmRSS:=263896 VmSwap:=21964 
+17:10:19 l 12008 frames 3
+17:10:19 t 474889 
+17:10:19 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:10:25 f 1113600 1113600 768000 768000 
+17:10:25 m 6535928
+17:10:25 w Awake
+17:10:25 c VmRSS:=940648 VmSwap:=0 
+17:10:25 a VmRSS:=264536 VmSwap:=21964 
+17:10:25 l 12082 frames 3
+17:10:25 t 478121 
+17:10:25 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:10:31 f 1113600 1113600 768000 768000 
+17:10:31 m 6569700
+17:10:31 w Awake
+17:10:31 c VmRSS:=940648 VmSwap:=0 
+17:10:31 a VmRSS:=265304 VmSwap:=21964 
+17:10:31 l 12119 frames 3
+17:10:31 t 481335 
+17:10:31 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:10:36 f 1113600 1113600 768000 768000 
+17:10:36 m 6571828
+17:10:36 w Awake
+17:10:36 c VmRSS:=940648 VmSwap:=0 
+17:10:36 a VmRSS:=265944 VmSwap:=21964 
+17:10:36 l 12193 frames 3
+17:10:36 t 484262 
+17:10:36 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:10:40 f 1113600 1113600 768000 768000 
+17:10:40 m 6579616
+17:10:40 w Awake
+17:10:40 c VmRSS:=940648 VmSwap:=0 
+17:10:40 a VmRSS:=266456 VmSwap:=21964 
+17:10:40 l 12230 frames 3
+17:10:40 t 487226 
+17:10:40 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+17:10:45 f 1113600 1113600 768000 768000 
+17:10:45 m 6562336
+17:10:45 w Awake
+17:10:45 c VmRSS:=940648 VmSwap:=0 
+17:10:45 a VmRSS:=267224 VmSwap:=21964 
+17:10:45 l 12304 frames 3
+17:10:45 t 490945 
+17:10:45 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:10:50 f 1113600 1113600 768000 768000 
+17:10:50 m 6510616
+17:10:50 w Awake
+17:10:50 c VmRSS:=940648 VmSwap:=0 
+17:10:50 a VmRSS:=267992 VmSwap:=21964 
+17:10:50 l 12341 frames 3
+17:10:50 t 494017 
+17:10:50 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:10:55 f 1113600 1113600 768000 768000 
+17:10:55 m 6515084
+17:10:55 w Awake
+17:10:55 c VmRSS:=940648 VmSwap:=0 
+17:10:55 a VmRSS:=268760 VmSwap:=21964 
+17:10:55 l 12415 frames 3
+17:10:55 t 497332 
+17:10:55 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:01 f 1113600 1113600 768000 768000 
+17:11:01 m 6558208
+17:11:01 w Awake
+17:11:01 c VmRSS:=940648 VmSwap:=0 
+17:11:01 a VmRSS:=269528 VmSwap:=21964 
+17:11:01 l 12452 frames 3
+17:11:01 t 500678 
+17:11:01 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:06 f 1113600 1113600 768000 768000 
+17:11:06 m 6569852
+17:11:06 w Awake
+17:11:06 c VmRSS:=940648 VmSwap:=0 
+17:11:06 a VmRSS:=270424 VmSwap:=21964 
+17:11:06 l 12489 frames 3
+17:11:06 t 503746 
+17:11:06 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:11 f 1113600 1113600 768000 768000 
+17:11:11 m 6537440
+17:11:11 w Awake
+17:11:11 c VmRSS:=940648 VmSwap:=0 
+17:11:11 a VmRSS:=271320 VmSwap:=21964 
+17:11:11 l 12563 frames 3
+17:11:11 t 507910 
+17:11:11 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:17 f 1113600 1113600 768000 768000 
+17:11:17 m 6565376
+17:11:17 w Awake
+17:11:17 c VmRSS:=940648 VmSwap:=0 
+17:11:17 a VmRSS:=252216 VmSwap:=21964 
+17:11:17 l 12637 frames 3
+17:11:17 t 511023 
+17:11:17 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:22 f 1113600 1113600 768000 768000 
+17:11:22 m 6593960
+17:11:22 w Awake
+17:11:22 c VmRSS:=940648 VmSwap:=0 
+17:11:22 a VmRSS:=252856 VmSwap:=21964 
+17:11:22 l 12674 frames 3
+17:11:22 t 513796 
+17:11:22 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:26 f 1113600 1113600 768000 768000 
+17:11:26 m 6556608
+17:11:26 w Awake
+17:11:26 c VmRSS:=940648 VmSwap:=0 
+17:11:26 a VmRSS:=253624 VmSwap:=21964 
+17:11:26 l 12711 frames 3
+17:11:26 t 516857 
+17:11:26 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:31 f 1113600 1113600 768000 768000 
+17:11:31 m 6522760
+17:11:31 w Awake
+17:11:31 c VmRSS:=940648 VmSwap:=0 
+17:11:31 a VmRSS:=254264 VmSwap:=21964 
+17:11:31 l 12785 frames 3
+17:11:31 t 519719 
+17:11:31 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:36 f 1113600 1113600 768000 768000 
+17:11:36 m 6527584
+17:11:36 w Awake
+17:11:36 c VmRSS:=940648 VmSwap:=0 
+17:11:36 a VmRSS:=255160 VmSwap:=21964 
+17:11:36 l 12859 frames 3
+17:11:36 t 523953 
+17:11:36 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:43 f 1113600 1113600 768000 768000 
+17:11:43 m 6548836
+17:11:43 w Awake
+17:11:43 c VmRSS:=940648 VmSwap:=0 
+17:11:43 a VmRSS:=256184 VmSwap:=21964 
+17:11:43 l 12933 frames 3
+17:11:43 t 528744 
+17:11:43 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:50 f 1113600 1113600 1132800 1132800 
+17:11:50 m 6544636
+17:11:50 w Awake
+17:11:50 c VmRSS:=940356 VmSwap:=0 
+17:11:50 a VmRSS:=263608 VmSwap:=21964 
+17:11:50 l 13158 frames 4
+17:11:50 t 533095 
+17:11:50 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:11:57 f 1113600 1113600 768000 768000 
+17:11:57 m 6547280
+17:11:57 w Awake
+17:11:57 c VmRSS:=941020 VmSwap:=0 
+17:11:57 a VmRSS:=264504 VmSwap:=21964 
+17:11:57 l 13336 frames 4
+17:11:57 t 536848 
+17:11:57 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+17:12:03 f 1113600 1113600 768000 768000 
+17:12:03 m 6569400
+17:12:03 w Awake
+17:12:03 c VmRSS:=941020 VmSwap:=0 
+17:12:03 a VmRSS:=265656 VmSwap:=21964 
+17:12:03 l 13410 frames 4
+17:12:03 t 540541 
+17:12:03 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:12:10 f 1113600 1113600 768000 768000 
+17:12:10 m 6559780
+17:12:10 w Awake
+17:12:10 c VmRSS:=941020 VmSwap:=0 
+17:12:10 a VmRSS:=266740 VmSwap:=21964 
+17:12:10 l 13447 frames 4
+17:12:10 t 544650 
+17:12:10 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:12:18 f 998400 1113600 768000 768000 
+17:12:18 m 6536656
+17:12:18 w Awake
+17:12:18 c VmRSS:=941020 VmSwap:=0 
+17:12:18 a VmRSS:=268020 VmSwap:=21964 
+17:12:18 l 13521 frames 4
+17:12:18 t 548823 
+17:12:18 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:12:25 f 1113600 1113600 768000 768000 
+17:12:25 m 6531032
+17:12:25 w Awake
+17:12:25 c VmRSS:=941020 VmSwap:=0 
+17:12:25 a VmRSS:=269044 VmSwap:=21964 
+17:12:25 l 13595 frames 4
+17:12:25 t 552766 
+17:12:25 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:12:32 f 1113600 1113600 768000 768000 
+17:12:32 m 6600500
+17:12:32 w Awake
+17:12:32 c VmRSS:=941020 VmSwap:=0 
+17:12:32 a VmRSS:=270196 VmSwap:=21964 
+17:12:32 l 13632 frames 4
+17:12:32 t 556747 
+17:12:32 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:12:39 f 1113600 1113600 768000 768000 
+17:12:39 m 6523404
+17:12:39 w Awake
+17:12:39 c VmRSS:=941020 VmSwap:=0 
+17:12:39 a VmRSS:=271348 VmSwap:=21964 
+17:12:39 l 13706 frames 4
+17:12:39 t 560694 
+17:12:39 g com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:12:46 f 1113600 1113600 1132800 1132800 
+17:12:46 m 9878592
+17:12:46 w Awake
+17:12:46 c 
+17:12:46 a 
+17:12:46 l 13743 frames 4
+17:12:46 t 
+17:12:46 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:12:54 f 883200 883200 883200 883200 
+17:12:54 m 9942540
+17:12:54 w Awake
+17:12:54 c 
+17:12:54 a 
+17:12:54 l 13743 frames 4
+17:12:54 t 
+17:12:54 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:13:01 f 787200 883200 883200 883200 
+17:13:01 m 9974084
+17:13:01 w Awake
+17:13:01 c 
+17:13:01 a 
+17:13:01 l 13743 frames 4
+17:13:01 t 
+17:13:01 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:13:09 f 787200 787200 883200 883200 
+17:13:09 m 9953328
+17:13:09 w Awake
+17:13:09 c 
+17:13:09 a 
+17:13:09 l 13743 frames 4
+17:13:09 t 
+17:13:09 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:13:16 f 787200 787200 883200 883200 
+17:13:16 m 9933324
+17:13:16 w Awake
+17:13:16 c 
+17:13:16 a 
+17:13:16 l 13743 frames 4
+17:13:16 t 
+17:13:16 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:13:23 f 787200 787200 883200 883200 
+17:13:23 m 9976132
+17:13:23 w Awake
+17:13:23 c 
+17:13:23 a 
+17:13:23 l 13743 frames 4
+17:13:23 t 
+17:13:23 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:13:29 f 1113600 998400 883200 883200 
+17:13:29 m 9964268
+17:13:29 w Awake
+17:13:29 c 
+17:13:29 a 
+17:13:29 l 13743 frames 4
+17:13:29 t 
+17:13:29 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:13:36 f 787200 787200 883200 883200 
+17:13:36 m 9950164
+17:13:36 w Awake
+17:13:36 c 
+17:13:36 a 
+17:13:36 l 13743 frames 4
+17:13:36 t 
+17:13:36 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:13:42 f 787200 883200 883200 883200 
+17:13:42 m 9930564
+17:13:42 w Awake
+17:13:42 c 
+17:13:42 a 
+17:13:42 l 13743 frames 4
+17:13:42 t 
+17:13:42 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:13:49 f 787200 787200 883200 883200 
+17:13:49 m 9948344
+17:13:49 w Awake
+17:13:49 c 
+17:13:49 a 
+17:13:49 l 13743 frames 4
+17:13:49 t 
+17:13:49 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity
+Failed to write while dumping service power: Broken pipe
+Failed to write while dumping service activity: Broken pipe
+17:13:56 f 787200 998400 883200 883200 
+17:13:56 m 9943440
+17:13:56 w Awake
+17:13:56 c 
+17:13:56 a 
+17:13:56 l 13743 frames 4
+17:13:56 t 
+17:13:56 g com.zte.mifavor.launcher/com.android.quickstep.RecentsActivity

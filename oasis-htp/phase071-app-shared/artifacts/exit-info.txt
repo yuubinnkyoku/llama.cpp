@@ -1,0 +1,27 @@
+$ adb shell dumpsys activity exit-info com.box.gallery.qwen4
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-16 16:43:35.882
+  package: com.box.gallery.qwen4
+    Historical Process Exit for uid=11165
+        ApplicationExitInfo #0:
+          timestamp=2026-12-16 17:12:46.804 pid=20393 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=280MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-16 16:49:40.442 pid=11952 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=249MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-12-16 08:51:15.156 pid=11761 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=22 (REMOVE TASK) status=0
+          importance=400 pss=0.00 rss=174MB description=remove task state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-12-16 03:30:24.120 pid=10671 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=325 pss=0.00 rss=260MB description=stop com.box.gallery.qwen4 due to from pid 11573 state=empty trace=null
+
+# Captured by oasis-htp/phase071-app-shared/scripts/run-diag.sh inside one gate hold at 17:15 on
+# 2026-12-16, after the second attempt died. Entries #0 and #1 are the two attempts of this phase
+# and name com.zte.thermald as the sender. Entry #3 has no package name, which is how a force stop
+# from adb (the W6 scripts and this phase call am force-stop before a run) looks. The tail of the
+# list is cut here because the older entries are from earlier phases.

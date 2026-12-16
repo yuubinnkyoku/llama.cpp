@@ -1,0 +1,150 @@
+[gate] MemAvailable=4GB >= 2GB OK
+serial 192.168.55.28:5555 apk /d/tmp/oasis-w6/app-w71.apk limit 7200s
+== preflight awake
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+battery   level: 89   temperature: 330   Capacity level: -1 
+uptime start 303260.09 1405968.99
+df data /dev/block/dm-64 454G 425G   28G  94% /data/user/0
+== NPU gate status 2026-12-16 16:34:18 ==
+lock:   HELD project=oasis pid=8064 since=2026-12-16 16:33:43 age=1s src=heartbeat
+token:  oasis pid=8064 at=2026-12-16 16:33:43
+mem:    MemAvailable=4 GB (4456660 kB)
+== free memory for the run
+mem 1 4.26 GB
+mem 2 4.35 GB
+mem 3 4.26 GB
+mem 4 4.24 GB
+mem 5 4.31 GB
+mem 6 4.31 GB
+mem 7 8.25 GB
+== install apk 255529728 bytes md5 83159aa83308c5bf76b2aee39b43f4c4
+Performing Streamed Install
+Success
+pm path package:/data/app/~~lpYX24AUdRa3KQS7ry4GaA==/com.box.gallery.qwen4-jsV7BaEiyOx40oCZFI14bg==/base.apk
+Failed to write while dumping service package: Broken pipe
+nativeLibraryDir /data/app/~~lpYX24AUdRa3KQS7ry4GaA==/com.box.gallery.qwen4-jsV7BaEiyOx40oCZFI14bg==/lib
+cli lib /data/app/~~lpYX24AUdRa3KQS7ry4GaA==/com.box.gallery.qwen4-jsV7BaEiyOx40oCZFI14bg==/lib/arm64/liboasis_cli.so
+cli lib md5 553fbe5c8bfb96757339e6fb10e46a14 want 553fbe5c8bfb96757339e6fb10e46a14
+skel md5 fresh want 5604475ab10ad9385c0fa8098b3bf6d1
+== deploy weights into the app external dir
+present oasis-dit-f32.gguf 2431796992
+present oasis-vae-f32.gguf 916999424
+== sha256 device
+dit 88cd510c342e5f550a70cfb5b75d5feea24c1eee03e77d7143cddf0aded4137e want 88cd510c342e5f550a70cfb5b75d5feea24c1eee03e77d7143cddf0aded4137e
+vae cd94f87edb14d2f83df667c926fce946b5c5447831f839918c957450d903ac01 want cd94f87edb14d2f83df667c926fce946b5c5447831f839918c957450d903ac01
+== start com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity at 16:38:28 mem MemAvailable: 7310588 kB
+Starting: Intent { cmp=com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity
+TotalTime: 535
+WaitTime: 536
+Complete
+== shared memory line: oasis: activations in shared memory
+t=10s frames=8 cli=11997 progress: progress f01/07 s025/100   2025.0 ms
+Failed to write while dumping service activity: Broken pipe
+shot shot-2.png top     topResumedActivity=ActivityRecord{254057892 u10 com.missxxx.misspipe/org.schabi.newpipe.MainActivityDefaultIconAlias t6156}
+shot shot-2.png skipped, the Oasis screen is not in front
+Failed to write while dumping service activity: Broken pipe
+shot shot-1.png top     topResumedActivity=ActivityRecord{254057892 u10 com.missxxx.misspipe/org.schabi.newpipe.MainActivityDefaultIconAlias t6156}
+shot shot-1.png skipped, the Oasis screen is not in front
+t=120s frames=8 cli=11997 progress: progress f02/07 s051/100   2904.5 ms
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: cannot connect to daemon
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: cannot connect to daemon
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: cannot connect to daemon
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: cannot connect to daemon
+cli process gone
+Failed to write while dumping service activity: Broken pipe
+shot shot-end.png top     topResumedActivity=ActivityRecord{254057892 u10 com.missxxx.misspipe/org.schabi.newpipe.MainActivityDefaultIconAlias t6156}
+shot shot-end.png skipped, the Oasis screen is not in front
+== htp session line
+ggml-hex: HTP0 new session : session-id 0 domain-id 100000 uri file:///libggml-htp-v81.so?htp_iface_skel_handle_invoke&_modver=1.0&_dom=nsp1000&_session=0 handle 0xb40000780ba0c180
+oasis: activations in shared memory
+oasis: htp matmul nodes 166 of 1949 (333 runs)
+== window times
+window f01 T=02 100 forwards  190693.7 ms total   1906.9 ms/forward  11936.5 ms cpu/forward
+window f02 T=03 100 forwards  305847.6 ms total   3058.5 ms/forward  19111.7 ms cpu/forward
+== log tail
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: cannot connect to daemon
+== device frame md5
+got  200c66cd3d51a26ffa853d44ab2e0efa e06f7ff6828e869edbfb879b70609371 4bb9cf7872c52303967d53725ef438b7 77a155c010718d93545bf600f1f6bb0c fa392a2079867d201b3424baf695f681 2307dd023ea26f9d0469a613615d7467 7c2bdf9a256de486688a6243b0164cc7 a42deaa7c6e7372bd0f345c174cbb04d 
+want 200c66cd3d51a26ffa853d44ab2e0efa e06f7ff6828e869edbfb879b70609371 4bb9cf7872c52303967d53725ef438b7 40cfb8aaa961429af9f0531a9ecc749a b43709bf3f6b65e451a900ac1cf6a0a1 91c2d223a3067c37dd87e85533897443 728b497d462e33b7afc29cad53bdc062 74a1ba35c5d7212c4fdd7c91d7b0377f
+FRAMES DIFFER from the W7 shared arm
+pull frame_f00.bin rc 0 size 2764800
+pull frame_f00.png rc 0 size 261173
+pull frame_f01.bin rc 0 size 2764800
+pull frame_f01.png rc 0 size 303274
+pull frame_f02.bin rc 0 size 2764800
+pull frame_f02.png rc 0 size 296901
+pull frame_f03.bin rc 0 size 2764800
+pull frame_f03.png rc 0 size 302051
+pull frame_f04.bin rc 0 size 2764800
+pull frame_f04.png rc 0 size 306446
+pull frame_f05.bin rc 0 size 2764800
+pull frame_f05.png rc 0 size 314978
+pull frame_f06.bin rc 0 size 2764800
+pull frame_f06.png rc 0 size 316691
+pull frame_f07.bin rc 0 size 2764800
+pull frame_f07.png rc 0 size 324042
+200c66cd3d51a26ffa853d44ab2e0efa */d/tmp/oasis-w71/app-frames/frame_f00.bin
+e06f7ff6828e869edbfb879b70609371 */d/tmp/oasis-w71/app-frames/frame_f01.bin
+4bb9cf7872c52303967d53725ef438b7 */d/tmp/oasis-w71/app-frames/frame_f02.bin
+77a155c010718d93545bf600f1f6bb0c */d/tmp/oasis-w71/app-frames/frame_f03.bin
+fa392a2079867d201b3424baf695f681 */d/tmp/oasis-w71/app-frames/frame_f04.bin
+2307dd023ea26f9d0469a613615d7467 */d/tmp/oasis-w71/app-frames/frame_f05.bin
+7c2bdf9a256de486688a6243b0164cc7 */d/tmp/oasis-w71/app-frames/frame_f06.bin
+a42deaa7c6e7372bd0f345c174cbb04d */d/tmp/oasis-w71/app-frames/frame_f07.bin
+== memory
+MemAvailable min 4.05 GB
+cli VmSwap max 0 kB
+mWakefulness Awake 15 of 17 samples
+mem samples 17
+mem end MemAvailable: 10009176 kB
+procs 0
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: cannot connect to daemon
+uptime end 
+battery end   level: 82   temperature: 410   Capacity level: -1 
+== NPU gate status 2026-12-16 16:54:14 ==
+lock:   HELD project=oasis pid=8064 since=2026-12-16 16:33:43 age=1s src=heartbeat
+token:  oasis pid=8064 at=2026-12-16 16:33:43
+mem:    MemAvailable=9 GB (9578728 kB)
+== done
+GATE_RC=0

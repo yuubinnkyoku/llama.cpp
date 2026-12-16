@@ -1,0 +1,73 @@
+[gate] MemAvailable=9GB >= 2GB OK
+serial 192.168.55.28:5555 apk /d/tmp/oasis-w6/app-w71.apk limit 7200s
+== preflight awake
+Failed to write while dumping service power: Broken pipe
+awake 1 Awake
+Failed to write while dumping service power: Broken pipe
+awake 2 Awake
+Failed to write while dumping service power: Broken pipe
+awake 3 Awake
+Failed to write while dumping service power: Broken pipe
+awake 4 Awake
+Failed to write while dumping service power: Broken pipe
+awake 5 Awake
+Failed to write while dumping service power: Broken pipe
+awake 6 Awake
+Failed to write while dumping service power: Broken pipe
+awake 7 Awake
+Failed to write while dumping service power: Broken pipe
+awake 8 Awake
+Failed to write while dumping service power: Broken pipe
+awake 9 Awake
+Failed to write while dumping service power: Broken pipe
+awake 10 Awake
+Failed to write while dumping service power: Broken pipe
+battery   level: 82   temperature: 420   Capacity level: -1 
+uptime start 305899.08 1415113.33
+== NPU gate status 2026-12-16 17:18:16 ==
+lock:   HELD project=oasis pid=23129 since=2026-12-16 17:17:43 age=0s src=heartbeat
+token:  oasis pid=23129 at=2026-12-16 17:17:43
+mem:    MemAvailable=9 GB (10198880 kB)
+== free memory for the run
+mem 1 9.72 GB
+== power supply
+battery policy ucsi-source-psy-soc:pmic-glink:ucsi-glink1 usb wireless 
+charging control none
+== wait for a cool start, target 370 tenths of C, at most 2700s
+temp 420 battery 82 at 17:18:23
+temp 420 battery 83 at 17:18:54
+temp 420 battery 83 at 17:19:25
+temp 420 battery 84 at 17:19:56
+temp 390 battery 85 at 17:20:28
+temp 390 battery 86 at 17:20:59
+temp 390 battery 86 at 17:21:30
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:22:01
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:22:32
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:23:03
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:23:34
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:24:05
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:24:36
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:25:07
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:25:38
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:26:10
+adb.exe: device offline
+adb.exe: device offline
+temp unknown battery  at 17:26:41

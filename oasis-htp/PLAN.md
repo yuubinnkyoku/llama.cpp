@@ -34,9 +34,16 @@ Phase ごとの指示書は差分のみを Canvas 化する。測定規約と端
 | 4 | 切替コストの解剖と HTP 再判定 | `codex/w4-switchcost` | **PASS (positive)**。W3 の「切替 1 回 21 ms」は切替ではなく、CLI が CPU バックエンドにスレッドプールを渡していないことによる graph ごとのプール生成 (実測 13.8 ms/segment)。プロセスで 1 つのプールにすると HTP アームは 1597 ms/forward で CPU アーム 2525 ms に勝つ (1.61 倍)。HTP の dispatch 自体は 0.09-0.14 ms |
 | 5 | 量子化 matmul (32x4 資産) で DSP 56% を削る | `codex/w5-quant` | **本番 A/B と継続測定 (8 frame 自己回帰 / q8) 完了、採用判定待ち**。mix-q6 は 2 frame で 1.68 倍、8 frame で 1.85-1.96 倍 (DSP 1128.1 -> 426.6 ms)。画素は 2 frame 47.329 dB、8 frame の q6 対 f32 は f01 48.958 -> f07 36.806 dB と単調に開く (2 run 完全一致)。q8 混成は 2 frame 56.384 dB・速度は q6 と同等、8 frame は 53.014 -> 39.487 dB。f32 は 124.610 dB。判定基準 1 (横ばい 45 dB) と 2 (q8 安定) は不成立 |
 | 6 | Box アプリ化 (案A: CLI 同梱ラッパー) | `codex/w6-app` | **完了 (8 frame bit 一致)。** APK に `liboasis_cli.so` (md5 91d6eb61) と自前 skel を同梱し、HTP skel は assets から `filesDir/oasis/htp` へ展開。CLI に出力専用 2 フラグ (`--progress` / `--frame-stream`) を追加 (host で frame hash 不変を 3 通り確認)。アプリ内 8 frame x 100 step は W5 タスク D f32 と全 8 ハッシュ一致 (f00 200c66cd ... f07 a42deaa7)、DiT 合計 64.0 分 (W5 59.5 分の 1.08 倍)、MemAvailable 最小 3.53 GB、VmSwap 0。速度は weights を外部 (FUSE) に置くと 12 倍遅くなるため、アプリが `filesDir` へ 1 回コピーする |
+| 7.1 | Box アプリを共有バッファへ切り替え | `codex/w7-speed` | **阻塞 (端末)。** CLI 553fbe5c と env 2 つ (`GGML_OASIS_HTP_SHARED` / `GGML_HEXAGON_HOSTBUF`) を Box に載せ、APK 83159aa8 をビルド、host 短 run は W6 hash と一致、アプリは `oasis: activations in shared memory` を出して f01 1561.9 / f02 2664.5 / f03 3464.5 / f04 4309.8 ms まで進行。ただし 2 回は `com.zte.thermald` が 50.0 C で強制停止し、3 回目は 17:25:38 に端末が adb から消えて復帰せず。8 frame hash の照合は未達 |
 
 | 7 | 順方向の内訳と高速化 (配置 / バッファ) | `codex/w7-speed` | **PASS。** T=8 の順方向は DSP gemm 69% / ホスト 31% で、両エンジンは重ならない。DSP に elementwise も渡す案 (65 run) は 2 frame で 3.0 倍遅い (DSP の elementwise は約 640 MB/s、CPU 8 スレッドは約 10 GB/s)。採用は activation を HTP 共有バッファに置く案のみ: コピーが消えて 2 frame 1.10 倍、8 frame 1.23 倍 (DiT 62.5 -> 50.7 分)。画素は f32 アームに対し 130.8 dB (max 3.1e-05)、8 bit では全フレーム 1 段差で、蓄積しない |
-現在地: **W7 完了 (順方向の内訳を測定し、共有バッファで 1.23 倍)。** f32 アームの順方向は T=8 で
+現在地: **W7.1 は端末で阻塞。** アプリを共有バッファへ切り替える変更 (CLI 553fbe5c + env 2 つ) は
+入ってビルドも通り、host 短 run は W6 hash と一致したが、端末 run は 3 回とも完走しなかった。1 回目は
+host の adb 断で監視が誤判定、2 回目は `com.zte.thermald` が 50.0 C で強制停止、3 回目は冷却待ちの
+途中で端末が adb から消えた (ping は通るが TCP 5555 閉塞、USB も現れず)。詳細と再開手順は
+`phase071-app-shared/01-app-shared.md`。
+
+以前の現在地 (W7): **W7 完了 (順方向の内訳を測定し、共有バッファで 1.23 倍)。** f32 アームの順方向は T=8 で
 DSP gemm 約 4.2 s とホスト側約 1.9 s の直列で、2 つのエンジンは重ならない。配置を広げて切替を
 333 run から 65 run に減らしても、DSP の elementwise が CPU の 15 分の 1 の速度なので 3.0 倍遅くなる
 (負の結果)。activation を HTP の共有メモリに置くとコピーが消え、8 frame のロールアウトが
