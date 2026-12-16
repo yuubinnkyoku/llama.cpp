@@ -167,7 +167,7 @@ token:  oasis pid=55173 at 2026-12-16 19:03:36
 mem:    MemAvailable=7 GB (7778676 kB)
 ```
 
-No run exited 74, no reboot (uptime 311844 s at the start of the phase, 314560 s at the end), battery
+No run exited 74, no reboot (uptime 311844 s at the start of the phase, 315882 s at the close, checked at 20:04), battery
 80 to 71 percent, 39.0 to 50.0 C.
 
 ## Incidents and traps
