@@ -706,6 +706,127 @@ static void repack_tiled_q2_0(void * data, const ggml_tensor * t, size_t offset,
     }
 }
 
+// --- TQ1_0 (2112 B tile: 32 rows x 256 columns of 2-bit codes in 16 planes, then 32 FP16 d) ---
+// The code of column k is stored at plane k / 16, byte k % 4 of the row, bit field (k / 4) % 4.
+// Codes: 0 = -1, 1 = 0, 2 = +1. Code 3 never occurs and must not be written.
+
+static inline void tq1_0_store_at(uint8_t * tile, int row, int k, uint8_t code) {
+    GGML_ASSERT(code < 3);
+    tile[(k / 16) * 128 + row * 4 + (k % 4)] |= (uint8_t) (code << (2 * ((k / 4) % 4)));
+}
+
+static inline uint8_t tq1_0_load_at(const uint8_t * tile, int row, int k) {
+    return (uint8_t) ((tile[(k / 16) * 128 + row * 4 + (k % 4)] >> (2 * ((k / 4) % 4))) & 3);
+}
+
+// trit digit of one packed byte, in the same order as dequantize_row_tq1_0
+static inline uint8_t tq1_0_digit(uint8_t byte, uint8_t mul) {
+    const uint8_t q = (uint8_t) (byte * mul);
+    return (uint8_t) ((((uint16_t) q) * 3) >> 8);
+}
+
+static void repack_tq1_0_tiled(ggml_tensor * t, const void * data, size_t offset, size_t size) {
+    GGML_ASSERT(offset == 0);
+    GGML_ASSERT(t->ne[0] % HTP_TENSOR_TILE_K_TQ1_0 == 0);
+    GGML_ASSERT(size == ggml_nbytes(t));
+
+    static const uint8_t pow3[5] = { 1, 3, 9, 27, 81 };
+
+    const block_tq1_0 * src = (const block_tq1_0 *) data;
+    const int64_t blocks_per_row = t->ne[0] / QK_K;
+    const int64_t n_col_tiles = hex_round_up(t->ne[1], 32) / 32;
+    const size_t matrix_size = (size_t) n_col_tiles * blocks_per_row * HTP_TENSOR_TILE_SIZE_TQ1_0;
+
+    for (int64_t slice = 0; slice < t->ne[2] * t->ne[3]; ++slice) {
+        const block_tq1_0 * src_slice = src + slice * t->ne[1] * blocks_per_row;
+        uint8_t * dst_slice = (uint8_t *) t->data + slice * matrix_size;
+        const size_t ct_bytes = (size_t) blocks_per_row * HTP_TENSOR_TILE_SIZE_TQ1_0;
+
+        repack_parallel_for_ct(matrix_size, (int) n_col_tiles, [&](int ct0, int ct1) {
+            memset(dst_slice + (size_t) ct0 * ct_bytes, 0, (size_t) (ct1 - ct0) * ct_bytes);
+            const int64_t r0 = (int64_t) ct0 * 32;
+            const int64_t r1 = (std::min)((int64_t) ct1 * 32, t->ne[1]);
+            for (int64_t row_index = r0; row_index < r1; ++row_index) {
+                const int64_t ct = row_index / 32;
+                const int row = (int) (row_index % 32);
+                for (int64_t kt = 0; kt < blocks_per_row; ++kt) {
+                    const block_tq1_0 * b = src_slice + row_index * blocks_per_row + kt;
+                    uint8_t * tile = dst_slice + (ct * blocks_per_row + kt) * HTP_TENSOR_TILE_SIZE_TQ1_0;
+
+                    int k = 0;
+                    for (int n = 0; n < 5; ++n) {
+                        for (int m = 0; m < 32; ++m) {
+                            tq1_0_store_at(tile, row, k++, tq1_0_digit(b->qs[m], pow3[n]));
+                        }
+                    }
+                    for (int n = 0; n < 5; ++n) {
+                        for (int m = 0; m < 16; ++m) {
+                            tq1_0_store_at(tile, row, k++, tq1_0_digit(b->qs[32 + m], pow3[n]));
+                        }
+                    }
+                    for (int n = 0; n < 4; ++n) {
+                        for (int m = 0; m < 4; ++m) {
+                            tq1_0_store_at(tile, row, k++, tq1_0_digit(b->qh[m], pow3[n]));
+                        }
+                    }
+                    GGML_ASSERT(k == QK_K);
+
+                    memcpy(tile + HTP_TENSOR_TILE_TQ1_0_CODE_BYTES + 2 * row, &b->d, sizeof(b->d));
+                }
+            }
+        });
+    }
+}
+
+static void repack_tiled_tq1_0(void * data, const ggml_tensor * t, size_t offset, size_t size) {
+    GGML_ASSERT(t->ne[0] % HTP_TENSOR_TILE_K_TQ1_0 == 0);
+    GGML_ASSERT(offset + size <= ggml_nbytes(t));
+
+    const size_t first_block = offset / sizeof(block_tq1_0);
+    const size_t end_block = (offset + size + sizeof(block_tq1_0) - 1) / sizeof(block_tq1_0);
+    const size_t blocks_per_row = t->ne[0] / QK_K;
+    const size_t blocks_per_slice = t->ne[1] * blocks_per_row;
+    const size_t n_col_tiles = hex_round_up(t->ne[1], 32) / 32;
+    const size_t matrix_size = n_col_tiles * blocks_per_row * HTP_TENSOR_TILE_SIZE_TQ1_0;
+
+    for (size_t block_index = first_block; block_index < end_block; ++block_index) {
+        const size_t slice = block_index / blocks_per_slice;
+        const size_t in_slice = block_index % blocks_per_slice;
+        const size_t row_index = in_slice / blocks_per_row;
+        const size_t kt = in_slice % blocks_per_row;
+        const size_t ct = row_index / 32;
+        const int row = (int) (row_index % 32);
+        const uint8_t * tile = (const uint8_t *) t->data + slice * matrix_size +
+            (ct * blocks_per_row + kt) * HTP_TENSOR_TILE_SIZE_TQ1_0;
+
+        block_tq1_0 block = {};
+        memcpy(&block.d, tile + HTP_TENSOR_TILE_TQ1_0_CODE_BYTES + 2 * row, sizeof(block.d));
+        // Same packing as quantize_row_tq1_0_ref: the first trit is the most significant one, and the
+        // 0..242 value is scaled to 0..255 with a ceiling division by 243
+        for (int m = 0; m < 48; ++m) {
+            const int k0     = (m < 32) ? m : 160 + m - 32;
+            const int stride = (m < 32) ? 32 : 16;
+            int q = 0;
+            for (int n = 0; n < 5; ++n) {
+                q = 3 * q + tq1_0_load_at(tile, row, k0 + stride * n);
+            }
+            block.qs[m] = (uint8_t) ((q * 256 + 242) / 243);
+        }
+        for (int m = 0; m < 4; ++m) {
+            int q = 0;
+            for (int n = 0; n < 4; ++n) {
+                q = 3 * q + tq1_0_load_at(tile, row, 240 + 4 * n + m);
+            }
+            block.qh[m] = (uint8_t) ((q * 3 * 256 + 242) / 243);
+        }
+
+        const size_t block_begin = block_index * sizeof(block_tq1_0);
+        const size_t copy_begin = (std::max)(block_begin, offset);
+        const size_t copy_end = (std::min)(block_begin + sizeof(block_tq1_0), offset + size);
+        memcpy((uint8_t *) data + copy_begin - offset, (const uint8_t *) &block + copy_begin - block_begin, copy_end - copy_begin);
+    }
+}
+
 template <typename SrcT, typename ToFp16Fn>
 static void repack_float_to_f16_tiled(ggml_tensor * t, const void * data, size_t offset, size_t size, ToFp16Fn && to_fp16) {
     repack_to_tiled_grid_32<SrcT, 32>(t, data, offset, size, HTP_TENSOR_TILE_SIZE_F16,
@@ -1744,6 +1865,9 @@ void htp_repack_tensor_tiled(ggml_tensor * tensor, const void * data, size_t siz
         case GGML_TYPE_Q2_0:
             repack_q2_0_tiled(tensor, data, 0, size);
             break;
+        case GGML_TYPE_TQ1_0:
+            repack_tq1_0_tiled(tensor, data, 0, size);
+            break;
         case GGML_TYPE_Q2_K:
             repack_q2_K_tiled(tensor, data, 0, size);
             break;
@@ -1816,6 +1940,9 @@ void htp_unpack_tensor_tiled(void * data, const ggml_tensor * tensor, size_t off
             break;
         case GGML_TYPE_Q2_0:
             repack_tiled_q2_0(data, tensor, offset, size);
+            break;
+        case GGML_TYPE_TQ1_0:
+            repack_tiled_tq1_0(data, tensor, offset, size);
             break;
         case GGML_TYPE_Q2_K:
             repack_tiled_q2_K(data, tensor, offset, size);

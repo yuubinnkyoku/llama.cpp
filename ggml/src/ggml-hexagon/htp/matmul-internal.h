@@ -129,6 +129,11 @@ static inline HVX_Vector unpack_q3_k_group(const HVX_Vector * restrict vptr, int
     return Q6_V_vandor_VQR(unpack_q3_k_low2(vptr, g, mask_03), q_neg, 0xFCFCFCFC);
 }
 
+// TQ1_0 k-group g as signed bytes: the 2-bit code minus 1, so codes 0, 1, 2 give -1, 0, +1
+static inline HVX_Vector unpack_tq1_0_group(const HVX_Vector * restrict vptr, int g, HVX_Vector mask_03) {
+    return Q6_Vb_vsub_VbVb(unpack_q3_k_low2(vptr, g, mask_03), Q6_Vb_vsplat_R(1));
+}
+
 // Q2_K: fp16 d (*v_d) and -dmin (*v_m) of the 32 rows of a super-block (8 tiles, VTCM stride 384), each in both vector halves
 static inline void q2_k_load_dmin(const uint8_t * restrict sb, HVX_Vector * restrict v_d, HVX_Vector * restrict v_m) {
     HVX_Vector v_dd = Q6_V_vzero();  // lanes 0..31: d, lanes 32..63: -dmin

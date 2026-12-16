@@ -745,6 +745,11 @@ static bool htp_matmul_is_hmx_eligible(
         return false;
     }
 
+    // TQ1_0 has no HMX weight path yet, so it runs on the HVX tiled kernels only
+    if (wtype == GGML_TYPE_TQ1_0) {
+        return false;
+    }
+
     if (ne00 % HTP_TENSOR_TILE_N_COLS != 0 && !flat_k_pad) {
         return false;
     }
@@ -1303,6 +1308,7 @@ static bool htp_matmul_check_types(
         switch (src0->type) {
             case GGML_TYPE_Q1_0:
             case GGML_TYPE_Q2_0:
+            case GGML_TYPE_TQ1_0:
             case GGML_TYPE_Q4_0:
             case GGML_TYPE_Q4_1:
             case GGML_TYPE_Q5_0:
@@ -1356,6 +1362,7 @@ static bool htp_matmul_check_types(
     switch (src0->type) {
         case GGML_TYPE_Q1_0:
         case GGML_TYPE_Q2_0:
+        case GGML_TYPE_TQ1_0:
         case GGML_TYPE_Q4_0:
         case GGML_TYPE_Q4_1:
         case GGML_TYPE_Q5_0:

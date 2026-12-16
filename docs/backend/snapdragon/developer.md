@@ -67,6 +67,7 @@ Each tile represents a submatrix of `N_rows = 32` rows and `K_cols` columns:
 - Standard types (`Q4_0`, `Q4_1`, `Q5_0`, `Q5_1`, `Q8_0`, `IQ4_NL`, `MXFP4`, and K-quants): `K_cols = 32` (`HTP_TENSOR_TILE_N_COLS = 32`).
 - `Q2_0`: `K_cols = 64` (`HTP_TENSOR_TILE_K_Q2_0 = 64`).
 - `Q1_0`: `K_cols = 128` (`HTP_TENSOR_TILE_K_Q1_0 = 128`).
+- `TQ1_0`: `K_cols = 256` (`HTP_TENSOR_TILE_K_TQ1_0 = 256`).
 
 For a weight matrix of logical shape `[ne0, ne1]` (where `ne0 = K`, `ne1 = N`):
 - `n_k_tiles   = ne0 / K_cols`
@@ -191,6 +192,24 @@ columns `k = 0..31` are split into 8 groups `g = k / 4` of 4 consecutive columns
 
 - **HVX Vector Dot-Product**:
   - `tiled_vec_dot_q2_0_32x1` and `tiled_vec_dot_q2_0_32x2` unpack 2-bit quants using `unpack_q3_k_low2`, subtract 1, and accumulate against Q8_0 activation tiles using `Q6_Vw_vrmpyacc_VwVbVb`.
+
+### TQ1_0 Format (Ternary 2-Bit Repack)
+
+`TQ1_0` packs 256 columns per tile (`K_cols = 256`, `HTP_TENSOR_TILE_K_TQ1_0 = 256`).
+The 54 B ggml block becomes 2-bit codes plus one FP16 scale per row, so the tiled weight is 22% larger than the ggml tensor.
+
+- **Tile Layout** (2112 bytes per tile, `HTP_TENSOR_TILE_SIZE_TQ1_0`):
+  - **Codes** (bytes 0..2047, 16 HVX vectors `p = 0..15`):
+    Contains 32 rows x 256 columns of 2-bit codes in `vrmpy` byte order.
+    Column `k` is stored in vector `k / 16`, byte `k % 4` of the row, bit field `(k / 4) % 4`.
+    Codes 0, 1, 2 are the ternary values -1, 0, +1. Code 3 never occurs.
+  - **Scales** (bytes 2048..2111, 64 bytes):
+    32 FP16 values (`ggml_half`), storing scale `d` for each row `row = 0..31` (at offset `2048 + 2 * row`).
+    One scale per row applies to all 256 columns of the tile.
+
+- **HVX Vector Dot-Product**:
+  - `tiled_vec_dot_tq1_0_32x1` and `tiled_vec_dot_tq1_0_32x2` unpack the codes with `unpack_tq1_0_group` (code minus 1, so the weights are already signed), accumulate the eight 32-k groups against Q8_0 activation tiles using `Q6_Vw_vrmpyacc_VwVbVb`, and apply `d * d_a` once per tile.
+  - `TQ1_0` has no HMX path yet: there is no HMX weight rescale or f16 dequant for this type, so the solver keeps it on the HVX kernels.
 
 ### K-Quants Formats
 
