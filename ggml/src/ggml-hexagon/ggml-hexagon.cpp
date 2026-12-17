@@ -2663,26 +2663,39 @@ static inline bool ggml_hexagon_op_is_compute(const struct ggml_tensor * node) {
     return !ggml_op_is_empty(node->op) && !ggml_is_empty(node) && (node->flags & GGML_TENSOR_FLAG_COMPUTE);
 }
 
-static void ggml_hexagon_tensor_repack(ggml_tensor * tensor, ggml_hexagon_session * sess) {
+static size_t ggml_hexagon_tensor_repack(ggml_tensor * tensor, ggml_hexagon_session * sess) {
     if (tensor->data == nullptr || ggml_hexagon_tensor_is_tiled(tensor) || !ggml_hexagon_tensor_can_tile(tensor)) {
-        return;
+        return 0;
     }
     HEX_VERBOSE("ggml-hex: %s rt-repack %s|size %zu\n", sess->c_name(), htp_format_tensor(tensor, HTP_OPFMT_TENSOR).c_str(), ggml_nbytes(tensor));
-    std::vector<uint8_t> raw(ggml_nbytes(tensor));
+    const size_t nbytes = ggml_nbytes(tensor);
+    std::vector<uint8_t> raw(nbytes);
     memcpy(raw.data(), tensor->data, raw.size());
     htp_repack_tensor_tiled(tensor, raw.data(), raw.size());
     ggml_hexagon_tensor_set_flags(tensor, HTP_TENSOR_TILED);
+    return nbytes;
 }
 
 static void ggml_hexagon_graph_repack(const ggml_cgraph * graph, ggml_hexagon_session * sess) {
+    const int64_t t_start = ggml_time_us();
+    size_t n_bytes = 0;
+    int n_repacked = 0;
     for (int i = 0; i < graph->n_nodes; ++i) {
         ggml_tensor * n = graph->nodes[i];
         if (!ggml_hexagon_op_is_compute(n)) {
             continue;
         }
         if (n->op == GGML_OP_MUL_MAT || n->op == GGML_OP_MUL_MAT_ID) {
-            ggml_hexagon_tensor_repack(n->src[0], sess);
+            const size_t nbytes = ggml_hexagon_tensor_repack(n->src[0], sess);
+            if (nbytes > 0) {
+                n_bytes += nbytes;
+                n_repacked++;
+            }
         }
+    }
+    if (n_repacked > 0) {
+        GGML_LOG_INFO("ggml-hex: %s rt-repack total n-tensors %d bytes %zu time %.3f s\n",
+                      sess->c_name(), n_repacked, n_bytes, (ggml_time_us() - t_start) / 1e6);
     }
 }
 
