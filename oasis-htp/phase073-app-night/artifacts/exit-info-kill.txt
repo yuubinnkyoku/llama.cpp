@@ -1,0 +1,9 @@
+          timestamp=2026-12-18 03:46:56.584 pid=24836 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=0.00 description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #1:
+--
+          timestamp=2026-12-18 03:46:56.601 pid=6787 realUid=10878 packageUid=10878 definingUid=10878 user=0
+          process=de.mm20.launcher2.nightly reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=208MB description=stop de.mm20.launcher2.nightly due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #1:

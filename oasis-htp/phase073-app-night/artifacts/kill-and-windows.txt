@@ -1,0 +1,16 @@
+windows f01-f04 from the app log
+window f01 T=02 100 forwards 166282.1 ms total 1662.8 ms/forward 10353.9 ms cpu/forward
+window f02 T=03 100 forwards 264522.7 ms total 2645.2 ms/forward 15815.1 ms cpu/forward
+window f03 T=04 100 forwards 374418.4 ms total 3744.2 ms/forward 22280.6 ms cpu/forward
+window f04 T=05 100 forwards 462629.1 ms total 4626.3 ms/forward 26362.3 ms cpu/forward
+
+who stopped it
+          timestamp=2026-12-18 03:46:56.584 pid=24836 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=0.00 description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #1:
+--
+          timestamp=2026-12-18 03:46:56.601 pid=6787 realUid=10878 packageUid=10878 definingUid=10878 user=0
+          process=de.mm20.launcher2.nightly reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=208MB description=stop de.mm20.launcher2.nightly due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #1:

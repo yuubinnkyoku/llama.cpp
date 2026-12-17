@@ -1,0 +1,17 @@
+02:40:32 hold until 03:00:00 for the night window
+03:00:07 window open at 03:00:07
+03:00:45 battery at start AC powered: true status: 2 level: 88 temperature: 260 Charging state: 0 Capacity level: -1 
+03:16:14 charging condition for this run: ac=true
+03:16:17 mem 1 10.01 GB
+03:16:20 == install apk 255529728 bytes md5 83159aa83308c5bf76b2aee39b43f4c4
+03:16:50 cli lib /data/app/~~1Tfe4yEErhxQz5ddK6WNiQ==/com.box.gallery.qwen4-rxx9bOo-n-QNvQv7HSpyDg==/lib/arm64/liboasis_cli.so md5 553fbe5c8bfb96757339e6fb10e46a14 want 553fbe5c8bfb96757339e6fb10e46a14
+03:16:51 == deployed weights
+03:16:52 deployed oasis-dit-f32.gguf 2431796992 (want 2431796992)
+03:16:53 deployed oasis-vae-f32.gguf 916999424 (want 916999424)
+03:16:55 dit 88cd510c342e5f550a70cfb5b75d5feea24c1eee03e77d7143cddf0aded4137e want 88cd510c342e5f550a70cfb5b75d5feea24c1eee03e77d7143cddf0aded4137e
+03:16:56 vae cd94f87edb14d2f83df667c926fce946b5c5447831f839918c957450d903ac01 want cd94f87edb14d2f83df667c926fce946b5c5447831f839918c957450d903ac01
+03:17:13 trace lines 11 logcat lines 12782 events lines 66
+window f01 T=02 100 forwards 166282.1 ms total 1662.8 ms/forward 10353.9 ms cpu/forward
+window f02 T=03 100 forwards 264522.7 ms total 2645.2 ms/forward 15815.1 ms cpu/forward
+window f03 T=04 100 forwards 374418.4 ms total 3744.2 ms/forward 22280.6 ms cpu/forward
+window f04 T=05 100 forwards 462629.1 ms total 4626.3 ms/forward 26362.3 ms cpu/forward

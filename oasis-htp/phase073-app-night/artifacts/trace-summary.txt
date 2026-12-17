@@ -1,0 +1,5 @@
+03:16:18 battery 260 skin 27000
+03:48:13 app and cli gone for six samples, run over
+03:48:52 samples 1552 battery 260 to 480 tenths C, skin max 51720, nsphvx max 104200, mem min 6064996 kB
+03:48:53 samples with no cli pid: 82
+03:48:53 sample span 03:16:57 to 03:48:20

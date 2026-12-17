@@ -1,0 +1,6 @@
+== gate status at the close of the night hold
+== NPU gate status 2026-12-18 03:48:57 ==
+lock:   HELD project=oasis pid=1057 since=2026-12-18 02:40:24 age=0s src=heartbeat
+token:  oasis pid=1057 at=2026-12-18 02:40:24
+mem:    MemAvailable=9 GB (9712020 kB)
+03:49:00 == done
