@@ -62,6 +62,8 @@ push 用バイナリ (`build/r89/push`, strip 済み。DSP のみ無 strip) の 
 
 §2.5 の host 側変更 (計測用の 1 行ログ) の後で `push/` を作り直してある。実機に上げる直前に `p89_push.sh` が device 側で `sha256sum` を出すので、その値と `push/` の値を突き合わせること。
 
+**push 所要時間の見積り (実測ではなく仮定)**: モデル 6,163,839,520 B。USB 経由で 30-40 MB/s なら 160-210 s、Wi-Fi adb で 10 MB/s 前後なら 10 分強。バイナリは合計約 20 MB なので無視できる。実測値は `p89_push.sh` の `P89P push_seconds` に出る。端末側の sha256sum は 6 GiB で 30-60 s 程度。
+
 ### 2.2 GGUF の形状監査 (端末なしでできる検証)
 
 `D:/models/loyal-6gb/loyal-6gb.gguf` を直接 parse した (`p89_gguf_shapes.py`)。
