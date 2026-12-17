@@ -18,10 +18,11 @@ export LD_LIBRARY_PATH=$D
 export GGML_HEXAGON_PROFILE=${PROFILE:-0}
 export GGML_HEXAGON_VERBOSE=${VERB:-0}
 
-tz() { for z in /sys/class/thermal/thermal_zone*/temp; do cat "$z" 2>/dev/null; done | sort -n | tail -1; }
-tzlist() { for z in /sys/class/thermal/thermal_zone*/temp; do printf '%s=%s ' "$(basename "$(dirname "$z")")" "$(cat "$z" 2>/dev/null)"; done; }
+# zones 55/56 report a constant 105000 that is not a body temperature, so scan 0..54 only
+tz() { for i in $(seq 0 54); do cat /sys/class/thermal/thermal_zone$i/temp 2>/dev/null; done | sort -n | tail -1; }
+tzlist() { for z in 0 1 2 7 8 9 90 91; do printf 'tz%s=%s ' "$z" "$(cat /sys/class/thermal/thermal_zone$z/temp 2>/dev/null)"; done; }
 
-echo "P89B start tag $TAG r $R ngl $NG p $NP n $NT uptime $(cut -d' ' -f1 /proc/uptime) mem_avail $(awk '/^MemAvailable:/{print $2}' /proc/meminfo) tz $($tzlist)" > "$OUT/run.txt"
+echo "P89B start tag $TAG r $R ngl $NG p $NP n $NT uptime $(cut -d' ' -f1 /proc/uptime) mem_avail $(awk '/^MemAvailable:/{print $2}' /proc/meminfo) tzmax $(tz) $(tzlist)" > "$OUT/run.txt"
 
 S0=$(date +%s)
 $D/llama-bench -m "$M" -ngl "$NG" -p "$NP" -n "$NT" -r "$R" -o md > "$OUT/bench.txt" 2> "$OUT/bench.err" &
@@ -39,7 +40,7 @@ wait "$PID"
 RC=$?
 S1=$(date +%s)
 
-echo "P89B end tag $TAG rc $RC wall_s $((S1 - S0)) peak_rss_kb $PEAK tzmax $TMAX mem_avail $(awk '/^MemAvailable:/{print $2}' /proc/meminfo) tz $($tzlist)" >> "$OUT/run.txt"
+echo "P89B end tag $TAG rc $RC wall_s $((S1 - S0)) peak_rss_kb $PEAK tzmax $TMAX mem_avail $(awk '/^MemAvailable:/{print $2}' /proc/meminfo) $(tzlist)" >> "$OUT/run.txt"
 cat "$OUT/run.txt"
 echo "--- bench ---"
 cat "$OUT/bench.txt"

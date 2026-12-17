@@ -14,10 +14,11 @@ export LD_LIBRARY_PATH=$D
 export GGML_HEXAGON_PROFILE=1
 export GGML_HEXAGON_VERBOSE=1
 
-tz() { for z in /sys/class/thermal/thermal_zone*/temp; do cat "$z" 2>/dev/null; done | sort -n | tail -1; }
+# zones 55/56 report a constant 105000 that is not a body temperature, skip them
+tz() { for z in $(ls -d /sys/class/thermal/thermal_zone*/temp 2>/dev/null | head -55); do cat "$z" 2>/dev/null; done | sort -n | tail -1; }
 
 echo "P89E start tag $TAG ngl $NG uptime $(cut -d' ' -f1 /proc/uptime) mem_avail $(awk '/^MemAvailable:/{print $2}' /proc/meminfo) tzmax $(tz)" > "$OUT/run.txt"
-$D/llama-cli -m "$M" -ngl "$NG" -c 512 -n 4 -no-cnv -p "The quick brown fox jumps over the lazy dog." \
+$D/llama-completion -m "$M" -ngl "$NG" -c 512 -n 4 -no-cnv -v -p "The quick brown fox jumps over the lazy dog." \
     > "$OUT/cli.out" 2> "$OUT/cli.err" &
 PID=$!
 PEAK=0

@@ -56,7 +56,8 @@ case "$MODE" in
         awk '/FAIL/{c++; print; for (i=0;i<14;i++) {getline; print}} c>=3{exit}' "$OUT/tq1_0.txt" | head -60
         ;;
     perf)
-        for spec in "m=4100,n=2,k=256" "m=1000,n=16,k=1024" "m=3000,n=16,k=512" "m=48,n=16,k=2560"; do
+        # perf mode uses its own case list (tests/test-backend-ops.cpp: "for bs in {1,2,3,4,5,8,512}"), not the eval list
+        for spec in "m=4096,n=1,k=14336" "m=4096,n=8,k=14336" "m=4096,n=512,k=14336"; do
             tag=$(echo "$spec" | tr ',' '_' | tr '=' '-')
             run_one "perf_tq1_0_$tag" "perf -o MUL_MAT -b HTP0 -p 'type_a=tq1_0,type_b=f32,$spec,'"
             run_one "perf_q4_0_$tag"  "perf -o MUL_MAT -b HTP0 -p 'type_a=q4_0,type_b=f32,$spec,'"

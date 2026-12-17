@@ -1,8 +1,8 @@
 #!/system/bin/sh
-# Phase 89: separate the model load time from the TQ1_0 runtime repack time.
-# llama-cli prints the model load time itself; the runtime repack of the tiled
-# weights happens on the first graph compute, so the prompt eval of a 1 token
-# prompt is dominated by it. Run with a small context to keep KV out of the way.
+# Phase 89: separate the model load time, the context load time and the TQ1_0
+# runtime repack time. llama-completion prints the perf summary at exit, which
+# has "load time" = context creation; the repack of the tiled weights happens
+# inside that, and the new rt-repack total log line isolates it.
 #   p89_load.sh <tag> <ngl>
 set -u
 D=/data/local/tmp/c89
@@ -15,12 +15,15 @@ rm -rf "$OUT"; mkdir -p "$OUT"
 export LD_LIBRARY_PATH=$D
 export GGML_HEXAGON_VERBOSE=${VERB:-1}
 
-tz() { for z in /sys/class/thermal/thermal_zone*/temp; do cat "$z" 2>/dev/null; done | sort -n | tail -1; }
+# zones 55/56 report a constant 105000 that is not a body temperature, skip them
+tz() { for z in $(ls -d /sys/class/thermal/thermal_zone*/temp 2>/dev/null | head -55); do cat "$z" 2>/dev/null; done | sort -n | tail -1; }
 
 echo "P89L start tag $TAG ngl $NG uptime $(cut -d' ' -f1 /proc/uptime) mem_avail $(awk '/^MemAvailable:/{print $2}' /proc/meminfo) tzmax $(tz)" > "$OUT/run.txt"
 
 S0=$(date +%s)
-$D/llama-cli -m "$M" -ngl "$NG" -c 64 -n 1 -no-cnv -p "a" > "$OUT/cli.out" 2> "$OUT/cli.err" &
+# -v: the rt-repack total line and the llama graph/splits lines are INFO, the
+# default log level of the new common logger drops them
+$D/llama-completion -m "$M" -ngl "$NG" -c 64 -n 1 -no-cnv -v -p "a" > "$OUT/cli.out" 2> "$OUT/cli.err" &
 PID=$!
 PEAK=0
 while kill -0 "$PID" 2>/dev/null; do

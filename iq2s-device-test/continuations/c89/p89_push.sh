@@ -37,7 +37,7 @@ echo "=== binaries ==="
 SRC=$B/bin
 [ -d "$B/push" ] && SRC=$B/push
 adb push "$SRC/." "$D/" 2>&1 | tail -2
-for f in llama-cli llama-bench test-backend-ops; do
+for f in llama-cli llama-bench llama-completion test-backend-ops; do
     adb shell "chmod 755 $D/$f"
 done
 if [ -f "$SRC/libggml-htp-v81.so" ]; then
@@ -49,7 +49,7 @@ for f in p89_cleanup.sh p89_bench1.sh p89_load.sh p89_evid.sh p89_info.sh; do
     adb push "$(cygpath -w "$(dirname "$0")/$f")" "$D/$f" >/dev/null
 done
 adb shell "chmod 755 $D/*.sh"
-adb shell "cd $D && sha256sum llama-cli llama-bench test-backend-ops libggml-base.so libggml-cpu.so libggml-hexagon.so libggml.so libggml-htp-v81.so" | tr -d '\r'
+adb shell "cd $D && sha256sum llama-completion llama-cli llama-bench test-backend-ops libggml-base.so libggml-cpu.so libggml-hexagon.so libggml.so libggml-htp-v81.so" | tr -d '\r'
 
 echo "=== model ==="
 if [ ! -f "$LOCAL_MODEL" ]; then

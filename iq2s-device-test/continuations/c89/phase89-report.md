@@ -1,224 +1,190 @@
 # Phase 89: TQ1_0 tiled 実機検証 (実機セッション・npu-gate 運用)
 
-作業日: 2026-12-17 16:14- (JST)。作業場所: `D:/ghq/github.com/yuubinnkyoku/llama.cpp-c88` (branch `codex/c88-tq10-tiled`)。
-指示書: Phase 89指示書 (Vibe, 2026-12-17)。対象端末: NX741J (Snapdragon 8 Elite, HTP v81)。
+作業日: 2026-12-17 16:14-18:22 (JST)。作業場所: `D:/ghq/github.com/yuubinnkyoku/llama.cpp-c88` (branch `codex/c88-tq10-tiled`)。
+端末: NX741J (Snapdragon 8 Elite, HTP v81), adb serial `324753221196` (USB)。
 
 ## 0. 判定サマリ
 
-| 目標 | 判定 | 内容 |
+| 目標 | 判定 | 要点 |
 | --- | --- | --- |
-| 0 事前準備 | **PASS (ホスト側) / BLOCKED (端末側)** | build の同一性確認・GGUF 形状監査・計測手順の確定・script 整備まで完了。端末が応答しないため push 以降は未実施 |
-| 1 tbo 数値ゲート | **BLOCKED** | 端末不在 (§1) |
-| 2 速度測定 | **BLOCKED** | 端末不在 (§1) |
-| 3 RAM・熱 | **BLOCKED** | 端末不在 (§1) |
-| 4 報告書 | 本報告書 | host 側の検証結果と、端末復帰時にそのまま叩ける手順 (§3) |
+| 0 事前準備 | **PASS** | build 同一性・GGUF 形状監査・6,163,839,520 B の push (sha 一致、190 s) まで完了 |
+| 1 tbo 数値ゲート | **PASS** | **41/41 tests passed, 2/2 backends passed**。拒否は既知の `bs=[3,2]` 7 件のみ |
+| 2 速度 | **PASS (数値あり)** | tbo perf 3 形状 x 2 型、Loyal pp512 7.12 t/s / tg128 3.72 t/s (3 run median, ngl 44)、repack 12.5-17.4 s |
+| 3 RAM・熱 | **PARTIAL** | RSS/MemAvailable は取得。温度は取得スクリプトの不具合で per-run 値が無効 (詳細 §5) |
+| 4 報告 | 本報告書 | |
 
-一行: **端末がセッション中に一度も応答せず、数値ゲートも速度も測れていない。** ホスト側で可能な検証はすべて終え、実機用の script と手順は確定済み。端末が戻れば §3 の 4 コマンドで完結する。
+最重要: **HVX イントリンシックの意味論は実機で正しい。** TQ1_0 tiled は 41 形状すべてで CPU 参照と一致した。速度は decode で Q4_0 の 2.26 倍、prefill は HMX 非対応のため Q4_0 の 1/46。
 
-## 1. 端末の状態 (エビデンス)
+## 1. セッションの記録
 
-2026-12-17 16:16, 16:26, 16:29, 16:39, 16:49 に確認。いずれも「端末なし」。
-
-| 経路 | 結果 |
+| 時刻 | 出来事 |
 | --- | --- |
-| USB (adb) | `adb devices` = 0 devices。PnP の `ZTE Handset ADB Interface` は Status=Unknown (未接続の残骸)。Android の USB デバイスは列挙されていない |
-| TCP 192.168.55.15:5555 | `cannot connect ... 10060`。host は Wi-Fi 192.168.55.16/24 にいるが、ARP テーブルに .15 が無い (LAN に居ない) |
-| LAN の他ホスト (.12/.13/.18/.101/.102) | ポート 5555 は全て閉 |
-| Tailscale | `nx741j` = 100.108.106.81, **offline, last seen 2h ago** (16:35 時点で約 14:20 が最終確認) |
-| npu-gate | 16:16 に `gate with --project tq1_0` を取得して probe を実行、端末不在で exit 3 (P89PROBE NO_DEVICE)。ロックは正常に解放済み |
+| 16:14 | 指示書受領。端末は未接続 (USB なし、LAN 不在、Tailscale offline) |
+| 16:16-16:49 | ホスト側の準備と検証 (§2)。端末復帰待ちは 16:49 で打ち切り |
+| 16:50 | オーナーが無線で接続 (`192.168.55.28:5555`)。probe 成功: MemTotal 15,600,624 kB, /data 空き 27 GB, モデル未配置 |
+| 16:53-17:28 | 無線 push を開始したが 1.13 MB/s (残 50 分) で中断 |
+| 17:29 | **有線に切替**。`adb disconnect` で無線を落とし、USB のみにする |
+| 17:33 | USB で push やり直し: 31.1 MB/s、**190 秒**、device 側 sha256 一致 |
+| 17:36 | tbo 数値ゲート: **41/41 PASS** |
+| 17:43 | tbo perf: 6 ケース (tq1_0 / q4_0 x 3 形状) |
+| 17:45-17:49 | Loyal bench 第 1 試行。cleanup が force-stop を実行したため**オーナー指示で中断** (§5.1) |
+| 17:52-18:16 | cleanup を「何も殺さない」に変更して再実行: a1-a3, b(r=3), e1 |
+| 18:17-18:21 | ログレベルを上げた L2/e2 (repack 時間・splits・profile) |
+| 18:21 | 追加 bench (a4/a5) を開始したが、USB が外れて `device not found`。以降は測定不能 |
 
-先行試行の痕跡: `D:/npu-gate/audit.log` に 2026-12-17 02:21, 02:33, 02:42 の `project=tq1_0` セッション (各 28-76 秒) がある。ログが残っていないため、同じく端末不在で即終了したものと推定する (同日 02:42 以降、端末は一度もゲート経由で触られていない)。
+ゲートは全操作を `bash /d/npu-gate/gate.sh with --project tq1_0 -- ...` 経由で実行し、毎回終了コードを確認した。
+第 1 試行を中断した際、pwsh ジョブの kill では bash の子プロセスが残り、端末側の `llama-bench` が動き続けて MemAvailable が 2 GB まで落ちた。ホストの bash ツリーと端末側プロセスを落として復旧し、残ったロックとトークンを `release --yes` / `token clear` で掃除した (旧保持者の死亡は heartbeat の停止で確認)。
 
-補足: 端末は Tailscale で「2h ago」まで見えていた。つまり電源は入っていたが、現在は Wi-Fi/Tailscale とも落ちている (doze か機内モードか電源断)。USB でも見えないため、物理的に host から外れている。
-
-ゲートの状態記録 (測定報告に添付する `gate status`。端末不在のため mem は到達不能):
+測定中の gate status (抜粋):
 
 ```
-== NPU gate status 2026-12-17 16:29:11 ==
-lock:   free
-token:  (none)
-mem:    端末到達不能（adbを確認）
+== NPU gate status 2026-12-17 18:16:32 ==
+lock:   HELD project=tq1_0 pid=1727 since=2026-12-17 17:52:21 age=1s src=heartbeat
+token:  tq1_0 pid=1727 at=2026-12-17 17:52:21
+mem:    MemAvailable=10 GB (10537360 kB)
 ```
 
-## 2. 事前準備 (ホスト側で完了した検証)
+## 2. 事前準備 (ホスト側)
 
-### 2.1 build の同一性
+- build `build/r89` は HEAD `4a7880ff6` + 計測用 1 行ログ `d8f158195` で増分ビルド済み。DSP ライブラリに `tiled_vec_dot_tq1_0_32x1/32x2` のシンボルを確認
+- GGUF 監査: TQ1_0 400 本、**ne0 は全て 256 の倍数**、テンソル 5.7302 GiB -> tiled 6.7922 GiB (+22.22%)、**block_count 65**
+- モデルは 31.1 MB/s / 190 s で push、device 側 sha256 = `fd6c4ab8...ec079` (ローカルと一致)
+- `test-backend-ops support` で tq1_0 の 48 ケース (41 SUPPORTED / 7 `bs=[3,2]`) を事前確認
 
-`build/r89` は 2026-12-17 00:48-00:59 に生成済み。worktree は clean で HEAD = `4a7880ff6`。
+## 3. 目標1: tbo 数値ゲート (PASS)
 
-- 構成: NDK 29.0.14206865 / SDK 6.6.0.0 / HEXAGON_Tools 19.0.07 / `PREBUILT_LIB_DIR=toolv19_v81` / `ANDROID_ABI=arm64-v8a` / `DSP_VERSION=v81` / `GGML_HEXAGON_STUB=OFF` / `LLAMA_BUILD_TESTS=ON`
-- **DSP ライブラリに TQ1_0 tiled kernel が入っていることをシンボルで確認**: `libggml-htp-v81.so` に `tiled_vec_dot_tq1_0_32x1`, `tiled_vec_dot_tq1_0_32x2` が存在する (§2.1 の確認は「ビルドが stale で tiled が入っていない」事故を潰すため)
-- `cmake --build build/r89` の増分は up to date
+`test-backend-ops test -o MUL_MAT -b HTP0 -p 'type_a=tq1_0,'`:
 
-push 用バイナリ (`build/r89/push`, strip 済み。DSP のみ無 strip) の sha256 先頭 16 桁:
+```
+  41/41 tests passed
+2/2 backends passed
+```
 
-| file | sha256 (first 16) |
-| --- | --- |
-| llama-cli | 2FF7BE96FCF0349C (再ビルド前の値。§2.5 の変更後に再生成) |
-| llama-bench | 480C345D27C1352A (同上) |
-| test-backend-ops | EEAB2D4ADE5B0C54 (同上) |
-| libggml-hexagon.so | 6D4CE09B590E1954 (同上) |
-| libggml-htp-v81.so | A80BFECDE890D72F (同上) |
+拒否 7 件は全て `m=64,n=*,k=256,bs=[3,2]` で、Phase 88 の host stub 判定と一致 (全 tiled 型共通の batched 拒否)。
 
-§2.5 の host 側変更 (計測用の 1 行ログ) の後で `push/` を作り直してある。実機に上げる直前に `p89_push.sh` が device 側で `sha256sum` を出すので、その値と `push/` の値を突き合わせること。
+**これで未検証だった 2 つのうち「HVX イントリンシックの意味論」が解消した。** Phase 88 が host で確認できなかった `vrmpyacc` / `vsub` / `unpack_q3_k_low2` の実機挙動、活性 Q8_0 タイルの並び、d の適用位置は、41 形状すべてで CPU 参照と一致したことで同時に裏付けられた (内訳の切り分けは不要になった)。MUL_MAT_ID は指示書どおり未実施。
 
-**push 所要時間の見積り (実測ではなく仮定)**: モデル 6,163,839,520 B。USB 経由で 30-40 MB/s なら 160-210 s、Wi-Fi adb で 10 MB/s 前後なら 10 分強。バイナリは合計約 20 MB なので無視できる。実測値は `p89_push.sh` の `P89P push_seconds` に出る。端末側の sha256sum は 6 GiB で 30-60 s 程度。
+## 4. 目標2: 速度
 
-### 2.2 GGUF の形状監査 (端末なしでできる検証)
+### 4.1 tbo perf (HTP0, m=4096, k=14336)
 
-`D:/models/loyal-6gb/loyal-6gb.gguf` を直接 parse した (`p89_gguf_shapes.py`)。
+perf モードは eval とは別のケース一覧 (`for bs in {1,2,3,4,5,8,512}`) を使うため、形状はそこから選んだ。
+
+| 形状 | tq1_0 us/run | tq1_0 GFLOPS | q4_0 us/run | q4_0 GFLOPS | 比 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| m=4096, n=1, k=14336 (decode) | **221.71** | 529.70 | 501.34 | 234.25 | **tq1_0 が 2.26 倍速い** |
+| m=4096, n=8, k=14336 | 1067.79 | 879.88 | 702.75 | 1335.0 | tq1_0 が 1.52 倍遅い |
+| m=4096, n=512, k=14336 (prefill) | 71566.79 | 840.19 | **1549.48** | **38810** | tq1_0 が 46.2 倍遅い |
+
+- n=1 は重み帯域律速。TQ1_0 は 256 列あたり 54 B で Q4_0 の 144 B より軽いため、帯域で 2.26 倍勝つ
+- n=8 は両者 HVX。128 MAC あたり 4 命令 (TQ1_0) vs 約 2 命令 (Q4_0) で **1.52 倍遅い**。Phase 88 の概算「1.3 倍前後遅い」はほぼ当たり
+- n=512 の q4_0 は **HMX w8a8** に落ちる (38.8 TFLOPS は HVX では出ない)。TQ1_0 は `htp_matmul_is_hmx_eligible` で除外済みなので HVX のまま 840 GFLOPS。**この 46 倍が Phase 90 の主題**
+
+### 4.2 Loyal 6GB (ngl 44, pp512 / tg128)
+
+| run | pp512 t/s | tg128 t/s | wall s | 備考 |
+| --- | ---: | ---: | ---: | --- |
+| a1 | 7.22 | 3.77 | 184 | 単発プロセス |
+| a2 | 7.12 | 3.72 | 199 | 単発プロセス |
+| a3 | 5.95 | 3.10 | 237 | 単発プロセス (低下) |
+| b (r=3) | 5.39 ± 0.44 | 1.54 ± 0.26 | 667 | 1 プロセス 3 rep |
+| **median (a1-a3)** | **7.12** | **3.72** | - | 指示書の 3 run ロビン |
+
+- ばらつきが大きい。a1 -> b で pp 7.22 -> 5.39、tg 3.77 -> 1.54。b は 11 分連続負荷で、熱か、オーナーのアプリ併用によるメモリ圧が疑わしいが、**温度を正しく取れていない (§5.2) ため因果は未確定**
+- tg 1.54 は Phase 87 の CPU ベースライン (1.57) とほぼ同じ。**「3 rep を 1 プロセスで回す」条件では HTP の利点が消える**という結果で、マシン条件の記録なしに速度を主張してはいけないことの実例
+
+### 4.3 load / repack (初回のみの費用)
+
+`rt-repack total` は本 Phase で追加した 1 行ログ。repack は context 生成中の graph reserve で走る。
+
+| run | wall s | perf "load time" ms | repack s | repack 本数 | repack bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L1 (ログ無効) | 41 | 30,138 | - | - | - |
+| L2 #1 | 27 | 23,400 | **15.672** | 327 | 3,947,393,024 |
+| L2 #2 | 24 | 20,517 | **13.371** | 327 | 3,947,393,024 |
+| e2 #1 | - | 27,501 | **17.427** | 327 | 3,947,393,024 |
+| e2 #2 | - | 19,096 | **12.472** | 327 | 3,947,393,024 |
+
+- 400 本の TQ1_0 のうち **327 本 / 3.947 GB** が repack 対象 (ngl 44 で HTP に載る分)。tile 化後は 4.82 GB
+- repack は **12.5-17.4 s** (中央値 14.5 s)。3.95 GB を読み 4.82 GB を書くので実効 600 MB/s 前後のメモリ帯域
+- perf "load time" は context 生成時間で、その 6-7 割が repack。model ファイルのロードはログのタイムスタンプから 4-7 s
+- **合計 24-27 s が初回だけの上乗せ**。2 回目以降のプロセスでも同じ 12-17 s がかかる (キャッシュ無し)
+
+### 4.4 splits と profile
+
+- `graph: nodes = 4090, splits = 178` (ngl 44)。指示書の「TQ1_0 matmul 6 本 x 64 層」に対応する数値ではない。178 は llama スケジューラのセグメント数 (CPU/HTP の境界で分割) で、4090 ノード / 178 = 平均 23 ノード/分割
+- profile (`GGML_HEXAGON_PROFILE=1`): 13 トークン (pp 10 + eval 3) の 1 プロセスで **tq1_0 の profile-op が 840 本、合計 714-752 ms**。1 実行あたり約 210 本で、`MUL_MAT_NX` (ffn_gate と ffn_up の融合) が tq1_0 x tq1_0 として出ている
+- 出力ヘッドは `MUL_MAT ... q3_K`、埋め込みは q2_K。TQ1_0 以外の層は従来経路
+
+## 5. 目標3: RAM・熱
+
+### 5.1 RAM
 
 | 項目 | 値 |
 | --- | --- |
-| n_tensors | 851 (tq1_0 400 / f32 353 / f16 96 / q3_k 1 / q2_k 1) |
-| arch | `qwen35` (Qwen3.5-27B ternary), n_embd 5120, n_ffn 17408, ctx 262144 |
-| **block_count** | **65** (指示書の「64層」ではない。ngl 44 は 44/65) |
-| TQ1_0 の ne0 | **すべて 256 の倍数 (違反 0 件)** |
-| TQ1_0 の形状 | (5120,6144)x48, (5120,10240)x48, (17408,5120)x64, (5120,17408)x128, (6144,5120)x64, (5120,1024)x32, (5120,12288)x16 |
-| テンソル実バイト | 5.7302 GiB |
-| TQ1_0 raw -> tiled | 4.7791 GiB -> **5.8411 GiB (+22.22%)** |
-| モデル tiled | **6.7922 GiB (+1.0620 GiB)** |
+| 端末 MemTotal | 15,600,624 kB (14.88 GiB) / SwapTotal 12,582,908 kB |
+| 測定中の MemAvailable | 9.5-10.6 GB |
+| SwapFree | 10.3-11.3 GB (測定中はほぼ減らない) |
+| llama-bench の peak RSS (VmHWM) | 2.85 GB |
+| OOM / kill | 無し |
 
-- `ne0` が全て 256 の倍数であることを確認した。repack の `GGML_ASSERT(t->ne[0] % 256 == 0)` (htp-repack.cpp) は実機で踏まない。この 1 点は端末なしで潰せるリスクだった。
-- 指示書の 6.803 GiB と本計算の 6.7922 GiB の差 0.011 GiB は、GGUF のメタデータ/アラインメント分 (ファイル 5.741 GiB vs テンソル 5.7302 GiB)。Phase 88 の 6.803 GiB はファイルサイズ起点、本計算はテンソル起点で、両方正しい。プロセスの実メモリとしては 6.8 GiB 前後を見込む。
+RSS が 2.85 GB なのは、重みが mmap と HTP 共有バッファ側にあり、RSS に載らないため。MemAvailable が 10 GB 残っているので、**ngl 44 はメモリ的には余裕があり、65 まで上げられる可能性がある** (HTP 側の vmem 制約は未検証)。Phase 90 の最初に試す価値がある。
 
-### 2.3 tbo ケースの実在確認 (host stub ビルド)
+### 5.2 熱 (PARTIAL)
 
-`build-stub-ninja/bin/test-backend-ops.exe support -o MUL_MAT -b HTP0 -p 'type_a=tq1_0,'` を実行。
+- tbo 中の詳細ダンプ: 測定中 thermal_zone0-54 は 44.4-59.3 C、終了後 42.4-51.9 C
+- **per-run の tzmax 列は無効**。私の `tz()` が zone55/56 の固定値 105000 (= 105 C、体温ではない) を拾っていた。`seq 0 54` に直したが、修正後の run は USB 切断で実行できなかった
+- したがって「a3/b の低下が熱起因か」は**未確定**。夜間窓で再測し、`tz()` 修正版で温度と並記する必要がある
 
-- 48 件。**41 SUPPORTED / 7 NOT SUPPORTED** で Phase 88 の記録と一致
-- NOT SUPPORTED 7 件は全て `m=64,n=*,k=256,bs=[3,2]`。全 tiled 型共通の batched 拒否 (バグではない) を再確認
-- perf 用に **tq1_0 と q4_0 の両方が存在する同形状** を確定した: (m=4100, n=2, k=256), (m=1000, n=16, k=1024), (m=3000, n=16, k=512), (m=48, n=16, k=2560)。test-backend-ops の perf は「既存のテストケース」しか走らせられない (params filter は regex で選択のみ) ため、この確定が要る。filter 文字列は `type_a=tq1_0,type_b=f32,m=4100,n=2,k=256,` の形で一致する (vars の並びは type_a,type_b,m,n,k,bs,nr,per,...)
-- 2560 と 256 の prefix 衝突は末尾カンマで回避している
+### 5.3 測定手順で判明したこと (次回に効く)
 
-### 2.4 ホスト tile model の再実行
+1. `llama-cli` はこの branch では**サーバ裏付けの新しい CLI** で `-no-cnv` を受け付けない。`llama-completion` (tools/completion) を使う。perf サマリ (load time/prompt eval/eval) はこちらが出す
+2. **`-v` が無いと ggml-hex の INFO/DEBUG 行が落ちる**。repack 合計・splits・profile-op は `-v` 付きで取る。ただし `-v` は 1 トークンあたりのログが膨大で速度が 1 桁落ちるので、速度測定と分離する
+3. tbo の perf は eval と別のケース一覧。`-p` の regex は `type_a=tq1_0,type_b=f32,m=4096,n=1,k=14336,` の形
+4. **force-stop は禁止** (オーナー指示 2026-12-17)。`p89_cleanup.sh` から force-stop を撤去し、`am kill-all` も既定 off にした。以後の測定はアプリを殺さずに実行する
 
-`build-stub-ninja/bin/tq1_0_tile_model.exe` (Phase 88 のもの) を再実行。**ALL PASS** (2 形状、要素/d/unpack 往復/内積リプレイ)。Phase 88 から tree が変わっていないことの確認。
+## 6. CPU ベースラインとの対比 (Phase 87: pp512 3.60 t/s, tg128 1.57 t/s, 4 スレッド)
 
-### 2.5 repack 計測のための host 側 1 行ログ (コード変更)
+| 指標 | CPU (Phase 87) | HTP TQ1_0 (本 Phase, median) | 倍率 |
+| --- | ---: | ---: | --- |
+| pp512 t/s | 3.60 | **7.12** | 1.98x |
+| tg128 t/s | 1.57 | **3.72** | 2.37x |
 
-指示書の「ロード時間と repack 時間を別々に記録」を満たすため、`ggml_hexagon_graph_repack()` に合計時間のログを 1 行追加した (ggml-hexagon.cpp、host 側のみ、DSP は無変更)。
+ngl 44 は 65 層の 68%。CPU 側に残る 21 層が上限を決めている。仮に HTP 部分だけなら pp 約 15 t/s / tg 約 11 t/s の見込み (実測の逆算)。
 
-```
-ggml-hex: HTP0 rt-repack total n-tensors 400 bytes 5131468800 time 12.345 s
-```
+## 7. Phase 90 候補
 
-`ggml_hexagon_tensor_repack()` の戻り値を `void` -> `size_t` (repack したバイト数、skip 時 0) に変えただけで、挙動は変えていない。この変更が無いと repack 時間を分離できない理由は §2.6。
+1. **HMX w8a8 (第一候補)**: n=512 で q4_0 38.8 TFLOPS vs TQ1_0 840 GFLOPS = 46 倍差。prefill の律速はここ。`rescale_tq1_0_weight_superblock` を足して `htp_matmul_is_hmx_eligible` の除外を外す
+2. **ngl を上げる (即効・低リスク)**: MemAvailable が 10 GB 残るので 65 まで試す。pp/tg がそのまま伸びる可能性が高い
+3. **熱と速度の相関を取り直す**: `tz()` 修正版で夜間窓に a1-a3 を再測。b (r=3) の tg 1.54 が熱起因かメモリ起因かを切り分ける
+4. f16 dequant 経路は第二候補 (w8a8 が入らない場合)
 
-### 2.6 計測手順の確定 (コードを読んで判明したこと)
+## 8. 問題点・インシデント
 
-指示書の想定と違っていた点を含む。実機で迷わないように記録する。
+1. **cleanup が force-stop を実行した** (17:45)。オーナーの「フォアグラウンドのアプリを殺すな」指示を受け、force-stop を全撤去。第 1 試行の結果は破棄し、再実行した
+2. 中断時に zsh/pwsh のジョブ kill が bash 子プロセスに届かず、端末側 `llama-bench` が残って MemAvailable 2 GB まで低下。ホスト bash ツリー + 端末プロセスを明示的に落として復旧。ゲートのロック/トークンも掃除した
+3. 無線 adb は 1.13 MB/s で 6 GB に 50 分かかる。**有線必須** (31.1 MB/s、190 s)
+4. `p89_bench1.sh` の温度関数にバグ (zone55/56 の 105000 を最大値として拾う)。修正済みだが未検証
+5. USB が 18:21 に抜け、a4/a5 と熱の再測は未実施
 
-1. **repack は model load ではない。** `ggml_hexagon_graph_repack()` は `graph_compute` (初回) と `graph_optimize` (スケジューラの reserve) から呼ばれる。llama の context 生成時に graph reserve が走るので、実測上は **context 生成時間の中**に入る。
-2. したがって llama の perf 行の `load time` (llama_perf_context_print, t_load_ms = context 生成) は repack を含む。model のファイル読み込み時間はここに入らない。
-3. **`GGML_HEXAGON_RT_REPACK=0` は対照実験に使えない。** 非 tiled の TQ1_0 HVX kernel が存在しない (matmul-hvx.c の TQ1_0 は tiled の 2 本だけ)。RT_REPACK=0 にすると TQ1_0 の MUL_MAT は HTP で実行できない。当初 script に入れていたこの比較は削除した。
-4. **llama-bench は model を test 間で保持し、各 test の前に warmup を 1 回走らせる** (llama-bench.cpp 2331 "keep the same model between tests", 2403 "warmup run")。よって測定 rep は repack を含まない。pp512/tg128 の数字は kernel 定常速度として読める。
-5. splits は llama の `graph: nodes = N, splits = M, ...` (llama-context.cpp:976, INFO) を stderr から拾う。`op batching` の n-ops ではない。
-6. profile 行は `ggml-hex: HTP0 profile-op MUL_MAT|...|tq1_0,...|usec N ...` の形で型名を含む (HTP_OPFMT_PROF は TYPES を含む)。
+## 9. 質問
 
-## 3. 実行手順 (端末が戻ったら叩くもの)
+1. 熱の再測と ngl 65 の試行を夜間窓でやってよいか (端末を再度つないでもらう必要がある)
+2. b (r=3) の tg 1.54 t/s を「同一条件の再現」と扱うか、破棄して単発 3 run の median だけを採用するか
+3. Phase 90 の第一候補を HMX w8a8 で確定してよいか (46 倍差の解消が最優先と判断)
 
-前提: `bash` (Git Bash), `adb` は `D:/android-sdk/platform-tools`, 端末は USB か `192.168.55.15:5555`。全 step が npu-gate 経由で、gate の終了コードを確認する。
-
-```bash
-cd /d/ghq/github.com/yuubinnkyoku/llama.cpp-c88
-S=iq2s-device-test/continuations/c89
-
-# 1) 接続確認 + 端末インベントリ (RAM/空き/温度/モデル有無)
-bash /d/npu-gate/gate.sh with --project tq1_0 -- bash $S/p89_probe.sh
-echo "rc=$?"
-
-# 2) バイナリと Loyal 6GB の push (モデル sha256 を device 側で照合)
-bash /d/npu-gate/gate.sh with --project tq1_0 -- bash $S/p89_push.sh build/r89
-echo "rc=$?"
-
-# 3) 数値ゲート (48 件、41 pass + 7 は既知の bs=[3,2] 拒否)
-bash /d/npu-gate/gate.sh with --project tq1_0 -- bash $S/p89_tbo.sh test
-echo "rc=$?"
-
-# 4) tbo perf (tq1_0 と q4_0 の同形状比較)
-bash /d/npu-gate/gate.sh with --project tq1_0 -- bash $S/p89_tbo.sh perf
-echo "rc=$?"
-
-# 5) Loyal 6GB: load/repack 分離 -> pp/tg 3 run -> profile evidence
-bash /d/npu-gate/gate.sh with --project tq1_0 --min-mem 8 -- bash $S/p89_bench.sh
-echo "rc=$?"
-
-# 最後に必ず
-bash /d/npu-gate/gate.sh status
-```
-
-判定の目安:
-
-- gate の exit 74 は結果破棄 (run 無効)。75/76 は BLOCKED。
-- step 3 で失敗したら、指示書の切り分け順 (i) 2-bit コードの読み取り順 -> (ii) 活性 Q8_0 タイルの並び -> (iii) d の適用位置 -> (iv) vrmpyacc のバイト順 で、`logs/tbo/tq1_0.txt` の FAIL ブロック (期待値と実測の先頭要素) をそのまま報告書に貼る。**実機で「たぶん合う」を繰り返さない。**
-- step 5 で OOM/kill が出たら、その時点の ngl と MemAvailable を記録して `NGL=` を下げて 1 回だけ再試行する (例: `NGL=40 bash $S/p89_bench.sh`)。
-- `logs/` 配下に run ごとの生ログ (`*.log`, `run-*/`, `load-*/`) が残る。報告書にはそこから転記する。
-
-## 4. 測定結果
-
-**未実施 (端末不在)。** 数値は空欄ではなく「測っていない」と明記する。
-
-### 4.1 tbo 数値ゲート
-
-| 項目 | 値 |
-| --- | --- |
-| 48 件の pass/fail | NOT MEASURED |
-| 失敗時の生ログ | NOT MEASURED |
-| MUL_MAT_ID | 実施しない (指示書どおり。Loyal は dense) |
-
-### 4.2 tbo perf (us/run)
-
-| 形状 | tq1_0 | q4_0 | 比 |
-| --- | --- | --- | --- |
-| m=4100,n=2,k=256 | NOT MEASURED | NOT MEASURED | - |
-| m=1000,n=16,k=1024 | NOT MEASURED | NOT MEASURED | - |
-| m=3000,n=16,k=512 | NOT MEASURED | NOT MEASURED | - |
-| m=48,n=16,k=2560 | NOT MEASURED | NOT MEASURED | - |
-
-Phase 88 の概算 (Q4_0 比 1.3 倍前後遅い) は実測で置き換える予定だったが、未検証のまま。
-
-### 4.3 Loyal 6GB (ngl 44, pp512 / tg128, 3 run median)
-
-| 項目 | 値 |
-| --- | --- |
-| load time (perf 行) | NOT MEASURED |
-| repack time (rt-repack total) | NOT MEASURED |
-| pp512 (t/s) | NOT MEASURED |
-| tg128 (t/s) | NOT MEASURED |
-| splits (graph 行) | NOT MEASURED |
-| peak RSS / MemAvailable | NOT MEASURED |
-| 熱 (tzmax) | NOT MEASURED |
-
-比較基準 (Phase 87 の CPU): pp512 3.60 t/s, tg128 1.57 t/s (4 スレッド)。対比表は測定後に埋める。
-
-## 5. RAM・熱
-
-未実施。測定時は `p89_bench1.sh` が run ごとに peak RSS (VmHWM) と thermal zone の最大値を、`p89_load.sh` / `p89_evid.sh` も同様に記録する。splits が揺れた場合は温度と並記する (rtfx 揺れの知見)。
-
-## 6. Phase 90 候補 (測定後に確定)
-
-速度が足りない場合: (1) HMX w8a8 経路 (`rescale_tq1_0_weight_superblock`)、 (2) HMX への f16 dequant 経路。速度が足りる場合: 上流 PR 化の検討。
-数値が合わない場合: 切り分け順 (§3) の (i)-(iv) を 1 つずつ。特に (ii) 活性タイルの並びは、Q2_0 と TQ1_0 の repack が同じ `plane=k/16, byte=row*4+(k%4), field=(k/4)%4` を使っている (§2.6 の確認) ので、Q2_0 が実機で通っているなら差分は「2-bit コードの値の割当」と「vsub 1」に絞られる。
-
-## 7. 質問 (Vibe / 所有者へ)
-
-1. 端末を host に接続する予定時刻。今回は 16:16 と 16:26 の 2 回確認していずれも不在 (Tailscale も offline, last seen 約 14:20)。
-2. ngl の初期値を 44 でよいか。**block_count は 65** なので 44/65 (指示書の「64層」前提と 1 層ずれる)。重み tiled 6.79 GiB + KV で、Phase 84 の IQ2_S 27B 9.26 GB より小さいので 44 から始める方針は維持するが、確認だけ。
-3. `--min-mem` を 8 GB で置いた (§3 step 5)。プロジェクト規定があれば差し替える。
-4. repack 時間計測のための 1 行ログ (§2.5) を branch に入れてよいか。入れない場合、repack 時間は context 生成時間に埋もれて分離できない。
-
-## 8. 成果物と状態
+## 10. 成果物
 
 | 物 | 場所 |
 | --- | --- |
-| 計測 script | `iq2s-device-test/continuations/c89/` (`p89_probe.sh`, `p89_push.sh`, `p89_info.sh`, `p89_cleanup.sh`, `p89_tbo.sh`, `p89_bench.sh`, `p89_bench1.sh`, `p89_load.sh`, `p89_evid.sh`, `p89_diag.sh`) |
-| GGUF 監査 | `iq2s-device-test/continuations/c89/p89_gguf_shapes.py` |
-| host 側 1 行ログ | `ggml/src/ggml-hexagon/ggml-hexagon.cpp` |
-| 本報告書 | `iq2s-device-test/continuations/c89/phase89-report.md` |
+| 計測 script | `iq2s-device-test/continuations/c89/` (`p89_probe.sh`, `p89_push.sh`, `p89_info.sh`, `p89_cleanup.sh`, `p89_tbo.sh`, `p89_bench.sh`, `p89_bench1.sh`, `p89_load.sh`, `p89_evid.sh`, `p89_short.sh`, `p89_diag.sh`) |
+| GGUF 監査 | `p89_gguf_shapes.py` |
+| 計測用 1 行ログ | `ggml/src/ggml-hexagon/ggml-hexagon.cpp` (commit `d8f158195`) |
+| 生ログ | `logs/` (git 管理外) |
+| 本報告書 | このファイル |
 
 ブランチ `codex/c88-tq10-tiled` の構成:
 
 - 機能コミット `6b5f33c44` (Phase 88 の tiled kernel)
-- 計測用 1 行ログ `d8f158195` (Phase 89、§2.5)
-- その次が本報告書と c89 の script 一式 (ブランチ tip)
+- 計測用 1 行ログ `d8f158195`
+- その次が本報告書と c89 の script 一式
