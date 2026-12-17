@@ -7,6 +7,8 @@ export MSYS_NO_PATHCONV=1
 
 OUT="${OUT_DIR:-/d/tmp/oasis-w10}"
 DEV=/data/local/tmp/oasis
+COOL_C=${COOL_C:-400}
+COOL_WAIT=${COOL_WAIT:-1800}
 BASE="OASIS_THREADS=8 GGML_OASIS_HTP_MM=1 GGML_OASIS_CPU_POOL=1 GGML_OASIS_HTP_SHARED=1 GGML_HEXAGON_HOSTBUF=1"
 
 mkdir -p "${OUT}"
@@ -34,6 +36,16 @@ say "battery $(adb shell "dumpsys battery | grep -E 'level|temperature|status|AC
 say "mem $(adb shell "grep MemAvailable /proc/meminfo" | tr -d '\r' | tr -s ' ')"
 adb shell "md5sum ${DEV}/llama-oasis ${DEV}/libggml-htp-v81.so" | tr -d '\r' >> "${PROG}"
 bash /d/npu-gate/gate.sh status >> "${PROG}" 2>&1
+
+say "== wait for a cool start, target ${COOL_C} tenths of C, at most ${COOL_WAIT}s"
+t0=$(date +%s)
+while :; do
+  ct=$(adb shell "cat /sys/class/power_supply/battery/temp" | tr -d "")
+  say "battery ${ct:-unknown}"
+  [ -n "${ct:-}" ] && [ "${ct}" -le "${COOL_C}" ] && break
+  [ $(($(date +%s) - t0)) -ge "${COOL_WAIT}" ] && { say "no cool window, start anyway"; break; }
+  sleep 30
+done
 
 say "== arm b4 start frames 4 steps 100 base kernels"
 adb shell -t "cd ${DEV} && ADSP_LIBRARY_PATH=${DEV} ${BASE} timeout 1800 ./llama-oasis --model ${DEV}/models/oasis-dit-f32.gguf --dit-parity ${DEV}/refs/f8 --rollout --frames 4 --steps 100 --seed 1234 --rel 3e-4 --cos 0.999999" > "${OUT}/base4.log" 2>&1

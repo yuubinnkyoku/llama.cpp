@@ -100,6 +100,23 @@ The loss grows with the window (f05 to f07 at 1.04 to 1.08, below the 1.18 predi
 which is the same drift the record itself shows: its f07 is 12 percent over the linear scaling of its
 own f01, and run 2 is 20 percent over. The late windows are the throttled ones on both nights.
 
+## The control that did not work
+
+Two attempts to measure the shipped kernels at the production basis on this night ran after the
+production pair, and neither is usable as a like for like control:
+
+| attempt | window | start | f01 | f02 | f03 | why it does not count |
+|---|---|---|---|---|---|---|
+| 1 | 00:11 to 00:29 | 49.0 C, level 36 | 2720.0 | 3844.7 | 4116.8 | started hot from the previous night's work |
+| 2 | 00:33 to 00:48 | 38.0 C, level 35 | 1840.9 | 3073.8 | 4453.9 | still 10 percent slower than the same kernels an hour earlier |
+
+For scale, the same shipped kernels walked the same T=2 window at 1678.1 ms in the `c1` arm at 02:23,
+at 1597.2 ms in the binary pair at 02:35, and at 1840.9 ms here. The device drifts by more than 15
+percent between runs two hours apart, and the second attempt also started at 35 percent battery
+while charging. Any ratio taken across those runs would measure the device, not the kernel, so this
+phase reports no production length ratio from them, only the raw record comparison above and the
+same hold pairs.
+
 ## Memory and thermal
 
 | item | run 1 | run 2 |
