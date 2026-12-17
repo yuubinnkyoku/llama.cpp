@@ -154,8 +154,9 @@ mem:    MemAvailable=9 GB (9927144 kB)
   d pair.
 - The strict "every window at 1.1x or better against the record" line is not met at f05 to f07.
 - The measurement that would settle it is one base (no qf32) production length run on the same night
-  as a qf32 run, about 95 minutes. It was not run: another project held the gate at 23:52 and the
-  W7.3 night window starts at 03:00, so the gate time went to W7.3.
+  as a qf32 run, about 95 minutes. Two shorter base attempts ran after the pair and both were spoiled
+  by device drift (section above), and the full length version was dropped so that the gate was free
+  for the W7.3 night window at 03:00.
 - The adoption decision is Vibe's. The env gate `GGML_HEXAGON_MM_F32_QF32` stays as it is either way,
   and the default path of every other model is untouched.
 
