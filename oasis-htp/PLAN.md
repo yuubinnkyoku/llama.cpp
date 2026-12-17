@@ -36,12 +36,15 @@ Phase ごとの指示書は差分のみを Canvas 化する。測定規約と端
 | 6 | Box アプリ化 (案A: CLI 同梱ラッパー) | `codex/w6-app` | **完了 (8 frame bit 一致)。** APK に `liboasis_cli.so` (md5 91d6eb61) と自前 skel を同梱し、HTP skel は assets から `filesDir/oasis/htp` へ展開。CLI に出力専用 2 フラグ (`--progress` / `--frame-stream`) を追加 (host で frame hash 不変を 3 通り確認)。アプリ内 8 frame x 100 step は W5 タスク D f32 と全 8 ハッシュ一致 (f00 200c66cd ... f07 a42deaa7)、DiT 合計 64.0 分 (W5 59.5 分の 1.08 倍)、MemAvailable 最小 3.53 GB、VmSwap 0。速度は weights を外部 (FUSE) に置くと 12 倍遅くなるため、アプリが `filesDir` へ 1 回コピーする |
 | 8 | DSP f32 gemm の効率診断と改善プロトタイプ | `codex/w8-gemm` | **診断完了 + プロトタイプは negative。** DSP profile で matmul は forward の 66% (19642/29680 ms)、支配形状は k=1024/n=4096 35%、k=4096/n=1024 30%、k=1024/n=3072 26%。レートは 108-127 flops/cycle で m=288-1152 に対して平坦、重みストリーム 0.34-0.55 GB/s = 帯域律速ではない。W7 の「ピーク 855 GFLOPS の 40-47%」は誤りで、HVX に f32 FMA が無いため真の上限は 256 flops/cycle (命令ミックス込みで 171)、実効はその 63-74%。2x4 タイルのプロトタイプは 0.99 倍で勝ち無し (load 律速の仮説は否定)。次の候補はトークンペア間の重み再読みをレジスタに保持するループ再構成 |
 | 9 | PMU 計測で issue stall の正体特定とピンポイント修正 | `codex/w9-gemm` | **PASS (1.277 倍、1.2 倍線超え)。** PMU 8 カウンタを op 単位で取得。VTCM_OUTSTANDING は 0.11 cycle/cycle でメモリ待ちではなく、HVX_ACTIVE は全形状で 3.96 と平坦 = ループ内で発行律速。skel の逆アセンブルで 2x2 のループは K ベクトルあたり **20 命令** (load 4 + vmpy 4 + vadd 4 + vconv 8) と判明。この ISA の f32 乗算は qf32 を返すため sf32 へ戻す変換が 1 命令ずつ増えていた (単体コンパイルで確認)。仮説は qf32 のまま累算し変換を出力ごとに 1 回へ。`GGML_HEXAGON_MM_F32_QF32=1` の env ゲートで 3 カーネル、交互 2 巡のペア中央値 1.293 / 1.269 (合計 1.277)、7 window 合計 1.259 / 1.244。画素は base と qf32 で **bit 一致** (200c66cd / e06f7ff6 / 4bb9cf78 = W7 shared 表)、qf32 単独 2 run も同 hash |
+| 10 | qf32 カーネルの本番長さ検証 (8 frame を 2 run) | `codex/w9-gemm` | **PASS (出力は bit 一致 x 2 run、速度は条件付き)。** 同一ゲート内で 8 frame 100 step を 2 回、47.6 分と 46.4 分で完走。8 frame の hash は 2 run で同一かつ W7 shared 表と完全一致 (device md5 と pull 後 md5 も一致)。DiT は 2807.0 s / 2737.8 s で W7 記録 3040.8 s に対し 1.083 倍 / 1.111 倍、窓毎は 1.04-1.22 倍で f05-f07 は 1.1 倍未満。クロック中央値は両夜とも 1114/768 MHz で補正 1.000。同夜の対照 (base vs qf32 の c ペア 1.291 倍、7 window の d ペア中央値 1.385 倍、binary ペアで今夜の device/build が 1.04-1.06 倍遅い) から本番 basis の実効は 1.16-1.22 倍で、予測 1.18 倍と一致。採用判断は Vibe |
 
 | 7 | 順方向の内訳と高速化 (配置 / バッファ) | `codex/w7-speed` | **PASS。** T=8 の順方向は DSP gemm 69% / ホスト 31% で、両エンジンは重ならない。DSP に elementwise も渡す案 (65 run) は 2 frame で 3.0 倍遅い (DSP の elementwise は約 640 MB/s、CPU 8 スレッドは約 10 GB/s)。採用は activation を HTP 共有バッファに置く案のみ: コピーが消えて 2 frame 1.10 倍、8 frame 1.23 倍 (DiT 62.5 -> 50.7 分)。画素は f32 アームに対し 130.8 dB (max 3.1e-05)、8 bit では全フレーム 1 段差で、蓄積しない |
-現在地: **W9 完了 (1.277 倍、1.2 倍線の上)。** 損失の正体はメモリ待ちではなく、f32 乗算が qf32 を返すことによる
-変換命令だった。2x2 のループは K ベクトルあたり 20 命令で、19 cycle で回るので発行律速。qf32 のまま累算して
-変換を消すと 12 命令になり、交互 A/B のペア中央値で 1.277 倍。画素は base と bit 一致。本番長さ A/B と
-全形状展開の判断は Vibe。詳細は `phase09-gemm/01-pmu-stall.md`。
+現在地: **W10 完了 (本番 8 frame を 2 回、qf32 で bit 一致)。** 2 run の 8 frame hash は互いに同一で
+W7 shared 表と完全一致。速度は W7 記録に対し 1.083 倍 / 1.111 倍、同夜の base 対照から本番 basis の実効は
+1.16-1.22 倍 (予測 1.18 倍)。採用判断は Vibe。W7.3 (夜間窓のアプリ run) は 03:00 窓で準備済み。
+
+以前の現在地 (W9): **W9 完了 (1.277 倍、1.2 倍線の上)。** f32 乗算が qf32 を返すことによる変換命令が損失の
+正体で、qf32 累算で 12 命令に減らして 1.277 倍、画素 bit 一致。詳細は `phase09-gemm/01-pmu-stall.md`。
 
 以前の現在地 (W7): **W7 完了 (順方向の内訳を測定し、共有バッファで 1.23 倍)。** f32 アームの順方向は T=8 で
 DSP gemm 約 4.2 s とホスト側約 1.9 s の直列で、2 つのエンジンは重ならない。配置を広げて切替を

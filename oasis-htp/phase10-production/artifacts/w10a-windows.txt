@@ -1,0 +1,7 @@
+window f01 T=02 100 forwards 141036.9 ms total 1410.4 ms/forward 9413.7 ms cpu/forward
+window f02 T=03 100 forwards 221064.0 ms total 2210.6 ms/forward 15007.7 ms cpu/forward
+window f03 T=04 100 forwards 324556.2 ms total 3245.6 ms/forward 20564.8 ms cpu/forward
+window f04 T=05 100 forwards 395993.5 ms total 3959.9 ms/forward 24082.7 ms cpu/forward
+window f05 T=06 100 forwards 507615.7 ms total 5076.2 ms/forward 27663.4 ms cpu/forward
+window f06 T=07 100 forwards 574293.8 ms total 5742.9 ms/forward 29245.2 ms cpu/forward
+window f07 T=08 100 forwards 642485.9 ms total 6424.9 ms/forward 30660.2 ms cpu/forward

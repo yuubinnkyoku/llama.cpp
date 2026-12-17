@@ -1,0 +1,22 @@
+# gate status blocks printed by the follow up holds of this phase
+== NPU gate status 2026-12-17 02:23:35 ==
+lock:   HELD project=oasis pid=105725 since=2026-12-17 02:23:06 age=1s src=heartbeat
+token:  oasis pid=105725 at=2026-12-17 02:23:06
+mem:    MemAvailable=9 GB (9949004 kB)
+02:23:39 == arm c1 start frames 2 steps 100 extra [] batt 490
+--
+== NPU gate status 2026-12-17 02:33:00 ==
+lock:   HELD project=oasis pid=105725 since=2026-12-17 02:23:06 age=1s src=heartbeat
+token:  oasis pid=105725 at=2026-12-17 02:23:06
+mem:    MemAvailable=9 GB (9927144 kB)
+
+== NPU gate status 2026-12-17 02:34:56 ==
+lock:   HELD project=oasis pid=108394 since=2026-12-17 02:34:30 age=1s src=heartbeat
+token:  oasis pid=108394 at=2026-12-17 02:34:30
+mem:    MemAvailable=9 GB (10005472 kB)
+02:35:03 == arm old bin md5 553fbe5c8bfb96757339e6fb10e46a14 device 553fbe5c8bfb96757339e6fb10e46a14 batt 440
+--
+== NPU gate status 2026-12-17 02:42:14 ==
+lock:   HELD project=oasis pid=108394 since=2026-12-17 02:34:30 age=0s src=heartbeat
+token:  oasis pid=108394 at=2026-12-17 02:34:30
+mem:    MemAvailable=9 GB (9859116 kB)

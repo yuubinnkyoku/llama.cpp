@@ -1,0 +1,6 @@
+02:35:03 == arm old bin md5 553fbe5c8bfb96757339e6fb10e46a14 device 553fbe5c8bfb96757339e6fb10e46a14 batt 440
+02:37:46 == arm old rc 0 end batt 470
+window f01 T=02 100 forwards  159721.2 ms total   1597.2 ms/forward  11245.5 ms cpu/forward
+02:38:37 == arm new bin md5 4896f81b2a9e898bf56d4c398c4a6e80 device 4896f81b2a9e898bf56d4c398c4a6e80 batt 460
+02:41:24 == arm new rc 0 end batt 470
+window f01 T=02 100 forwards  163400.8 ms total   1634.0 ms/forward  11583.4 ms cpu/forward

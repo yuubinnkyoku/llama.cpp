@@ -1,0 +1,6 @@
+00:34:44 battery before   AC powered: true   USB powered: false   status: 2   level: 90   temperature: 330   Capacity level: -1 
+00:34:45 uptime 332087.78 1566391.88
+00:34:47 mem before MemAvailable: 8158604 kB
+02:21:05 == mem end MemAvailable: 9580088 kB
+02:21:06 == battery end   AC powered: true   USB powered: false   status: 2   level: 65   temperature: 540   Capacity level: -1 
+02:21:10 == uptime 338472.18 1577927.03
