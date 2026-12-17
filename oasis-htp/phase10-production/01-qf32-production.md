@@ -106,7 +106,7 @@ own f01, and run 2 is 20 percent over. The late windows are the throttled ones o
 |---|---|---|
 | sampler samples at 1 Hz | 2431 | 2349 |
 | MemAvailable at start, lowest | 8.38 GB, 4.12 GB | 9.30 GB, 5.95 GB |
-| swap in use | none recorded | none recorded |
+| swap in use | no value recorded | no value recorded |
 | battery temperature start, peak | 33.0 C, 53.0 C | 42.0 C, 55.0 C |
 | skin sensor peak | 57.4 C | 58.1 C |
 | vector core sensor peak | 103.8 C | 103.5 C |
@@ -147,6 +147,7 @@ mem:    MemAvailable=9 GB (9927144 kB)
 - The phone was on the charger when run 1 started (`AC powered: true`, 33.0 C) and off it later in
   the run; run 2 was on the charger for its whole length. The W7 record carries no battery trace, so
   the charger state of the record night is unknown. This is the main uncontrolled difference.
+- The sampler reads VmSwap from `/proc/<cli>/status`, and the shell is not allowed to read that file for the CLI process, so every swap column is empty. The absence of a swap figure is not evidence that the run did not swap.
 - `gate.sh` cannot read MemAvailable when more than one adb device is attached, because its probe has
   no `-s`. During this session the phone showed three serials (USB, tailnet, USB net) and the status
   command printed `端末到達不能`. A call that sets `NPU_ADB_SERIAL` avoids this; the hold above was
