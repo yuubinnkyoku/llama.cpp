@@ -88,9 +88,15 @@ of 8 in the app, and the app has never produced a frame that differs.
 | skin sensor peak | 51.7 C |
 | vector core sensor peak, median | 104.2 C, 93.4 C |
 | CPU0 zone peak | 104.3 C |
+| CPU0 frequency median, range | 1113 MHz, 787 to 3629 MHz |
+| CPU6 frequency median | 768 MHz |
 | DDR sensor peak | 86.1 C |
 | MemAvailable lowest | 6.06 GB |
 | samples with no CLI pid | 82 at the tail, which is the kill |
+
+The clock profile is the same floor the W10 runs and the W7 record sat on: 1113 MHz on the little
+cluster and 768 MHz on the big one, so the throttle state is not what separates the completed W6 run
+from this one.
 
 ## What this says about the hypothesis
 
