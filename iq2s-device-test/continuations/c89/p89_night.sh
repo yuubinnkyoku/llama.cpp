@@ -19,8 +19,13 @@ COOL_WAIT_MAX=${COOL_WAIT_MAX:-900}
 COOL_CAP_MIN=${COOL_CAP_MIN:-3000000}
 mkdir -p "$OUT"
 
-adb connect 100.108.106.81:5555 >/dev/null 2>&1
 SER=${ANDROID_SERIAL:-$(adb devices | awk 'NR>1 && $2=="device"{print $1; exit}')}
+if [ -z "${SER:-}" ]; then
+    # only touch the wireless route when nothing is attached (a second transport
+    # makes the bare `adb` calls inside gate.sh ambiguous)
+    adb connect 100.108.106.81:5555 >/dev/null 2>&1
+    SER=$(adb devices | awk 'NR>1 && $2=="device"{print $1; exit}')
+fi
 [ -n "${SER:-}" ] || { echo "P89N NO_DEVICE"; exit 3; }
 A() { adb -s "$SER" "$@"; }
 echo "P89N serial $SER"
@@ -85,6 +90,10 @@ case "$MODE" in
         ;;
     c3)
         run_bench c3 1 65
+        ;;
+    one)
+        # generic: TAG=..., NGL=..., REP=...
+        run_bench "${TAG:?tag required}" "${REP:-1}" "${NGL:-65}"
         ;;
     b)
         run_bench b2 3 44
