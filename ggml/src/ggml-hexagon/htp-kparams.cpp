@@ -745,11 +745,6 @@ static bool htp_matmul_is_hmx_eligible(
         return false;
     }
 
-    // TQ1_0 has no HMX weight path yet, so it runs on the HVX tiled kernels only
-    if (wtype == GGML_TYPE_TQ1_0) {
-        return false;
-    }
-
     if (ne00 % HTP_TENSOR_TILE_N_COLS != 0 && !flat_k_pad) {
         return false;
     }
@@ -803,6 +798,10 @@ static inline size_t htp_mm_scale_vtcm_bytes(const struct ggml_tensor * src0, en
 
 static inline bool htp_mm_use_fwht(int wtype, const struct ggml_tensor * act) {
     if (opt_mm_fwht <= 0) {
+        return false;
+    }
+    // the TQ1_0 w8a8 path is only tested without the FWHT rotation
+    if (wtype == GGML_TYPE_TQ1_0) {
         return false;
     }
     if (opt_mm_fwht >= 2) {

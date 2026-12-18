@@ -834,6 +834,57 @@ static __attribute__((always_inline)) inline void rescale_q2_0_weight_superblock
 }
 DEFINE_RESCALE_WEIGHT_SUPERBLOCK_BOTH_ENTRIES(q2_0)
 
+// TQ1_0: code 0/1/2 is -1/0/+1 times d, same 2-bit code layout as Q2_0 but in a 256-column tile.
+// Values without shift are only -1..1, so use the Q2_0 shift of 5 and scale factor 4/127.
+static __attribute__((always_inline)) inline void rescale_tq1_0_weight_superblock_impl(
+        const uint8_t * restrict src_base,
+        uint8_t * restrict dst_wt,
+        float * restrict dst_scales,
+        HVX_Vector * restrict bias_out,
+        uint32_t tiles_per_group,
+        size_t dst_tile_stride,
+        bool use_fwht) {
+
+    const size_t     tile_stride = htp_tensor_get_tile_padded_size(HTP_TYPE_TQ1_0);
+    const uint32_t   raw_tiles   = tiles_per_group >> 3;
+    const HVX_Vector mask_03     = Q6_Vb_vsplat_R(0x03);
+    const HVX_Vector i32         = Q6_Vb_vsplat_R(32);
+    const HVX_Vector v_abs_mask  = Q6_Vh_vsplat_R(0x7fff);
+    HVX_Vector v_max_sc = Q6_V_vzero();
+    for (uint32_t rt = 0; rt < raw_tiles; ++rt) {
+        const uint8_t * tile_src = src_base + (size_t) rt * tile_stride;
+        v_max_sc = Q6_Vhf_vmax_VhfVhf(v_max_sc, Q6_V_vand_VV(hvx_vmem(tile_src + HTP_TENSOR_TILE_TQ1_0_CODE_BYTES), v_abs_mask));
+    }
+
+    HVX_Vector v_max_sf, v_inv127_qf;
+    hmx_w8a8_inv127_from_max_f16(v_max_sc, &v_max_sf, &v_inv127_qf);
+
+    HVX_Vector v_sum_w = Q6_V_vzero();
+    HVX_Vector v_l1_w  = Q6_V_vzero();
+
+    for (uint32_t rt = 0; rt < raw_tiles; ++rt) {
+        const HVX_Vector * vptr   = (const HVX_Vector *) (src_base + (size_t) rt * tile_stride);
+        HVX_Vector         v_m_b4 = hmx_w8a8_m_b4_from_f16(vptr[HTP_TENSOR_TILE_TQ1_0_CODE_BYTES / 128], v_inv127_qf);
+
+        for (uint32_t sub = 0; sub < 8; ++sub) {
+            HVX_Vector * tile_dst = (HVX_Vector *) (dst_wt + (size_t) (8 * rt + sub) * dst_tile_stride);
+            HVX_Vector   fwht_lo[8], fwht_hi[8];
+            #pragma unroll
+            for (int i = 0; i < 4; ++i) {
+                HVX_Vector v_q0 = Q6_Vb_vsub_VbVb(Q6_Vh_vasl_VhR(unpack_q3_k_low2(vptr + 2 * sub, 2 * i + 0, mask_03), 5), i32);
+                HVX_Vector v_q1 = Q6_Vb_vsub_VbVb(Q6_Vh_vasl_VhR(unpack_q3_k_low2(vptr + 2 * sub, 2 * i + 1, mask_03), 5), i32);
+                hmx_w8a8_rescale_pair_wb_ex(v_q0, v_q1, v_m_b4, tile_dst, i, &v_sum_w, &v_l1_w, fwht_lo, fwht_hi, use_fwht);
+            }
+            if (use_fwht) {
+                hmx_w8a8_fwht32_s345_store(fwht_lo, fwht_hi, tile_dst, &v_sum_w, &v_l1_w, 5);
+            }
+        }
+    }
+
+    hmx_w8a8_emit_scales_and_bias(v_max_sf, use_fwht ? (0.5f / 127.0f) : (4.0f / 127.0f), v_sum_w, v_l1_w, dst_scales, bias_out);
+}
+DEFINE_RESCALE_WEIGHT_SUPERBLOCK_BOTH_ENTRIES(tq1_0)
+
 static __attribute__((always_inline)) inline void rescale_nvfp4_weight_superblock_impl(
         const uint8_t * restrict src_base,
         uint8_t * restrict dst_wt,
@@ -1531,6 +1582,7 @@ static inline void resolve_int_weight_rescale_fns(
         case HTP_TYPE_Q5_0:    RESOLVE_RESCALE_FNS(q5_0);    break;
         case HTP_TYPE_Q1_0:    RESOLVE_RESCALE_FNS(q1_0);    break;
         case HTP_TYPE_Q2_0:    RESOLVE_RESCALE_FNS(q2_0);    break;
+        case HTP_TYPE_TQ1_0:   RESOLVE_RESCALE_FNS(tq1_0);   break;
         case HTP_TYPE_NVFP4:   RESOLVE_RESCALE_FNS(nvfp4);   break;
         case HTP_TYPE_F8_E4M3: RESOLVE_RESCALE_FNS(f8_e4m3); break;
         case HTP_TYPE_Q3_K:    RESOLVE_RESCALE_FNS(q3_k);    break;
