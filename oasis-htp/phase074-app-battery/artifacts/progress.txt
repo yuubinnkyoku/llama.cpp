@@ -1,0 +1,128 @@
+02:39:25 serial 100.108.106.81:5555 apk /d/tmp/oasis-w73/app-w73.apk limit 4500s cool 410 start_at [03:00:00]
+02:39:28 uptime start 512369.66 2475056.10
+== NPU gate status 2026-12-19 02:39:29 ==
+lock:   HELD project=oasis pid=6913 since=2026-12-19 02:39:19 age=1s src=heartbeat
+token:  oasis pid=6913 at=2026-12-19 02:39:19
+mem:    MemAvailable=9 GB (10396636 kB)
+02:39:38 hold until 03:00:00 for the night window
+03:00:14 window open at 03:00:14
+03:00:20 == preflight awake
+03:00:22 awake 1 Awake
+03:00:26 awake 2 Awake
+03:00:29 awake 3 Awake
+03:00:33 awake 4 Awake
+03:00:37 awake 5 Awake
+03:00:40 awake 6 Awake
+03:00:44 awake 7 Awake
+03:00:47 awake 8 Awake
+03:00:51 awake 9 Awake
+03:00:54 awake 10 Awake
+03:00:58 battery at start   AC powered: true   status: 2   level: 90   temperature: 270   Charging state: 0   Capacity level: -1 
+03:01:02 conditions at 03:01:01: ac=true level=90   AC powered: true   status: 2   level: 90   temperature: 270   Charging state: 0   Capacity level: -1 
+03:01:02 waiting for the charger to be removed, ac=true level=90
+03:01:26 waiting for the charger to be removed, ac=true level=90
+03:01:51 waiting for the charger to be removed, ac=true level=90
+03:02:14 waiting for the charger to be removed, ac=true level=90
+03:02:38 waiting for the charger to be removed, ac=true level=90
+03:03:01 waiting for the charger to be removed, ac=true level=90
+03:03:24 waiting for the charger to be removed, ac=true level=90
+03:03:47 waiting for the charger to be removed, ac=true level=90
+03:04:10 waiting for the charger to be removed, ac=true level=90
+03:04:35 waiting for the charger to be removed, ac=true level=90
+03:04:58 waiting for the charger to be removed, ac=true level=90
+03:05:20 waiting for the charger to be removed, ac=true level=90
+03:05:43 waiting for the charger to be removed, ac=true level=90
+03:06:07 waiting for the charger to be removed, ac=true level=90
+03:06:32 waiting for the charger to be removed, ac=true level=90
+03:06:57 waiting for the charger to be removed, ac=true level=90
+03:07:26 waiting for the charger to be removed, ac=true level=90
+03:07:53 waiting for the charger to be removed, ac=true level=90
+03:08:16 waiting for the charger to be removed, ac=true level=90
+03:08:40 waiting for the charger to be removed, ac=true level=90
+03:09:03 waiting for the charger to be removed, ac=true level=90
+03:09:26 waiting for the charger to be removed, ac=true level=90
+03:09:49 waiting for the charger to be removed, ac=true level=90
+03:10:13 waiting for the charger to be removed, ac=true level=90
+03:10:36 waiting for the charger to be removed, ac=true level=90
+03:10:59 waiting for the charger to be removed, ac=true level=90
+03:11:42 waiting for the charger to be removed, ac=true level=90
+03:12:32 waiting for the charger to be removed, ac=true level=90
+03:13:23 waiting for the charger to be removed, ac=true level=90
+03:14:15 waiting for the charger to be removed, ac=true level=90
+03:15:02 waiting for the charger to be removed, ac=true level=90
+03:15:48 waiting for the charger to be removed, ac=true level=90
+03:16:34 waiting for the charger to be removed, ac=true level=90
+03:17:21 waiting for the charger to be removed, ac=true level=90
+03:18:05 waiting for the charger to be removed, ac=true level=90
+03:18:51 waiting for the charger to be removed, ac=true level=90
+03:19:21 waiting for the charger to be removed, ac=true level=90
+03:19:45 waiting for the charger to be removed, ac=true level=90
+03:20:09 waiting for the charger to be removed, ac=true level=90
+03:20:32 waiting for the charger to be removed, ac=true level=90
+03:20:57 waiting for the charger to be removed, ac=true level=90
+03:21:21 waiting for the charger to be removed, ac=true level=90
+03:21:45 waiting for the charger to be removed, ac=true level=90
+03:22:08 waiting for the charger to be removed, ac=true level=90
+03:22:32 waiting for the charger to be removed, ac=true level=90
+03:22:55 waiting for the charger to be removed, ac=true level=90
+03:23:19 waiting for the charger to be removed, ac=true level=90
+03:23:42 waiting for the charger to be removed, ac=true level=90
+03:24:06 waiting for the charger to be removed, ac=true level=90
+03:24:29 waiting for the charger to be removed, ac=true level=90
+03:24:52 waiting for the charger to be removed, ac=true level=90
+03:25:15 waiting for the charger to be removed, ac=true level=90
+03:25:38 waiting for the charger to be removed, ac=true level=90
+03:26:01 waiting for the charger to be removed, ac=true level=90
+03:26:25 waiting for the charger to be removed, ac=true level=90
+03:26:48 waiting for the charger to be removed, ac=true level=90
+03:27:10 waiting for the charger to be removed, ac=true level=90
+03:27:34 waiting for the charger to be removed, ac=true level=90
+03:27:57 waiting for the charger to be removed, ac=true level=90
+03:28:19 waiting for the charger to be removed, ac=true level=90
+03:28:43 waiting for the charger to be removed, ac=true level=90
+03:29:06 waiting for the charger to be removed, ac=true level=90
+03:29:29 waiting for the charger to be removed, ac=true level=90
+03:29:52 waiting for the charger to be removed, ac=true level=90
+03:30:15 waiting for the charger to be removed, ac=true level=90
+03:30:38 waiting for the charger to be removed, ac=true level=90
+03:31:02 waiting for the charger to be removed, ac=true level=90
+03:31:25 waiting for the charger to be removed, ac=true level=90
+03:31:47 waiting for the charger to be removed, ac=true level=90
+03:32:10 waiting for the charger to be removed, ac=true level=90
+03:32:33 waiting for the charger to be removed, ac=true level=90
+03:32:56 waiting for the charger to be removed, ac=true level=90
+03:33:19 waiting for the charger to be removed, ac=true level=90
+03:33:42 waiting for the charger to be removed, ac=true level=90
+03:34:05 waiting for the charger to be removed, ac=true level=90
+03:34:28 waiting for the charger to be removed, ac=true level=90
+03:34:52 waiting for the charger to be removed, ac=true level=90
+03:35:14 waiting for the charger to be removed, ac=true level=90
+03:35:38 waiting for the charger to be removed, ac=true level=90
+03:36:03 waiting for the charger to be removed, ac=true level=90
+03:36:27 waiting for the charger to be removed, ac=true level=90
+03:36:51 waiting for the charger to be removed, ac=true level=90
+03:37:15 waiting for the charger to be removed, ac=true level=90
+03:37:39 waiting for the charger to be removed, ac=true level=90
+03:38:03 waiting for the charger to be removed, ac=true level=90
+03:38:56 waiting for the charger to be removed, ac=true level=90
+03:39:53 waiting for the charger to be removed, ac=true level=90
+03:40:41 waiting for the charger to be removed, ac=true level=90
+03:41:27 waiting for the charger to be removed, ac=true level=90
+03:42:14 waiting for the charger to be removed, ac=true level=90
+03:42:59 waiting for the charger to be removed, ac=true level=90
+03:43:47 waiting for the charger to be removed, ac=true level=90
+03:44:39 waiting for the charger to be removed, ac=true level=90
+03:45:04 waiting for the charger to be removed, ac=true level=90
+03:45:28 waiting for the charger to be removed, ac=true level=90
+03:45:51 waiting for the charger to be removed, ac=true level=90
+03:46:15 waiting for the charger to be removed, ac=true level=90
+03:46:38 waiting for the charger to be removed, ac=true level=90
+03:47:17 waiting for the charger to be removed, ac=true level=90
+03:48:00 waiting for the charger to be removed, ac=true level=90
+03:48:43 waiting for the charger to be removed, ac=true level=90
+03:49:26 waiting for the charger to be removed, ac=true level=90
+03:50:16 NOT RUN: still charging at 03:50:00, no unplug
+== NPU gate status 2026-12-19 03:50:31 ==
+lock:   HELD project=oasis pid=6913 since=2026-12-19 02:39:19 age=7s src=heartbeat
+token:  oasis pid=6913 at=2026-12-19 02:39:19
+mem:    端末到達不能（adbを確認）

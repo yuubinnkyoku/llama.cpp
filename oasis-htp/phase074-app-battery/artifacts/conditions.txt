@@ -1,0 +1,30 @@
+# W7.4 start condition lines from progress.txt
+02:39:25 serial 100.108.106.81:5555 apk /d/tmp/oasis-w73/app-w73.apk limit 4500s cool 410 start_at [03:00:00]
+02:39:28 uptime start 512369.66 2475056.10
+== NPU gate status 2026-12-19 02:39:29 ==
+lock:   HELD project=oasis pid=6913 since=2026-12-19 02:39:19 age=1s src=heartbeat
+token:  oasis pid=6913 at=2026-12-19 02:39:19
+mem:    MemAvailable=9 GB (10396636 kB)
+02:39:38 hold until 03:00:00 for the night window
+03:00:14 window open at 03:00:14
+03:00:22 awake 1 Awake
+03:00:54 awake 10 Awake
+03:00:58 battery at start   AC powered: true   status: 2   level: 90   temperature: 270   Charging state: 0   Capacity level: -1 
+03:01:02 conditions at 03:01:01: ac=true level=90   AC powered: true   status: 2   level: 90   temperature: 270   Charging state: 0   Capacity level: -1 
+03:01:02 waiting for the charger to be removed, ac=true level=90
+03:01:26 waiting for the charger to be removed, ac=true level=90
+03:01:51 waiting for the charger to be removed, ac=true level=90
+03:02:14 waiting for the charger to be removed, ac=true level=90
+03:02:38 waiting for the charger to be removed, ac=true level=90
+03:03:01 waiting for the charger to be removed, ac=true level=90
+03:03:24 waiting for the charger to be removed, ac=true level=90
+03:03:47 waiting for the charger to be removed, ac=true level=90
+... (102 waiting lines in all, see progress.txt)
+
+mem:    MemAvailable=9 GB (10396636 kB)
+03:49:26 waiting for the charger to be removed, ac=true level=90
+03:50:16 NOT RUN: still charging at 03:50:00, no unplug
+== NPU gate status 2026-12-19 03:50:31 ==
+lock:   HELD project=oasis pid=6913 since=2026-12-19 02:39:19 age=7s src=heartbeat
+token:  oasis pid=6913 at=2026-12-19 02:39:19
+mem:    端末到達不能（adbを確認）

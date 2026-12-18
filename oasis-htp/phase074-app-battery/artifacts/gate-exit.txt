@@ -1,0 +1,5 @@
+GATE_RC=9
+gate.log tail:
+03:49:26 waiting for the charger to be removed, ac=true level=90
+Failed to write while dumping service power: Broken pipe
+03:50:16 NOT RUN: still charging at 03:50:00, no unplug

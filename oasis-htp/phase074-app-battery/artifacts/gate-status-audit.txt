@@ -1,0 +1,26 @@
+# gate status at the acquire and at NOT RUN, plus the audit trail of this hold
+== NPU gate status 2026-12-19 02:39:29 ==
+lock:   HELD project=oasis pid=6913 since=2026-12-19 02:39:19 age=1s src=heartbeat
+token:  oasis pid=6913 at=2026-12-19 02:39:19
+mem:    MemAvailable=9 GB (10396636 kB)
+
+== NPU gate status 2026-12-19 03:50:31 ==
+lock:   HELD project=oasis pid=6913 since=2026-12-19 02:39:19 age=7s src=heartbeat
+token:  oasis pid=6913 at=2026-12-19 02:39:19
+mem:    端末到達不能（adbを確認）
+
+[2026-12-19 02:33:07] ACQUIRE project=oasis pid=6450 ownerid=6450.1797615184
+[2026-12-19 02:33:32] RELEASE project=inkling2-hexagon pid=6084
+[2026-12-19 02:34:58] MEM_UNREACHABLE project=oasis need_kb=2097152
+[2026-12-19 02:35:14] RELEASE project=oasis pid=6450
+[2026-12-19 02:35:35] ACQUIRE project=tq1_0 pid=6186 ownerid=6186.1797615015
+[2026-12-19 02:39:18] RELEASE project=tq1_0 pid=6186
+[2026-12-19 02:39:20] ACQUIRE project=oasis pid=6913 ownerid=6913.1797615487
+[2026-12-19 02:49:46] TIMEOUT project=inkling2-hexagon holder=oasis
+[2026-12-19 03:02:51] TIMEOUT project=inkling2-hexagon holder=oasis
+[2026-12-19 03:19:06] TIMEOUT project=inkling2-hexagon holder=oasis
+[2026-12-19 03:29:39] TIMEOUT project=inkling2-hexagon holder=oasis
+[2026-12-19 03:44:43] TIMEOUT project=inkling2-hexagon holder=oasis
+[2026-12-19 03:59:32] RELEASE project=oasis pid=6913
+[2026-12-19 03:59:33] ACQUIRE project=tq1_0 pid=7303 ownerid=7303.1797615587
+[2026-12-19 04:03:37] RELEASE project=tq1_0 pid=7303
