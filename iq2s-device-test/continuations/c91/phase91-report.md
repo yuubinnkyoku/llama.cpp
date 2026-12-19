@@ -20,7 +20,8 @@
    ngl 65 では **5 RPC / token** (n_ops 1, 10, 1, 1, 1706)。ngl 44 の 89 RPC/token (Phase 89 e2 再解析) から激減。
 3. 5 RPC の内訳: 4 つの小 split (1/10/1/1 ops、合計 ~0.3 ms) + 1 つの大宝 (1706 ops、T_htp の 99%)。
 4. 計装: dispatch 3.25 ms/token、dspqueue_write 0.014 ms/token、wait (flush_pending) 114.6 ms/token。
-   wait は DSP 実行時間 (T_htp) をほぼ含む。**T_wall − T_htp の 17.9 ms のうち、計装で直接押さえられた host 分は ~3-6 ms。残り ~15-21 ms は未計装** (§4.3)。
+   wait は DSP 実行時間 (T_htp) をほぼ含む。**T_wall − T_htp の 17.9-19.1 ms は
+   scheduler split ループのオーバーヘッド ~21 ms + backend dispatch 3.25 ms + dspqueue_write 0.014 ms** (h3 で確認, §4.3)。
 5. **cap 比例則は支持されない**。`scaling_max_freq` は run 中に変わり、実際の `scaling_cur_freq` は cap を超えて動いた (h2: cap0max 0.88 GHz で cur 3.19 GHz を観測)。同じ cap 表示でも tg は 1.42-5.21 と数倍ぶれる。
 
 ## 1. 目標0: 事前準備
@@ -140,6 +141,7 @@ DSP (htp-v81) は Phase 90 のまま (Phase 91 の変更は host のみ)。
 | g4 | 12:01 | 1.79 -> 1.67 | 78.8 -> 74.6 | 1.42 | 704.2 |
 | g5 | 12:03 | 1.67 -> 1.67 | 73.4 -> 73.4 | 1.93 | 518.1 |
 | h2 (n=16) | 12:25 | 0.88 -> 0.88 | 38.4 -> 39.6 | 1.46 | 684.9 |
+| h3 (n=128, htim+LLAMAT) | 13:22 | 0.88 -> 2.496 | 46.9 -> 53.8 | 2.71 | 369.0 |
 
 - 両端で cap が同じなのは **h1 (3.63), g2 (2.11), g5 (1.67), h2 (0.88)**。
   「3 run の median」は同じ条件で 3 回そろわなかった (cap が run ごとに動く)。h1 が唯一の clean 3.63 run。
@@ -237,14 +239,14 @@ p1 (llama-completion, -c 512, -n 24):
 - **wait 114.64 ms の大半は DSP の実算 (T_htp 119.97-121.16 ms) そのもの**。
   wait − T_htp = **-5 から -6.6 ms** (cross-run のズレ) = ほぼ 0。
   -> 同期待ち「そのもの」のオーバーヘッドは小さい。
-- **T_wall 139.08 − (graph 3.25 + rpc 0.014 + wait 114.64) = 21.2 ms (15.2%) が未計装。**
+- **T_wall 139.08 − (graph 3.25 + rpc 0.014 + wait 114.64) = 21.2 ms (15.2%) が残る。**
+  h3 でこれは **scheduler split ループのオーバーヘッド**と分かった (§4.3)。
   T_host (定義: T_wall − T_htp) 17.9-19.1 ms と比べると、残差は 15-21 ms。
-  この中身は h3 (llama-context タイマー) で確認する (§4.3)。
 - T_host の内訳 (定義 T_wall − T_htp = 19.1 ms, op 総和):
   - dispatch 3.25 ms (17%)
   - rpc 0.014 ms (0.1%)
   - wait のうち T_htp でない分 ~0 (cross-run で −6.6 と出たので実質 0 付近)
-  - **未計装 15-21 ms (大半)** -- §4.3
+  - **scheduler split ループ 21.2 ms (大半)** -- h3 で確認 (§4.3)
 
 ### 4.2 h2 の HOSTTIMING (cap 0.88 両端、n=16, 1518-op)
 
@@ -266,7 +268,34 @@ p1 (llama-completion, -c 512, -n 24):
 
 ### 4.3 h3: llama-context タイマー (decode / graph_compute 全体)
 
-(TBD 記入)
+h3 = h1 と同じ n=128 (n_ctx=128, 1706-op graph) で、HOSTTIMING に加えて `LLAMAT decode` と
+`LLAMAT graph_compute` を取った run。cap0max 0.88 -> 2.496 GHz、cur0avg 1.736 GHz (28 サンプル)、
+tz0 46.9 -> 53.8 C、tg128 2.71 t/s (= T_wall 369.0 ms)。途中で cap が上がった mixed state なので
+全 128 token と最後の 64 token (fast 区間) を分けて見る (warmup 1 token は除いた)。
+
+| 区間 | decode = T_wall | LLAMAT graph_compute | hosttiming graph (backend dispatch) | hosttiming wait | scheduler 等 (gc − graph − rpc) | decode − (wait + graph) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 全 128 token | 369.0 | 239.5 | 22.8 | 129.8 | 216.6 | 216.4 |
+| 最後の 64 token (fast 区間) | 149.3 | 33.5 | 4.4 | 116.2 | **29.1** | 28.7 |
+
+- **decode = wait + graph_compute(全体) がほぼ完全一致** (全 128: 129.8 + 239.5 = 369.3 vs 369.0)。
+  decode の中で graph_compute の外にある時間は、実質 wait (flush_pending) だけ。
+  → wait は「graph_compute の外」で起きる = 前のトークンの DSP 完了待ち (set_inputs 経由の flush_sync とみられる)。
+- **graph_compute(全体) のうち backend dispatch (graph) と rpc を除いた 29.1 ms (fast 区間) が
+  scheduler split ループのオーバーヘッド** (10 split の入力 copy, event record 等の合計。内訳は未計装)。
+  10 split で ~2.9 ms/split。
+- h1 (3.63) の同じ差し引き: T_wall 139.1 − wait 114.6 − graph 3.25 = **21.2 ms** -> これが h1 の scheduler 等。
+- まとめ (h1, cap 3.63): T_wall 139.08 ms =
+  - wait 114.64 ms (≈ T_htp の DSP 実行時間; T_htp 119.97-121.16 の 95-96%)
+  - backend dispatch (enqueue loop) 3.25 ms
+  - scheduler split ループ 21.2 ms (未細分)
+  - dspqueue_write 0.014 ms
+  - 合計 139.1 ms (端数 ~0)
+- T_host = T_wall − T_htp = 17.9-19.1 ms (13-14%)。その内訳:
+  scheduler ~21.2 ms が大半 (T_htp を wait で置いた場合 24.5 ms の 86%)、dispatch 3.25 ms (13%)、
+  rpc 0.014 ms (~0.1%)。wait の T_htp 超過分は cross-run のずれの範囲で ~0。
+- 低 cap 混ざり (全 128) では scheduler 等が 216.6 ms に膨らむ。h2 (0.88) の dispatch 140 ms と同じ傾向
+  (cap が下がると host 側の sched/dispatch が 20-40 倍に悪化する)。
 
 ## 5. 温度・電池・MemAvailable
 
@@ -287,9 +316,11 @@ p1 (llama-completion, -c 512, -n 24):
   -> decode は DSP 計算律速で、ホスト仲介は主要因ではない。**実装案件 (RPC バッチ化 / DSP-resident graph) の優先度は下がる**。
 - RPC は per scheduler split (1 graph_compute = 1 opbatch = 1 dspqueue_write)。ngl 65 で **5 回/token**。
   - 発行 (dspqueue_write) そのもの 0.014 ms/token、dispatch 3.25 ms/token。
-  - RPC バッチ化で削れるのは高々 dispatch + wait のはみ出し ≈ 3-6 ms (T_wall の 2-4%)。
+  - RPC バッチ化で削れるのは高々 dispatch 3.25 ms + rpc 0.014 ms (T_wall の 2.3%)。
+    (scheduler split ループの 21.2 ms は別物で、RPC バッチ化では減らない)
     **ngl 44 時代の 89 RPC/token は、ngl 65 にすることで既に 5 回に減っている** (§3.1)。
   - DSP-resident graph の上限も同じ 13-14% (T_host 全体 17.9-19.1 ms) の削減。
+    内訳は scheduler 21.2 ms + dispatch 3.25 ms。scheduler ループの削減が主対象。
 - **cap が下がると host 支配になる**: h2 (cap0max 0.88) では T_host 568 ms (83%)、dispatch 140 ms。
   「T_host が cap に比例しない」(比例超過) -> 判定基準「次フェーズは再切り分け」にも当たる。
   - 具体の正体は未確定。dispatch の 43 倍悪化 (3.25->140.4 ms) と、未計装 21->429 ms の 20 倍悪化が同時に起きる。
@@ -301,7 +332,8 @@ p1 (llama-completion, -c 512, -n 24):
 
 ## 7. 問題点・質問
 
-1. **T_host の残差 (~15-21 ms, 3.63) の正体** (§4.3 の h3 で追記)。
+1. T_host の残差は h3 で **scheduler split ループのオーバーヘッド**と判明 (§4.3)。ただし
+   scheduler ループの中身 (入力 copy / event / etc.) の内訳はまだ未計装。10 split で ~2.1-2.9 ms/split。
 2. **n_ctx による op 数の差 (1706 vs 1518)**: 原因不明。n_ctx=128 と 16/512 で差。
    比較のときは n_ctx を揃える必要がある (llama-bench は n_ctx=n_prompt+n_gen を自動設定)。
 3. **cap0max は当てにならない**: cur_freq サンプル (h2: avg 1.169 / max 3.19 GHz, cap0max 0.88) の通り governor が動的に変える。
@@ -326,5 +358,6 @@ p1 (llama-completion, -c 512, -n 24):
 
 - `766e09c66` scripts(c91)
 - `1a8cee184` hexagon: phase 91 TEMP host timing probes (not for upstream)
-- `...` llama-context timing (follow-up)
-- `...` docs(c91) report
+- `1a49b81d7` llama-context: phase 91 TEMP decode and graph_compute timing (not for upstream)
+- `7449611d8` docs(c91): phase 91 report (h3 の節はこのあと追記)
+- 本更新 (h3 の節 + 結論の修正) が tip
