@@ -18,10 +18,23 @@
 #include <cinttypes>
 #include <cmath>
 #include <cstring>
+#include <cstdlib>
 #include <limits>
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
+
+// Phase 91 TEMP host timing (GGML_HEXAGON_HOST_TIMING): decode and graph_compute totals.
+struct llama_phase91_timing_guard {
+    int64_t      t0;
+    const char * name;
+    explicit llama_phase91_timing_guard(const char * name) : t0(ggml_time_us()), name(name) {}
+    ~llama_phase91_timing_guard() {
+        if (getenv("GGML_HEXAGON_HOST_TIMING") != nullptr) {
+            fprintf(stderr, "LLAMAT %s us=%lld\n", name, (long long) (ggml_time_us() - t0));
+        }
+    }
+};
 
 //
 // llama_context
@@ -2206,6 +2219,7 @@ static bool needs_raw_logits(const llama_ubatch & ubatch, const std::map<llama_s
 }
 
 int llama_context::decode(const llama_batch_ext & batch_inp) {
+    llama_phase91_timing_guard t_guard("decode");
     if (!memory) {
         LLAMA_LOG_DEBUG("%s: cannot decode batches with this context (calling encode() instead)\n", __func__);
         return encode(batch_inp);
@@ -3210,6 +3224,7 @@ void llama_context::sched_graph_realloc(ggml_backend_sched_t sched, ggml_cgraph 
 ggml_status llama_context::graph_compute(
             ggml_cgraph * gf,
                    bool   batched) {
+    llama_phase91_timing_guard t_guard("graph_compute");
     int n_threads        = batched ? cparams.n_threads_batch : cparams.n_threads;
     ggml_threadpool_t tp = batched ? threadpool_batch        : threadpool;
 
