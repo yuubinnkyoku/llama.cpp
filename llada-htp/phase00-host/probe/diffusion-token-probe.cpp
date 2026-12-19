@@ -3,6 +3,8 @@
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include <iomanip>
+#include <utility>
 #include <vector>
 
 struct probe_callback_data {
@@ -11,6 +13,72 @@ struct probe_callback_data {
 };
 
 static std::vector<std::vector<llama_token>> g_probe_step_tokens;
+
+struct probe_selection {
+    int32_t                  step;
+    int32_t                  total_steps;
+    std::vector<int32_t>     positions;
+    std::vector<llama_token> tokens;
+    std::vector<float>       confidences;
+    std::vector<float>       top1_logits;
+    std::vector<float>       top2_logits;
+};
+
+static std::vector<probe_selection> g_probe_selections;
+
+struct probe_candidates {
+    int32_t                  step;
+    int32_t                  total_steps;
+    std::vector<int32_t>     positions;
+    std::vector<llama_token> tokens;
+    std::vector<float>       confidences;
+    std::vector<float>       top1_logits;
+    std::vector<float>       top2_logits;
+};
+
+static std::vector<probe_candidates> g_probe_candidates;
+
+static void llada_probe_greedy_candidates_callback(int32_t             step,
+                                                   int32_t             total_steps,
+                                                   const int32_t *     positions,
+                                                   const llama_token * tokens,
+                                                   const float *       confidences,
+                                                   const float *       top1_logits,
+                                                   const float *       top2_logits,
+                                                   int32_t             n_tokens,
+                                                   void *              user_data) {
+    (void) user_data;
+    probe_candidates entry;
+    entry.step        = step;
+    entry.total_steps = total_steps;
+    entry.positions.assign(positions, positions + n_tokens);
+    entry.tokens.assign(tokens, tokens + n_tokens);
+    entry.confidences.assign(confidences, confidences + n_tokens);
+    entry.top1_logits.assign(top1_logits, top1_logits + n_tokens);
+    entry.top2_logits.assign(top2_logits, top2_logits + n_tokens);
+    g_probe_candidates.push_back(std::move(entry));
+}
+
+static void llada_probe_greedy_selection_callback(int32_t             step,
+                                                  int32_t             total_steps,
+                                                  const int32_t *     positions,
+                                                  const llama_token * tokens,
+                                                  const float *       confidences,
+                                                  const float *       top1_logits,
+                                                  const float *       top2_logits,
+                                                  int32_t             n_tokens,
+                                                  void *              user_data) {
+    (void) user_data;
+    probe_selection entry;
+    entry.step        = step;
+    entry.total_steps = total_steps;
+    entry.positions.assign(positions, positions + n_tokens);
+    entry.tokens.assign(tokens, tokens + n_tokens);
+    entry.confidences.assign(confidences, confidences + n_tokens);
+    entry.top1_logits.assign(top1_logits, top1_logits + n_tokens);
+    entry.top2_logits.assign(top2_logits, top2_logits + n_tokens);
+    g_probe_selections.push_back(std::move(entry));
+}
 
 static bool llada_probe_step_callback(
         int32_t             step,
@@ -37,6 +105,29 @@ static void write_token_array(std::ofstream & out, const llama_token * tokens, i
     out << "]";
 }
 
+static void write_int_array(std::ofstream & out, const int32_t * values, int32_t n) {
+    out << "[";
+    for (int32_t i = 0; i < n; i++) {
+        if (i > 0) {
+            out << ",";
+        }
+        out << values[i];
+    }
+    out << "]";
+}
+
+static void write_float_array(std::ofstream & out, const float * values, int32_t n) {
+    out << "[";
+    out << std::setprecision(9);
+    for (int32_t i = 0; i < n; i++) {
+        if (i > 0) {
+            out << ",";
+        }
+        out << values[i];
+    }
+    out << "]";
+}
+
 static void llada_probe_generate(
         llama_context *          ctx,
         const llama_token *      input_tokens,
@@ -45,10 +136,16 @@ static void llada_probe_generate(
         const diffusion_params & params,
         int32_t &                n_generated) {
     g_probe_step_tokens.clear();
+    g_probe_selections.clear();
+    g_probe_candidates.clear();
     diffusion_params probe_params = params;
     probe_callback_data callback_data = { params.step_callback, params.step_callback_user_data };
     probe_params.step_callback = llada_probe_step_callback;
     probe_params.step_callback_user_data = &callback_data;
+    probe_params.greedy_selection_callback            = llada_probe_greedy_selection_callback;
+    probe_params.greedy_selection_callback_user_data  = nullptr;
+    probe_params.greedy_candidates_callback           = llada_probe_greedy_candidates_callback;
+    probe_params.greedy_candidates_callback_user_data = nullptr;
 
     diffusion_generate(ctx, input_tokens, output_tokens, n_input, probe_params, n_generated);
 
@@ -75,6 +172,7 @@ static void llada_probe_generate(
     out << "  \"top_k\": " << params.top_k << ",\n";
     out << "  \"top_p\": " << params.top_p << ",\n";
     out << "  \"shift_logits\": " << (params.shift_logits ? "true" : "false") << ",\n";
+    out << "  \"greedy\": " << (params.greedy ? "true" : "false") << ",\n";
     out << "  \"input_tokens\": ";
     write_token_array(out, input_tokens, n_input);
     out << ",\n  \"output_tokens\": ";
@@ -86,6 +184,46 @@ static void llada_probe_generate(
         }
         out << "\n    ";
         write_token_array(out, g_probe_step_tokens[i].data(), static_cast<int32_t>(g_probe_step_tokens[i].size()));
+    }
+    out << "\n  ]";
+    out << ",\n  \"greedy_selections\": [";
+    for (size_t i = 0; i < g_probe_selections.size(); i++) {
+        const probe_selection & s = g_probe_selections[i];
+        if (i > 0) {
+            out << ",";
+        }
+        out << "\n    {\"step\": " << s.step << ", \"total_steps\": " << s.total_steps
+            << ", \"n_tokens\": " << s.positions.size() << ", \"positions\": ";
+        write_int_array(out, s.positions.data(), (int32_t) s.positions.size());
+        out << ", \"tokens\": ";
+        write_token_array(out, s.tokens.data(), (int32_t) s.tokens.size());
+        out << ", \"confidences\": ";
+        write_float_array(out, s.confidences.data(), (int32_t) s.confidences.size());
+        out << ", \"top1_logits\": ";
+        write_float_array(out, s.top1_logits.data(), (int32_t) s.top1_logits.size());
+        out << ", \"top2_logits\": ";
+        write_float_array(out, s.top2_logits.data(), (int32_t) s.top2_logits.size());
+        out << "}";
+    }
+    out << "\n  ]";
+    out << ",\n  \"greedy_candidates\": [";
+    for (size_t i = 0; i < g_probe_candidates.size(); i++) {
+        const probe_candidates & s = g_probe_candidates[i];
+        if (i > 0) {
+            out << ",";
+        }
+        out << "\n    {\"step\": " << s.step << ", \"total_steps\": " << s.total_steps
+            << ", \"n_tokens\": " << s.positions.size() << ", \"positions\": ";
+        write_int_array(out, s.positions.data(), (int32_t) s.positions.size());
+        out << ", \"tokens\": ";
+        write_token_array(out, s.tokens.data(), (int32_t) s.tokens.size());
+        out << ", \"confidences\": ";
+        write_float_array(out, s.confidences.data(), (int32_t) s.confidences.size());
+        out << ", \"top1_logits\": ";
+        write_float_array(out, s.top1_logits.data(), (int32_t) s.top1_logits.size());
+        out << ", \"top2_logits\": ";
+        write_float_array(out, s.top2_logits.data(), (int32_t) s.top2_logits.size());
+        out << "}";
     }
     out << "\n  ]";
     out << "\n}\n";

@@ -24,6 +24,26 @@ typedef bool (*diffusion_step_callback_t)(int32_t             step,
                                           int32_t             n_tokens,
                                           void *              user_data);
 
+typedef void (*diffusion_greedy_selection_callback_t)(int32_t             step,
+                                                      int32_t             total_steps,
+                                                      const int32_t *     positions,
+                                                      const llama_token * tokens,
+                                                      const float *       confidences,
+                                                      const float *       top1_logits,
+                                                      const float *       top2_logits,
+                                                      int32_t             n_tokens,
+                                                      void *              user_data);
+
+typedef void (*diffusion_greedy_candidates_callback_t)(int32_t             step,
+                                                       int32_t             total_steps,
+                                                       const int32_t *     positions,
+                                                       const llama_token * tokens,
+                                                       const float *       confidences,
+                                                       const float *       top1_logits,
+                                                       const float *       top2_logits,
+                                                       int32_t             n_tokens,
+                                                       void *              user_data);
+
 struct diffusion_params {
     int32_t                   steps                   = 0;
     float                     temperature             = 0;
@@ -33,6 +53,11 @@ struct diffusion_params {
     int32_t                   seed                    = 0;
     bool                      visual_mode             = false;
     bool                      shift_logits            = false;  // Shift logits by -1 after decode
+    bool                                   greedy                              = false;
+    diffusion_greedy_selection_callback_t  greedy_selection_callback           = nullptr;
+    void *                                 greedy_selection_callback_user_data = nullptr;
+    diffusion_greedy_candidates_callback_t greedy_candidates_callback          = nullptr;
+    void *                                 greedy_candidates_callback_user_data = nullptr;
 
     float   top_p = 0.;
     int32_t top_k = 0.;

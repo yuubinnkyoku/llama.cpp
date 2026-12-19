@@ -19,6 +19,7 @@ The diffusion CLI supports various parameters to control the generation process:
   - `4`: DIFFUSION_ALGORITHM_CONFIDENCE_BASED - Confidence-based selection (default)
   - More documentation here https://github.com/DreamLM/Dream
 - `--diffusion-visual`: Enable live visualization during generation
+- `--diffusion-greedy`: Use argmax tokens and raw-logit softmax confidence (requires `--temp 0` and `--diffusion-algorithm 4`)
 
 ### Scheduling Parameters
 Choose one of the following scheduling methods:
@@ -30,7 +31,7 @@ Choose one of the following scheduling methods:
 - `--diffusion-block-length`: Block size for block-based scheduling (e.g., 32)
 
 ### Sampling Parameters
-- `--temp`: Temperature for sampling (0.0 = greedy/deterministic, higher = more random)
+- `--temp`: Temperature for sampling (higher = more random; use `--diffusion-greedy` for greedy decoding)
 - `--top-k`: Top-k filtering for sampling
 - `--top-p`: Top-p (nucleus) filtering for sampling
 - `--seed`: Random seed for reproducibility

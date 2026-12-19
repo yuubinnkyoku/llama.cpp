@@ -47,6 +47,38 @@ static float calculate_confidence(const llama_token_data_array & cur_p,
     }
 }
 
+struct diffusion_greedy_result {
+    llama_token token;
+    float       confidence;
+    float       top1_logit;
+    float       top2_logit;
+};
+
+static diffusion_greedy_result calculate_greedy_result(const float * logits, int32_t n_vocab) {
+    llama_token best_id = 0;
+    float       top1    = logits[0];
+    float       top2    = -INFINITY;
+
+    for (int32_t i = 1; i < n_vocab; i++) {
+        const float value = logits[i];
+        if (value > top1) {
+            top2    = top1;
+            top1    = value;
+            best_id = i;
+        } else if (value > top2) {
+            top2 = value;
+        }
+    }
+
+    double sum = 0.0;
+    for (int32_t i = 0; i < n_vocab; i++) {
+        sum += exp((double) logits[i] - top1);
+    }
+
+    const ggml_bf16_t confidence_bf16 = ggml_fp32_to_bf16((float) (1.0 / sum));
+    return { best_id, ggml_bf16_to_fp32(confidence_bf16), top1, top2 };
+}
+
 // Unified transfer count calculation function
 static int32_t calculate_transfer_count(int32_t                      step,
                                         int32_t                      total_steps,
@@ -110,6 +142,16 @@ void diffusion_generate(llama_context *          ctx,
                         int32_t &                n_generated) {
     n_generated = 0;
     if (!ctx || !input_tokens || !output_tokens || n_input <= 0 || params.max_length <= n_input) {
+        return;
+    }
+
+    if (params.greedy && params.temperature > 0.0f) {
+        LOG_ERR("diffusion_generate: greedy mode requires temperature 0\n");
+        return;
+    }
+
+    if (params.greedy && params.algorithm != DIFFUSION_ALGORITHM_CONFIDENCE_BASED) {
+        LOG_ERR("diffusion_generate: greedy mode requires the confidence-based algorithm\n");
         return;
     }
 
@@ -311,41 +353,68 @@ void diffusion_generate(llama_context *          ctx,
             } else {
                 std::vector<std::pair<float, int32_t>> confidences;
                 std::vector<llama_token>               sampled_tokens(mask_positions.size());
+                std::vector<float>                     sampled_confidences(mask_positions.size(), 0.0f);
+                std::vector<float>                     sampled_top1_logits(mask_positions.size(), 0.0f);
+                std::vector<float>                     sampled_top2_logits(mask_positions.size(), 0.0f);
 
                 for (size_t i = 0; i < mask_positions.size(); i++) {
                     int32_t       pos        = mask_positions[i];
                     const float * pos_logits = get_logits_for_pos(pos);
 
-                    for (int32_t token_id = 0; token_id < n_vocab; token_id++) {
-                        candidates[token_id].logit = pos_logits[token_id];
-                        candidates[token_id].p     = 0.0f;
-                        candidates[token_id].id    = token_id;
+                    llama_token sampled_token = 0;
+                    float       conf          = 0.0f;
+
+                    if (params.greedy) {
+                        const diffusion_greedy_result greedy = calculate_greedy_result(pos_logits, n_vocab);
+                        sampled_token                        = greedy.token;
+                        conf                                 = greedy.confidence;
+                        sampled_top1_logits[i]               = greedy.top1_logit;
+                        sampled_top2_logits[i]               = greedy.top2_logit;
+                    } else {
+                        for (int32_t token_id = 0; token_id < n_vocab; token_id++) {
+                            candidates[token_id].logit = pos_logits[token_id];
+                            candidates[token_id].p     = 0.0f;
+                            candidates[token_id].id    = token_id;
+                        }
+
+                        llama_token_data_array cur_p = {
+                            candidates.data(),
+                            candidates.size(),
+                            -1,
+                            false,
+                        };
+
+                        llama_sampler_apply(sampler, &cur_p);
+                        sampled_token = cur_p.data[cur_p.selected].id;
+
+                        conf = calculate_confidence(cur_p, params.algorithm, rng);
                     }
 
-                    llama_token_data_array cur_p = {
-                        candidates.data(),
-                        candidates.size(),
-                        -1,
-                        false,
-                    };
-
-                    llama_sampler_apply(sampler, &cur_p);
-                    llama_token sampled_token = cur_p.data[cur_p.selected].id;
-
-                    float conf = calculate_confidence(cur_p, params.algorithm, rng);
-
                     sampled_tokens[i] = sampled_token;
+                    sampled_confidences[i] = conf;
                     confidences.emplace_back(conf, i);
+                }
+
+                if (params.greedy && params.greedy_candidates_callback != nullptr) {
+                    params.greedy_candidates_callback(
+                        global_step, params.steps, mask_positions.data(), sampled_tokens.data(),
+                        sampled_confidences.data(), sampled_top1_logits.data(), sampled_top2_logits.data(),
+                        (int32_t) mask_positions.size(), params.greedy_candidates_callback_user_data);
                 }
 
                 int32_t transfer_count = calculate_transfer_count(
                     step, steps_per_block, mask_positions.size(), params.schedule, params.eps, num_transfer_tokens);
 
                 if (transfer_count > 0) {
-                    if (params.alg_temp == 0.0f) {
-                        std::partial_sort(confidences.begin(),
-                                          confidences.begin() + std::min(transfer_count, (int32_t) confidences.size()),
-                                          confidences.end(),
+                    const int32_t            n_transfer = std::min(transfer_count, (int32_t) confidences.size());
+                    std::vector<int32_t>     selected_positions;
+                    std::vector<llama_token> selected_tokens;
+                    std::vector<float>       selected_confidences;
+                    std::vector<float>       selected_top1_logits;
+                    std::vector<float>       selected_top2_logits;
+
+                    if (params.alg_temp == 0.0f || params.greedy) {
+                        std::partial_sort(confidences.begin(), confidences.begin() + n_transfer, confidences.end(),
                                           [](const std::pair<float, int32_t> & a, const std::pair<float, int32_t> & b) {
                                               if (a.first != b.first) {
                                                   return a.first > b.first;
@@ -353,10 +422,18 @@ void diffusion_generate(llama_context *          ctx,
                                               return a.second < b.second;
                                           });
 
-                        for (int32_t i = 0; i < std::min(transfer_count, (int32_t) confidences.size()); i++) {
+                        for (int32_t i = 0; i < n_transfer; i++) {
                             int32_t mask_idx   = confidences[i].second;
                             int32_t pos        = mask_positions[mask_idx];
                             output_tokens[pos] = sampled_tokens[mask_idx];
+
+                            if (params.greedy) {
+                                selected_positions.push_back(pos);
+                                selected_tokens.push_back(sampled_tokens[mask_idx]);
+                                selected_confidences.push_back(sampled_confidences[mask_idx]);
+                                selected_top1_logits.push_back(sampled_top1_logits[mask_idx]);
+                                selected_top2_logits.push_back(sampled_top2_logits[mask_idx]);
+                            }
                         }
                     } else {
                         conf_candidates.clear();
@@ -382,6 +459,13 @@ void diffusion_generate(llama_context *          ctx,
                             conf_candidates[selected_idx].p = 0.0f;
                             conf_array.selected             = -1;
                         }
+                    }
+
+                    if (params.greedy && params.greedy_selection_callback != nullptr) {
+                        params.greedy_selection_callback(
+                            global_step, params.steps, selected_positions.data(), selected_tokens.data(),
+                            selected_confidences.data(), selected_top1_logits.data(), selected_top2_logits.data(),
+                            (int32_t) selected_positions.size(), params.greedy_selection_callback_user_data);
                     }
                 }
             }

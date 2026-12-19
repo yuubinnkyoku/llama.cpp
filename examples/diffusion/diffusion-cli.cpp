@@ -106,9 +106,30 @@ int main(int argc, char ** argv) {
 
     common_params params;
 
+    bool diffusion_greedy = false;
+    int  argc_filtered    = 1;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--diffusion-greedy") == 0) {
+            diffusion_greedy = true;
+            continue;
+        }
+        argv[argc_filtered++] = argv[i];
+    }
+    argc = argc_filtered;
+
     common_init();
 
     if (!common_params_parse(argc, argv, params, LLAMA_EXAMPLE_DIFFUSION)) {
+        return 1;
+    }
+
+    if (diffusion_greedy && params.sampling.temp > 0.0f) {
+        LOG_ERR("error: --diffusion-greedy requires --temp 0\n");
+        return 1;
+    }
+
+    if (diffusion_greedy && params.diffusion.algorithm != DIFFUSION_ALGORITHM_CONFIDENCE_BASED) {
+        LOG_ERR("error: --diffusion-greedy requires --diffusion-algorithm 4\n");
         return 1;
     }
 
@@ -207,6 +228,7 @@ int main(int argc, char ** argv) {
     diff_params.top_k            = params.sampling.top_k;
     diff_params.visual_mode      = params.diffusion.visual_mode;
     diff_params.add_gumbel_noise = params.diffusion.add_gumbel_noise;
+    diff_params.greedy           = diffusion_greedy;
 
     diff_params.step_callback           = diffusion_step_callback;
     callback_data cb_data               = { &diff_params, vocab, n_input };
@@ -232,6 +254,9 @@ int main(int argc, char ** argv) {
     LOG_INF("diffusion_params: - %-25s u32              = %d\n", "steps", diff_params.steps);
     LOG_INF("diffusion_params: - %-25s u32              = %d\n", "max_length", diff_params.max_length);
     LOG_INF("diffusion_params: - %-25s enum             = %d (%s)\n", "algorithm", diff_params.algorithm, alg_name);
+    if (diff_params.greedy) {
+        LOG_INF("diffusion_params: - %-25s bool             = true\n", "greedy");
+    }
     LOG_INF("diffusion_params: - %-25s enum             = %d (%s)\n", "schedule", diff_params.schedule, sched_name);
     LOG_INF("diffusion_params: - %-25s f32              = %.3f\n", "temperature", diff_params.temperature);
     if (diff_params.schedule == DIFFUSION_TRANSFER_SCHEDULE_TIMESTEP_BASED) {
