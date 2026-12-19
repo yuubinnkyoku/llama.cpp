@@ -1,0 +1,36 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.445.052 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.02.739.029 I diffusion_params: - mask_token_id             llama_token      = 5
+0.02.739.041 I diffusion_params: - steps                     u32              = 24
+0.02.739.042 I diffusion_params: - max_length                u32              = 96
+0.02.739.043 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.739.044 I diffusion_params: - greedy                    bool             = true
+0.02.739.046 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.739.049 I diffusion_params: - temperature               f32              = 0.000
+0.02.739.050 I diffusion_params: - block_length              u32              = 32
+0.02.739.052 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.740.028 I 
+diffusion step: 0/24 [                                                  ] 0%0.24.523.004 I 
+diffusion step: 1/24 [==                                                ] 4%0.42.006.426 I 
+diffusion step: 2/24 [====                                              ] 8%1.02.089.769 I 
+diffusion step: 3/24 [======                                            ] 12%1.21.669.781 I 
+diffusion step: 4/24 [========                                          ] 16%1.44.255.227 I 
+diffusion step: 5/24 [==========                                        ] 20%2.04.566.468 I 
+diffusion step: 6/24 [============                                      ] 25%2.25.385.088 I 
+diffusion step: 7/24 [==============                                    ] 29%2.43.858.706 I 
+diffusion step: 8/24 [================                                  ] 33%3.01.040.586 I 
+diffusion step: 9/24 [==================                                ] 37%3.16.667.390 I 
+diffusion step: 10/24 [====================                              ] 41%3.35.117.166 I 
+diffusion step: 11/24 [======================                            ] 45%3.52.677.829 I 
+diffusion step: 12/24 [=========================                         ] 50%4.11.211.217 I 
+diffusion step: 13/24 [===========================                       ] 54%4.34.468.761 I 
+diffusion step: 14/24 [=============================                     ] 58%4.51.623.262 I 
+diffusion step: 15/24 [===============================                   ] 62%5.04.884.239 I 
+diffusion step: 16/24 [=================================                 ] 66%5.18.022.804 I 
+total time: 315282.77ms, time per step: 13136.78ms, sampling time per step: 29.17ms
+[probe] wrote D:\llada-w0\logs\w01-greedy-chat64.json
+5.18.027.709 I 
+<think>
+Got it, let's see.  The user wants to say hello in one short sentence, no markdown. First, I need to keep it concise. Maybe something like "Hello! How to assist you today?" Wait, is that short? Let's check: "Hello! How to assist you

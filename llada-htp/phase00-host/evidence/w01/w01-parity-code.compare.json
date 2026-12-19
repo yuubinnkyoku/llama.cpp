@@ -1,0 +1,85 @@
+{
+  "cli_json": "D:\\llada-w0\\logs\\w01-greedy-code.json",
+  "reference_json": "D:\\llada-w0\\logs\\parity-code-gen32-tf520.json",
+  "cli_greedy": true,
+  "prompt_tokens_equal": true,
+  "generated_tokens_equal": false,
+  "cli_generated_tokens_sha256": "07fb41950f46f98912c378d8f00723db7fd950303b9edee87e8078c44ddbc7cf",
+  "reference_generated_tokens_sha256": "a80511708cd72afc0c2b2cdde698d55a39cd068e189ee241c70aed54e5ebd570",
+  "n_cli_generated": 32,
+  "n_reference_generated": 32,
+  "step_trace_position_token_equal": false,
+  "step_trace_state_equal": false,
+  "confidence_exact_equal": false,
+  "confidence_max_abs_diff": 0.46875,
+  "confidence_max_abs_diff_location": {
+    "step": 5,
+    "position": 56,
+    "reference": 0.5234375,
+    "cli": 0.9921875
+  },
+  "top1_logit_max_abs_diff": 6.3630733,
+  "top2_logit_max_abs_diff": 6.045679100000001,
+  "details": [
+    {
+      "step": 0,
+      "positions_equal": true,
+      "tokens_equal": true,
+      "confidence_max_abs_diff": 0.00390625,
+      "state_after_equal": true
+    },
+    {
+      "step": 1,
+      "positions_equal": true,
+      "tokens_equal": true,
+      "confidence_max_abs_diff": 0.0,
+      "state_after_equal": true
+    },
+    {
+      "step": 2,
+      "positions_equal": true,
+      "tokens_equal": true,
+      "confidence_max_abs_diff": 0.0078125,
+      "state_after_equal": true
+    },
+    {
+      "step": 3,
+      "positions_equal": false,
+      "tokens_equal": false,
+      "confidence_max_abs_diff": 0.009765625,
+      "state_after_equal": false
+    },
+    {
+      "step": 4,
+      "positions_equal": false,
+      "tokens_equal": false,
+      "confidence_max_abs_diff": 0.13671875,
+      "state_after_equal": false
+    },
+    {
+      "step": 5,
+      "positions_equal": false,
+      "tokens_equal": false,
+      "confidence_max_abs_diff": 0.46875,
+      "state_after_equal": false
+    },
+    {
+      "step": 6,
+      "positions_equal": false,
+      "tokens_equal": false,
+      "confidence_max_abs_diff": 0.16015625,
+      "state_after_equal": false
+    },
+    {
+      "step": 7,
+      "positions_equal": false,
+      "tokens_equal": false,
+      "confidence_max_abs_diff": 0.291015625,
+      "state_after_equal": false
+    }
+  ],
+  "n_reference_steps": 8,
+  "n_cli_selection_steps": 8,
+  "n_cli_state_snapshots": 9,
+  "pass": false
+}

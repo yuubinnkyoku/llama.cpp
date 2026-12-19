@@ -1,0 +1,25 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.02.148.679 I diffusion_params: - mask_token_id             llama_token      = 126336
+0.02.148.690 I diffusion_params: - steps                     u32              = 8
+0.02.148.691 I diffusion_params: - max_length                u32              = 64
+0.02.148.692 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.148.693 I diffusion_params: - greedy                    bool             = true
+0.02.148.694 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.148.697 I diffusion_params: - temperature               f32              = 0.000
+0.02.148.698 I diffusion_params: - block_length              u32              = 32
+0.02.148.699 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.149.099 I 
+diffusion step: 0/8 [                                                  ] 0%0.11.540.468 I 
+diffusion step: 1/8 [======                                            ] 12%0.20.142.654 I 
+diffusion step: 2/8 [============                                      ] 25%0.28.486.307 I 
+diffusion step: 3/8 [==================                                ] 37%0.36.897.580 I 
+diffusion step: 4/8 [=========================                         ] 50%0.45.261.422 I 
+diffusion step: 5/8 [===============================                   ] 62%0.53.644.099 I 
+diffusion step: 6/8 [=====================================             ] 75%1.02.025.573 I 
+diffusion step: 7/8 [===========================================       ] 87%1.10.553.290 I 
+total time: 68404.18ms, time per step: 8550.52ms, sampling time per step: 23.82ms
+[probe] wrote D:\llada-w0\logs\w01-old-greedy-seed1.json
+1.10.556.043 I 
+2 + 2 equals 4.

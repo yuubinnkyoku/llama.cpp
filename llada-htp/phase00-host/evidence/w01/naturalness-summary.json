@@ -1,0 +1,102 @@
+{
+  "math64": {
+    "n_generated": 64,
+    "generated_tokens_sha256": "505d21f9990e06e6f3b223aa3fa4a46da0c8038390015dc5eb5b4f6ad6e1c34b",
+    "steps": 24,
+    "block_length": 32,
+    "n_input": 32,
+    "most_common": [
+      [
+        348,
+        7
+      ],
+      [
+        139,
+        5
+      ],
+      [
+        506,
+        4
+      ],
+      [
+        141,
+        3
+      ]
+    ]
+  },
+  "code64": {
+    "n_generated": 64,
+    "generated_tokens_sha256": "c291cf9dac71ceb7d63257c35d336ed924dfa8f42f4493e8c5e5d2bdbabba433",
+    "steps": 24,
+    "block_length": 32,
+    "n_input": 32,
+    "most_common": [
+      [
+        139,
+        11
+      ],
+      [
+        1865,
+        6
+      ],
+      [
+        2712,
+        5
+      ],
+      [
+        141,
+        3
+      ]
+    ]
+  },
+  "chat64": {
+    "n_generated": 64,
+    "generated_tokens_sha256": "ada6b629053805276d7adfc19ccfdf4edf08654bc28f190d62f7bc42a186fc65",
+    "steps": 24,
+    "block_length": 32,
+    "n_input": 32,
+    "most_common": [
+      [
+        139,
+        4
+      ],
+      [
+        434,
+        4
+      ],
+      [
+        141,
+        3
+      ],
+      [
+        586,
+        2
+      ]
+    ]
+  },
+  "code64_s16": {
+    "n_generated": 64,
+    "generated_tokens_sha256": "666c397dc65d6d71950889f0a7c2375e3bd5661554f5b662d1203747a59f14be",
+    "steps": 48,
+    "block_length": 32,
+    "n_input": 32,
+    "most_common": [
+      [
+        139,
+        6
+      ],
+      [
+        141,
+        4
+      ],
+      [
+        1731,
+        3
+      ],
+      [
+        485,
+        2
+      ]
+    ]
+  }
+}

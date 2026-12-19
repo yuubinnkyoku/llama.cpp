@@ -1,0 +1,10 @@
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor'}
+loading model
+Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor'}
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase00-host\scripts\hf_parity.py:49: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_new.cpp:1574.)
+  state[name] = torch.frombuffer(
+model loaded in 2.5s
+tied_weight_shim=list-to-dict tied_embedding_is_shared=True
+reference generation finished in 626.5s
+reference_sha256 a80511708cd72afc0c2b2cdde698d55a39cd068e189ee241c70aed54e5ebd570
+comparison {"cli_json": "D:\\llada-w0\\logs\\w01-greedy-code.json", "prompt_tokens_equal": true, "generated_tokens_equal": false, "cli_n_generated": 32, "reference_n_generated": 32, "first_generated_difference_index": 13, "first_different_step": 3, "diverging_positions": [46, 51], "first_different_step_top2": [{"position": 46, "top1_token": 387, "top1_logit": 15.0, "top2_logit": 14.625, "gap": 0.375}], "reference_step_after_at_divergence": [0, 4169, 326, 22668, 387, 26657, 2712, 11275, 1731, 571, 12268, 405, 6033, 437, 1865, 80335, 141, 33794, 36521, 141, 1371, 1983, 522, 5080, 434, 2245, 141, 2, 0, 712, 14300, 326, 155, 28858, 157, 326, 54033, 586, 139, 2595, 918, 2059, 735, 4209, 153, 5, 387, 5, 26657, 5, 1731, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "cli_step_after_at_divergence": [0, 4169, 326, 22668, 387, 26657, 2712, 11275, 1731, 571, 12268, 405, 6033, 437, 1865, 80335, 141, 33794, 36521, 141, 1371, 1983, 522, 5080, 434, 2245, 141, 2, 0, 712, 14300, 326, 155, 28858, 157, 326, 54033, 586, 139, 2595, 918, 2059, 735, 4209, 153, 5, 5, 5, 26657, 5, 1731, 571, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]}

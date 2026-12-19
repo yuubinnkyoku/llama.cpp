@@ -1,0 +1,52 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.323.676 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.02.012.372 I diffusion_params: - mask_token_id             llama_token      = 5
+0.02.012.381 I diffusion_params: - steps                     u32              = 48
+0.02.012.382 I diffusion_params: - max_length                u32              = 96
+0.02.012.383 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.012.385 I diffusion_params: - greedy                    bool             = true
+0.02.012.385 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.012.388 I diffusion_params: - temperature               f32              = 0.000
+0.02.012.390 I diffusion_params: - block_length              u32              = 32
+0.02.012.391 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.012.835 I 
+diffusion step: 0/48 [                                                  ] 0%0.17.381.973 I 
+diffusion step: 1/48 [=                                                 ] 2%0.31.236.977 I 
+diffusion step: 2/48 [==                                                ] 4%0.44.127.230 I 
+diffusion step: 3/48 [===                                               ] 6%0.57.597.303 I 
+diffusion step: 4/48 [====                                              ] 8%1.14.750.254 I 
+diffusion step: 5/48 [=====                                             ] 10%1.49.601.484 I 
+diffusion step: 6/48 [======                                            ] 12%2.08.299.060 I 
+diffusion step: 7/48 [=======                                           ] 14%2.23.069.024 I 
+diffusion step: 8/48 [========                                          ] 16%2.37.723.809 I 
+diffusion step: 9/48 [=========                                         ] 18%2.53.188.660 I 
+diffusion step: 10/48 [==========                                        ] 20%3.06.853.338 I 
+diffusion step: 11/48 [===========                                       ] 22%3.20.776.148 I 
+diffusion step: 12/48 [============                                      ] 25%3.36.113.837 I 
+diffusion step: 13/48 [=============                                     ] 27%3.53.179.141 I 
+diffusion step: 14/48 [==============                                    ] 29%4.06.916.893 I 
+diffusion step: 15/48 [===============                                   ] 31%4.19.501.455 I 
+diffusion step: 16/48 [================                                  ] 33%4.32.477.781 I 
+diffusion step: 17/48 [=================                                 ] 35%4.45.730.622 I 
+diffusion step: 18/48 [==================                                ] 37%5.00.269.455 I 
+diffusion step: 19/48 [===================                               ] 39%5.20.908.127 I 
+diffusion step: 20/48 [====================                              ] 41%5.40.015.038 I 
+diffusion step: 21/48 [=====================                             ] 43%5.57.407.814 I 
+diffusion step: 22/48 [======================                            ] 45%6.12.553.325 I 
+diffusion step: 23/48 [=======================                           ] 47%6.33.005.735 I 
+diffusion step: 24/48 [=========================                         ] 50%6.54.511.322 I 
+diffusion step: 25/48 [==========================                        ] 52%7.13.721.716 I 
+diffusion step: 26/48 [===========================                       ] 54%7.29.894.671 I 
+diffusion step: 27/48 [============================                      ] 56%7.46.870.856 I 
+diffusion step: 28/48 [=============================                     ] 58%8.06.018.461 I 
+diffusion step: 29/48 [==============================                    ] 60%8.19.278.612 I 
+diffusion step: 30/48 [===============================                   ] 62%8.32.122.747 I 
+diffusion step: 31/48 [================================                  ] 64%8.45.245.447 I 
+diffusion step: 32/48 [=================================                 ] 66%8.59.324.790 I 
+total time: 537311.94ms, time per step: 11194.00ms, sampling time per step: 26.15ms
+[probe] wrote D:\llada-w0\logs\w01-greedy-code64-s16.json
+8.59.331.646 I 
+<think>
+Got it, let's see. I need to write a Python function called add that takes two integers and returns their sum. First, the function name is add, so I'll start with def add(a, b):. Then, the parameters are a and b, which are integers. The sum

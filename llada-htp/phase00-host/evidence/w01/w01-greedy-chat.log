@@ -1,0 +1,28 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.450.813 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.02.417.868 I diffusion_params: - mask_token_id             llama_token      = 5
+0.02.417.879 I diffusion_params: - steps                     u32              = 16
+0.02.417.881 I diffusion_params: - max_length                u32              = 64
+0.02.417.882 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.417.883 I diffusion_params: - greedy                    bool             = true
+0.02.417.885 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.417.891 I diffusion_params: - temperature               f32              = 0.000
+0.02.417.892 I diffusion_params: - block_length              u32              = 32
+0.02.417.893 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.418.779 I 
+diffusion step: 0/16 [                                                  ] 0%0.20.987.733 I 
+diffusion step: 1/16 [===                                               ] 6%0.36.962.716 I 
+diffusion step: 2/16 [======                                            ] 12%0.58.579.413 I 
+diffusion step: 3/16 [=========                                         ] 18%1.15.377.427 I 
+diffusion step: 4/16 [============                                      ] 25%1.29.099.768 I 
+diffusion step: 5/16 [===============                                   ] 31%1.42.991.350 I 
+diffusion step: 6/16 [==================                                ] 37%1.56.012.003 I 
+diffusion step: 7/16 [=====================                             ] 43%2.12.472.139 I 
+diffusion step: 8/16 [=========================                         ] 50%2.29.261.145 I 
+total time: 146842.36ms, time per step: 9177.65ms, sampling time per step: 16.10ms
+[probe] wrote D:\llada-w0\logs\w01-greedy-chat.json
+2.29.265.935 I 
+<think>
+Got it, let's see this. The user wants to say hello in one short sentence, concise, no markdown. First, I need

@@ -1,0 +1,36 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.375.040 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.02.567.381 I diffusion_params: - mask_token_id             llama_token      = 5
+0.02.567.392 I diffusion_params: - steps                     u32              = 24
+0.02.567.393 I diffusion_params: - max_length                u32              = 96
+0.02.567.394 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.567.395 I diffusion_params: - greedy                    bool             = true
+0.02.567.396 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.567.400 I diffusion_params: - temperature               f32              = 0.000
+0.02.567.401 I diffusion_params: - block_length              u32              = 32
+0.02.567.402 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.567.956 I 
+diffusion step: 0/24 [                                                  ] 0%0.23.256.324 I 
+diffusion step: 1/24 [==                                                ] 4%0.42.433.833 I 
+diffusion step: 2/24 [====                                              ] 8%0.58.511.829 I 
+diffusion step: 3/24 [======                                            ] 12%1.20.698.319 I 
+diffusion step: 4/24 [========                                          ] 16%1.41.781.644 I 
+diffusion step: 5/24 [==========                                        ] 20%2.01.682.517 I 
+diffusion step: 6/24 [============                                      ] 25%2.21.041.577 I 
+diffusion step: 7/24 [==============                                    ] 29%2.39.546.490 I 
+diffusion step: 8/24 [================                                  ] 33%2.59.417.439 I 
+diffusion step: 9/24 [==================                                ] 37%3.22.222.003 I 
+diffusion step: 10/24 [====================                              ] 41%3.42.728.854 I 
+diffusion step: 11/24 [======================                            ] 45%3.56.503.165 I 
+diffusion step: 12/24 [=========================                         ] 50%4.10.025.411 I 
+diffusion step: 13/24 [===========================                       ] 54%4.24.135.600 I 
+diffusion step: 14/24 [=============================                     ] 58%4.48.795.690 I 
+diffusion step: 15/24 [===============================                   ] 62%5.06.253.359 I 
+diffusion step: 16/24 [=================================                 ] 66%5.24.186.719 I 
+total time: 321618.75ms, time per step: 13400.78ms, sampling time per step: 29.86ms
+[probe] wrote D:\llada-w0\logs\w01-greedy-code64.json
+5.24.191.195 I 
+<think>
+Got it, let's see. The user wants a Python function called add that returns two sum and returns the sum of two integers. First, I need to remember that function function definitions use def def def. The function function takes parameters two, two,,, two,,, two,,

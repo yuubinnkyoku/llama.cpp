@@ -1,0 +1,32 @@
+[1/3] Building CXX object examples\diffusion\CMakeFiles\llama-diffusion.dir\diffusion.cpp.obj
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): warning C4267: 'initializing': conversion from 'size_t' to '_Ty2', possible loss of data
+        with
+        [
+            _Ty2=int32_t
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): note: the template instantiation context (the oldest one first) is
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\examples\diffusion\diffusion.cpp(395): note: see reference to function template instantiation 'std::pair<float,int32_t> &std::vector<std::pair<float,int32_t>,std::allocator<std::pair<float,int32_t>>>::emplace_back<float&,size_t&>(float &,size_t &)' being compiled
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\examples\diffusion\diffusion.cpp(395): note: see the first reference to 'std::vector<std::pair<float,int32_t>,std::allocator<std::pair<float,int32_t>>>::emplace_back' in 'diffusion_generate'
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(924): note: see reference to function template instantiation '_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_one_at_back<float&,size_t&>(float &,size_t &)' being compiled
+        with
+        [
+            _Ty=std::pair<float,int32_t>
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(845): note: see reference to function template instantiation '_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_back_with_unused_capacity<float&,size_t&>(float &,size_t &)' being compiled
+        with
+        [
+            _Ty=std::pair<float,int32_t>
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(860): note: see reference to function template instantiation 'void std::_Construct_in_place<std::pair<float,int32_t>,float&,size_t&>(_Ty &,float &,size_t &) noexcept' being compiled
+        with
+        [
+            _Ty=std::pair<float,int32_t>
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xutility(476): note: see reference to function template instantiation 'std::pair<float,int32_t>::pair<float&,size_t&,0>(_Other1,_Other2) noexcept' being compiled
+        with
+        [
+            _Other1=float &,
+            _Other2=size_t &
+        ]
+[2/3] Linking CXX static library examples\diffusion\llama-diffusion.lib
+[3/3] Linking CXX executable bin\llama-diffusion-cli.exe

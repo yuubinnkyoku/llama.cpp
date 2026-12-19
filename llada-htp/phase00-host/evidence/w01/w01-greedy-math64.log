@@ -1,0 +1,36 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.462.417 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.02.930.223 I diffusion_params: - mask_token_id             llama_token      = 5
+0.02.930.231 I diffusion_params: - steps                     u32              = 24
+0.02.930.232 I diffusion_params: - max_length                u32              = 96
+0.02.930.234 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.930.235 I diffusion_params: - greedy                    bool             = true
+0.02.930.236 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.930.240 I diffusion_params: - temperature               f32              = 0.000
+0.02.930.241 I diffusion_params: - block_length              u32              = 32
+0.02.930.242 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.932.047 I 
+diffusion step: 0/24 [                                                  ] 0%0.23.241.748 I 
+diffusion step: 1/24 [==                                                ] 4%0.37.281.180 I 
+diffusion step: 2/24 [====                                              ] 8%0.51.945.918 I 
+diffusion step: 3/24 [======                                            ] 12%1.09.142.948 I 
+diffusion step: 4/24 [========                                          ] 16%1.29.360.590 I 
+diffusion step: 5/24 [==========                                        ] 20%1.44.594.166 I 
+diffusion step: 6/24 [============                                      ] 25%1.58.243.577 I 
+diffusion step: 7/24 [==============                                    ] 29%2.12.520.044 I 
+diffusion step: 8/24 [================                                  ] 33%2.26.566.130 I 
+diffusion step: 9/24 [==================                                ] 37%2.42.782.266 I 
+diffusion step: 10/24 [====================                              ] 41%3.05.673.621 I 
+diffusion step: 11/24 [======================                            ] 45%3.26.595.993 I 
+diffusion step: 12/24 [=========================                         ] 50%3.48.673.949 I 
+diffusion step: 13/24 [===========================                       ] 54%4.08.320.086 I 
+diffusion step: 14/24 [=============================                     ] 58%4.29.992.491 I 
+diffusion step: 15/24 [===============================                   ] 62%4.47.330.153 I 
+diffusion step: 16/24 [=================================                 ] 66%5.06.531.069 I 
+total time: 303599.02ms, time per step: 12649.96ms, sampling time per step: 30.88ms
+[probe] wrote D:\llada-w0\logs\w01-greedy-math64.json
+5.06.561.073 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25, and I need to calculate that. First, I remember that the ones digit addition is 7 + 5, which is 12. Then the tens digit is 1 + 2,

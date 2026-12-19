@@ -1,0 +1,32 @@
+{
+  "math": {
+    "final_tokens_equal": true,
+    "step_trace_position_token_equal": true,
+    "step_trace_state_equal": true,
+    "confidence_exact_equal": false,
+    "confidence_max_abs_diff": 0.0234375,
+    "top1_logit_max_abs_diff": 0.12064170000000018,
+    "top2_logit_max_abs_diff": 0.37074280000000037,
+    "generated_tokens_sha256": "8a24eb62cb7ce6084bc1104ec447ff82fc946ec0f14f1d460bf5cb5d7583e4c6"
+  },
+  "code": {
+    "final_tokens_equal": false,
+    "step_trace_position_token_equal": false,
+    "step_trace_state_equal": false,
+    "confidence_exact_equal": false,
+    "confidence_max_abs_diff": 0.46875,
+    "top1_logit_max_abs_diff": 6.3630733,
+    "top2_logit_max_abs_diff": 6.045679100000001,
+    "generated_tokens_sha256": "07fb41950f46f98912c378d8f00723db7fd950303b9edee87e8078c44ddbc7cf"
+  },
+  "chat": {
+    "final_tokens_equal": true,
+    "step_trace_position_token_equal": true,
+    "step_trace_state_equal": true,
+    "confidence_exact_equal": false,
+    "confidence_max_abs_diff": 0.01953125,
+    "top1_logit_max_abs_diff": 0.12170599999999965,
+    "top2_logit_max_abs_diff": 0.14985280000000145,
+    "generated_tokens_sha256": "42e4783bd9c46bd5fb2f7e9fb35f96d695831cd19b29d8b7e29b2d4f4b4f1685"
+  }
+}

@@ -1,0 +1,24 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.02.491.903 I diffusion_params: - mask_token_id             llama_token      = 126336
+0.02.491.915 I diffusion_params: - steps                     u32              = 8
+0.02.491.916 I diffusion_params: - max_length                u32              = 64
+0.02.491.918 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.491.919 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.491.922 I diffusion_params: - temperature               f32              = 0.000
+0.02.491.923 I diffusion_params: - block_length              u32              = 32
+0.02.491.925 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.492.381 I 
+diffusion step: 0/8 [                                                  ] 0%0.20.990.681 I 
+diffusion step: 1/8 [======                                            ] 12%0.32.994.223 I 
+diffusion step: 2/8 [============                                      ] 25%0.47.119.582 I 
+diffusion step: 3/8 [==================                                ] 37%0.56.923.054 I 
+diffusion step: 4/8 [=========================                         ] 50%1.06.343.737 I 
+diffusion step: 5/8 [===============================                   ] 62%1.15.060.659 I 
+diffusion step: 6/8 [=====================================             ] 75%1.25.158.743 I 
+diffusion step: 7/8 [===========================================       ] 87%1.35.275.523 I 
+total time: 92783.13ms, time per step: 11597.89ms, sampling time per step: 30.35ms
+[probe] wrote D:\llada-w0\logs\w01-old-default.json
+1.35.278.116 I 
+2 + 2 = 4.
