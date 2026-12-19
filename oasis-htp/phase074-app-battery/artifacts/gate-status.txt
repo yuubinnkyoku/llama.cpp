@@ -1,0 +1,13 @@
+== NPU gate status 2026-12-19 12:48:04 ==
+lock:   HELD project=oasis pid=30319 since=2026-12-19 12:47:59 age=1s src=heartbeat
+token:  oasis pid=30319 at=2026-12-19 12:47:59
+mem:    MemAvailable=8 GB (8642220 kB)
+== NPU gate status 2026-12-19 13:16:52 ==
+lock:   HELD project=oasis pid=30319 since=2026-12-19 12:47:59 age=0s src=heartbeat
+token:  oasis pid=30319 at=2026-12-19 12:47:59
+mem:    MemAvailable=9 GB (10095880 kB)
+
+[2026-12-19 12:47:57] RELEASE project=tq1_0 pid=27127
+[2026-12-19 12:48:00] ACQUIRE project=oasis pid=30319 ownerid=30319.1797651466
+[2026-12-19 13:16:59] RELEASE project=oasis pid=30319
+[2026-12-19 13:17:05] ACQUIRE project=tq1_0 pid=33345 ownerid=33345.1797652218

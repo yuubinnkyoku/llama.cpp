@@ -1,0 +1,36 @@
+W7.4 setup path - invalid attempts before the valid run5
+=========================================================
+
+A concurrent Phase 82 build changed the Box app (versionCode 51 -> 52 -> 53) while this
+phase was preparing. Also the first attempts lacked the 1 Hz wake watchdog.
+
+attempt 1 - OUT /d/tmp/oasis-w74/run-now, 11:19 to 11:28
+  11:19:54  install app-w73.apk (v51) -> INSTALL_FAILED_VERSION_DOWNGRADE, current 52
+             (installed v52 = Phase 82 release, OasisRunner W6 arm, no shared string in dex)
+  11:24:04  am start on the installed v52; shared memory line empty; cli none
+             (screen dozing, wake check every 10 s)
+  aborted 11:28 by stopping the host script. Invalid.
+
+attempt 2 - OUT /d/tmp/oasis-w74/run2, 11:52 to 11:57
+  11:53:52  install app-w74b.apk (v52 debug shared, md5 2e52d2a0) -> DOWNGRADE, current 53
+             (installed v53 = Phase 82 release, no shared string in dex)
+  11:56:31  am start on the installed v53; cli 11132 at t=10; shared line empty
+  aborted 11:57 by stopping the host script. Invalid.
+
+attempt 3 - OUT /d/tmp/oasis-w74/run3, 12:13 to 12:23
+  12:20:42  install app-w74c.apk (v53 debug shared, md5 d95e84ce) -> Success at 12:23:11
+  12:23:48  final start check ac=true (charger reconnected during install)
+             NOT RUN: charger back on before start: ac=true
+  exit 9. No app start.
+
+attempt 4 - OUT /d/tmp/oasis-w74/run4, 12:25 to 12:36
+  12:27:03  install app-w74c.apk -> Success
+  12:32:42  am start; shared line "activations in shared memory"; f00 200c66cd matched
+             screen dozing (wake check every 10 s); startup 63 s
+  12:33:45.594  ApplicationExitInfo reason=6 (ANR) "failed to complete startup"
+  invalid; fixed with the 1 Hz KEYCODE_WAKEUP watchdog (W6 style)
+
+valid trial - OUT /d/tmp/oasis-w74/run5, 12:47 to 13:16
+  12:51:36  am start on app-w74c.apk (v53 debug shared, md5 d95e84ce) on battery level 79
+  13:14:26.940  com.zte.thermald force stop
+  5 frames f00-f04, all equal to the W7 shared table

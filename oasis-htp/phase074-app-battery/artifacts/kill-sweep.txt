@@ -1,0 +1,8 @@
+  package: com.box.gallery.qwen4
+    Historical Process Exit for uid=11165
+        ApplicationExitInfo #0:
+          timestamp=2026-12-19 13:14:26.940 pid=25614 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=272MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+
+other entries with timestamp 2026-12-19 13:14:2x: 1

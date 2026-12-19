@@ -1,0 +1,30 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-19 13:12:09.708
+  package: com.box.gallery.qwen4
+    Historical Process Exit for uid=11165
+        ApplicationExitInfo #0:
+          timestamp=2026-12-19 13:14:26.940 pid=25614 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=272MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald) state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-19 12:33:45.594 pid=12210 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=6 (ANR) subreason=0 (UNKNOWN) status=0
+          importance=125 pss=0.00 rss=0.00 description=user request after error: Process ProcessRecord{f7c9015 12210:com.box.gallery.qwen4/u0a1165} failed to complete startup state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-12-19 12:20:36.462 pid=20638 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=147MB description=stop com.box.gallery.qwen4 due to from pid 27751 state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-12-19 12:04:00.403 pid=11069 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=58MB description=stop com.box.gallery.qwen4 due to from pid 9778 state=empty trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-12-19 11:50:31.196 pid=24062 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=400 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-12-19 11:33:16.151 pid=18189 realUid=11165 packageUid=11165 definingUid=11165 user=0
+          process=com.box.gallery.qwen4 reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=100 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-12-19 11:32:20.284 pid=26078 realUid=11165 packageUid=11165 definingUid=11165 user=0

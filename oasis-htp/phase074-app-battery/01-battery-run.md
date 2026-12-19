@@ -1,122 +1,161 @@
-# W7.4: the night app run on battery (NOT RUN)
+# W7.4: the battery app run with the shared activation buffer
 
-The last uncontrolled condition of W7 was the charger: the only completed app run (W6) ran on
-battery, every charger run was stopped by the power policy. This phase reserved one night window for
-that condition. It did not run: the phone was on AC power for the whole window.
+The previous night's attempt (03:00 window) did not run: the phone stayed on the charger. The owner
+then removed the start-time window on 2026-12-19 ("start now"). This report covers that immediate
+issue: the one valid battery trial, 12:51:36 to 13:14:26.
 
-The instruction says that when the battery condition is not met the run is not made. So this is the
-"not run" outcome. No frame was produced, no app start happened, and the Box tree is back on the W6
-arm.
+Result: **kill path**. The shared-on app ran on battery (AC powered false, level 79 at the start) for
+22.8 minutes and the system power daemon `com.zte.thermald` force stopped it at 13:14:26.940, in the
+middle of frame f05. The five frames that exist (f00 to f04) are bit identical to the W7 shared
+table. The Box change is discarded and the app stays on the W6 arm.
 
-## What was prepared
+## The one valid trial: run5
 
-- `OasisRunner.kt` again carried the two W7.1 env lines (`GGML_OASIS_HTP_SHARED=1`,
-  `GGML_HEXAGON_HOSTBUF=1`), reapplied from `4ce4487` without a commit. The APK is the same
-  `app-w73.apk` the W7.3 attempt used: 255529728 bytes, md5
-  `83159aa83308c5bf76b2aee39b43f4c4`, packaged `liboasis_cli.so` md5
-  `553fbe5c8bfb96757339e6fb10e46a14` (the W7 CLI). No rebuild.
-- `scripts/run-battery.sh` is `run-night.sh` plus a start gate. It holds the gate from 02:39 to
-  03:00, wakes and preflights the screen, then requires `AC powered: false`, level at or above 70,
-  MemAvailable at or above 7 GB, and a battery at or below 41.0 C. It aims at the W6 start minute
-  03:31, repeats the charger and level checks just before the start, and if the charger is still
-  connected at 03:50 it records NOT RUN and exits 9 without touching the app. On battery the wake
-  state is nudged every 10 s, as W6 did.
-- The gate hold was one call: ACQUIRE 02:39:20 pid 6913, release 03:59:32. No app run is inside it.
+Env: the W7 shared activation arm. APK `app-w74c.apk`, 249487075 bytes, md5
+`d95e84cef8790f197f2b6bbaf35f4048` (v53 debug build, `GGML_OASIS_HTP_SHARED=1` and
+`GGML_HEXAGON_HOSTBUF=1` in `classes9.dex`), CLI `liboasis_cli.so` md5
+`553fbe5c8bfb96757339e6fb10e46a14`. 8 frames, 100 steps, seed 1234, same action sequence.
 
-## The window, in order
-
-| time | event |
-|---|---|
-| 02:35:14 | first gate call left with 76 (see Incidents); no script ran |
-| 02:37:20 | after `adb connect`, gate status shows the device again |
-| 02:39:20 | gate ACQUIRE project oasis pid 6913 |
-| 02:39:38 | `hold until 03:00:00 for the night window` |
-| 03:00:14 | window open |
-| 03:00:22 to 03:00:54 | preflight, 10 of 10 samples `Awake` |
-| 03:00:58 | `battery at start   AC powered: true   status: 2   level: 90   temperature: 270   Charging state: 0` |
-| 03:01:01 | `conditions at 03:01:01: ac=true level=90` |
-| 03:01:02 to 03:49:26 | 102 polls of the charger, every 20 to 30 s; every one `ac=true level=90` |
-| 03:50:16 | `NOT RUN: still charging at 03:50:00, no unplug` |
-| 03:59:32 | gate RELEASE project=oasis pid=6913 |
-
-## Start conditions at the window
+## Start conditions at 12:51
 
 | item | value |
 |---|---|
-| window | 03:00:14 open; the conditions were read at 03:00:58, 03:01:01 |
-| **AC powered** | **true** (status 2, charging; Charging state 0) |
-| **battery level** | **90 percent** |
-| battery temperature | 27.0 C |
-| screen | `Awake` in all ten preflight samples |
-| MemAvailable | 10396636 kB (9 GB) at the 02:39:29 gate status |
-| uptime | 512369.66 s at 02:39:28 |
+| **AC powered** | **false** (`status 3`, Discharging) |
+| **battery level** | **79 percent** (80 at 12:48:42, 79 at the 12:51:35 final check) |
+| battery temperature | 31.0 C |
+| screen | `Awake` in all ten preflight samples, wake watchdog 1 Hz since 12:48:11 |
+| MemAvailable | 8358036 kB at the am start; lowest 5111060 kB |
+| uptime | 548886.73 s at 12:48:04; 550614 s at the end (no reboot) |
+| gate | ACQUIRE project=oasis pid=30319 at 12:47:59, RELEASE 13:16:59 |
 
-The charge state did not change until the deadline: the 03:01:01 condition line and all 102 charger
-polls from 03:01:02 to 03:49:26 returned `ac=true level=90`. Because the charger gate came first, the memory wait, the cool wait and
-the deployment checks never ran, and the app was never launched.
+Start time: 12:51:36. The owner removed the 03:00 to 04:00 window, so this is a daytime run; the
+day/night difference was already denied in W7.3.
 
-## Result
+## The run
 
-- App starts: 0. Frames: 0. Hash comparison: not applicable (no frame).
-- Exit: the script wrote `NOT RUN: still charging at 03:50:00, no unplug` to
-  `run/not-run.txt` and exited 9. GATE_RC=9.
-- The Box change is discarded: `OasisRunner.kt` is again identical to `8909068` (W6 arm). The
-  instruction commits the shared arm only on a completed run.
-- Trial count for this phase: one reserved night, zero app runs. No retry follows, per the
-  one-attempt rule.
+| time | event |
+|---|---|
+| 12:48:11 | wake watchdog started; preflight 10 of 10 Awake |
+| 12:48:42 | `AC powered: false  status: 3  level: 80  temperature: 290` |
+| 12:50:58 | APK install Success (v53 debug shared-on) |
+| 12:51:35 | final check `ac=false level=79 battery 310`; MemAvailable 8802328 kB |
+| 12:51:36 | `am start ... OasisActivity --ei frames 8 --ei steps 100 --ez autostart true` |
+| 12:52:08 | `oasis: activations in shared memory` |
+| 12:52:24 | t=10s frames=1 cli=25707 app=25614 wake=Awake, progress f01/07 s024/100 |
+| 13:11:07 | t=720s frames=4, progress f04/07 s071/100 |
+| 13:14:26.940 | `com.zte.thermald` force stops the app |
+| 13:16:05 | last sampler sample |
+| 13:16:55 | script ends; gate RELEASE 13:16:59 |
+
+App windows (ms/forward): f01 1696.1, f02 2639.1, f03 3804.9, f04 4642.9. For scale, W7.3 on the
+charger was 1662.8 / 2645.2 / 3744.2 / 4626.3. The app is on the same speed as W7.3.
+
+The 1 Hz clock median is 1113 MHz on cpu0 and 768 MHz on cpu6, the same floor as W7.3 and W10.
+
+## Frames
+
+| frame | run5 md5 | W7 shared table |
+|---|---|---|
+| f00 | `200c66cd3d51a26ffa853d44ab2e0efa` | same |
+| f01 | `e06f7ff6828e869edbfb879b70609371` | same |
+| f02 | `4bb9cf7872c52303967d53725ef438b7` | same |
+| f03 | `40cfb8aaa961429af9f0531a9ecc749a` | same |
+| f04 | `b43709bf3f6b65e451a900ac1cf6a0a1` | same |
+| f05 to f07 | absent (f05 reached step 11 of 100) | `91c2d223`, `728b497d`, `74a1ba35` |
+
+Five of eight. Every frame that exists matches. The device md5 and the pulled files agree.
+
+## Who stopped it
+
+From `dumpsys activity exit-info` at the close (pid 25614):
+
+```
+timestamp=2026-12-19 13:14:26.940 pid=25614 package=com.box.gallery.qwen4
+process=com.box.gallery.qwen4 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=272MB description=stop com.box.gallery.qwen4 due to from pid 9647 (com.zte.thermald)
+```
+
+This time the kill did not sweep other packages: the full exit-info (48728 lines) has only this one
+entry at 13:14:26. In W7.3 the launcher was stopped 17 ms after the app. Run5 stopped at 22.8
+minutes; W7.3 (on the charger) stopped at 29.7 minutes.
+
+## Temperature comparison (the requested check)
+
+| sensor | W7.3, charger, killed at 29.7 min | W7.4 run5, battery, killed at 22.8 min | delta |
+|---|---|---|---|
+| skin peak | 51.7 C | 54.7 C | +3.0 |
+| skin median | 50.3 C | 51.0 C | +0.7 |
+| cpu0 zone peak | 104.3 C | 103.5 C | -0.8 |
+| cpu0 zone median | 77.9 C | 78.3 C | +0.4 |
+| vector core (nsphvx) peak | 104.2 C | 103.1 C | -1.1 |
+| vector core median | 93.4 C | 91.1 C | -2.3 |
+| ddr peak | 86.1 C | 81.1 C | -5.0 |
+| battery peak | 48.0 C | 51.0 C | +3.0 |
+| battery median | 46.0 C | 47.0 C | +1.0 |
+| battery at start | 26.0 C | 31.0 C | +5.0 |
+
+Run5 was hotter at the skin and the battery (above the W7.3 kill peaks), the same at the cpu0 zone
+and vector core (within a degree), cooler at ddr, and it was killed at 22.8 minutes. So the battery
+run did not complete above the W7.3 peaks, and a simple "above these temperatures it completes"
+reading is not supported. With this battery run the charger-direct hypothesis is also gone. What the
+trace shows is a stop at the same hot-spot level whether the phone is charged or not. The per-second
+temperature trace is in `artifacts/run5-trace-1hz.txt` and the 30 s table in
+`artifacts/run5-temperature-30s.tsv`.
+
+## Memory
+
+| item | value |
+|---|---|
+| 1 Hz samples | 1209, 12:51:16 to 13:16:05 |
+| MemAvailable start, lowest, end | 8358036, 5111060, 10085564 kB |
+| battery level start, end | 79, 62 percent |
+| VmSwap | not read (the sampler has no swap field in this run) |
+| reboot | none (uptime 548886 to 550614 s) |
 
 ## Gate status
 
 ```
-== NPU gate status 2026-12-19 02:39:29 ==
-lock:   HELD project=oasis pid=6913 since=2026-12-19 02:39:19 age=1s src=heartbeat
-token:  oasis pid=6913 at=2026-12-19 02:39:19
-mem:    MemAvailable=9 GB (10396636 kB)
+== NPU gate status 2026-12-19 12:48:04 ==
+lock:   HELD project=oasis pid=30319 since=2026-12-19 12:47:59 age=1s src=heartbeat
+token:  oasis pid=30319 at=2026-12-19 12:47:59
+mem:    MemAvailable=8 GB (8642220 kB)
 ```
 
 ```
-== NPU gate status 2026-12-19 03:50:31 ==
-lock:   HELD project=oasis pid=6913 since=2026-12-19 02:39:19 age=7s src=heartbeat
-token:  oasis pid=6913 at=2026-12-19 02:39:19
-mem:    端末到達不能（adbを確認）
+== NPU gate status 2026-12-19 13:16:52 ==
+lock:   HELD project=oasis pid=30319 since=2026-12-19 12:47:59 age=0s src=heartbeat
+token:  oasis pid=30319 at=2026-12-19 12:47:59
+mem:    MemAvailable=9 GB (10095880 kB)
 ```
 
-Audit log of this hold:
+Audit: ACQUIRE project=oasis pid=30319 12:47:59, RELEASE project=oasis pid=30319 13:16:59.
 
-```
-[2026-12-19 02:39:20] ACQUIRE project=oasis pid=6913 ownerid=6913.1797615487
-...
-[2026-12-19 03:59:32] RELEASE project=oasis pid=6913
-[2026-12-19 03:59:33] ACQUIRE project=tq1_0 pid=7303 ownerid=7303.1797615587
-```
+## Setup path and invalid attempts
 
-## Memory and clock trace
+This phase took several tries before a valid shared-on battery start. They are recorded so that the
+trial count is clear. A concurrent Phase 82 build kept changing the Box app under us, and a missing
+per-second wake caused an ANR. None of these produced a W7.4 result.
 
-None. The 1 Hz device sampler is started only after the start conditions pass, so it never ran. The
-only memory reading is the 10396636 kB in the gate status above; the battery temperature is the
-27.0 C read at 03:00:58.
+| attempt | time | installed app | what happened |
+|---|---|---|---|
+| 1 | 11:24:04 | v52 Phase 82 release, W6 arm | our app-w73.apk (v51) install was rejected (`INSTALL_FAILED_VERSION_DOWNGRADE`, current 52). The installed v52 has no `GGML_OASIS_HTP_SHARED` string (checked in its dex). CLI did not come up (screen dozing). Aborted 11:28. Invalid |
+| 2 | 11:56:31 | v53 Phase 82 release, W6 arm | rebuilt v52 debug shared APK (md5 2e52d2a0) was rejected, current 53. v53 also has no shared string. Aborted 11:57. Invalid |
+| 3 | 12:23:48 | v53 debug shared | install Success 12:23:11 (md5 d95e84ce). The final check found `ac=true` (the charger came back during the install) -> NOT RUN, exit 9. No app start |
+| 4 | 12:32:42 | v53 debug shared | shared line printed, f00 matched. Screen dozed; startup 63 s; system ANR `reason=6` at 12:33:45.594 ("failed to complete startup") |
+| 5 | 12:51:36 | v53 debug shared | the valid trial above; thermald kill at 13:14:26.940 |
 
-## Incidents and traps
+Fixes after attempt 1 and 2: we checked the installed version and rebuilt at the current versionCode
+with our shared env (the main worktree carried OasisRunner.kt plus the Phase 82 changes). Fix after
+attempt 4: a 1 Hz host-side `KEYCODE_WAKEUP` watchdog for the whole script, the W6 way (runs 1 and 4
+only woke the screen every 10 s; on battery the stay-on flag does not apply). Attempt 3 was the
+charger changed by the owner while the install ran.
 
-- **Tailnet adb transport dropped while idle.** The first gate call (ACQUIRE 02:33:07) ended at
-  02:35:14 with exit 76 `GATE_MEM_LOW: 端末到達不能のまま60秒経過のため断念`: the gate's `mem_kb`
-  got nothing for six tries. The script was never called, so no trial was spent. `adb connect
-  100.108.106.81:5555` at 02:37 restored the serial and the reissued call acquired at 02:39:20.
-  The tailnet serial had been idle since the last use; this is the trap the
-  instruction names for multiple serials. `NPU_ADB_SERIAL` was set on every gate call.
-- **The same drop hit the end of the hold.** The gate status at 03:50:31 printed
-  `端末到達不能`, and the exit trap's three adb calls took about nine minutes. GATE_RC=9 arrived at
-  03:59:35 and the audit RELEASE at 03:59:32. So a status read taken right after the NOT RUN line may
-  still show the lock held; the audit is the truth. A gate `status` call issued at this time hung
-  for the same reason and is not used as evidence.
-- The scheduler's per-second `dumpsys power` cosmetic `Broken pipe` message appeared, as in W7.3.
-- The Box working tree carries modifications to unrelated files (`build.gradle.kts`,
-  `gradle.properties`, `LLMInference.cpp`) made by another job after 01:58; I did not touch them.
-  `OasisRunner.kt` itself has no diff to `8909068`.
+## Outcome
 
-## Outcome for Vibe
-
-The W7.4 condition could not be tested: the phone stayed on the charger from 03:00 to 03:50 and the
-script correctly did not run. The result is NOT RUN. No W7 acceptance is changed; the app stays on
-the W6 arm (`8909068`). Whether to reserve another night or accept the constraint record is a Vibe
-decision.
+- Kill path: surviving frames pulled and matched (5 of 8, all equal to the W7 shared table).
+- The Box shared-on change is discarded. `OasisRunner.kt` is back at `7bc623a` (W6 arm for Oasis).
+  The v53 release APK that was on the phone before this phase (Phase 82 clean build) was reinstalled
+  at 13:26 (Success), so the device is back on the W6 arm.
+- The battery condition is tested: a battery run, on the shared arm, was stopped by the same
+  `com.zte.thermald` at 22.8 minutes with the same five hashes.
+- The acceptance decision is Vibe's.

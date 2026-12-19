@@ -1,0 +1,17 @@
+12:48:03 serial 192.168.55.12:5555 apk /d/tmp/oasis-w74/app-w74c.apk limit 4500s cool 410 start_at []
+12:48:04 uptime start 548886.73 2676296.52
+12:48:11 wake watchdog pid 32494, 1 Hz
+12:48:11 == preflight awake
+12:48:42 battery at start   AC powered: false   status: 3   level: 80   temperature: 290   Charging state: 0   Capacity level: -1 
+12:48:44 conditions at 12:48:44: ac=false level=80   AC powered: false   status: 3   level: 80   temperature: 290   Charging state: 0   Capacity level: -1 
+12:48:45 charging condition for this run: ac=false level=80
+12:48:45 == free memory for the run
+12:48:47 mem 1 8.51 GB
+12:48:47 == wait for a cool start, target 410 tenths of C (battery), at most 2700s
+12:48:49 battery 310 skin 33425
+12:48:50 == install apk 249487075 bytes md5 d95e84cef8790f197f2b6bbaf35f4048
+Success
+12:51:07 cli lib /data/app/~~MiUVlCAZGoG0ACxs5_M4TQ==/com.box.gallery.qwen4-rNVDJ0khYoh3UI9L0If9_Q==/lib/arm64/liboasis_cli.so md5 553fbe5c8bfb96757339e6fb10e46a14 want 553fbe5c8bfb96757339e6fb10e46a14
+12:51:35 final start conditions at 12:51:35: ac=false level=79 battery 310 tenths C
+12:51:36 == start com.box.gallery.qwen4/com.box.gallery.oasis.OasisActivity mem MemAvailable: 8802328 kB
+12:52:08 == shared memory line: oasis: activations in shared memory

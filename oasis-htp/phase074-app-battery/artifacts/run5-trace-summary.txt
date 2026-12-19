@@ -1,0 +1,2 @@
+13:16:47 samples 1209 battery 310 to 510 tenths C, skin max 54700, nsphvx max 103100, mem min 5111060 kB
+13:16:48 sample span 12:51:16 to 13:16:05
