@@ -1,0 +1,16 @@
+{
+  "run_a": "D:\\llada-w0\\logs\\illada-math-probe.json",
+  "run_b": "D:\\llada-w0\\logs\\illada-math-probe-run2.json",
+  "input_tokens_equal": true,
+  "output_tokens_equal": true,
+  "generated_tokens_equal": true,
+  "generated_tokens_a_sha256": "8a24eb62cb7ce6084bc1104ec447ff82fc946ec0f14f1d460bf5cb5d7583e4c6",
+  "generated_tokens_b_sha256": "8a24eb62cb7ce6084bc1104ec447ff82fc946ec0f14f1d460bf5cb5d7583e4c6",
+  "full_tokens_a_sha256": "a77ec4b86a9bca5264a6d7b6b6bc9feed05f2eee6c9ec1319b77576aaeec1c3f",
+  "full_tokens_b_sha256": "a77ec4b86a9bca5264a6d7b6b6bc9feed05f2eee6c9ec1319b77576aaeec1c3f",
+  "n_input_a": 32,
+  "n_input_b": 32,
+  "n_generated_a": 32,
+  "n_generated_b": 32,
+  "first_difference_index": null
+}

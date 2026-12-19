@@ -1,0 +1,27 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.487.997 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.02.628.914 I diffusion_params: - mask_token_id             llama_token      = 5
+0.02.628.927 I diffusion_params: - steps                     u32              = 16
+0.02.628.933 I diffusion_params: - max_length                u32              = 64
+0.02.628.935 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.628.936 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.628.940 I diffusion_params: - temperature               f32              = 0.000
+0.02.628.941 I diffusion_params: - block_length              u32              = 32
+0.02.628.942 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.629.555 I 
+diffusion step: 0/16 [                                                  ] 0%0.17.067.755 I 
+diffusion step: 1/16 [===                                               ] 6%0.31.101.745 I 
+diffusion step: 2/16 [======                                            ] 12%0.42.055.971 I 
+diffusion step: 3/16 [=========                                         ] 18%0.52.997.580 I 
+diffusion step: 4/16 [============                                      ] 25%1.04.500.062 I 
+diffusion step: 5/16 [===============                                   ] 31%1.15.533.021 I 
+diffusion step: 6/16 [==================                                ] 37%1.28.169.690 I 
+diffusion step: 7/16 [=====================                             ] 43%1.40.472.711 I 
+diffusion step: 8/16 [=========================                         ] 50%1.52.176.345 I 
+total time: 109546.79ms, time per step: 6846.67ms, sampling time per step: 30.47ms
+[probe] wrote D:\llada-w0\logs\illada-math-probe-run2.json
+1.52.179.958 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.

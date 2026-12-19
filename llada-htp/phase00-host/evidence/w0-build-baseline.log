@@ -1,0 +1,264 @@
+[1/148] Building C object ggml\src\CMakeFiles\ggml-base.dir\ggml-alloc.c.obj
+[2/148] Building CXX object ggml\src\CMakeFiles\ggml-base.dir\ggml.cpp.obj
+[3/148] Building C object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\ggml-cpu.c.obj
+[4/148] Building C object ggml\src\CMakeFiles\ggml-base.dir\ggml.c.obj
+[5/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\hbm.cpp.obj
+[6/148] Building CXX object ggml\src\CMakeFiles\ggml-base.dir\ggml-threading.cpp.obj
+[7/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\ggml-cpu.cpp.obj
+[8/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\amx\mmq.cpp.obj
+[9/148] Building C object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\quants.c.obj
+[10/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\amx\amx.cpp.obj
+[11/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\traits.cpp.obj
+[12/148] Building C object ggml\src\CMakeFiles\ggml-base.dir\ggml-quants.c.obj
+[13/148] Building CXX object ggml\src\CMakeFiles\ggml-base.dir\ggml-opt.cpp.obj
+[14/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\tiled\tiled.cpp.obj
+[15/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\tiled\tiled-kernel.cpp.obj
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(280): warning C4068: unknown pragma 'GCC'
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(289): warning C4068: unknown pragma 'GCC'
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(297): warning C4068: unknown pragma 'GCC'
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(320): warning C4068: unknown pragma 'GCC'
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(329): warning C4068: unknown pragma 'GCC'
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(337): warning C4068: unknown pragma 'GCC'
+[16/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\vec.cpp.obj
+[17/148] Building C object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\arch\x86\quants.c.obj
+[18/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\repack.cpp.obj
+[19/148] Building CXX object ggml\src\CMakeFiles\ggml-base.dir\ggml-backend.cpp.obj
+[20/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\unary-ops.cpp.obj
+[21/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\binary-ops.cpp.obj
+[22/148] Building CXX object ggml\src\CMakeFiles\ggml-base.dir\ggml-backend-meta.cpp.obj
+[23/148] Building CXX object ggml\src\CMakeFiles\ggml-base.dir\gguf.cpp.obj
+[24/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\llamafile\sgemm.cpp.obj
+[25/148] Building CXX object ggml\src\CMakeFiles\ggml.dir\ggml-backend-dl.cpp.obj
+[26/148] Building CXX object ggml\src\CMakeFiles\ggml.dir\ggml-backend-reg.cpp.obj
+[27/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\ops.cpp.obj
+[28/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_12_cxx.cxx.obj
+[29/148] Building CXX object ggml\src\CMakeFiles\ggml-cpu.dir\ggml-cpu\arch\x86\repack.cpp.obj
+[30/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_8_cxx.cxx.obj
+[31/148] Linking CXX shared library bin\ggml-base.dll
+[32/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_11_cxx.cxx.obj
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\memory(3630): warning C4244: 'argument': conversion from 'const int64_t' to 'uint32_t', possible loss of data
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\memory(3630): note: the template instantiation context (the oldest one first) is
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/src/models/vllm-decision2.cpp(147): note: see reference to function template instantiation 'std::unique_ptr<llama_model_vllm_decision2::input_decision,std::default_delete<llama_model_vllm_decision2::input_decision>> std::make_unique<llama_model_vllm_decision2::input_decision,const llama_ubatch&,const int64_t&,uint32_t,0>(const llama_ubatch &,const int64_t &,uint32_t &&)' being compiled
+[33/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_9_cxx.cxx.obj
+[34/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_10_cxx.cxx.obj
+[35/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_7_cxx.cxx.obj
+[36/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_6_cxx.cxx.obj
+[37/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_5_cxx.cxx.obj
+[38/148] Linking CXX shared library bin\ggml-cpu.dll
+[39/148] Building CXX object src\CMakeFiles\llama.dir\llama.cpp.obj
+[40/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_0_cxx.cxx.obj
+[41/148] Building CXX object src\CMakeFiles\llama.dir\llama-cparams.cpp.obj
+[42/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_1_cxx.cxx.obj
+[43/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_4_cxx.cxx.obj
+[44/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_3_cxx.cxx.obj
+[45/148] Building CXX object src\CMakeFiles\llama.dir\llama-adapter.cpp.obj
+[46/148] Building CXX object src\CMakeFiles\llama.dir\llama-hparams.cpp.obj
+[47/148] Building CXX object src\CMakeFiles\llama.dir\llama-impl.cpp.obj
+[48/148] Building CXX object src\CMakeFiles\llama.dir\llama-io.cpp.obj
+[49/148] Linking CXX shared library bin\ggml.dll
+[50/148] Building CXX object src\CMakeFiles\llama.dir\llama-arch.cpp.obj
+[51/148] Building CXX object src\CMakeFiles\llama.dir\Unity\unity_2_cxx.cxx.obj
+[52/148] Building CXX object src\CMakeFiles\llama.dir\llama-batch.cpp.obj
+[53/148] Building CXX object src\CMakeFiles\llama.dir\llama-chat.cpp.obj
+[54/148] Building CXX object src\CMakeFiles\llama.dir\llama-grammar.cpp.obj
+[55/148] Building CXX object src\CMakeFiles\llama.dir\llama-kv-cache-iswa.cpp.obj
+[56/148] Building CXX object src\CMakeFiles\llama.dir\llama-memory.cpp.obj
+[57/148] Building CXX object src\CMakeFiles\llama.dir\llama-kv-cache-dsa-iswa.cpp.obj
+[58/148] Building CXX object src\CMakeFiles\llama.dir\llama-context.cpp.obj
+[59/148] Building CXX object src\CMakeFiles\llama.dir\llama-kv-cache-dsa.cpp.obj
+[60/148] Building CXX object src\CMakeFiles\llama.dir\llama-kv-cache-msa.cpp.obj
+[61/148] Building CXX object src\CMakeFiles\llama.dir\llama-graph.cpp.obj
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\memory(3630): warning C4244: 'argument': conversion from 'const int64_t' to 'uint32_t', possible loss of data
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\memory(3630): note: the template instantiation context (the oldest one first) is
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\src\llama-graph.cpp(3067): note: see reference to function template instantiation 'std::unique_ptr<llm_graph_input_out_ids,std::default_delete<llm_graph_input_out_ids>> std::make_unique<llm_graph_input_out_ids,const llama_hparams&,const llama_cparams&,const int64_t&,0>(const llama_hparams &,const llama_cparams &,const int64_t &)' being compiled
+[62/148] Building CXX object src\CMakeFiles\llama.dir\llama-memory-hybrid.cpp.obj
+[63/148] Building CXX object src\CMakeFiles\llama.dir\llama-mmap.cpp.obj
+[64/148] Building CXX object src\CMakeFiles\llama.dir\llama-kv-cache.cpp.obj
+[65/148] Building CXX object src\CMakeFiles\llama.dir\llama-memory-recurrent.cpp.obj
+[66/148] Building CXX object src\CMakeFiles\llama.dir\llama-memory-hybrid-iswa.cpp.obj
+[67/148] Building CXX object src\CMakeFiles\llama.dir\llama-memory-hybrid-idx.cpp.obj
+[68/148] Building CXX object src\CMakeFiles\llama.dir\llama-model-saver.cpp.obj
+[69/148] Building CXX object common\CMakeFiles\llama-common-base.dir\build-info.cpp.obj
+[70/148] Building CXX object src\CMakeFiles\llama.dir\llama-kv-cache-dsv4.cpp.obj
+[71/148] Linking CXX static library common\llama-common-base.lib
+[72/148] Building CXX object src\CMakeFiles\llama.dir\llama-moe-cache.cpp.obj
+[73/148] Building CXX object src\CMakeFiles\llama.dir\llama-model-loader.cpp.obj
+[74/148] Building CXX object src\CMakeFiles\llama.dir\llama-sampler.cpp.obj
+[75/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\parsers.cpp.obj
+[76/148] Building CXX object src\CMakeFiles\llama.dir\llama-model.cpp.obj
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data
+        with
+        [
+            _Ty=int64_t
+        ]
+        and
+        [
+            _Ty2=uint32_t
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): note: the template instantiation context (the oldest one first) is
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\src\llama-model.cpp(808): note: see reference to function template instantiation 'std::pair<int64_t,uint32_t>::pair<const int64_t&,int64_t,0>(_Other1,_Other2 &&) noexcept' being compiled
+        with
+        [
+            _Other1=const int64_t &,
+            _Other2=int64_t
+        ]
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\src\llama-model.cpp(808): note: see the first reference to 'std::pair<int64_t,uint32_t>::pair' in 'llama_meta_device_get_split_state::<lambda_b5f7fbe559e674ebca968f4a60708bc9>::operator ()'
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): warning C4244: 'initializing': conversion from 'const int64_t' to '_Ty2', possible loss of data
+        with
+        [
+            _Ty2=uint32_t
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): note: the template instantiation context (the oldest one first) is
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\src\llama-model.cpp(819): note: see reference to function template instantiation 'std::pair<int64_t,uint32_t>::pair<const int64_t&,const int64_t&,0>(_Other1,_Other2) noexcept' being compiled
+        with
+        [
+            _Other1=const int64_t &,
+            _Other2=const int64_t &
+        ]
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\src\llama-model.cpp(819): note: see the first reference to 'std::pair<int64_t,uint32_t>::pair' in 'llama_meta_device_get_split_state::<lambda_b5f7fbe559e674ebca968f4a60708bc9>::operator ()'
+[77/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\apertus.cpp.obj
+[78/148] Building CXX object src\CMakeFiles\llama.dir\unicode.cpp.obj
+[79/148] Building CXX object src\CMakeFiles\llama.dir\llama-vocab.cpp.obj
+[80/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\cohere2moe.cpp.obj
+[81/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\functionary-v3-2.cpp.obj
+[82/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\deepseek.cpp.obj
+[83/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\gemma4.cpp.obj
+[84/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\gigachat-v3.cpp.obj
+[85/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\gpt-oss.cpp.obj
+[86/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\harmony-xml.cpp.obj
+[87/148] Building CXX object src\CMakeFiles\llama.dir\llama-quant.cpp.obj
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\type_traits(1680): warning C4244: 'argument': conversion from 'unsigned __int64' to 'int', possible loss of data
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\type_traits(1680): note: the template instantiation context (the oldest one first) is
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\src\llama-quant.cpp(279): note: see reference to function template instantiation 'std::thread &std::vector<std::thread,std::allocator<std::thread>>::emplace_back<llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01>&,ggml_type&,const uint8_t*,float*,size_t&>(llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01> &,ggml_type &,const uint8_t *&&,float *&&,size_t &)' being compiled
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\src\llama-quant.cpp(279): note: see the first reference to 'std::vector<std::thread,std::allocator<std::thread>>::emplace_back' in 'llama_tensor_dequantize_impl'
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(924): note: see reference to function template instantiation '_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_one_at_back<llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01>&,ggml_type&,const unsigned char*,float*,size_t&>(llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01> &,ggml_type &,const unsigned char *&&,float *&&,size_t &)' being compiled
+        with
+        [
+            _Ty=std::thread
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(845): note: see reference to function template instantiation '_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_back_with_unused_capacity<llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01>&,ggml_type&,const unsigned char*,float*,size_t&>(llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01> &,ggml_type &,const unsigned char *&&,float *&&,size_t &)' being compiled
+        with
+        [
+            _Ty=std::thread
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(863): note: see reference to function template instantiation 'void std::_Default_allocator_traits<_Alloc>::construct<_Ty,llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01>&,ggml_type&,const unsigned char*,float*,size_t&>(_Alloc &,_Objty *const ,llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01> &,ggml_type &,const unsigned char *&&,float *&&,size_t &)' being compiled
+        with
+        [
+            _Alloc=std::allocator<std::thread>,
+            _Ty=std::thread,
+            _Objty=std::thread
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xmemory(732): note: see reference to function template instantiation 'std::thread::thread<llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01>&,ggml_type&,_T,float*,size_t&,0>(_Fn,ggml_type &,_T &&,float *&&,size_t &)' being compiled
+        with
+        [
+            _T=const uint8_t *,
+            _Fn=llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01> &
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\thread(93): note: see reference to function template instantiation 'void std::thread::_Start<llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01>&,ggml_type&,_Ty,float*,size_t&>(_Fn,ggml_type &,_Ty &&,float *&&,size_t &)' being compiled
+        with
+        [
+            _Ty=const uint8_t *,
+            _Fn=llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01> &
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\thread(76): note: see reference to function template instantiation 'unsigned int (__cdecl *std::thread::_Get_invoke<std::thread::_Start::_Tuple,0,1,2,3,4>(std::integer_sequence<size_t,0,1,2,3,4>) noexcept)(void *) noexcept' being compiled
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\thread(67): note: see reference to function template instantiation 'unsigned int std::thread::_Invoke<_Tuple,0,1,2,3,4>(void *) noexcept' being compiled
+        with
+        [
+            _Tuple=std::thread::_Start::_Tuple
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\thread(60): note: see reference to function template instantiation 'void std::invoke<llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01>,ggml_type,const uint8_t*,float*,unsigned __int64>(_Callable &&,_Ty1 &&,const uint8_t *&&,float *&&,unsigned __int64 &&) noexcept(false)' being compiled
+        with
+        [
+            _Callable=llama_tensor_dequantize_impl::<lambda_760f411b4642901937ad2c33f2f91a01>,
+            _Ty1=ggml_type
+        ]
+[88/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\inkling.cpp.obj
+[89/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\k2-horizon.cpp.obj
+[90/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\kimi-k3.cpp.obj
+[91/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\kimi-k2.cpp.obj
+[92/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\ling3.cpp.obj
+[93/148] Building CXX object vendor\cpp-httplib\CMakeFiles\cpp-httplib.dir\httplib.cpp.obj
+[94/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\lfm2.cpp.obj
+[95/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\llm-jp-harmony.cpp.obj
+[96/148] Linking CXX static library vendor\cpp-httplib\cpp-httplib.lib
+[97/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\minicpm5.cpp.obj
+[98/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\minimax-m3.cpp.obj
+[99/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\muse-glimmer.cpp.obj
+[100/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\ministral3.cpp.obj
+[101/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\muse-spark.cpp.obj
+[102/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\qwen3-coder.cpp.obj
+[103/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\translate-gemma.cpp.obj
+[104/148] Building CXX object common\CMakeFiles\llama-common.dir\parsers\olala.cpp.obj
+[105/148] Building CXX object common\CMakeFiles\llama-common.dir\chat-auto-parser-generator.cpp.obj
+[106/148] Building CXX object common\CMakeFiles\llama-common.dir\chat-auto-parser-helpers.cpp.obj
+[107/148] Building CXX object common\CMakeFiles\llama-common.dir\chat-tts-norm.cpp.obj
+[108/148] Building CXX object common\CMakeFiles\llama-common.dir\common.cpp.obj
+[109/148] Building CXX object common\CMakeFiles\llama-common.dir\debug.cpp.obj
+[110/148] Building CXX object common\CMakeFiles\llama-common.dir\file-lock.cpp.obj
+[111/148] Building CXX object common\CMakeFiles\llama-common.dir\chat-peg-parser.cpp.obj
+[112/148] Building CXX object common\CMakeFiles\llama-common.dir\chat-diff-analyzer.cpp.obj
+[113/148] Building CXX object common\CMakeFiles\llama-common.dir\console.cpp.obj
+[114/148] Building CXX object common\CMakeFiles\llama-common.dir\imatrix-loader.cpp.obj
+[115/148] Building CXX object common\CMakeFiles\llama-common.dir\fit.cpp.obj
+[116/148] Building CXX object common\CMakeFiles\llama-common.dir\llguidance.cpp.obj
+[117/148] Building CXX object common\CMakeFiles\llama-common.dir\ngram-mod.cpp.obj
+[118/148] Building CXX object common\CMakeFiles\llama-common.dir\hf-cache.cpp.obj
+[119/148] Building CXX object common\CMakeFiles\llama-common.dir\log.cpp.obj
+[120/148] Building CXX object common\CMakeFiles\llama-common.dir\chat.cpp.obj
+[121/148] Building CXX object common\CMakeFiles\llama-common.dir\ngram-map.cpp.obj
+[122/148] Building CXX object common\CMakeFiles\llama-common.dir\json-schema.cpp.obj
+[123/148] Building CXX object common\CMakeFiles\llama-common.dir\ngram-cache.cpp.obj
+[124/148] Building CXX object common\CMakeFiles\llama-common.dir\subproc.cpp.obj
+[125/148] Building CXX object common\CMakeFiles\llama-common.dir\json-schema-to-grammar.cpp.obj
+[126/148] Building CXX object common\CMakeFiles\llama-common.dir\reasoning-budget.cpp.obj
+[127/148] Building CXX object common\CMakeFiles\llama-common.dir\trie.cpp.obj
+[128/148] Building CXX object common\CMakeFiles\llama-common.dir\unicode.cpp.obj
+[129/148] Building CXX object common\CMakeFiles\llama-common.dir\download.cpp.obj
+[130/148] Building CXX object common\CMakeFiles\llama-common.dir\json.cpp.obj
+[131/148] Building CXX object common\CMakeFiles\llama-common.dir\sampling.cpp.obj
+[132/148] Building CXX object common\CMakeFiles\llama-common.dir\jinja\lexer.cpp.obj
+[133/148] Building CXX object common\CMakeFiles\llama-common.dir\jinja\string.cpp.obj
+[134/148] Building CXX object common\CMakeFiles\llama-common.dir\speculative.cpp.obj
+[135/148] Building CXX object common\CMakeFiles\llama-common.dir\peg-parser.cpp.obj
+[136/148] Building CXX object common\CMakeFiles\llama-common.dir\jinja\parser.cpp.obj
+[137/148] Building CXX object common\CMakeFiles\llama-common.dir\preset.cpp.obj
+[138/148] Building CXX object examples\diffusion\CMakeFiles\llama-diffusion.dir\diffusion.cpp.obj
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): warning C4267: 'initializing': conversion from 'size_t' to '_Ty2', possible loss of data
+        with
+        [
+            _Ty2=int32_t
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): note: the template instantiation context (the oldest one first) is
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\examples\diffusion\diffusion.cpp(338): note: see reference to function template instantiation 'std::pair<float,int32_t> &std::vector<std::pair<float,int32_t>,std::allocator<std::pair<float,int32_t>>>::emplace_back<float&,size_t&>(float &,size_t &)' being compiled
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\examples\diffusion\diffusion.cpp(338): note: see the first reference to 'std::vector<std::pair<float,int32_t>,std::allocator<std::pair<float,int32_t>>>::emplace_back' in 'diffusion_generate'
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(924): note: see reference to function template instantiation '_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_one_at_back<float&,size_t&>(float &,size_t &)' being compiled
+        with
+        [
+            _Ty=std::pair<float,int32_t>
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(845): note: see reference to function template instantiation '_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_back_with_unused_capacity<float&,size_t&>(float &,size_t &)' being compiled
+        with
+        [
+            _Ty=std::pair<float,int32_t>
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(860): note: see reference to function template instantiation 'void std::_Construct_in_place<std::pair<float,int32_t>,float&,size_t&>(_Ty &,float &,size_t &) noexcept' being compiled
+        with
+        [
+            _Ty=std::pair<float,int32_t>
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xutility(476): note: see reference to function template instantiation 'std::pair<float,int32_t>::pair<float&,size_t&,0>(_Other1,_Other2) noexcept' being compiled
+        with
+        [
+            _Other1=float &,
+            _Other2=size_t &
+        ]
+[139/148] Building CXX object common\CMakeFiles\llama-common.dir\jinja\runtime.cpp.obj
+[140/148] Building CXX object common\CMakeFiles\llama-common.dir\jinja\caps.cpp.obj
+[141/148] Building CXX object common\CMakeFiles\llama-common.dir\jinja\value.cpp.obj
+[142/148] Building CXX object examples\diffusion\CMakeFiles\llama-diffusion-cli.dir\diffusion-cli.cpp.obj
+[143/148] Building CXX object common\CMakeFiles\llama-common.dir\arg.cpp.obj
+[144/148] Building CXX object src\CMakeFiles\llama.dir\unicode-data.cpp.obj
+[145/148] Linking CXX shared library bin\llama.dll
+[146/148] Linking CXX shared library bin\llama-common.dll
+[147/148] Linking CXX static library examples\diffusion\llama-diffusion.lib
+[148/148] Linking CXX executable bin\llama-diffusion-cli.exe

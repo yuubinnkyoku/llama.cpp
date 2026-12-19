@@ -1,0 +1,4 @@
+0.00.612.563 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.684.998 W llama_context: n_ctx_seq (512) > n_ctx_train (0) -- possible training context overflow
+[0, 4169, 326, 22668, 387, 26657, 2712, 11275, 1731, 571, 12268, 405, 6033, 437, 1865, 80335, 141, 33794, 36521, 141, 1371, 1983, 522, 5080, 434, 2245, 141, 2, 0, 712, 14300, 326]
+Total number of tokens: 32

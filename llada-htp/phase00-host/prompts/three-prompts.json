@@ -1,0 +1,143 @@
+[
+  {
+    "id": "math",
+    "content": "What is 17 + 25? Answer with only the number. The answer should be short and clear.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is 17 + 25? Answer with only the number. The answer should be short and clear."
+      }
+    ],
+    "rendered_prompt": "<[BOS]>user\nWhat is 17 + 25? Answer with only the number. The answer should be short and clear.<[EOS]><[BOS]>assistant\n",
+    "prompt_token_ids": [
+      0,
+      4169,
+      326,
+      3857,
+      506,
+      348,
+      144,
+      150,
+      1702,
+      348,
+      145,
+      148,
+      158,
+      39681,
+      589,
+      1707,
+      405,
+      2807,
+      141,
+      708,
+      7412,
+      1983,
+      522,
+      4466,
+      440,
+      5884,
+      141,
+      2,
+      0,
+      712,
+      14300,
+      326
+    ],
+    "n_input": 32,
+    "token_ids_sha256": "dffad4f3bc9f0ae70fa1b77d76ecb70755f9669eb0994dd6f71eb9a3ca9fd470"
+  },
+  {
+    "id": "code",
+    "content": "Write a Python function named add that returns the sum of two integers. Reply briefly. It should be easy to read.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named add that returns the sum of two integers. Reply briefly. It should be easy to read."
+      }
+    ],
+    "rendered_prompt": "<[BOS]>user\nWrite a Python function named add that returns the sum of two integers. Reply briefly. It should be easy to read.<[EOS]><[BOS]>assistant\n",
+    "prompt_token_ids": [
+      0,
+      4169,
+      326,
+      22668,
+      387,
+      26657,
+      2712,
+      11275,
+      1731,
+      571,
+      12268,
+      405,
+      6033,
+      437,
+      1865,
+      80335,
+      141,
+      33794,
+      36521,
+      141,
+      1371,
+      1983,
+      522,
+      5080,
+      434,
+      2245,
+      141,
+      2,
+      0,
+      712,
+      14300,
+      326
+    ],
+    "n_input": 32,
+    "token_ids_sha256": "ad186e73924e15a3cc77afedecbd36a7b8eb39116042eacada65aab19102cee3"
+  },
+  {
+    "id": "chat",
+    "content": "Say hello in one short sentence. Please answer concisely. Give only the final answer. Do not use Markdown.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Say hello in one short sentence. Please answer concisely. Give only the final answer. Do not use Markdown."
+      }
+    ],
+    "rendered_prompt": "<[BOS]>user\nSay hello in one short sentence. Please answer concisely. Give only the final answer. Do not use Markdown.<[EOS]><[BOS]>assistant\n",
+    "prompt_token_ids": [
+      0,
+      4169,
+      326,
+      63023,
+      46977,
+      430,
+      1163,
+      4466,
+      18272,
+      141,
+      9438,
+      7412,
+      4869,
+      151474,
+      141,
+      28296,
+      1707,
+      405,
+      3922,
+      7412,
+      141,
+      4166,
+      769,
+      1864,
+      6139,
+      6856,
+      141,
+      2,
+      0,
+      712,
+      14300,
+      326
+    ],
+    "n_input": 32,
+    "token_ids_sha256": "322ff7d478ac2246505302a77dfb131c2656db621ec5705c3aea40f5a47bd007"
+  }
+]

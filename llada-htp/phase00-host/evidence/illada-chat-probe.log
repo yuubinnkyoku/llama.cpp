@@ -1,0 +1,27 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.335.263 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.02.106.577 I diffusion_params: - mask_token_id             llama_token      = 5
+0.02.106.591 I diffusion_params: - steps                     u32              = 16
+0.02.106.598 I diffusion_params: - max_length                u32              = 64
+0.02.106.599 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.106.600 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.106.606 I diffusion_params: - temperature               f32              = 0.000
+0.02.106.610 I diffusion_params: - block_length              u32              = 32
+0.02.106.611 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.107.290 I 
+diffusion step: 0/16 [                                                  ] 0%0.12.942.924 I 
+diffusion step: 1/16 [===                                               ] 6%0.20.782.358 I 
+diffusion step: 2/16 [======                                            ] 12%0.29.209.562 I 
+diffusion step: 3/16 [=========                                         ] 18%0.37.093.298 I 
+diffusion step: 4/16 [============                                      ] 25%0.45.388.516 I 
+diffusion step: 5/16 [===============                                   ] 31%0.53.638.540 I 
+diffusion step: 6/16 [==================                                ] 37%1.01.803.297 I 
+diffusion step: 7/16 [=====================                             ] 43%1.09.475.883 I 
+diffusion step: 8/16 [=========================                         ] 50%1.17.151.845 I 
+total time: 75044.56ms, time per step: 4690.28ms, sampling time per step: 19.09ms
+[probe] wrote D:\llada-w0\logs\illada-chat-probe.json
+1.17.174.569 I 
+<think>
+Got it, let's see. The previous user asked "Say hello in one short sentence. Please answer concisely. Give only the final

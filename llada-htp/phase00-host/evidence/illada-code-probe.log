@@ -1,0 +1,27 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.612.813 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.04.174.816 I diffusion_params: - mask_token_id             llama_token      = 5
+0.04.174.865 I diffusion_params: - steps                     u32              = 16
+0.04.174.878 I diffusion_params: - max_length                u32              = 64
+0.04.174.880 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.04.174.883 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.04.174.888 I diffusion_params: - temperature               f32              = 0.000
+0.04.174.890 I diffusion_params: - block_length              u32              = 32
+0.04.174.892 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.04.176.114 I 
+diffusion step: 0/16 [                                                  ] 0%0.21.228.015 I 
+diffusion step: 1/16 [===                                               ] 6%0.39.228.923 I 
+diffusion step: 2/16 [======                                            ] 12%0.55.022.119 I 
+diffusion step: 3/16 [=========                                         ] 18%1.09.319.394 I 
+diffusion step: 4/16 [============                                      ] 25%1.19.449.151 I 
+diffusion step: 5/16 [===============                                   ] 31%1.29.188.133 I 
+diffusion step: 6/16 [==================                                ] 37%1.41.519.773 I 
+diffusion step: 7/16 [=====================                             ] 43%1.52.781.374 I 
+diffusion step: 8/16 [=========================                         ] 50%2.02.711.403 I 
+total time: 118535.29ms, time per step: 7408.46ms, sampling time per step: 18.72ms
+[probe] wrote D:\llada-w0\logs\illada-code-probe.json
+2.02.715.089 I 
+<think>
+Got it, let's see. problem is to write a Python function called add that returns the sum of two integers. First need I need

@@ -1,0 +1,21 @@
+W0 host environment (2026-12-19 Asia/Tokyo)
+OS: Microsoft Windows 11 Home 10.0.26300 (Build 26300), x64
+CPU: AMD Ryzen 7 5800HS with Radeon Graphics, 8 cores / 16 logical processors
+RAM: 42311286784 bytes (about 39.4 GiB)
+GPU present: NVIDIA GeForce RTX 3050 Laptop GPU (4096 MiB); W0 build is host CPU-only and was run with -ngl 0
+CMake: 4.4.4
+Ninja: 1.12.1
+Compiler: MSVC 19.44.35230.0 for Windows AMD64 (cl 14.44.35207)
+Python: 3.12.13
+Global Python packages: torch 2.15.0+cpu, transformers 5.24.0, huggingface_hub 2.4.0, numpy 2.5.1
+HF reference environment D:\llada-w0\venv-hfref-457: torch 2.16.0+cpu, transformers 4.57.1, accelerate 1.16.0, numpy 2.5.5
+  (torch was installed by the accelerate dependency resolution; parameters are loaded BF16 from mmap read-only)
+HF reference environment D:\llada-w0\venv-hfref: torch 2.16.0+cpu, transformers 5.2.0, accelerate 1.16.0, numpy 2.5.5
+  (list-to-dict _tied_weights_keys shim; mmap loader; math reproduced the 4.57.1 result)
+Build directory: D:\llada-w0\build-w0
+Token probe build directory: D:\llada-w0\build-w0-probe
+Worktree: D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0
+Branch: codex/llada-w0-arch
+Baseline: 9043688685459ae63b5f133a8997aef68b4b12a4 (origin/codex/c84-rebase2)
+Rebase base in history: 6790357d4f99d81e3ead72b4e7f64e33467d6066
+Note: origin/master was cf2edfd07... and did not contain 6790357d4; the Phase 84 rebased branch tip was used instead.

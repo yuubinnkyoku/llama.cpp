@@ -1,0 +1,30 @@
+{
+  "9dab7e2a36d31cba7f57af6b3c5bba0f277e810aa0922d9495e28d0baac5af38": {
+    "size": 4962001760,
+    "sha256": "e52af019b8efaffbe1822e198b9f7b78c16eab1184828780a08332899fe3f6b5",
+    "expected_sha256": "e52af019b8efaffbe1822e198b9f7b78c16eab1184828780a08332899fe3f6b5",
+    "ok": true,
+    "seconds": 4.7
+  },
+  "96011e086369184b7a0d3a689c074f7ac7cb6bc2b6b566f9a5fdc9c3d68f3c5a": {
+    "size": 4915916160,
+    "sha256": "d4865d9ab8093bcf4dcdfc72fa9b5ee311fc67c4f4afee29d2196e8e4384ce22",
+    "expected_sha256": "d4865d9ab8093bcf4dcdfc72fa9b5ee311fc67c4f4afee29d2196e8e4384ce22",
+    "ok": true,
+    "seconds": 4.9
+  },
+  "2bd855f89b8d6d44a960d2fe9f684b5fe8a31c48c3c591b31a680b9182421f52": {
+    "size": 4999819336,
+    "sha256": "714c3e95bb4ad642e6c0d51555c8f47668325b82b7d41bbf6300d36576a39be2",
+    "expected_sha256": "714c3e95bb4ad642e6c0d51555c8f47668325b82b7d41bbf6300d36576a39be2",
+    "ok": true,
+    "seconds": 4.9
+  },
+  "model-00004-of-00004.safetensors": {
+    "size": 1623221024,
+    "sha256": "1946922b274b94b5a74476d9beefd9e72854eaddc80d2c8173a47f3cbf59cfa0",
+    "expected_sha256": "1946922b274b94b5a74476d9beefd9e72854eaddc80d2c8173a47f3cbf59cfa0",
+    "ok": true,
+    "seconds": 1.5
+  }
+}

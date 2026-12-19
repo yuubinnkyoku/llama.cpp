@@ -1,0 +1,26 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.483.035 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.02.470.298 I diffusion_params: - mask_token_id             llama_token      = 5
+0.02.470.310 I diffusion_params: - steps                     u32              = 16
+0.02.470.311 I diffusion_params: - max_length                u32              = 64
+0.02.470.314 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.02.470.315 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.470.320 I diffusion_params: - temperature               f32              = 0.000
+0.02.470.322 I diffusion_params: - block_length              u32              = 32
+0.02.470.323 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.471.753 I 
+diffusion step: 0/16 [                                                  ] 0%0.16.139.687 I 
+diffusion step: 1/16 [===                                               ] 6%0.29.278.149 I 
+diffusion step: 2/16 [======                                            ] 12%0.41.647.285 I 
+diffusion step: 3/16 [=========                                         ] 18%0.53.791.844 I 
+diffusion step: 4/16 [============                                      ] 25%1.05.613.768 I 
+diffusion step: 5/16 [===============                                   ] 31%1.18.882.164 I 
+diffusion step: 6/16 [==================                                ] 37%1.32.002.475 I 
+diffusion step: 7/16 [=====================                             ] 43%1.46.249.968 I 
+diffusion step: 8/16 [=========================                         ] 50%2.03.265.446 I 
+total time: 120793.71ms, time per step: 7549.61ms, sampling time per step: 25.73ms
+2.03.290.393 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.

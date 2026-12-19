@@ -1,0 +1,230 @@
+{
+  "GSAI-ML/iLLaDA-8B-Instruct": {
+    "sha": "5769f049224b2cff61106ebce0429ede5deeb434",
+    "last_modified": "2026-06-28 08:50:19+00:00",
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": 1570,
+        "blob_id": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+        "lfs_sha256": null
+      },
+      {
+        "name": "README.md",
+        "size": 2409,
+        "blob_id": "21106546f0670555e51865d9c6e60ef024802676",
+        "lfs_sha256": null
+      },
+      {
+        "name": "SECURITY.md",
+        "size": 1647,
+        "blob_id": "b0c3b12c2c95c44e8b23bac07a3e9b7cb19dd0ef",
+        "lfs_sha256": null
+      },
+      {
+        "name": "chat_template.jinja",
+        "size": 477,
+        "blob_id": "93c8543cfab485895a5f06c8073bff99251efc49",
+        "lfs_sha256": null
+      },
+      {
+        "name": "config.json",
+        "size": 944,
+        "blob_id": "415852650c55534dab17d69b67d65e05302ad75d",
+        "lfs_sha256": null
+      },
+      {
+        "name": "configuration_illada.py",
+        "size": 3039,
+        "blob_id": "878c001b8ce016c4c5b065e9c096770b3e7d53b7",
+        "lfs_sha256": null
+      },
+      {
+        "name": "generation_config.json",
+        "size": 111,
+        "blob_id": "36966e54d22708a3204593bd75781c34f9fa4760",
+        "lfs_sha256": null
+      },
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "size": 4962001760,
+        "blob_id": "8ef3769c83f779479c0ee98a032d9cac5450e5fb",
+        "lfs_sha256": "e52af019b8efaffbe1822e198b9f7b78c16eab1184828780a08332899fe3f6b5"
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "size": 4915916160,
+        "blob_id": "aaf98fb3c5a9281baa32ab6b746b060d3b438040",
+        "lfs_sha256": "d4865d9ab8093bcf4dcdfc72fa9b5ee311fc67c4f4afee29d2196e8e4384ce22"
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "size": 4999819336,
+        "blob_id": "351b25697f4f4d767a49f2a4f2f0b595f7d1665f",
+        "lfs_sha256": "714c3e95bb4ad642e6c0d51555c8f47668325b82b7d41bbf6300d36576a39be2"
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "size": 1623221024,
+        "blob_id": "0437deddecb3a556ee28054eac099f9840ce7670",
+        "lfs_sha256": "1946922b274b94b5a74476d9beefd9e72854eaddc80d2c8173a47f3cbf59cfa0"
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "size": 23986,
+        "blob_id": "1febeb70641135e6ad390c278690b76d57f1daf7",
+        "lfs_sha256": null
+      },
+      {
+        "name": "modeling_illada.py",
+        "size": 22286,
+        "blob_id": "b0c04b1d56731a9c6d67f96567fbcedbd57375e8",
+        "lfs_sha256": null
+      },
+      {
+        "name": "special_tokens_map.json",
+        "size": 563,
+        "blob_id": "82bc88b6eaff44f33cb8673b6f30274764cdf75d",
+        "lfs_sha256": null
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 11880930,
+        "blob_id": "3f9812ca4106a39d64fa0e053651bf1fefd8d10a",
+        "lfs_sha256": "62dd8b84b725abc895c3c845fb2632e53d9ebaabfb49443f9c8a117dec8668c7"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 22480,
+        "blob_id": "cf0ae6c57a3753ebf15ba5d9949fb40cabec08d0",
+        "lfs_sha256": null
+      }
+    ]
+  },
+  "GSAI-ML/LLaDA-8B-Instruct": {
+    "sha": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+    "last_modified": "2025-10-21 11:17:43+00:00",
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": 1519,
+        "blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+        "lfs_sha256": null
+      },
+      {
+        "name": "README.md",
+        "size": 431,
+        "blob_id": "ee618ef47226bd42d5d4e650e0ddb19004e57793",
+        "lfs_sha256": null
+      },
+      {
+        "name": "config.json",
+        "size": 1385,
+        "blob_id": "021f5f1dbc5c4ff994be034f80a68eda43023de6",
+        "lfs_sha256": null
+      },
+      {
+        "name": "configuration_llada.py",
+        "size": 12000,
+        "blob_id": "3556bdac0bc0b06c6ec606830a28e9b3e6aeed56",
+        "lfs_sha256": null
+      },
+      {
+        "name": "generation_config.json",
+        "size": 128,
+        "blob_id": "eb204a82510094c3858dbd5a74ce794d936b73e9",
+        "lfs_sha256": null
+      },
+      {
+        "name": "model-00001-of-00006.safetensors",
+        "size": 2109747184,
+        "blob_id": "4ee7c59562028c452f822331cbb7fd816926c2e7",
+        "lfs_sha256": "ff6699df9635a267fb4ac801ea8012d39b21bb22ed290d5a57128521b889c230"
+      },
+      {
+        "name": "model-00002-of-00006.safetensors",
+        "size": 2948598128,
+        "blob_id": "0f1ee0d99279ba75c5b21425075f6357c87d9551",
+        "lfs_sha256": "b8ddf571b47f57ce654913877f3625d2c7b9a4c3f81cb6f41f6c3055473b0281"
+      },
+      {
+        "name": "model-00003-of-00006.safetensors",
+        "size": 2986883656,
+        "blob_id": "cd449f5c79fc255ce19cbf09211ef4ddb00eff91",
+        "lfs_sha256": "8347db2fd61a3b5bad2970c2f83ecb84b93632e276a41ca169dcc5efae15462c"
+      },
+      {
+        "name": "model-00004-of-00006.safetensors",
+        "size": 2952797224,
+        "blob_id": "a0ae57340450eec82ac25a999440bff27739b799",
+        "lfs_sha256": "93d8706872e7432d5cd40c9a61f9f9d270c101828cef2adaf27c67743d3dcf1a"
+      },
+      {
+        "name": "model-00005-of-00006.safetensors",
+        "size": 2919239128,
+        "blob_id": "ddcd76edae82b14c033848e117cb2189da6a6506",
+        "lfs_sha256": "ff5f765eb7ec8bfdbe3b962a9e920d71de43d55e04eb4844710c0efcc8855092"
+      },
+      {
+        "name": "model-00006-of-00006.safetensors",
+        "size": 2113931792,
+        "blob_id": "17cac925f432f991e217d7ae9476f32babe74f5e",
+        "lfs_sha256": "f25d4cc57b24a79a840d49c3b25d9a22dd5caf3a9766f591e4625377901194e2"
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "size": 24941,
+        "blob_id": "09d69a72c025a27f33511d39ddfb7c4ad2cff3f0",
+        "lfs_sha256": null
+      },
+      {
+        "name": "modeling_llada.py",
+        "size": 61443,
+        "blob_id": "810676f774fa5541030f36fbd7c451be588e8628",
+        "lfs_sha256": null
+      },
+      {
+        "name": "special_tokens_map.json",
+        "size": 747,
+        "blob_id": "fc6b5867397d3b8563cfa7f4aa826b10c3f8ffee",
+        "lfs_sha256": null
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 6098988,
+        "blob_id": "cad7554367f38d7cf0234b8bc7ed098053e12714",
+        "lfs_sha256": null
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 51692,
+        "blob_id": "3d3e45476f407f76fdb89dd78c543a990e3e664b",
+        "lfs_sha256": null
+      }
+    ]
+  },
+  "am17an/LLaDA-8B-GGUF": {
+    "sha": "a6838f02c1b0e3ff6d01aa7b21c45875e2847cea",
+    "last_modified": "2025-07-31 15:39:26+00:00",
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": 1569,
+        "blob_id": "285003c6262ba677647b10bc0bf05f7c70634d00",
+        "lfs_sha256": null
+      },
+      {
+        "name": "README.md",
+        "size": 116,
+        "blob_id": "b0f894f459edf4d93ba59ec1b0fc6d4193f241fc",
+        "lfs_sha256": null
+      },
+      {
+        "name": "llada-8b.gguf",
+        "size": 16036870944,
+        "blob_id": "3570f23cf9991d8e5aae552f3c21e45efdfebe64",
+        "lfs_sha256": "7d44e25ddc6432dde4890776a2c4381650f131e9de719e85d9b673170f1689ca"
+      }
+    ]
+  }
+}

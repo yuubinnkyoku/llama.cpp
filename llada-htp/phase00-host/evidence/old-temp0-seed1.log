@@ -1,0 +1,17 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.05.167.207 I diffusion_params: - mask_token_id             llama_token      = 126336
+0.05.167.222 I diffusion_params: - steps                     u32              = 1
+0.05.167.231 I diffusion_params: - max_length                u32              = 32
+0.05.167.234 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.05.167.237 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.05.167.243 I diffusion_params: - temperature               f32              = 0.000
+0.05.167.250 I diffusion_params: - block_length              u32              = 32
+0.05.167.251 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.05.167.914 I 
+diffusion step: 0/1 [                                                  ] 0%0.14.891.695 I 
+total time: 9723.77ms, time per step: 9723.77ms, sampling time per step: 17.59ms
+[probe] wrote D:\llada-w0\logs\old-temp0-seed1.json
+0.14.895.856 I 
+ commutative  equals

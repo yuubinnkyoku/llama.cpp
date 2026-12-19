@@ -1,0 +1,46 @@
+{
+  "note": "Same old LLaDA model, prompt, -ub 32, --diffusion-steps 1, --diffusion-algorithm 4, --temp 0, --top-k 0 --top-p 1; only --seed differs. Tokens differ, so --temp 0 is not greedy.",
+  "runs": {
+    "1": {
+      "generated_tokens": [
+        74009,
+        126348,
+        220,
+        126348,
+        27198,
+        126081,
+        126081,
+        126348
+      ],
+      "n_generated": 8,
+      "generated_tokens_sha256": "7976a28b381b85f275e22995ae3f932c301017397931bc4d02da9bd746512243",
+      "steps": 1,
+      "block_length": 32,
+      "temperature": 0,
+      "top_k": 0,
+      "top_p": 1,
+      "seed": 1
+    },
+    "2": {
+      "generated_tokens": [
+        17,
+        126348,
+        126348,
+        126081,
+        126081,
+        220,
+        126081,
+        126081
+      ],
+      "n_generated": 8,
+      "generated_tokens_sha256": "138df7d4c8f9da7a9997ebebd9bccc432e7e2ce255527e3c0abb039a620ea494",
+      "steps": 1,
+      "block_length": 32,
+      "temperature": 0,
+      "top_k": 0,
+      "top_p": 1,
+      "seed": 2
+    }
+  },
+  "generated_tokens_equal": false
+}

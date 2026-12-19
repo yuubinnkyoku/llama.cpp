@@ -1,0 +1,13 @@
+{
+  "run1": {
+    "path": "D:\\llada-w0\\out\\iLLaDA-8B-Instruct-BF16-run1.gguf",
+    "size": 15236840960,
+    "sha256": "b019b3e3de7bc5c3c0c7e0d0f68572b6f1ef491bd6c4649a6b0cdf2b67d67131"
+  },
+  "run2": {
+    "path": "D:\\llada-w0\\out\\iLLaDA-8B-Instruct-BF16-run2.gguf",
+    "size": 15236840960,
+    "sha256": "b019b3e3de7bc5c3c0c7e0d0f68572b6f1ef491bd6c4649a6b0cdf2b67d67131"
+  },
+  "equal": true
+}

@@ -1,0 +1,99 @@
+[1/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common-base.dir\build-info.cpp.obj
+[2/70] Linking CXX static library llama.cpp\common\llama-common-base.lib
+[3/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\parsers.cpp.obj
+[4/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\cohere2moe.cpp.obj
+[5/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\apertus.cpp.obj
+[6/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\inkling.cpp.obj
+[7/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\functionary-v3-2.cpp.obj
+[8/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\gigachat-v3.cpp.obj
+[9/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\harmony-xml.cpp.obj
+[10/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\gpt-oss.cpp.obj
+[11/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\deepseek.cpp.obj
+[12/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\gemma4.cpp.obj
+[13/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\k2-horizon.cpp.obj
+[14/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\kimi-k2.cpp.obj
+[15/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\ling3.cpp.obj
+[16/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\lfm2.cpp.obj
+[17/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\kimi-k3.cpp.obj
+[18/70] Building CXX object llama.cpp\vendor\cpp-httplib\CMakeFiles\cpp-httplib.dir\httplib.cpp.obj
+[19/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\minimax-m3.cpp.obj
+[20/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\llm-jp-harmony.cpp.obj
+[21/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\minicpm5.cpp.obj
+[22/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\muse-glimmer.cpp.obj
+[23/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\muse-spark.cpp.obj
+[24/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\ministral3.cpp.obj
+[25/70] Linking CXX static library llama.cpp\vendor\cpp-httplib\cpp-httplib.lib
+[26/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\olala.cpp.obj
+[27/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\translate-gemma.cpp.obj
+[28/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\chat-tts-norm.cpp.obj
+[29/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\chat-auto-parser-helpers.cpp.obj
+[30/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\parsers\qwen3-coder.cpp.obj
+[31/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\chat-auto-parser-generator.cpp.obj
+[32/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\console.cpp.obj
+[33/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\common.cpp.obj
+[34/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\chat-peg-parser.cpp.obj
+[35/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\debug.cpp.obj
+[36/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\file-lock.cpp.obj
+[37/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\chat-diff-analyzer.cpp.obj
+[38/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\chat.cpp.obj
+[39/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\imatrix-loader.cpp.obj
+[40/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\fit.cpp.obj
+[41/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\llguidance.cpp.obj
+[42/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\json-schema.cpp.obj
+[43/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\ngram-mod.cpp.obj
+[44/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\log.cpp.obj
+[45/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\download.cpp.obj
+[46/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\ngram-cache.cpp.obj
+[47/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\hf-cache.cpp.obj
+[48/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\ngram-map.cpp.obj
+[49/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\subproc.cpp.obj
+[50/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\unicode.cpp.obj
+[51/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\reasoning-budget.cpp.obj
+[52/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\trie.cpp.obj
+[53/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\json-schema-to-grammar.cpp.obj
+[54/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\sampling.cpp.obj
+[55/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\json.cpp.obj
+[56/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\preset.cpp.obj
+[57/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\jinja\string.cpp.obj
+[58/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\jinja\lexer.cpp.obj
+[59/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\peg-parser.cpp.obj
+[60/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\speculative.cpp.obj
+[61/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\jinja\runtime.cpp.obj
+[62/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\jinja\caps.cpp.obj
+[63/70] Building CXX object llama.cpp\examples\diffusion\CMakeFiles\llama-diffusion.dir\diffusion.cpp.obj
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): warning C4267: 'initializing': conversion from 'size_t' to '_Ty2', possible loss of data
+        with
+        [
+            _Ty2=int32_t
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): note: the template instantiation context (the oldest one first) is
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\examples\diffusion\diffusion.cpp(338): note: see reference to function template instantiation 'std::pair<float,int32_t> &std::vector<std::pair<float,int32_t>,std::allocator<std::pair<float,int32_t>>>::emplace_back<float&,size_t&>(float &,size_t &)' being compiled
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\examples\diffusion\diffusion.cpp(338): note: see the first reference to 'std::vector<std::pair<float,int32_t>,std::allocator<std::pair<float,int32_t>>>::emplace_back' in 'diffusion_generate'
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(924): note: see reference to function template instantiation '_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_one_at_back<float&,size_t&>(float &,size_t &)' being compiled
+        with
+        [
+            _Ty=std::pair<float,int32_t>
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(845): note: see reference to function template instantiation '_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_back_with_unused_capacity<float&,size_t&>(float &,size_t &)' being compiled
+        with
+        [
+            _Ty=std::pair<float,int32_t>
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\vector(860): note: see reference to function template instantiation 'void std::_Construct_in_place<std::pair<float,int32_t>,float&,size_t&>(_Ty &,float &,size_t &) noexcept' being compiled
+        with
+        [
+            _Ty=std::pair<float,int32_t>
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\xutility(476): note: see reference to function template instantiation 'std::pair<float,int32_t>::pair<float&,size_t&,0>(_Other1,_Other2) noexcept' being compiled
+        with
+        [
+            _Other1=float &,
+            _Other2=size_t &
+        ]
+[64/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\jinja\parser.cpp.obj
+[65/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\jinja\value.cpp.obj
+[66/70] Building CXX object CMakeFiles\llada-token-probe.dir\diffusion-token-probe.cpp.obj
+[67/70] Building CXX object llama.cpp\common\CMakeFiles\llama-common.dir\arg.cpp.obj
+[68/70] Linking CXX shared library bin\llama-common.dll
+[69/70] Linking CXX static library llama.cpp\examples\diffusion\llama-diffusion.lib
+[70/70] Linking CXX executable llada-token-probe.exe

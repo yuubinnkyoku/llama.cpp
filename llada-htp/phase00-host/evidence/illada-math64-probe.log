@@ -1,0 +1,27 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.712.182 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.09.156.854 I diffusion_params: - mask_token_id             llama_token      = 5
+0.09.156.871 I diffusion_params: - steps                     u32              = 12
+0.09.156.883 I diffusion_params: - max_length                u32              = 96
+0.09.156.884 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.09.156.886 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.09.156.891 I diffusion_params: - temperature               f32              = 0.000
+0.09.156.892 I diffusion_params: - block_length              u32              = 32
+0.09.156.894 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.09.159.960 I 
+diffusion step: 0/12 [                                                  ] 0%0.41.373.424 I 
+diffusion step: 1/12 [====                                              ] 8%1.09.948.408 I 
+diffusion step: 2/12 [========                                          ] 16%1.40.656.947 I 
+diffusion step: 3/12 [============                                      ] 25%2.14.483.872 I 
+diffusion step: 4/12 [================                                  ] 33%3.00.085.569 I 
+diffusion step: 5/12 [====================                              ] 41%3.31.040.193 I 
+diffusion step: 6/12 [=========================                         ] 50%3.55.589.402 I 
+diffusion step: 7/12 [=============================                     ] 58%4.21.900.248 I 
+diffusion step: 8/12 [=================================                 ] 66%4.42.396.633 I 
+total time: 273236.69ms, time per step: 22769.72ms, sampling time per step: 37.48ms
+[probe] wrote D:\llada-w0\logs\illada-math64-probe.json
+4.42.426.478 I 
+<think>
+Got it, let's see.  user is asking  math addition. First,5. and write5  dou7 and 25  5. 5. 5  5  5 5 5, , 5, 5 55
