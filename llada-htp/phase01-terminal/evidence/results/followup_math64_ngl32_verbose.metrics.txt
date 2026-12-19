@@ -1,0 +1,15 @@
+tag=followup_math64_ngl32_verbose
+rc=0
+ngl=32
+steps=24
+ub=96
+prompt=math
+wall_ms=16520
+mem_before_kb=9438392
+mem_after_kb=10354540
+swapfree_before_kb=10464244
+swapfree_after_kb=10636428
+pswpout_before=273375000
+pswpout_after=273480826
+peak_swap_kb=1280
+peak_rss_kb=219376

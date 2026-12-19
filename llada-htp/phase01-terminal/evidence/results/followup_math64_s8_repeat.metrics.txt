@@ -1,0 +1,15 @@
+tag=followup_math64_s8_repeat
+rc=0
+ngl=33
+steps=24
+ub=96
+prompt=math
+wall_ms=9220
+mem_before_kb=10073140
+mem_after_kb=8954992
+swapfree_before_kb=9618892
+swapfree_after_kb=9726144
+pswpout_before=273364203
+pswpout_after=273364203
+peak_swap_kb=0
+peak_rss_kb=385144

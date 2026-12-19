@@ -1,0 +1,16 @@
+0.00.245.937 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.661.251 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.661.269 I diffusion_params: - steps                     u32              = 24
+0.07.661.271 I diffusion_params: - max_length                u32              = 96
+0.07.661.273 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.661.275 I diffusion_params: - greedy                    bool             = true
+0.07.661.276 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.661.280 I diffusion_params: - temperature               f32              = 0.000
+0.07.661.281 I diffusion_params: - block_length              u32              = 32
+0.07.661.283 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.662.595 I diffusion step: 0/24 [                                                  ] 0%0.08.028.518 I diffusion step: 1/24 [==                                                ] 4%0.08.195.510 I diffusion step: 2/24 [====                                              ] 8%0.08.366.512 I diffusion step: 3/24 [======                                            ] 12%0.08.521.100 I diffusion step: 4/24 [========                                          ] 16%0.08.677.774 I diffusion step: 5/24 [==========                                        ] 20%0.08.835.822 I diffusion step: 6/24 [============                                      ] 25%0.08.986.900 I diffusion step: 7/24 [==============                                    ] 29%0.09.121.555 I diffusion step: 8/24 [================                                  ] 33%0.09.305.642 I diffusion step: 9/24 [==================                                ] 37%0.09.473.706 I diffusion step: 10/24 [====================                              ] 41%0.09.633.352 I diffusion step: 11/24 [======================                            ] 45%0.09.787.080 I diffusion step: 12/24 [=========================                         ] 50%0.09.935.080 I diffusion step: 13/24 [===========================                       ] 54%0.10.077.355 I diffusion step: 14/24 [=============================                     ] 58%0.10.214.844 I diffusion step: 15/24 [===============================                   ] 62%0.10.348.833 I diffusion step: 16/24 [=================================                 ] 66%0.10.480.888 I 
+total time: 2818.26ms, time per step: 117.43ms, sampling time per step: 18.71ms
+[probe] wrote /data/local/tmp/llada/results/followup_chat64_s8_repeat.json
+0.10.482.934 I 
+<think>
+Got it, let's see. The user wants me to say hello in one short sentence,isely, no markdown. First, I need to keep it simple. Maybe'sHello! How to help you today? Wait, no, need to be concise.. Let, no, Let'sHello

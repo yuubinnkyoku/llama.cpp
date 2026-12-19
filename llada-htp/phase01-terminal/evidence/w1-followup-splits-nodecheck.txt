@@ -1,0 +1,3 @@
+htp33_smoke_verbose: node_lines=10896 cpu_assigned_node_lines=0 htp_assigned_node_lines=10896
+followup_math64_ngl32_verbose: node_lines=16344 cpu_assigned_node_lines=375 htp_assigned_node_lines=15969
+method: count only the assigned backend between the node name and use=; CPU tensor operands do not count as CPU nodes.

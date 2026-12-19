@@ -1,0 +1,15 @@
+tag=followup_chat64_s8_repeat
+rc=0
+ngl=33
+steps=24
+ub=96
+prompt=chat
+wall_ms=11260
+mem_before_kb=9998396
+mem_after_kb=10049188
+swapfree_before_kb=9785452
+swapfree_after_kb=9808384
+pswpout_before=273364203
+pswpout_after=273364203
+peak_swap_kb=0
+peak_rss_kb=376108

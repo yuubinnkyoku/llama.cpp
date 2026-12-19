@@ -1,0 +1,80 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-20 00:00:51 ==
+lock:   HELD project=llada pid=612 since=2026-12-20 00:00:44 age=2s src=heartbeat
+token:  llada pid=612 at=2026-12-20 00:00:45
+mem:    MemAvailable=9 GB (9469672 kB)
+GATE_STATUS_END
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+[run] tag=followup_math64_ngl32_verbose ngl=32 steps=24 ub=96 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=followup_math64_ngl32_verbose
+rc=0
+ngl=32
+steps=24
+ub=96
+prompt=math
+wall_ms=16520
+mem_before_kb=9438392
+mem_after_kb=10354540
+swapfree_before_kb=10464244
+swapfree_after_kb=10636428
+pswpout_before=273375000
+pswpout_after=273480826
+peak_swap_kb=1280
+peak_rss_kb=219376
+--- header
+0.00.084.750 I llama_model_loader: loaded meta data with 37 key-value pairs and 290 tensors from /data/local/tmp/llada/models/iLLaDA-8B-Instruct-Q4_0.gguf (version GGUF V3 (latest))
+0.00.084.774 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.084.777 I llama_model_loader: - kv   0:                       general.architecture str              = llada
+0.00.084.778 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.084.779 I llama_model_loader: - kv   2:                               general.name str              = iLLaDA 8B Instruct Hf
+0.00.084.780 I llama_model_loader: - kv   3:                           general.finetune str              = Instruct-hf
+0.00.084.781 I llama_model_loader: - kv   4:                           general.basename str              = iLLaDA
+0.00.084.782 I llama_model_loader: - kv   5:                         general.size_label str              = 8B
+0.00.084.783 I llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+0.00.084.786 I llama_model_loader: - kv   7:                               general.tags arr[str,1]       = ["text-generation"]
+0.00.084.788 I llama_model_loader: - kv   8:                          llada.block_count u32              = 32
+0.00.084.789 I llama_model_loader: - kv   9:                       llada.context_length u32              = 8192
+--- tail
+0.15.525.921 D node #927 (  RMS_NORM):              norm-31 (   1M) [ HTP0         ] use=1,c=1:0.15.525.922 D            ffn_inp-31 (   1M) [ HTP0         ]0.15.525.922 D 
+0.15.525.923 D node #928 (       MUL):          ffn_norm-31 (   1M) [ HTP0         ] use=2,c=1:0.15.525.924 D               norm-31 (   1M) [ HTP0         ]0.15.525.925 D  blk.31.ffn_norm.weig (  16K) [ HTP0         ]0.15.525.925 D 
+0.15.525.926 D node #929 (   MUL_MAT):          ffn_gate-31 (   5M) [ HTP0         ] use=1,c=1:0.15.525.926 D  blk.31.ffn_gate.weig (  31M) [ HTP0         ]0.15.525.927 D           ffn_norm-31 (   1M) [ HTP0         ]0.15.525.927 D 
+0.15.525.928 D node #930 (   MUL_MAT):            ffn_up-31 (   5M) [ HTP0         ] use=1,c=1:0.15.525.929 D  blk.31.ffn_up.weight (  31M) [ HTP0         ]0.15.525.930 D           ffn_norm-31 (   1M) [ HTP0         ]0.15.525.930 D 
+0.15.525.931 D node #931 (    SWIGLU):        ffn_swiglu-31 (   5M) [ HTP0         ] use=1,c=1:0.15.525.931 D           ffn_gate-31 (   5M) [ HTP0         ]0.15.525.932 D             ffn_up-31 (   5M) [ HTP0         ]0.15.527.276 D 
+0.15.527.277 D node #932 (   MUL_MAT):           ffn_out-31 (   1M) [ HTP0         ] use=1,c=1:0.15.527.278 D  blk.31.ffn_down.weig (  31M) [ HTP0         ]0.15.527.278 D         ffn_swiglu-31 (   5M) [ HTP0         ]0.15.527.279 D 
+0.15.527.280 D node #933 (       ADD):             l_out-31 (   1M) [ HTP0         ] use=1,c=1:0.15.527.280 D            ffn_out-31 (   1M) [ HTP0         ]0.15.527.281 D            ffn_inp-31 (   1M) [ HTP0         ]0.15.527.281 D 
+0.15.527.282 D node #934 (  RMS_NORM):                 norm (   1M) [ HTP0         ] use=1,c=1:0.15.527.283 D              l_out-31 (   1M) [ HTP0         ]0.15.527.283 D 
+0.15.527.284 D node #935 (       MUL):          result_norm (   1M) [ HTP0         ] use=1,c=1:0.15.527.285 D                  norm (   1M) [ HTP0         ]0.15.527.285 D    output_norm.weight (  16K) [ HTP0         ]0.15.527.286 D 
+0.15.527.287 D node #936 (   MUL_MAT):        result_output (  56M) [ HTP0         ] use=0,c=1:0.15.527.287 D     token_embd.weight ( 497M) [ HTP0         ]0.15.527.288 D           result_norm (   1M) [ HTP0         ]0.15.527.288 D 
+0.15.925.974 I 
+total time: 8145.97ms, time per step: 339.42ms, sampling time per step: 15.18ms
+[probe] wrote /data/local/tmp/llada/results/followup_math64_ngl32_verbose.json
+0.15.927.395 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to do the addition.. Let17 + 25 is 42. So the answer should be 42. The me make sure I didn't make a mistake.
+0.15.927.409 D ~llama_context:       HTP0 compute buffer size is  61.3125 MiB, matches expectation of  61.3125 MiB
+0.15.927.411 D ~llama_context:  HTP0-HOST compute buffer size is  20.2991 MiB, matches expectation of  20.2991 MiB
+verbose_ngl32_rc=0
+/data/local/tmp/llada/results/followup_math64_ngl32_verbose.json: 1 file pulled, 0 skipped. 0.6 MB/s (25114 bytes in 0.040s)
+/data/local/tmp/llada/results/followup_math64_ngl32_verbose.log: 1 file pulled, 0 skipped. 1.7 MB/s (3920890 bytes in 2.217s)
+/data/local/tmp/llada/results/followup_math64_ngl32_verbose.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (272 bytes in 0.013s)
+--- split log samples
+grep: Unmatched [, [^, [:, [., or [=
+--- gate status after
+== NPU gate status 2026-12-20 00:01:20 ==
+lock:   HELD project=llada pid=612 since=2026-12-20 00:00:44 age=1s src=heartbeat
+token:  llada pid=612 at=2026-12-20 00:00:45
+mem:    MemAvailable=9 GB (10422220 kB)

@@ -1,0 +1,16 @@
+0.00.251.090 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.875.649 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.875.667 I diffusion_params: - steps                     u32              = 24
+0.07.875.669 I diffusion_params: - max_length                u32              = 96
+0.07.875.671 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.875.672 I diffusion_params: - greedy                    bool             = true
+0.07.875.674 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.875.678 I diffusion_params: - temperature               f32              = 0.000
+0.07.875.679 I diffusion_params: - block_length              u32              = 32
+0.07.875.681 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.876.899 I diffusion step: 0/24 [                                                  ] 0%0.08.605.381 I diffusion step: 1/24 [==                                                ] 4%0.09.076.759 I diffusion step: 2/24 [====                                              ] 8%0.09.652.873 I diffusion step: 3/24 [======                                            ] 12%0.10.128.863 I diffusion step: 4/24 [========                                          ] 16%0.10.573.538 I diffusion step: 5/24 [==========                                        ] 20%0.11.057.207 I diffusion step: 6/24 [============                                      ] 25%0.11.483.110 I diffusion step: 7/24 [==============                                    ] 29%0.11.972.931 I diffusion step: 8/24 [================                                  ] 33%0.12.423.105 I diffusion step: 9/24 [==================                                ] 37%0.12.898.514 I diffusion step: 10/24 [====================                              ] 41%0.13.671.710 I diffusion step: 11/24 [======================                            ] 45%0.14.133.781 I diffusion step: 12/24 [=========================                         ] 50%0.14.604.161 I diffusion step: 13/24 [===========================                       ] 54%0.15.016.810 I diffusion step: 14/24 [=============================                     ] 58%0.15.422.819 I diffusion step: 15/24 [===============================                   ] 62%0.15.906.860 I diffusion step: 16/24 [=================================                 ] 66%0.16.373.389 I 
+total time: 8496.48ms, time per step: 354.02ms, sampling time per step: 18.41ms
+[probe] wrote /data/local/tmp/llada/results/followup_math64_ngl32.json
+0.16.374.822 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to do the addition.. Let17 + 25 is 42. So the answer should be 42. The me make sure I didn't make a mistake.
