@@ -31,6 +31,17 @@ Env: the W7 shared activation arm. APK `app-w74c.apk`, 249487075 bytes, md5
 Start time: 12:51:36. The owner removed the 03:00 to 04:00 window, so this is a daytime run; the
 day/night difference was already denied in W7.3.
 
+## Connection and charger
+
+- The tailnet serial `100.108.106.81:5555` was offline at the start (tailscale status: last seen
+  6h ago, ping lost). All gate calls this day used `NPU_ADB_SERIAL=192.168.55.12:5555`, the USB
+  tether serial of the same phone (serialno 324753221196, model NX741J). Other sessions also used
+  that serial.
+- The phone was on AC at the 11:04 probe. The owner removed the charger: ac=false at 11:19:45. At
+  12:14 the charger was connected again (run3 waited until ac=false at 12:20:37), and at the final
+  check 12:23:48 ac=true again, so run3 recorded NOT RUN. The charger was removed again; from
+  12:26 the phone was on battery through the end of run5.
+
 ## The run
 
 | time | event |
