@@ -92,9 +92,15 @@ size_t opt_vmem       = HTP_OP_MAX_VMEM_DEFAULT;  // max available va space for 
 int    opt_etm        = 0;
 int    opt_verbose    = 0;
 int    opt_profile    = 0; // profiling mode (0-disabled, 1-basic, 2-pmu)
+int    opt_host_timing = 0; // Phase 91 temp: print host-side dispatch / RPC / wait timers
 bool   opt_hostbuf    = true;
 bool   opt_dma64      = false;
 int    opt_power_mode = HTP_POWER_MODE_BURST; // DCVS/HMX power profile requested at session start
+
+static inline int64_t ggml_hexagon_host_timing_now_us() {
+    return std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count();
+}
 
 static const std::pair<const char *, int> htp_power_mode_names[] = {
     { "low_power_saver",            HTP_POWER_MODE_LOW_POWER_SAVER },
@@ -1910,6 +1916,9 @@ void ggml_hexagon_session::flush_async() {
 }
 
 void ggml_hexagon_session::flush_pending(bool all) {
+    const int64_t  htim_t0 = opt_host_timing ? ggml_hexagon_host_timing_now_us() : 0;
+    const uint64_t htim_b0 = this->batch_rsp_seq;
+
     for (auto & sub : this->mdev.sessions) {
         sub->flush_pending(all);
         if (sub->last_error > HTP_STATUS_OK) {
@@ -1965,6 +1974,12 @@ void ggml_hexagon_session::flush_pending(bool all) {
 
         if (!all) break;
     }
+
+    if (opt_host_timing) {
+        fprintf(stderr, "ggml-hex: HOSTTIMING wait batches=%llu us=%lld\n",
+                (unsigned long long) (this->batch_rsp_seq - htim_b0),
+                (long long) (ggml_hexagon_host_timing_now_us() - htim_t0));
+    }
 }
 
 void ggml_hexagon_session::flush_sync(bool all) {
@@ -2018,7 +2033,13 @@ void ggml_hexagon_session::flush_batch(size_t min_ops) {
 
     HEX_VERBOSE("ggml-hex: %s queue-opbatch: %p size %u\n", this->c_name(), dbuf.ptr, dbuf.size);
 
+    const int64_t htim_t0 = opt_host_timing ? ggml_hexagon_host_timing_now_us() : 0;
     int err = dspqueue_write(this->queue, 0, 1, &dbuf, sizeof(req), (const uint8_t*) &req, DSPQUEUE_TIMEOUT);
+    if (opt_host_timing) {
+        fprintf(stderr, "ggml-hex: HOSTTIMING rpc seq=%llu n_ops=%u n_tensors=%u n_bufs=%u us=%lld\n",
+                (unsigned long long) seq, req.n_ops, req.n_tensors, req.n_bufs,
+                (long long) (ggml_hexagon_host_timing_now_us() - htim_t0));
+    }
     if (err != 0) {
         GGML_ABORT("ggml-hex: %s dspqueue_write failed: 0x%08x\n", this->c_name(), (unsigned) err);
     }
@@ -2725,6 +2746,8 @@ static void ggml_hexagon_graph_append_opnode(
 
 static ggml_status ggml_backend_hexagon_graph_compute(ggml_backend_t backend, ggml_cgraph * graph) {
     auto sess = static_cast<ggml_hexagon_session *>(backend->context);
+    const int64_t htim_t0      = opt_host_timing ? ggml_hexagon_host_timing_now_us() : 0;
+    const int     htim_n_nodes = graph->n_nodes;
 
     if (sess->last_error > HTP_STATUS_OK) {
         return GGML_STATUS_FAILED;
@@ -2778,16 +2801,27 @@ static ggml_status ggml_backend_hexagon_graph_compute(ggml_backend_t backend, gg
         return GGML_STATUS_FAILED;
     }
 
+    if (opt_host_timing) {
+        fprintf(stderr, "ggml-hex: HOSTTIMING graph n_nodes=%d n_ops=%zu us=%lld\n",
+                htim_n_nodes, sess->cached_nodes.size(),
+                (long long) (ggml_hexagon_host_timing_now_us() - htim_t0));
+    }
+
     return GGML_STATUS_SUCCESS;
 }
 
 static void ggml_backend_hexagon_synchronize(ggml_backend_t backend) {
     auto sess = static_cast<ggml_hexagon_session *>(backend->context);
+    const int64_t htim_t0 = opt_host_timing ? ggml_hexagon_host_timing_now_us() : 0;
 
     HEX_VERBOSE("ggml-hex: %s synchronize\n", sess->c_name());
 
     // Wait until all pending ops complete
     sess->flush_sync();
+    if (opt_host_timing) {
+        fprintf(stderr, "ggml-hex: HOSTTIMING sync us=%lld\n",
+                (long long) (ggml_hexagon_host_timing_now_us() - htim_t0));
+    }
     if (sess->last_error > HTP_STATUS_OK) {
         GGML_ABORT("ggml-hex: %s synchronize failed : dsp-error %s\n", sess->c_name(), status_to_str(sess->last_error));
     }
@@ -3095,6 +3129,8 @@ static void ggml_hexagon_event_synchronize(ggml_backend_dev_t dev, ggml_hexagon_
         return;
     }
 
+    const int64_t htim_t0 = opt_host_timing ? ggml_hexagon_host_timing_now_us() : 0;
+
     HEX_VERBOSE("ggml-hex: %s event-synchronize : event %p seq 0x%x fence %p\n",
                 ggml_backend_dev_name(dev), (void *)hex_event, hex_event->seq, (void *)hex_event->fence_slot);
 
@@ -3114,6 +3150,11 @@ static void ggml_hexagon_event_synchronize(ggml_backend_dev_t dev, ggml_hexagon_
             break;
         }
         std::this_thread::yield();
+    }
+
+    if (opt_host_timing) {
+        fprintf(stderr, "ggml-hex: HOSTTIMING event_sync us=%lld\n",
+                (long long) (ggml_hexagon_host_timing_now_us() - htim_t0));
     }
 }
 
@@ -3748,6 +3789,7 @@ static void ggml_hexagon_init(ggml_backend_reg * reg) {
     const char * str_rt_repack = getenv("GGML_HEXAGON_RT_REPACK");
     const char * str_opfilter = getenv("GGML_HEXAGON_OPFILTER");
     const char * str_profile  = getenv("GGML_HEXAGON_PROFILE");
+    const char * str_host_timing = getenv("GGML_HEXAGON_HOST_TIMING");
     const char * str_etm      = getenv("GGML_HEXAGON_ETM");
     const char * str_nhvx     = getenv("GGML_HEXAGON_NHVX");
     const char * str_nhmx     = getenv("GGML_HEXAGON_NHMX");
@@ -3815,6 +3857,7 @@ static void ggml_hexagon_init(ggml_backend_reg * reg) {
     opt_oplower   = str_oplower  ? (atoi(str_oplower) != 0 ? 1 : 0)       : opt_oplower;
     opt_rt_repack = str_rt_repack ? atoi(str_rt_repack)                   : opt_rt_repack;
     opt_profile   = str_profile  ? atoi(str_profile)                      : 0;
+    opt_host_timing = str_host_timing ? atoi(str_host_timing)            : 0;
     opt_etm       = str_etm      ? atoi(str_etm)                          : 0;
     if (str_power_mode) {
         int m = htp_power_mode_from_str(str_power_mode);
