@@ -763,7 +763,10 @@ static bool htp_matmul_is_hmx_eligible(
 
     const int m = is_matmul_id ? ne12 : ne11;
     if (m <= HTP_MM_HMX_MIN_NROWS) {
-        return false;
+        // Phase 92: opt-in small-m w8a8 for TQ1_0; the solver pads m to the 64-row w8a8 tile
+        if (!opt_mm_w8a8_n1 || wtype != GGML_TYPE_TQ1_0) {
+            return false;
+        }
     }
 
     return true;
