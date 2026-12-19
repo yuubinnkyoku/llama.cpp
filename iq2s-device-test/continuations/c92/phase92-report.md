@@ -189,8 +189,9 @@ _表の値は 3 run の median (us/run)。off = HVX (env 0)、on = w8a8 pad (env
 | 本報告書 | `iq2s-device-test/continuations/c92/phase92-report.md` |
 
 ブランチ `codex/c92-tq10-w8a8-n1` のコミット:
-- `...` hexagon: env-gated TQ1_0 small-m w8a8 (Phase 92 experiment)
-- `...` tests: TQ1_0 Loyal decode perf shapes
-- `...` scripts(c92) + report
+- `c7f20a21d` hexagon: env-gated TQ1_0 small-m w8a8 (Phase 92 experiment, default off)
+- `aa369916e` tests: TQ1_0 Loyal decode perf shapes for the Phase 92 A/B
+- `6aa66bcd9` docs(c92): phase 92 report (c91 scripts import + c92 scripts)
+- 本 sha 追記が tip
 
-(最終 sha は push 後に追記)
+最終 sha 追記前の tip: `6aa66bcd97750769a039804144307899db6faac3` (origin と一致)。
