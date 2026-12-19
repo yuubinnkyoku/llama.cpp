@@ -1,0 +1,15 @@
+tag=q6_cpu_s8_chat
+rc=0
+ngl=0
+steps=24
+ub=96
+prompt=chat
+wall_ms=175350
+mem_before_kb=11118788
+mem_after_kb=10850636
+swapfree_before_kb=10359728
+swapfree_after_kb=10399284
+pswpout_before=278009930
+pswpout_after=278009930
+peak_swap_kb=0
+peak_rss_kb=6229512

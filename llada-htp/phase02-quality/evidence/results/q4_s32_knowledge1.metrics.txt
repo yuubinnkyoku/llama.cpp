@@ -1,0 +1,15 @@
+tag=q4_s32_knowledge1
+rc=0
+ngl=33
+steps=96
+ub=96
+prompt=knowledge1
+wall_ms=15350
+mem_before_kb=10848264
+mem_after_kb=10790164
+swapfree_before_kb=9860176
+swapfree_after_kb=9864528
+pswpout_before=279690554
+pswpout_after=279690554
+peak_swap_kb=0
+peak_rss_kb=99668

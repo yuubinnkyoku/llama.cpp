@@ -1,0 +1,15 @@
+tag=q4_s32_code
+rc=0
+ngl=33
+steps=96
+ub=96
+prompt=code
+wall_ms=12330
+mem_before_kb=10837320
+mem_after_kb=8255352
+swapfree_before_kb=9790804
+swapfree_after_kb=9791572
+pswpout_before=279690554
+pswpout_after=279690554
+peak_swap_kb=0
+peak_rss_kb=571260

@@ -1,0 +1,15 @@
+tag=long_q4_s32_math2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math2
+wall_ms=28720
+mem_before_kb=10714348
+mem_after_kb=10688612
+swapfree_before_kb=9901720
+swapfree_after_kb=9901720
+pswpout_before=279690554
+pswpout_after=279690554
+peak_swap_kb=0
+peak_rss_kb=576372

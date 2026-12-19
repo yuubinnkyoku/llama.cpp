@@ -1,0 +1,15 @@
+tag=q6_s16_explain1
+rc=0
+ngl=33
+steps=48
+ub=96
+prompt=explain1
+wall_ms=14360
+mem_before_kb=11062576
+mem_after_kb=11101352
+swapfree_before_kb=10333244
+swapfree_after_kb=10348468
+pswpout_before=277356773
+pswpout_after=277356773
+peak_swap_kb=0
+peak_rss_kb=113640

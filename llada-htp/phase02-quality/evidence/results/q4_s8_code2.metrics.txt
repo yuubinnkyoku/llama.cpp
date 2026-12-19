@@ -1,0 +1,15 @@
+tag=q4_s8_code2
+rc=0
+ngl=33
+steps=24
+ub=96
+prompt=code2
+wall_ms=6170
+mem_before_kb=10937072
+mem_after_kb=10948944
+swapfree_before_kb=9638664
+swapfree_after_kb=9707728
+pswpout_before=279690554
+pswpout_after=279690554
+peak_swap_kb=0
+peak_rss_kb=99480

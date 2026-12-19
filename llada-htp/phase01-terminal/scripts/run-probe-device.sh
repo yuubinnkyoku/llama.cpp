@@ -4,7 +4,8 @@ set -u
 ROOT=/data/local/tmp/llada
 LIB="$ROOT/lib"
 BIN="$ROOT/bin/llada-token-probe"
-MODEL="$ROOT/models/iLLaDA-8B-Instruct-Q4_0.gguf"
+MODEL="${MODEL_PATH:-$ROOT/models/iLLaDA-8B-Instruct-Q4_0.gguf}"
+CTX="${CTX:-128}"
 
 if [ "$#" -lt 5 ]; then
     echo "usage: $0 TAG NGL STEPS UB PROMPT" >&2
@@ -34,7 +35,7 @@ swapfree_before_kb="$(awk '/^SwapFree:/{print $2}' /proc/meminfo)"
 pswpout_before="$(awk '/^pswpout /{print $2}' /proc/vmstat)"
 start_ms="$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)"
 
-"$BIN" -m "$MODEL" -p "$(cat "$ROOT/prompts/$PROMPT.txt")" -ngl "$NGL" -t 16 -c 128 -b "$UB" -ub "$UB" \
+"$BIN" -m "$MODEL" -p "$(cat "$ROOT/prompts/$PROMPT.txt")" -ngl "$NGL" -t 16 -c "$CTX" -b "$UB" -ub "$UB" \
     --diffusion-block-length 32 --diffusion-steps "$STEPS" --diffusion-algorithm 4 \
     --temp 0 --top-k 0 --top-p 1.0 --seed 1234 --diffusion-greedy "$@" >"$LOG" 2>&1 &
 pid=$!

@@ -1,0 +1,15 @@
+tag=q4_s16_code2
+rc=0
+ngl=33
+steps=48
+ub=96
+prompt=code2
+wall_ms=8240
+mem_before_kb=10860584
+mem_after_kb=10470032
+swapfree_before_kb=9768540
+swapfree_after_kb=9769308
+pswpout_before=279690554
+pswpout_after=279690554
+peak_swap_kb=0
+peak_rss_kb=99460

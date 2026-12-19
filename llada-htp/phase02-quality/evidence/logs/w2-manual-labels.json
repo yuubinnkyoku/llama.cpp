@@ -1,0 +1,407 @@
+{
+  "q4_s32_math": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s32_code": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s32_chat": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s32_math2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s32_explain1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s32_dialogue2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s32_code2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s32_knowledge1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s32_math": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s32_code": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s32_chat": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s32_math2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s32_explain1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s32_dialogue2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s32_code2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s32_knowledge1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s8_math2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s8_math": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s8_knowledge1": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s8_chat": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s8_code": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s8_code2": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s8_dialogue2": {
+    "verdict": "collapsed",
+    "note": "comma/com fragment loop",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s8_explain1": {
+    "verdict": "collapsed",
+    "note": "repeats the/it",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s16_code": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s16_code2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s16_explain1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s16_knowledge1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s16_math": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s16_math2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s16_chat": {
+    "verdict": "damaged",
+    "note": "word fragment conc / quote corruption",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_s16_dialogue2": {
+    "verdict": "collapsed",
+    "note": "the, wait, no loop",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s8_math2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s8_chat": {
+    "verdict": "damaged",
+    "note": "isely, Maybe'sHello fragments",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s8_code": {
+    "verdict": "damaged",
+    "note": "a a, doubled words, stray punctuation",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s8_code2": {
+    "verdict": "damaged",
+    "note": "a::-1] and theing fragments",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s8_dialogue2": {
+    "verdict": "damaged",
+    "note": "the the train and Wait,,,",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s8_knowledge1": {
+    "verdict": "damaged",
+    "note": "so me make sure",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s8_math": {
+    "verdict": "collapsed",
+    "note": "the repetition",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s8_explain1": {
+    "verdict": "collapsed",
+    "note": "the repetition after Rayleigh sentence",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s16_code": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s16_explain1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s16_math2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s16_chat": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s16_code2": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s16_dialogue2": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s16_knowledge1": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q4_s16_math": {
+    "verdict": "collapsed",
+    "note": "the repetition",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_cpu_s8_knowledge1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_cpu_s8_math": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_cpu_s8_math2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_cpu_s8_code": {
+    "verdict": "collapsed",
+    "note": "parameters,,,, fragment loop",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_cpu_s8_chat": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_cpu_s8_code2": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_cpu_s8_dialogue2": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_cpu_s8_explain1": {
+    "verdict": "damaged",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q6_s32_math": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q6_s32_code": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q6_s32_chat": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q6_s32_math2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q6_s32_explain1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q6_s32_dialogue2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q6_s32_code2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q6_s32_knowledge1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q4_s32_chat": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q4_s32_code": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q4_s32_code2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q4_s32_dialogue2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q4_s32_explain1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q4_s32_knowledge1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q4_s32_math": {
+    "verdict": "collapsed",
+    "note": "unrelated tree-problem content",
+    "definition": "natural / damaged / collapsed"
+  },
+  "long_q4_s32_math2": {
+    "verdict": "damaged",
+    "note": "misreads as 37 times something, confusion",
+    "definition": "natural / damaged / collapsed"
+  },
+  "w2-host-bf16-s32-math": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "w2-host-bf16-s32-code": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "w2-host-bf16-s32-chat": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "w2-host-bf16-s32-math2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "w2-host-bf16-s32-explain1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "w2-host-bf16-s32-dialogue2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "w2-host-bf16-s32-code2": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "w2-host-bf16-s32-knowledge1": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  },
+  "q6_math32_check": {
+    "verdict": "natural",
+    "note": "",
+    "definition": "natural / damaged / collapsed"
+  }
+}

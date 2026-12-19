@@ -1,0 +1,34 @@
+{
+  "math": {
+    "exact_equal": false,
+    "first_diff_generated_index": 33
+  },
+  "code": {
+    "exact_equal": false,
+    "first_diff_generated_index": 43
+  },
+  "chat": {
+    "exact_equal": true,
+    "first_diff_generated_index": null
+  },
+  "math2": {
+    "exact_equal": true,
+    "first_diff_generated_index": null
+  },
+  "explain1": {
+    "exact_equal": true,
+    "first_diff_generated_index": null
+  },
+  "dialogue2": {
+    "exact_equal": false,
+    "first_diff_generated_index": 51
+  },
+  "code2": {
+    "exact_equal": false,
+    "first_diff_generated_index": 41
+  },
+  "knowledge1": {
+    "exact_equal": false,
+    "first_diff_generated_index": 32
+  }
+}

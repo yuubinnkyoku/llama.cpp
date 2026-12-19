@@ -1,0 +1,15 @@
+tag=long_q4_s32_knowledge1
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=knowledge1
+wall_ms=28750
+mem_before_kb=10634524
+mem_after_kb=10613004
+swapfree_before_kb=9920208
+swapfree_after_kb=9920464
+pswpout_before=279690554
+pswpout_after=279690554
+peak_swap_kb=0
+peak_rss_kb=571668

@@ -1,0 +1,217 @@
+{
+  "thresholds": {
+    "repeated_block_count": 3,
+    "same_token_run": 5,
+    "word_join_overlap_chars": 1
+  },
+  "runs": {
+    "sanity_chat64": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The user wants me to say hello in one short sentence,isely, no markdown. First, I need to keep it simple. Maybe'sHello! How to help you today? Wait, no, need to be concise.. Let, no, Let'sHello",
+      "max_same_token_run": 2,
+      "max_repeated_block_count": 2,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 55,
+          "period": 1,
+          "copies": 2
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "sanity_code64": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. I need to write a Python function called add that returns the sum of two integers. First, I should remember about functions. The function should take two parameters, probably a and b, and return a + b. Wait, in Python, parameters are in parentheses,",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "sanity_cpu_chat64": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle this. The user wants a short, in one sentenceent. Hello. First, I need to keep it simple. Maybe'say hello' one sentenceent Wait, but no, the user said \"say hello in one short sentence.\" Please answer concisely. So",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 2,
+      "word_join_examples": [
+        {
+          "index": 20,
+          "a": " sentence",
+          "b": "ent",
+          "overlap": "e"
+        },
+        {
+          "index": 40,
+          "a": " sentence",
+          "b": "ent",
+          "overlap": "e"
+        }
+      ],
+      "flags": [
+        "word_join"
+      ],
+      "machine_verdict": "damaged",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "sanity_cpu_math64": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 17 plus 25. I need to add those two numbers. Let17 + 25 is 42. 17 plus 20 is 37, plus 5 is 42.",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "sanity_cpu_math64_invalid_swap": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 17 plus 25. I need to add those two numbers. Let17 + 25 is 42. 17 plus 20 is 37, plus 5 is 42.",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "sanity_math64": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 17 plus 25 is 42. So,, to answer the,, the,,, the,,, the, the, the, the, the, the, the, the, the, the,",
+      "max_same_token_run": 3,
+      "max_repeated_block_count": 10,
+      "repeated_3gram_positions": 1,
+      "repeated_block_details": [
+        {
+          "start": 29,
+          "period": 1,
+          "copies": 2
+        },
+        {
+          "start": 34,
+          "period": 1,
+          "copies": 2
+        },
+        {
+          "start": 37,
+          "period": 1,
+          "copies": 3
+        },
+        {
+          "start": 38,
+          "period": 1,
+          "copies": 2
+        },
+        {
+          "start": 41,
+          "period": 1,
+          "copies": 3
+        },
+        {
+          "start": 42,
+          "period": 1,
+          "copies": 2
+        },
+        {
+          "start": 43,
+          "period": 2,
+          "copies": 10
+        },
+        {
+          "start": 44,
+          "period": 2,
+          "copies": 10
+        },
+        {
+          "start": 45,
+          "period": 2,
+          "copies": 9
+        },
+        {
+          "start": 46,
+          "period": 2,
+          "copies": 9
+        },
+        {
+          "start": 47,
+          "period": 2,
+          "copies": 8
+        },
+        {
+          "start": 48,
+          "period": 2,
+          "copies": 8
+        },
+        {
+          "start": 49,
+          "period": 2,
+          "copies": 7
+        },
+        {
+          "start": 50,
+          "period": 2,
+          "copies": 7
+        },
+        {
+          "start": 51,
+          "period": 2,
+          "copies": 6
+        },
+        {
+          "start": 52,
+          "period": 2,
+          "copies": 6
+        },
+        {
+          "start": 53,
+          "period": 2,
+          "copies": 5
+        },
+        {
+          "start": 54,
+          "period": 2,
+          "copies": 5
+        },
+        {
+          "start": 55,
+          "period": 2,
+          "copies": 4
+        },
+        {
+          "start": 56,
+          "period": 2,
+          "copies": 4
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [
+        "repeated_block"
+      ],
+      "machine_verdict": "collapsed",
+      "input_sha256": null,
+      "n_input": 32
+    }
+  }
+}

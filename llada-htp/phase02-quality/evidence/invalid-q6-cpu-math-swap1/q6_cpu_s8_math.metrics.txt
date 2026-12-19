@@ -1,0 +1,15 @@
+tag=q6_cpu_s8_math
+rc=0
+ngl=0
+steps=24
+ub=96
+prompt=math
+wall_ms=162580
+mem_before_kb=10797332
+mem_after_kb=11077172
+swapfree_before_kb=10690616
+swapfree_after_kb=10396420
+pswpout_before=277399093
+pswpout_after=277993324
+peak_swap_kb=1944192
+peak_rss_kb=6190040

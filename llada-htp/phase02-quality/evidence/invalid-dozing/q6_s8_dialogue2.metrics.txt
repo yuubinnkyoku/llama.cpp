@@ -1,0 +1,15 @@
+tag=q6_s8_dialogue2
+rc=0
+ngl=33
+steps=24
+ub=96
+prompt=dialogue2
+wall_ms=113890
+mem_before_kb=10714916
+mem_after_kb=5422572
+swapfree_before_kb=10657752
+swapfree_after_kb=10664408
+pswpout_before=275811984
+pswpout_after=275811984
+peak_swap_kb=0
+peak_rss_kb=456440

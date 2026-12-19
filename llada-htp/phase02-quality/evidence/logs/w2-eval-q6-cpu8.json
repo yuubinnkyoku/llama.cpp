@@ -1,0 +1,235 @@
+{
+  "thresholds": {
+    "repeated_block_count": 3,
+    "same_token_run": 5,
+    "word_join_overlap_chars": 1
+  },
+  "runs": {
+    "q6_cpu_s8_chat": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The user asked to say hello in one short sentence, concise, and no markdown. First, I need to keep it simple. Maybe something like greeting warmly. Hmm. Let's check: \"One short. Concise. No markdown.\" Yeah, \"Hello there",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q6_cpu_s8_code": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The user wants a Python function called add that takes two sum of returns the sum. First, I need to remember the function definition: def keyword, then parameters parameters. The parameters,,,,,,.,,,,.,,.,,.,,,,",
+      "max_same_token_run": 3,
+      "max_repeated_block_count": 3,
+      "max_repeated_alpha_block_count": 2,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 42,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": true
+        },
+        {
+          "start": 47,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 50,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 53,
+          "period": 1,
+          "copies": 3,
+          "has_alpha": false
+        },
+        {
+          "start": 54,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 61,
+          "period": 1,
+          "copies": 3,
+          "has_alpha": false
+        },
+        {
+          "start": 62,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 55,
+          "period": 2,
+          "copies": 3,
+          "has_alpha": false
+        },
+        {
+          "start": 56,
+          "period": 2,
+          "copies": 3,
+          "has_alpha": false
+        },
+        {
+          "start": 57,
+          "period": 2,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 58,
+          "period": 2,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 50,
+          "period": 4,
+          "copies": 2,
+          "has_alpha": false
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q6_cpu_s8_code2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The user wants a Python one-liner to reverse a string. First, I need to think about ways to reverse a string. The most common is slicing with [::-1], but is that one-liner? Wait, but'string[::-1]",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q6_cpu_s8_dialogue2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle this. The user missed their train and needs clear, concise steps. First, I should start with the calm part—maybe emphasize that.. Then, check the next train: what the next train is, when it's, where it's going.. Then,",
+      "max_same_token_run": 2,
+      "max_repeated_block_count": 2,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 37,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 60,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q6_cpu_s8_explain1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle the question: \"Why is the sky blue?\" First, I need to remember the main reason—Rayleigh scattering. Then, I it to explain it clearly, clear, and short. \n\n1. LetFirst,: the basics: Sunlight has all wavelengths of",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q6_cpu_s8_knowledge1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for the capital of France, and I need to answer with the city name. First, I remember that the capital of France is Paris. Let me make sure:, yes, Paris is the capital of France. So answer with Paris.</think",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q6_cpu_s8_math": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 17 plus 25. I need to remember to add the numbers.. Let's start, 17 + 25. 10 + 20 is 30, and 7 + 5",
+      "max_same_token_run": 2,
+      "max_repeated_block_count": 2,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 32,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q6_cpu_s8_math2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's calculate 37 times 46. First, 37 times 4 is 182,  7 times 6 is 42, so 182 plus 42 is 224. Wait, no, wait,",
+      "max_same_token_run": 2,
+      "max_repeated_block_count": 2,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 32,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 54,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    }
+  }
+}

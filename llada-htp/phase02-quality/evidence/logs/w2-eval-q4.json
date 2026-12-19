@@ -1,0 +1,836 @@
+{
+  "thresholds": {
+    "repeated_block_count": 3,
+    "same_token_run": 5,
+    "word_join_overlap_chars": 1
+  },
+  "runs": {
+    "q4_s16_chat": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The user wants me to say hello in one short sentence, concisely, no markdown. First, I need to keep it simple. Maybe'say there' first, no, wait, the user said \"say hello\" so maybe \"Hello, hello!\" Wait",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s16_code": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. I need to write a Python function called add that returns the sum of two integers. First, I should remember about functions. The function should take two parameters, probably a and b, and return a + b. Wait, in Python, parameters are in parentheses,",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s16_code2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. I need to write a Python one-liner that reverses a string. First, I's thinking about the basics. Oh right, theing slic way is easy: s[::-1] reverses a string. That's a-liner, right? Let",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s16_dialogue2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle this question: \"I missed my train. What should I do next?\" First, I need to think about the immediate steps practical people usually take. LetFirst, maybe check the train schedule—like the the next one. Then, maybe contact the train company or confirm",
+      "max_same_token_run": 2,
+      "max_repeated_block_count": 2,
+      "max_repeated_alpha_block_count": 2,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 50,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": true
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s16_explain1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle the question: \"Why is the sky blue?\" First, I need to remember the key points: Rayleigh scattering, blue light, red wavelengths. \n\nFirst sentence: The sky is blue because blue light (shorter wavelength) scatters more than red (longer",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s16_knowledge1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for the capital of France, and I need to answer with only the city name. First, I remember that the capital of France is Paris. So me answer should be Paris. Let me make sure it's correct. Yes, Paris is the",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s16_math": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 17 plus 25 is 42. So, the answer should be 42. The, the, the, the, the, the, the, the, the, the, the, the, the,",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 12,
+      "max_repeated_alpha_block_count": 12,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 39,
+          "period": 2,
+          "copies": 12,
+          "has_alpha": true
+        },
+        {
+          "start": 40,
+          "period": 2,
+          "copies": 12,
+          "has_alpha": true
+        },
+        {
+          "start": 41,
+          "period": 2,
+          "copies": 11,
+          "has_alpha": true
+        },
+        {
+          "start": 42,
+          "period": 2,
+          "copies": 11,
+          "has_alpha": true
+        },
+        {
+          "start": 43,
+          "period": 2,
+          "copies": 10,
+          "has_alpha": true
+        },
+        {
+          "start": 44,
+          "period": 2,
+          "copies": 10,
+          "has_alpha": true
+        },
+        {
+          "start": 45,
+          "period": 2,
+          "copies": 9,
+          "has_alpha": true
+        },
+        {
+          "start": 46,
+          "period": 2,
+          "copies": 9,
+          "has_alpha": true
+        },
+        {
+          "start": 47,
+          "period": 2,
+          "copies": 8,
+          "has_alpha": true
+        },
+        {
+          "start": 48,
+          "period": 2,
+          "copies": 8,
+          "has_alpha": true
+        },
+        {
+          "start": 49,
+          "period": 2,
+          "copies": 7,
+          "has_alpha": true
+        },
+        {
+          "start": 50,
+          "period": 2,
+          "copies": 7,
+          "has_alpha": true
+        },
+        {
+          "start": 51,
+          "period": 2,
+          "copies": 6,
+          "has_alpha": true
+        },
+        {
+          "start": 52,
+          "period": 2,
+          "copies": 6,
+          "has_alpha": true
+        },
+        {
+          "start": 53,
+          "period": 2,
+          "copies": 5,
+          "has_alpha": true
+        },
+        {
+          "start": 54,
+          "period": 2,
+          "copies": 5,
+          "has_alpha": true
+        },
+        {
+          "start": 55,
+          "period": 2,
+          "copies": 4,
+          "has_alpha": true
+        },
+        {
+          "start": 56,
+          "period": 2,
+          "copies": 4,
+          "has_alpha": true
+        },
+        {
+          "start": 57,
+          "period": 2,
+          "copies": 3,
+          "has_alpha": true
+        },
+        {
+          "start": 58,
+          "period": 2,
+          "copies": 3,
+          "has_alpha": true
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [
+        "repeated_block"
+      ],
+      "machine_verdict": "collapsed",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s16_math2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 37 times by 46. I need to calculate that. Let me break it down. 37 times 46. Well, 30 times 40 is easier to think first, that's 1",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s32_chat": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, the user wants me to say hello in one short sentence concisely, no markdown. Let me think of a friendly, short greeting. Maybe something like \"Hi there! How are you today?\" Wait, no, need to be concise. Let's see: \"Hello! Nice to",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s32_code": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. I need to write a Python function called add that returns the sum of two integers. First, I should remember that functions in Python are defined with def. The parameters should be two integers, probably a and b. Then return a + b. Wait, the function",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s32_code2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The user wants a Python one-liner to reverse a string. First, I need to think about common methods. Oh right, slicing is easy—like s[::-1]. That's a one-liner. Wait, but let's confirm that works.",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s32_dialogue2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle this question: \"I missed my train. What should I do next?\" First, I need to think about the most practical and clear steps. \n\nFirst, stay calm—panic doesn't help. Then, check the schedule to see the next train time. Maybe mention",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s32_explain1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle the question: \"Why is the sky blue?\" First, I need to remember the key concepts: Rayleigh scattering. Wait, Rayleigh scattering is when light scatters off small particles (like air molecules) in the atmosphere. Now, why blue? Because blue",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s32_knowledge1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for the capital of France, and I need to answer with only the city name. First, I remember that the capital of France is Paris. So the answer should be \"Paris\".</think>Paris<[EOS]><[BOS]>system\n你是一个中文",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s32_math": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 17 plus 25. I need to add those two numbers together. First, I remember that addition is commutative, so the order doesn't matter. Let me check: 17 + 25. Let's add",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s32_math2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 37 times 46. I need to calculate that. Let me do the multiplication step by step. First, 37 times 40 is 1480, and then 37 times 6 is",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s8_chat": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The user wants me to say hello in one short sentence,isely, no markdown. First, I need to keep it simple. Maybe'sHello! How to help you today? Wait, no, need to be concise.. Let, no, Let'sHello",
+      "max_same_token_run": 2,
+      "max_repeated_block_count": 2,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 55,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s8_code": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. problem is write a a Python function called add that returns two sum of integers.. First,, to make a function,, I need to use def keyword, then function name, then parameters,,. Parameters are two integers,, so like a and b,",
+      "max_same_token_run": 2,
+      "max_repeated_block_count": 2,
+      "max_repeated_alpha_block_count": 2,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 14,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": true
+        },
+        {
+          "start": 26,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 29,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 35,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 56,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s8_code2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The user wants a Python one-liner that reverses a string. First, I need to remember about stringing methods. Oh right,, there's::- [::-1] which ising a slice notation that reverses the string. Wait, no, wait",
+      "max_same_token_run": 2,
+      "max_repeated_block_count": 2,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 38,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        }
+      ],
+      "word_join_count": 1,
+      "word_join_examples": [
+        {
+          "index": 32,
+          "a": " string",
+          "b": "ing",
+          "overlap": "ing"
+        }
+      ],
+      "flags": [
+        "word_join"
+      ],
+      "machine_verdict": "damaged",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s8_dialogue2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle this question: \"I missed my train. What should I do next?\" First, I need to think about the immediate steps someone takes after a train delay. Let's start with the basics: checking the the train's.. Wait,,, no,,,",
+      "max_same_token_run": 3,
+      "max_repeated_block_count": 3,
+      "max_repeated_alpha_block_count": 2,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 50,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": true
+        },
+        {
+          "start": 54,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 57,
+          "period": 1,
+          "copies": 3,
+          "has_alpha": false
+        },
+        {
+          "start": 58,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 61,
+          "period": 1,
+          "copies": 3,
+          "has_alpha": false
+        },
+        {
+          "start": 62,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s8_explain1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle this question: \"Why is the sky blue?\" First, I need to remember the key scientific: Rayleigh scattering. the, the, the, the, the, the, the, the, the, the, the, the, the, the, the,",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 15,
+      "max_repeated_alpha_block_count": 15,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 34,
+          "period": 2,
+          "copies": 15,
+          "has_alpha": true
+        },
+        {
+          "start": 35,
+          "period": 2,
+          "copies": 14,
+          "has_alpha": true
+        },
+        {
+          "start": 36,
+          "period": 2,
+          "copies": 14,
+          "has_alpha": true
+        },
+        {
+          "start": 37,
+          "period": 2,
+          "copies": 13,
+          "has_alpha": true
+        },
+        {
+          "start": 38,
+          "period": 2,
+          "copies": 13,
+          "has_alpha": true
+        },
+        {
+          "start": 39,
+          "period": 2,
+          "copies": 12,
+          "has_alpha": true
+        },
+        {
+          "start": 40,
+          "period": 2,
+          "copies": 12,
+          "has_alpha": true
+        },
+        {
+          "start": 41,
+          "period": 2,
+          "copies": 11,
+          "has_alpha": true
+        },
+        {
+          "start": 42,
+          "period": 2,
+          "copies": 11,
+          "has_alpha": true
+        },
+        {
+          "start": 43,
+          "period": 2,
+          "copies": 10,
+          "has_alpha": true
+        },
+        {
+          "start": 44,
+          "period": 2,
+          "copies": 10,
+          "has_alpha": true
+        },
+        {
+          "start": 45,
+          "period": 2,
+          "copies": 9,
+          "has_alpha": true
+        },
+        {
+          "start": 46,
+          "period": 2,
+          "copies": 9,
+          "has_alpha": true
+        },
+        {
+          "start": 47,
+          "period": 2,
+          "copies": 8,
+          "has_alpha": true
+        },
+        {
+          "start": 48,
+          "period": 2,
+          "copies": 8,
+          "has_alpha": true
+        },
+        {
+          "start": 49,
+          "period": 2,
+          "copies": 7,
+          "has_alpha": true
+        },
+        {
+          "start": 50,
+          "period": 2,
+          "copies": 7,
+          "has_alpha": true
+        },
+        {
+          "start": 51,
+          "period": 2,
+          "copies": 6,
+          "has_alpha": true
+        },
+        {
+          "start": 52,
+          "period": 2,
+          "copies": 6,
+          "has_alpha": true
+        },
+        {
+          "start": 53,
+          "period": 2,
+          "copies": 5,
+          "has_alpha": true
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [
+        "repeated_block"
+      ],
+      "machine_verdict": "collapsed",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s8_knowledge1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for the capital of France, and I need to answer with only the city name. First, I remember that the capital of France is Paris. So me make sure it's correct. Yeah, Paris is the capital of France. So the answer",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s8_math": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 17 plus 25 is 42. So,, to answer the,, the,,, the,,, the, the, the, the, the, the, the, the, the, the,",
+      "max_same_token_run": 3,
+      "max_repeated_block_count": 10,
+      "max_repeated_alpha_block_count": 10,
+      "repeated_3gram_positions": 1,
+      "repeated_block_details": [
+        {
+          "start": 29,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 34,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 37,
+          "period": 1,
+          "copies": 3,
+          "has_alpha": false
+        },
+        {
+          "start": 38,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 41,
+          "period": 1,
+          "copies": 3,
+          "has_alpha": false
+        },
+        {
+          "start": 42,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 43,
+          "period": 2,
+          "copies": 10,
+          "has_alpha": true
+        },
+        {
+          "start": 44,
+          "period": 2,
+          "copies": 10,
+          "has_alpha": true
+        },
+        {
+          "start": 45,
+          "period": 2,
+          "copies": 9,
+          "has_alpha": true
+        },
+        {
+          "start": 46,
+          "period": 2,
+          "copies": 9,
+          "has_alpha": true
+        },
+        {
+          "start": 47,
+          "period": 2,
+          "copies": 8,
+          "has_alpha": true
+        },
+        {
+          "start": 48,
+          "period": 2,
+          "copies": 8,
+          "has_alpha": true
+        },
+        {
+          "start": 49,
+          "period": 2,
+          "copies": 7,
+          "has_alpha": true
+        },
+        {
+          "start": 50,
+          "period": 2,
+          "copies": 7,
+          "has_alpha": true
+        },
+        {
+          "start": 51,
+          "period": 2,
+          "copies": 6,
+          "has_alpha": true
+        },
+        {
+          "start": 52,
+          "period": 2,
+          "copies": 6,
+          "has_alpha": true
+        },
+        {
+          "start": 53,
+          "period": 2,
+          "copies": 5,
+          "has_alpha": true
+        },
+        {
+          "start": 54,
+          "period": 2,
+          "copies": 5,
+          "has_alpha": true
+        },
+        {
+          "start": 55,
+          "period": 2,
+          "copies": 4,
+          "has_alpha": true
+        },
+        {
+          "start": 56,
+          "period": 2,
+          "copies": 4,
+          "has_alpha": true
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [
+        "repeated_block"
+      ],
+      "machine_verdict": "collapsed",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "q4_s8_math2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. I need to calculate 37 multiplied by 46. Hmm, I remember that when two numbers are close, there's a multiplication trick. Let me think. 37 is 30 + 7 and 46 is 40 +",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    }
+  }
+}

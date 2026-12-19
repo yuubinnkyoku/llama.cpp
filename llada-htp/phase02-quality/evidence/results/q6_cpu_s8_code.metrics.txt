@@ -1,0 +1,15 @@
+tag=q6_cpu_s8_code
+rc=0
+ngl=0
+steps=24
+ub=96
+prompt=code
+wall_ms=173440
+mem_before_kb=11109312
+mem_after_kb=11101052
+swapfree_before_kb=10400304
+swapfree_after_kb=10359728
+pswpout_before=277993324
+pswpout_after=278009930
+peak_swap_kb=0
+peak_rss_kb=6229304

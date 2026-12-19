@@ -1,0 +1,15 @@
+tag=q6_cpu_s8_knowledge1
+rc=0
+ngl=0
+steps=24
+ub=96
+prompt=knowledge1
+wall_ms=174100
+mem_before_kb=10929056
+mem_after_kb=10800716
+swapfree_before_kb=10359804
+swapfree_after_kb=10373116
+pswpout_before=278083382
+pswpout_after=278083382
+peak_swap_kb=0
+peak_rss_kb=6229348

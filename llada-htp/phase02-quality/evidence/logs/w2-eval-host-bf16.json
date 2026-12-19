@@ -1,0 +1,142 @@
+{
+  "thresholds": {
+    "repeated_block_count": 3,
+    "same_token_run": 5,
+    "word_join_overlap_chars": 1
+  },
+  "runs": {
+    "w2-host-bf16-s32-chat": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, the user asked to say hello in one short sentence, concisely, no markdown. Let me think of a friendly, natural greeting. Maybe something like \"Hi there! How are you today?\" Wait, but keep it short. Let me check: \"Hi there! How are you",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "w2-host-bf16-s32-code": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. I need to write a Python function called add that takes two integers and returns their sum. First, the function definition: def add(a, b):. Then inside, return a + b. Wait, that's simple. Let me check: yes, that's",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "w2-host-bf16-s32-code2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The user wants a Python one-liner to reverse a string. First, I need to think about the most concise way. Oh right, slicing! Because slicing with [::-1] reverses a string. Wait, but is that a one-liner",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "w2-host-bf16-s32-dialogue2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle this question: \"I missed my train. What should I do next?\" First, I need to keep it clear and concise. Let's start with the immediate step—staying calm. Then, maybe the next steps: checking the station's app or website for updates",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "w2-host-bf16-s32-explain1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's tackle the question: \"Why is the sky blue?\" First, I need to remember the key reason—Rayleigh scattering. Then, I need to explain it clearly in two or three sentences. \n\nFirst sentence: Start with the main cause. Maybe \"The sky is blue",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "w2-host-bf16-s32-knowledge1": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for the capital of France, and I need to answer with only the city name. First, I remember that the capital of France is Paris. Let me make sure—yes, Paris is the capital. So the answer should be Paris.</think",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "w2-host-bf16-s32-math": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's see. The question is asking for 17 plus 25. I need to add those two numbers together. 17 + 25. Let's do the addition step by step. 7 + 5 is 12, and 1 +",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    },
+    "w2-host-bf16-s32-math2": {
+      "n_tokens": 64,
+      "text": "<think>\nGot it, let's calculate 37 times 46. First, 30 times 46 is 1380, and 7 times 46 is 322. Adding those together: 1380 + 322 = 1",
+      "max_same_token_run": 2,
+      "max_repeated_block_count": 2,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [
+        {
+          "start": 44,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        },
+        {
+          "start": 59,
+          "period": 1,
+          "copies": 2,
+          "has_alpha": false
+        }
+      ],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    }
+  }
+}

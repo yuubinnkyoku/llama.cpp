@@ -1,0 +1,15 @@
+tag=q6_s32_chat
+rc=0
+ngl=33
+steps=96
+ub=96
+prompt=chat
+wall_ms=49040
+mem_before_kb=10600028
+mem_after_kb=4632008
+swapfree_before_kb=10674044
+swapfree_after_kb=10520940
+pswpout_before=276141417
+pswpout_after=276340210
+peak_swap_kb=54528
+peak_rss_kb=522608

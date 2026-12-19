@@ -1,0 +1,24 @@
+{
+  "thresholds": {
+    "repeated_block_count": 3,
+    "same_token_run": 5,
+    "word_join_overlap_chars": 1
+  },
+  "runs": {
+    "q6_math32_check": {
+      "n_tokens": 32,
+      "text": "<think>\nGot it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.",
+      "max_same_token_run": 1,
+      "max_repeated_block_count": 0,
+      "max_repeated_alpha_block_count": 0,
+      "repeated_3gram_positions": 0,
+      "repeated_block_details": [],
+      "word_join_count": 0,
+      "word_join_examples": [],
+      "flags": [],
+      "machine_verdict": "natural",
+      "input_sha256": null,
+      "n_input": 32
+    }
+  }
+}

@@ -1,0 +1,15 @@
+tag=q6_s8_code
+rc=0
+ngl=33
+steps=24
+ub=96
+prompt=code
+wall_ms=11260
+mem_before_kb=10706704
+mem_after_kb=10673172
+swapfree_before_kb=10659240
+swapfree_after_kb=10659240
+pswpout_before=277124851
+pswpout_after=277124851
+peak_swap_kb=0
+peak_rss_kb=539640

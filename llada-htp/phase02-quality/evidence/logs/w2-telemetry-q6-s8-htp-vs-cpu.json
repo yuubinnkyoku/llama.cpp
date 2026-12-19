@@ -1,0 +1,50 @@
+{
+  "math": {
+    "final_tokens_equal": false,
+    "step_tokens_equal": false,
+    "greedy_selections_equal": false,
+    "first_differing_step_tokens_index": 4
+  },
+  "code": {
+    "final_tokens_equal": false,
+    "step_tokens_equal": false,
+    "greedy_selections_equal": false,
+    "first_differing_step_tokens_index": 3
+  },
+  "chat": {
+    "final_tokens_equal": false,
+    "step_tokens_equal": false,
+    "greedy_selections_equal": false,
+    "first_differing_step_tokens_index": 4
+  },
+  "math2": {
+    "final_tokens_equal": false,
+    "step_tokens_equal": false,
+    "greedy_selections_equal": false,
+    "first_differing_step_tokens_index": 8
+  },
+  "explain1": {
+    "final_tokens_equal": false,
+    "step_tokens_equal": false,
+    "greedy_selections_equal": false,
+    "first_differing_step_tokens_index": 10
+  },
+  "dialogue2": {
+    "final_tokens_equal": false,
+    "step_tokens_equal": false,
+    "greedy_selections_equal": false,
+    "first_differing_step_tokens_index": 6
+  },
+  "code2": {
+    "final_tokens_equal": false,
+    "step_tokens_equal": false,
+    "greedy_selections_equal": false,
+    "first_differing_step_tokens_index": 1
+  },
+  "knowledge1": {
+    "final_tokens_equal": false,
+    "step_tokens_equal": false,
+    "greedy_selections_equal": false,
+    "first_differing_step_tokens_index": 2
+  }
+}

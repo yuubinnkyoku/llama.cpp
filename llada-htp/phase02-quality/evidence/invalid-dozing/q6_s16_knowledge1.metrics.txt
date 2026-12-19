@@ -1,0 +1,15 @@
+tag=q6_s16_knowledge1
+rc=0
+ngl=33
+steps=48
+ub=96
+prompt=knowledge1
+wall_ms=35680
+mem_before_kb=10853652
+mem_after_kb=9997012
+swapfree_before_kb=10648348
+swapfree_after_kb=10716648
+pswpout_before=276073449
+pswpout_after=276078820
+peak_swap_kb=0
+peak_rss_kb=266092

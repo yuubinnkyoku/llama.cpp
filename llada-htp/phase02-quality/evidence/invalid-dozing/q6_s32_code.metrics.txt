@@ -1,0 +1,15 @@
+tag=q6_s32_code
+rc=0
+ngl=33
+steps=96
+ub=96
+prompt=code
+wall_ms=44230
+mem_before_kb=10374080
+mem_after_kb=8891448
+swapfree_before_kb=10629472
+swapfree_after_kb=10677884
+pswpout_before=276113246
+pswpout_after=276140502
+peak_swap_kb=0
+peak_rss_kb=571112

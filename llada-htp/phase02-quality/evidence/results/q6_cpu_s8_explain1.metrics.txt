@@ -1,0 +1,15 @@
+tag=q6_cpu_s8_explain1
+rc=0
+ngl=0
+steps=24
+ub=96
+prompt=explain1
+wall_ms=172170
+mem_before_kb=10716352
+mem_after_kb=10641960
+swapfree_before_kb=10403780
+swapfree_after_kb=10408388
+pswpout_before=278013340
+pswpout_after=278013340
+peak_swap_kb=0
+peak_rss_kb=6229708

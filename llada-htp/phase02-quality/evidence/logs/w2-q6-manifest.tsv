@@ -1,0 +1,10 @@
+/data/local/tmp/llada/bin/run-probe-device.sh	D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase01-terminal/scripts/run-probe-device.sh	f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637
+/data/local/tmp/llada/prompts/math.txt	D:/llada-w0/device/w2-prompts/math.txt	9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191
+/data/local/tmp/llada/prompts/code.txt	D:/llada-w0/device/w2-prompts/code.txt	69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e
+/data/local/tmp/llada/prompts/chat.txt	D:/llada-w0/device/w2-prompts/chat.txt	e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9
+/data/local/tmp/llada/prompts/math2.txt	D:/llada-w0/device/w2-prompts/math2.txt	055e283d735d6d0a104389c29bed43a3873d63855bf28044c0ba64e9bfb7d2b3
+/data/local/tmp/llada/prompts/explain1.txt	D:/llada-w0/device/w2-prompts/explain1.txt	8d793025ad2e8f92a69547456a550c2c4534f08a1143057e1fde14ad5a278db8
+/data/local/tmp/llada/prompts/dialogue2.txt	D:/llada-w0/device/w2-prompts/dialogue2.txt	be3f369cfa998ba437d63b3f0d1ccc62a85fbc6d30cee942af97cf8d354d6863
+/data/local/tmp/llada/prompts/code2.txt	D:/llada-w0/device/w2-prompts/code2.txt	110b35d6caf6015cc996ce335dc8e5a7e6875852b4831d4d5838b5badd29317a
+/data/local/tmp/llada/prompts/knowledge1.txt	D:/llada-w0/device/w2-prompts/knowledge1.txt	084f0e913421e12e366deec51dadca6054f924becb2b55ff6b7839f6e4efe06c
+/data/local/tmp/llada/models/iLLaDA-8B-Instruct-Q6_K.gguf	D:/llada-w0/out/q6_K/iLLaDA-8B-Instruct-Q6_K-run1.gguf	1bd3712adba143c89a334834b4b8e38b9eebfa11a5618f346dc6dad55b85d98c

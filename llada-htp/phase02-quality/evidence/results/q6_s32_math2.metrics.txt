@@ -1,0 +1,15 @@
+tag=q6_s32_math2
+rc=0
+ngl=33
+steps=96
+ub=96
+prompt=math2
+wall_ms=23520
+mem_before_kb=10672164
+mem_after_kb=10660848
+swapfree_before_kb=10723448
+swapfree_after_kb=10828400
+pswpout_before=277356782
+pswpout_after=277356782
+peak_swap_kb=0
+peak_rss_kb=575668
