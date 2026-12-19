@@ -32,18 +32,23 @@ $D/llama-bench -m "$M" -ngl "$NG" -p "$NP" -n "$NT" -r "$R" -o md > "$OUT/bench.
 PID=$!
 PEAK=0
 TMAX=0
+CSUM=0
+CN=0
+CMAX=0
 while kill -0 "$PID" 2>/dev/null; do
     H=$(awk '/^VmHWM:/{print $2}' "/proc/$PID/status" 2>/dev/null)
     if [ -n "${H:-}" ] && [ "$H" -gt "$PEAK" ]; then PEAK=$H; fi
     T=$(tz)
     if [ -n "${T:-}" ] && [ "$T" -gt "$TMAX" ]; then TMAX=$T; fi
+    C=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 2>/dev/null)
+    if [ -n "${C:-}" ]; then CSUM=$((CSUM + C)); CN=$((CN + 1)); if [ "$C" -gt "$CMAX" ]; then CMAX=$C; fi; fi
     sleep 2
 done
 wait "$PID"
 RC=$?
 S1=$(date +%s)
 
-echo "P91B end tag $TAG rc $RC wall_s $((S1 - S0)) peak_rss_kb $PEAK mem_avail $(awk '/^MemAvailable:/{print $2}' /proc/meminfo) cap0max $(cap0) cap6max $(cap6) tz0 $(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null) tzmax $TMAX $(tzlist)" >> "$OUT/run.txt"
+echo "P91B end tag $TAG rc $RC wall_s $((S1 - S0)) peak_rss_kb $PEAK mem_avail $(awk '/^MemAvailable:/{print $2}' /proc/meminfo) cap0max $(cap0) cap6max $(cap6) tz0 $(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null) tzmax $TMAX cur0avg $((CN > 0 ? CSUM / CN : 0)) cur0maxsample $CMAX cur0n $CN $(tzlist)" >> "$OUT/run.txt"
 cat "$OUT/run.txt"
 echo "--- bench ---"
 cat "$OUT/bench.txt"

@@ -20,7 +20,7 @@ shift || true
 require_serial P91
 mkdir -p "$OUT"
 
-for f in p91_info.sh p91_bench1.sh p91_prof.sh p91_cleanup.sh; do
+for f in p91_info.sh p91_bench1.sh p91_prof.sh p91_profbench.sh p91_cleanup.sh; do
     adb push "$(cygpath -w "$HERE/$f")" "$D/$f" >/dev/null 2>&1
     adb shell "chmod 755 $D/$f"
 done
@@ -39,9 +39,10 @@ case "$MODE" in
     ;;
   htim)
     tag=${1:?tag required}
+    ntok=${2:-128}
     echo "=== htim $tag ==="
     adb shell "sh $D/p91_cleanup.sh" 2>&1 | tr -d '\r' | grep -E "P91C before|P91C after"
-    adb shell "HTIM=1 sh $D/p91_bench1.sh $tag 1 65" 2>&1 | tr -d '\r' | tee "$OUT/$tag.log"
+    adb shell "HTIM=1 NT=$ntok sh $D/p91_bench1.sh $tag 1 65" 2>&1 | tr -d '\r' | tee "$OUT/$tag.log"
     adb pull "$D/run-$tag" "$(cygpath -w "$OUT")" >/dev/null 2>&1
     ;;
   prof)
@@ -52,6 +53,14 @@ case "$MODE" in
     adb shell "sh $D/p91_cleanup.sh" 2>&1 | tr -d '\r' | grep -E "P91C before|P91C after"
     adb shell "sh $D/p91_prof.sh $tag $ngl $ntok" 2>&1 | tr -d '\r' | tee "$OUT/$tag.log"
     adb pull "$D/prof-$tag" "$(cygpath -w "$OUT")" >/dev/null 2>&1
+    ;;
+  profbench)
+    tag=${1:?tag required}
+    ntok=${2:-24}
+    echo "=== profbench $tag ntok $ntok ==="
+    adb shell "sh $D/p91_cleanup.sh" 2>&1 | tr -d '\r' | grep -E "P91C before|P91C after"
+    adb shell "sh $D/p91_profbench.sh $tag $ntok 65" 2>&1 | tr -d '\r' | tee "$OUT/$tag.log"
+    adb pull "$D/pbench-$tag" "$(cygpath -w "$OUT")" >/dev/null 2>&1
     ;;
   *)
     echo "P91 unknown mode $MODE"; exit 2;;
