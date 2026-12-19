@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import Iterable, TYPE_CHECKING
 
 import torch
@@ -10,8 +11,12 @@ if TYPE_CHECKING:
 from .base import ModelBase, TextModel, gguf
 
 
-@ModelBase.register("LLaDAModelLM")
+logger = logging.getLogger(__name__)
+
+
+@ModelBase.register("LLaDAModelLM", "ILLaDAForCausalLM")
 @ModelBase.example("GSAI-ML/LLaDA-8B-Instruct")
+@ModelBase.example("GSAI-ML/iLLaDA-8B-Instruct")
 class LLaDAModel(TextModel):
     model_arch = gguf.MODEL_ARCH.LLADA
     undo_permute = True
@@ -57,8 +62,12 @@ class LLaDAModel(TextModel):
     def set_vocab(self):
         self._set_vocab_gpt2()
 
-        # LLaDA specific parameters
-        self.gguf_writer.add_add_bos_token(True)
+        if self.hf_arch == "ILLaDAForCausalLM":
+            # The iLLaDA chat template adds BOS itself and uses <[MASK]> token 5.
+            self.gguf_writer.add_add_bos_token(False)
+            self.gguf_writer.add_mask_token_id(5)
+        else:
+            self.gguf_writer.add_add_bos_token(True)
 
     def set_gguf_parameters(self):
         super().set_gguf_parameters()
@@ -74,17 +83,12 @@ class LLaDAModel(TextModel):
             rope_dim = hparams.get("hidden_size", hparams.get("d_model")) // n_heads
         self.gguf_writer.add_rope_dimension_count(rope_dim)
 
-        # Set context length for LLaDA
-        context_length = self.hparams.get("max_sequence_length", 4096)
-        self.gguf_writer.add_context_length(context_length)
-
-        # Set embedding length (dimension size)
-        embedding_length = self.hparams.get("d_model", 4096)
-        self.gguf_writer.add_embedding_length(embedding_length)
-
-        # Set feed forward length (MLP hidden size)
-        feed_forward_length = self.hparams.get("mlp_hidden_size", 12288)
-        self.gguf_writer.add_feed_forward_length(feed_forward_length)
+        if (context_length := hparams.get("max_sequence_length")) is not None:
+            self.gguf_writer.add_context_length(context_length)
+        if (embedding_length := hparams.get("d_model")) is not None:
+            self.gguf_writer.add_embedding_length(embedding_length)
+        if (feed_forward_length := hparams.get("mlp_hidden_size")) is not None:
+            self.gguf_writer.add_feed_forward_length(feed_forward_length)
 
         # LLaDA models use non-causal attention for diffusion, similar to Dream
         self.gguf_writer.add_causal_attention(False)
@@ -104,6 +108,10 @@ class LLaDAModel(TextModel):
         n_head = self.hparams.get("num_attention_heads", self.hparams.get("n_heads"))
         assert n_head is not None
         n_kv_head = self.hparams.get("num_key_value_heads", self.hparams.get("n_kv_heads"))
+
+        if self.hparams.get("tie_word_embeddings", False) and name in ("lm_head.weight", "model.lm_head.weight"):
+            logger.info("Skipping tied output layer '%s'", name)
+            return
 
         if self.undo_permute:
             if name.endswith(("q_proj.weight", "q_proj.bias")):
