@@ -1,0 +1,383 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=10GB >= 8GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 23:24:05 ==
+lock:   HELD project=llada pid=1857 since=2026-12-19 23:24:02 age=1s src=heartbeat
+token:  llada pid=1857 at=2026-12-19 23:24:02
+mem:    MemAvailable=10 GB (10709800 kB)
+GATE_STATUS_END
+--- screen state before
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+=== run aba_htp_r1 ngl=33 debug=0 prompt=math ===
+[run] tag=aba_htp_r1 ngl=33 steps=16 ub=64 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=aba_htp_r1
+rc=0
+ngl=33
+steps=16
+ub=64
+prompt=math
+wall_ms=11260
+mem_before_kb=10684828
+mem_after_kb=10640120
+swapfree_before_kb=10525048
+swapfree_after_kb=10526840
+pswpout_before=270421462
+pswpout_after=270421462
+peak_swap_kb=0
+peak_rss_kb=491028
+--- header
+0.00.339.890 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.490.269 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.490.282 I diffusion_params: - steps                     u32              = 16
+0.08.490.283 I diffusion_params: - max_length                u32              = 64
+0.08.490.285 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.490.286 I diffusion_params: - greedy                    bool             = true
+0.08.490.287 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.490.290 I diffusion_params: - temperature               f32              = 0.000
+0.08.490.291 I diffusion_params: - block_length              u32              = 32
+0.08.490.292 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.491.415 I 
+diffusion step: 0/16 [                                                  ] 0%0.08.846.884 I 
+diffusion step: 1/16 [===                                               ] 6%0.09.026.926 I 
+diffusion step: 2/16 [======                                            ] 12%0.09.189.270 I 
+diffusion step: 3/16 [=========                                         ] 18%0.09.349.747 I 
+diffusion step: 4/16 [============                                      ] 25%0.09.507.224 I 
+diffusion step: 5/16 [===============                                   ] 31%0.09.661.282 I 
+diffusion step: 6/16 [==================                                ] 37%0.09.816.063 I 
+diffusion step: 7/16 [=====================                             ] 43%0.09.962.772 I 
+diffusion step: 8/16 [=========================                         ] 50%0.10.098.996 I 
+total time: 1607.57ms, time per step: 100.47ms, sampling time per step: 15.09ms
+--- tail
+0.00.339.890 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.490.269 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.490.282 I diffusion_params: - steps                     u32              = 16
+0.08.490.283 I diffusion_params: - max_length                u32              = 64
+0.08.490.285 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.490.286 I diffusion_params: - greedy                    bool             = true
+0.08.490.287 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.490.290 I diffusion_params: - temperature               f32              = 0.000
+0.08.490.291 I diffusion_params: - block_length              u32              = 32
+0.08.490.292 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.491.415 I 
+diffusion step: 0/16 [                                                  ] 0%0.08.846.884 I 
+diffusion step: 1/16 [===                                               ] 6%0.09.026.926 I 
+diffusion step: 2/16 [======                                            ] 12%0.09.189.270 I 
+diffusion step: 3/16 [=========                                         ] 18%0.09.349.747 I 
+diffusion step: 4/16 [============                                      ] 25%0.09.507.224 I 
+diffusion step: 5/16 [===============                                   ] 31%0.09.661.282 I 
+diffusion step: 6/16 [==================                                ] 37%0.09.816.063 I 
+diffusion step: 7/16 [=====================                             ] 43%0.09.962.772 I 
+diffusion step: 8/16 [=========================                         ] 50%0.10.098.996 I 
+total time: 1607.57ms, time per step: 100.47ms, sampling time per step: 15.09ms
+[probe] wrote /data/local/tmp/llada/results/aba_htp_r1.json
+0.10.100.346 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.
+run_rc=0
+/data/local/tmp/llada/results/aba_htp_r1.json: 1 file pulled, 0 skipped. 0.4 MB/s (12071 bytes in 0.032s)
+/data/local/tmp/llada/results/aba_htp_r1.log: 1 file pulled, 0 skipped. 0.1 MB/s (2041 bytes in 0.020s)
+/data/local/tmp/llada/results/aba_htp_r1.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (251 bytes in 0.024s)
+=== run aba_htp_r2 ngl=33 debug=0 prompt=math ===
+[run] tag=aba_htp_r2 ngl=33 steps=16 ub=64 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=aba_htp_r2
+rc=0
+ngl=33
+steps=16
+ub=64
+prompt=math
+wall_ms=10260
+mem_before_kb=10626100
+mem_after_kb=10554092
+swapfree_before_kb=10532032
+swapfree_after_kb=10532800
+pswpout_before=270421462
+pswpout_after=270421462
+peak_swap_kb=0
+peak_rss_kb=445932
+--- header
+0.00.298.092 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.086.001 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.086.022 I diffusion_params: - steps                     u32              = 16
+0.08.086.023 I diffusion_params: - max_length                u32              = 64
+0.08.086.025 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.086.027 I diffusion_params: - greedy                    bool             = true
+0.08.086.028 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.086.032 I diffusion_params: - temperature               f32              = 0.000
+0.08.086.033 I diffusion_params: - block_length              u32              = 32
+0.08.086.035 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.087.395 I 
+diffusion step: 0/16 [                                                  ] 0%0.08.443.342 I 
+diffusion step: 1/16 [===                                               ] 6%0.08.618.425 I 
+diffusion step: 2/16 [======                                            ] 12%0.08.780.764 I 
+diffusion step: 3/16 [=========                                         ] 18%0.08.936.191 I 
+diffusion step: 4/16 [============                                      ] 25%0.09.096.041 I 
+diffusion step: 5/16 [===============                                   ] 31%0.09.252.226 I 
+diffusion step: 6/16 [==================                                ] 37%0.09.395.514 I 
+diffusion step: 7/16 [=====================                             ] 43%0.09.530.656 I 
+diffusion step: 8/16 [=========================                         ] 50%0.09.653.445 I 
+total time: 1566.04ms, time per step: 97.88ms, sampling time per step: 18.14ms
+--- tail
+0.00.298.092 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.086.001 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.086.022 I diffusion_params: - steps                     u32              = 16
+0.08.086.023 I diffusion_params: - max_length                u32              = 64
+0.08.086.025 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.086.027 I diffusion_params: - greedy                    bool             = true
+0.08.086.028 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.086.032 I diffusion_params: - temperature               f32              = 0.000
+0.08.086.033 I diffusion_params: - block_length              u32              = 32
+0.08.086.035 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.087.395 I 
+diffusion step: 0/16 [                                                  ] 0%0.08.443.342 I 
+diffusion step: 1/16 [===                                               ] 6%0.08.618.425 I 
+diffusion step: 2/16 [======                                            ] 12%0.08.780.764 I 
+diffusion step: 3/16 [=========                                         ] 18%0.08.936.191 I 
+diffusion step: 4/16 [============                                      ] 25%0.09.096.041 I 
+diffusion step: 5/16 [===============                                   ] 31%0.09.252.226 I 
+diffusion step: 6/16 [==================                                ] 37%0.09.395.514 I 
+diffusion step: 7/16 [=====================                             ] 43%0.09.530.656 I 
+diffusion step: 8/16 [=========================                         ] 50%0.09.653.445 I 
+total time: 1566.04ms, time per step: 97.88ms, sampling time per step: 18.14ms
+[probe] wrote /data/local/tmp/llada/results/aba_htp_r2.json
+0.09.654.666 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.
+run_rc=0
+/data/local/tmp/llada/results/aba_htp_r2.json: 1 file pulled, 0 skipped. 0.0 MB/s (12071 bytes in 0.234s)
+/data/local/tmp/llada/results/aba_htp_r2.log: 1 file pulled, 0 skipped. 0.1 MB/s (2040 bytes in 0.023s)
+/data/local/tmp/llada/results/aba_htp_r2.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (251 bytes in 0.021s)
+=== run aba_htp_r3 ngl=33 debug=0 prompt=math ===
+[run] tag=aba_htp_r3 ngl=33 steps=16 ub=64 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=aba_htp_r3
+rc=0
+ngl=33
+steps=16
+ub=64
+prompt=math
+wall_ms=9210
+mem_before_kb=10572200
+mem_after_kb=10409420
+swapfree_before_kb=10533312
+swapfree_after_kb=10554028
+pswpout_before=270421462
+pswpout_after=270421462
+peak_swap_kb=0
+peak_rss_kb=429092
+--- header
+0.00.334.537 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.087.527 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.087.538 I diffusion_params: - steps                     u32              = 16
+0.07.087.538 I diffusion_params: - max_length                u32              = 64
+0.07.087.539 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.087.540 I diffusion_params: - greedy                    bool             = true
+0.07.087.541 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.087.543 I diffusion_params: - temperature               f32              = 0.000
+0.07.087.543 I diffusion_params: - block_length              u32              = 32
+0.07.087.544 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.088.189 I 
+diffusion step: 0/16 [                                                  ] 0%0.07.408.848 I 
+diffusion step: 1/16 [===                                               ] 6%0.07.569.214 I 
+diffusion step: 2/16 [======                                            ] 12%0.07.724.798 I 
+diffusion step: 3/16 [=========                                         ] 18%0.07.874.989 I 
+diffusion step: 4/16 [============                                      ] 25%0.08.027.210 I 
+diffusion step: 5/16 [===============                                   ] 31%0.08.169.106 I 
+diffusion step: 6/16 [==================                                ] 37%0.08.308.319 I 
+diffusion step: 7/16 [=====================                             ] 43%0.08.444.630 I 
+diffusion step: 8/16 [=========================                         ] 50%0.08.574.180 I 
+total time: 1485.98ms, time per step: 92.87ms, sampling time per step: 12.08ms
+--- tail
+0.00.334.537 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.087.527 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.087.538 I diffusion_params: - steps                     u32              = 16
+0.07.087.538 I diffusion_params: - max_length                u32              = 64
+0.07.087.539 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.087.540 I diffusion_params: - greedy                    bool             = true
+0.07.087.541 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.087.543 I diffusion_params: - temperature               f32              = 0.000
+0.07.087.543 I diffusion_params: - block_length              u32              = 32
+0.07.087.544 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.088.189 I 
+diffusion step: 0/16 [                                                  ] 0%0.07.408.848 I 
+diffusion step: 1/16 [===                                               ] 6%0.07.569.214 I 
+diffusion step: 2/16 [======                                            ] 12%0.07.724.798 I 
+diffusion step: 3/16 [=========                                         ] 18%0.07.874.989 I 
+diffusion step: 4/16 [============                                      ] 25%0.08.027.210 I 
+diffusion step: 5/16 [===============                                   ] 31%0.08.169.106 I 
+diffusion step: 6/16 [==================                                ] 37%0.08.308.319 I 
+diffusion step: 7/16 [=====================                             ] 43%0.08.444.630 I 
+diffusion step: 8/16 [=========================                         ] 50%0.08.574.180 I 
+total time: 1485.98ms, time per step: 92.87ms, sampling time per step: 12.08ms
+[probe] wrote /data/local/tmp/llada/results/aba_htp_r3.json
+0.08.575.298 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.
+run_rc=0
+/data/local/tmp/llada/results/aba_htp_r3.json: 1 file pulled, 0 skipped. 0.2 MB/s (12071 bytes in 0.047s)
+/data/local/tmp/llada/results/aba_htp_r3.log: 1 file pulled, 0 skipped. 0.1 MB/s (2040 bytes in 0.016s)
+/data/local/tmp/llada/results/aba_htp_r3.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (250 bytes in 0.014s)
+=== run aba_cpu ngl=0 debug=0 prompt=math ===
+[run] tag=aba_cpu ngl=0 steps=16 ub=64 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=aba_cpu
+rc=0
+ngl=0
+steps=16
+ub=64
+prompt=math
+wall_ms=71070
+mem_before_kb=10405648
+mem_after_kb=10368808
+swapfree_before_kb=10573284
+swapfree_after_kb=10561584
+pswpout_before=270421462
+pswpout_after=270428181
+peak_swap_kb=0
+peak_rss_kb=4451820
+--- header
+0.00.284.761 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.06.955.344 I diffusion_params: - mask_token_id             llama_token      = 5
+0.06.955.352 I diffusion_params: - steps                     u32              = 16
+0.06.955.353 I diffusion_params: - max_length                u32              = 64
+0.06.955.354 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.06.955.355 I diffusion_params: - greedy                    bool             = true
+0.06.955.356 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.06.955.357 I diffusion_params: - temperature               f32              = 0.000
+0.06.955.358 I diffusion_params: - block_length              u32              = 32
+0.06.955.359 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.06.956.549 I 
+diffusion step: 0/16 [                                                  ] 0%0.14.360.744 I 
+diffusion step: 1/16 [===                                               ] 6%0.21.009.945 I 
+diffusion step: 2/16 [======                                            ] 12%0.27.927.500 I 
+diffusion step: 3/16 [=========                                         ] 18%0.34.794.937 I 
+diffusion step: 4/16 [============                                      ] 25%0.41.858.439 I 
+diffusion step: 5/16 [===============                                   ] 31%0.48.839.696 I 
+diffusion step: 6/16 [==================                                ] 37%0.55.769.391 I 
+diffusion step: 7/16 [=====================                             ] 43%1.02.878.758 I 
+diffusion step: 8/16 [=========================                         ] 50%1.10.023.144 I 
+total time: 63066.58ms, time per step: 3941.66ms, sampling time per step: 11.27ms
+--- tail
+0.00.284.761 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.06.955.344 I diffusion_params: - mask_token_id             llama_token      = 5
+0.06.955.352 I diffusion_params: - steps                     u32              = 16
+0.06.955.353 I diffusion_params: - max_length                u32              = 64
+0.06.955.354 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.06.955.355 I diffusion_params: - greedy                    bool             = true
+0.06.955.356 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.06.955.357 I diffusion_params: - temperature               f32              = 0.000
+0.06.955.358 I diffusion_params: - block_length              u32              = 32
+0.06.955.359 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.06.956.549 I 
+diffusion step: 0/16 [                                                  ] 0%0.14.360.744 I 
+diffusion step: 1/16 [===                                               ] 6%0.21.009.945 I 
+diffusion step: 2/16 [======                                            ] 12%0.27.927.500 I 
+diffusion step: 3/16 [=========                                         ] 18%0.34.794.937 I 
+diffusion step: 4/16 [============                                      ] 25%0.41.858.439 I 
+diffusion step: 5/16 [===============                                   ] 31%0.48.839.696 I 
+diffusion step: 6/16 [==================                                ] 37%0.55.769.391 I 
+diffusion step: 7/16 [=====================                             ] 43%1.02.878.758 I 
+diffusion step: 8/16 [=========================                         ] 50%1.10.023.144 I 
+total time: 63066.58ms, time per step: 3941.66ms, sampling time per step: 11.27ms
+[probe] wrote /data/local/tmp/llada/results/aba_cpu.json
+1.10.023.988 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.
+run_rc=0
+/data/local/tmp/llada/results/aba_cpu.json: 1 file pulled, 0 skipped. 0.5 MB/s (12053 bytes in 0.024s)
+/data/local/tmp/llada/results/aba_cpu.log: 1 file pulled, 0 skipped. 0.1 MB/s (2040 bytes in 0.015s)
+/data/local/tmp/llada/results/aba_cpu.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (248 bytes in 0.016s)
+=== run aba_htp_r4 ngl=33 debug=0 prompt=math ===
+[run] tag=aba_htp_r4 ngl=33 steps=16 ub=64 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=aba_htp_r4
+rc=0
+ngl=33
+steps=16
+ub=64
+prompt=math
+wall_ms=9210
+mem_before_kb=10518660
+mem_after_kb=10481432
+swapfree_before_kb=10566464
+swapfree_after_kb=10571856
+pswpout_before=270428181
+pswpout_after=270428181
+peak_swap_kb=0
+peak_rss_kb=572160
+--- header
+0.00.280.080 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.214.042 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.214.051 I diffusion_params: - steps                     u32              = 16
+0.07.214.052 I diffusion_params: - max_length                u32              = 64
+0.07.214.053 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.214.053 I diffusion_params: - greedy                    bool             = true
+0.07.214.054 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.214.056 I diffusion_params: - temperature               f32              = 0.000
+0.07.214.057 I diffusion_params: - block_length              u32              = 32
+0.07.214.058 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.214.824 I 
+diffusion step: 0/16 [                                                  ] 0%0.07.528.247 I 
+diffusion step: 1/16 [===                                               ] 6%0.07.686.676 I 
+diffusion step: 2/16 [======                                            ] 12%0.07.839.908 I 
+diffusion step: 3/16 [=========                                         ] 18%0.07.994.600 I 
+diffusion step: 4/16 [============                                      ] 25%0.08.137.809 I 
+diffusion step: 5/16 [===============                                   ] 31%0.08.276.375 I 
+diffusion step: 6/16 [==================                                ] 37%0.08.408.568 I 
+diffusion step: 7/16 [=====================                             ] 43%0.08.535.845 I 
+diffusion step: 8/16 [=========================                         ] 50%0.08.658.846 I 
+total time: 1444.01ms, time per step: 90.25ms, sampling time per step: 11.64ms
+--- tail
+0.00.280.080 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.214.042 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.214.051 I diffusion_params: - steps                     u32              = 16
+0.07.214.052 I diffusion_params: - max_length                u32              = 64
+0.07.214.053 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.214.053 I diffusion_params: - greedy                    bool             = true
+0.07.214.054 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.214.056 I diffusion_params: - temperature               f32              = 0.000
+0.07.214.057 I diffusion_params: - block_length              u32              = 32
+0.07.214.058 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.214.824 I 
+diffusion step: 0/16 [                                                  ] 0%0.07.528.247 I 
+diffusion step: 1/16 [===                                               ] 6%0.07.686.676 I 
+diffusion step: 2/16 [======                                            ] 12%0.07.839.908 I 
+diffusion step: 3/16 [=========                                         ] 18%0.07.994.600 I 
+diffusion step: 4/16 [============                                      ] 25%0.08.137.809 I 
+diffusion step: 5/16 [===============                                   ] 31%0.08.276.375 I 
+diffusion step: 6/16 [==================                                ] 37%0.08.408.568 I 
+diffusion step: 7/16 [=====================                             ] 43%0.08.535.845 I 
+diffusion step: 8/16 [=========================                         ] 50%0.08.658.846 I 
+total time: 1444.01ms, time per step: 90.25ms, sampling time per step: 11.64ms
+[probe] wrote /data/local/tmp/llada/results/aba_htp_r4.json
+0.08.659.760 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.
+run_rc=0
+/data/local/tmp/llada/results/aba_htp_r4.json: 1 file pulled, 0 skipped. 0.3 MB/s (12071 bytes in 0.044s)
+/data/local/tmp/llada/results/aba_htp_r4.log: 1 file pulled, 0 skipped. 0.0 MB/s (2040 bytes in 0.051s)
+/data/local/tmp/llada/results/aba_htp_r4.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (250 bytes in 0.026s)
+--- screen state after
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- gate status after
+== NPU gate status 2026-12-19 23:26:53 ==
+lock:   HELD project=llada pid=1857 since=2026-12-19 23:24:02 age=2s src=heartbeat
+token:  llada pid=1857 at=2026-12-19 23:24:02
+mem:    MemAvailable=9 GB (10464576 kB)

@@ -1,0 +1,20 @@
+0.00.419.758 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.10.621.522 I diffusion_params: - mask_token_id             llama_token      = 5
+0.10.621.538 I diffusion_params: - steps                     u32              = 24
+0.10.621.540 I diffusion_params: - max_length                u32              = 96
+0.10.621.541 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.10.621.542 I diffusion_params: - greedy                    bool             = true
+0.10.621.543 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.10.621.546 I diffusion_params: - temperature               f32              = 0.000
+0.10.621.547 I diffusion_params: - block_length              u32              = 32
+0.10.621.548 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.10.622.705 I diffusion step: 0/24 [                                                  ] 0%D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/common/common.cpp:2312: get_sub_batch: failed to add token 5 at index 64 (error -1, n = 96)
+
+0: 0x7084114848 
+1: 0x7084114754 
+2: 0x70841149ec ggml_abort
+3: 0x7080bdc730 _ZN12common_batch13get_sub_batchEii
+4: 0x61d32f02d8 
+5: 0x61d32e9a8c 
+6: 0x61d32e837c 
+7: 0x708428b6fc __libc_init

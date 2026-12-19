@@ -1,0 +1,15 @@
+tag=cpu_r3
+rc=0
+ngl=0
+steps=16
+ub=64
+prompt=math
+wall_ms=73920
+mem_before_kb=9883336
+mem_after_kb=9677228
+swapfree_before_kb=10794392
+swapfree_after_kb=10926284
+pswpout_before=268274191
+pswpout_after=268274191
+peak_swap_kb=0
+peak_rss_kb=4453484

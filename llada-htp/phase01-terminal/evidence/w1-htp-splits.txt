@@ -1,0 +1,6 @@
+0.00.728.063 I load_tensors: offloaded 33/33 layers to GPU
+0.05.504.510 D llama_context: backend_ptrs.size() = 2
+## SPLIT #0: HTP0 # 0
+0.08.299.389 I sched_reserve: graph: nodes = 937, splits = 1, input objects = 4, input tensors = 7
+split_line_count=16
+cpu_node_lines=0

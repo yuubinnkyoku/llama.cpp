@@ -1,0 +1,16 @@
+0.00.298.092 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.086.001 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.086.022 I diffusion_params: - steps                     u32              = 16
+0.08.086.023 I diffusion_params: - max_length                u32              = 64
+0.08.086.025 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.086.027 I diffusion_params: - greedy                    bool             = true
+0.08.086.028 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.086.032 I diffusion_params: - temperature               f32              = 0.000
+0.08.086.033 I diffusion_params: - block_length              u32              = 32
+0.08.086.035 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.087.395 I diffusion step: 0/16 [                                                  ] 0%0.08.443.342 I diffusion step: 1/16 [===                                               ] 6%0.08.618.425 I diffusion step: 2/16 [======                                            ] 12%0.08.780.764 I diffusion step: 3/16 [=========                                         ] 18%0.08.936.191 I diffusion step: 4/16 [============                                      ] 25%0.09.096.041 I diffusion step: 5/16 [===============                                   ] 31%0.09.252.226 I diffusion step: 6/16 [==================                                ] 37%0.09.395.514 I diffusion step: 7/16 [=====================                             ] 43%0.09.530.656 I diffusion step: 8/16 [=========================                         ] 50%0.09.653.445 I 
+total time: 1566.04ms, time per step: 97.88ms, sampling time per step: 18.14ms
+[probe] wrote /data/local/tmp/llada/results/aba_htp_r2.json
+0.09.654.666 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.

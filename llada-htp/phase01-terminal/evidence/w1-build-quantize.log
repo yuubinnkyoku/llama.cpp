@@ -1,0 +1,21 @@
+[1/4] Building CXX object tools\quantize\CMakeFiles\llama-quantize.dir\main.cpp.obj
+[2/4] Building CXX object tools\quantize\CMakeFiles\llama-quantize-impl.dir\quantize.cpp.obj
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): warning C4244: 'initializing': conversion from '_Ty' to '_Ty1', possible loss of data
+        with
+        [
+            _Ty=double
+        ]
+        and
+        [
+            _Ty1=const float
+        ]
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\utility(274): note: the template instantiation context (the oldest one first) is
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\tools\quantize\quantize.cpp(573): note: see reference to function template instantiation 'std::pair<const float,const char *>::pair<double,const char(&)[6],0>(_Other1 &&,_Other2) noexcept' being compiled
+        with
+        [
+            _Other1=double,
+            _Other2=const char (&)[6]
+        ]
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\tools\quantize\quantize.cpp(572): note: see the first reference to 'std::pair<const float,const char *>::pair' in 'get_ftype'
+[3/4] Linking CXX shared library bin\llama-quantize-impl.dll
+[4/4] Linking CXX executable bin\llama-quantize.exe

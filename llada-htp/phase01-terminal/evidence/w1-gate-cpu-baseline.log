@@ -1,0 +1,241 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 22:56:09 ==
+lock:   HELD project=llada pid=1522 since=2026-12-19 22:56:05 age=1s src=heartbeat
+token:  llada pid=1522 at=2026-12-19 22:56:05
+mem:    MemAvailable=9 GB (10217040 kB)
+GATE_STATUS_END
+--- screen state before
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+=== CPU run cpu_r1 prompt=math ===
+[run] tag=cpu_r1 ngl=0 steps=16 ub=64 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=cpu_r1
+rc=0
+ngl=0
+steps=16
+ub=64
+prompt=math
+wall_ms=72550
+mem_before_kb=10182572
+mem_after_kb=10061824
+swapfree_before_kb=10595564
+swapfree_after_kb=10699240
+pswpout_before=268270861
+pswpout_after=268270861
+peak_swap_kb=0
+peak_rss_kb=4453092
+--- header
+0.00.229.115 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.06.396.078 I diffusion_params: - mask_token_id             llama_token      = 5
+0.06.396.085 I diffusion_params: - steps                     u32              = 16
+0.06.396.085 I diffusion_params: - max_length                u32              = 64
+0.06.396.086 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.06.396.086 I diffusion_params: - greedy                    bool             = true
+0.06.396.087 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.06.396.088 I diffusion_params: - temperature               f32              = 0.000
+0.06.396.088 I diffusion_params: - block_length              u32              = 32
+0.06.396.088 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.06.396.486 I 
+diffusion step: 0/16 [                                                  ] 0%0.13.292.090 I 
+diffusion step: 1/16 [===                                               ] 6%0.20.227.193 I 
+diffusion step: 2/16 [======                                            ] 12%0.27.232.182 I 
+diffusion step: 3/16 [=========                                         ] 18%0.34.256.739 I 
+diffusion step: 4/16 [============                                      ] 25%0.41.563.599 I 
+diffusion step: 5/16 [===============                                   ] 31%0.49.545.599 I 
+diffusion step: 6/16 [==================                                ] 37%0.56.982.652 I 
+diffusion step: 7/16 [=====================                             ] 43%1.04.195.821 I 
+diffusion step: 8/16 [=========================                         ] 50%1.11.491.171 I 
+total time: 65094.67ms, time per step: 4068.42ms, sampling time per step: 7.58ms
+--- tail
+0.00.229.115 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.06.396.078 I diffusion_params: - mask_token_id             llama_token      = 5
+0.06.396.085 I diffusion_params: - steps                     u32              = 16
+0.06.396.085 I diffusion_params: - max_length                u32              = 64
+0.06.396.086 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.06.396.086 I diffusion_params: - greedy                    bool             = true
+0.06.396.087 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.06.396.088 I diffusion_params: - temperature               f32              = 0.000
+0.06.396.088 I diffusion_params: - block_length              u32              = 32
+0.06.396.088 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.06.396.486 I 
+diffusion step: 0/16 [                                                  ] 0%0.13.292.090 I 
+diffusion step: 1/16 [===                                               ] 6%0.20.227.193 I 
+diffusion step: 2/16 [======                                            ] 12%0.27.232.182 I 
+diffusion step: 3/16 [=========                                         ] 18%0.34.256.739 I 
+diffusion step: 4/16 [============                                      ] 25%0.41.563.599 I 
+diffusion step: 5/16 [===============                                   ] 31%0.49.545.599 I 
+diffusion step: 6/16 [==================                                ] 37%0.56.982.652 I 
+diffusion step: 7/16 [=====================                             ] 43%1.04.195.821 I 
+diffusion step: 8/16 [=========================                         ] 50%1.11.491.171 I 
+total time: 65094.67ms, time per step: 4068.42ms, sampling time per step: 7.58ms
+[probe] wrote /data/local/tmp/llada/results/cpu_r1.json
+1.11.492.003 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.
+run_rc=0
+adb: error: cannot create file/directory '/d/llada-w0/device/w1-results/cpu_r1.json': No such file or directory
+adb: error: cannot create file/directory '/d/llada-w0/device/w1-results/cpu_r1.log': No such file or directory
+adb: error: cannot create file/directory '/d/llada-w0/device/w1-results/cpu_r1.metrics.txt': No such file or directory
+=== CPU run cpu_r2 prompt=math ===
+[run] tag=cpu_r2 ngl=0 steps=16 ub=64 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=cpu_r2
+rc=0
+ngl=0
+steps=16
+ub=64
+prompt=math
+wall_ms=78170
+mem_before_kb=10068708
+mem_after_kb=9867120
+swapfree_before_kb=10708264
+swapfree_after_kb=10777196
+pswpout_before=268270861
+pswpout_after=268274191
+peak_swap_kb=0
+peak_rss_kb=4453460
+--- header
+0.00.242.640 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.072.781 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.072.791 I diffusion_params: - steps                     u32              = 16
+0.07.072.792 I diffusion_params: - max_length                u32              = 64
+0.07.072.793 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.072.794 I diffusion_params: - greedy                    bool             = true
+0.07.072.795 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.072.796 I diffusion_params: - temperature               f32              = 0.000
+0.07.072.797 I diffusion_params: - block_length              u32              = 32
+0.07.072.797 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.073.442 I 
+diffusion step: 0/16 [                                                  ] 0%0.14.569.480 I 
+diffusion step: 1/16 [===                                               ] 6%0.21.665.431 I 
+diffusion step: 2/16 [======                                            ] 12%0.30.400.085 I 
+diffusion step: 3/16 [=========                                         ] 18%0.37.651.656 I 
+diffusion step: 4/16 [============                                      ] 25%0.45.852.685 I 
+diffusion step: 5/16 [===============                                   ] 31%0.53.472.624 I 
+diffusion step: 6/16 [==================                                ] 37%1.00.924.159 I 
+diffusion step: 7/16 [=====================                             ] 43%1.09.885.646 I 
+diffusion step: 8/16 [=========================                         ] 50%1.17.317.505 I 
+total time: 70244.05ms, time per step: 4390.25ms, sampling time per step: 11.11ms
+--- tail
+0.00.242.640 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.072.781 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.072.791 I diffusion_params: - steps                     u32              = 16
+0.07.072.792 I diffusion_params: - max_length                u32              = 64
+0.07.072.793 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.072.794 I diffusion_params: - greedy                    bool             = true
+0.07.072.795 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.072.796 I diffusion_params: - temperature               f32              = 0.000
+0.07.072.797 I diffusion_params: - block_length              u32              = 32
+0.07.072.797 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.073.442 I 
+diffusion step: 0/16 [                                                  ] 0%0.14.569.480 I 
+diffusion step: 1/16 [===                                               ] 6%0.21.665.431 I 
+diffusion step: 2/16 [======                                            ] 12%0.30.400.085 I 
+diffusion step: 3/16 [=========                                         ] 18%0.37.651.656 I 
+diffusion step: 4/16 [============                                      ] 25%0.45.852.685 I 
+diffusion step: 5/16 [===============                                   ] 31%0.53.472.624 I 
+diffusion step: 6/16 [==================                                ] 37%1.00.924.159 I 
+diffusion step: 7/16 [=====================                             ] 43%1.09.885.646 I 
+diffusion step: 8/16 [=========================                         ] 50%1.17.317.505 I 
+total time: 70244.05ms, time per step: 4390.25ms, sampling time per step: 11.11ms
+[probe] wrote /data/local/tmp/llada/results/cpu_r2.json
+1.17.318.244 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.
+run_rc=0
+adb: error: cannot create file/directory '/d/llada-w0/device/w1-results/cpu_r2.json': No such file or directory
+adb: error: cannot create file/directory '/d/llada-w0/device/w1-results/cpu_r2.log': No such file or directory
+adb: error: cannot create file/directory '/d/llada-w0/device/w1-results/cpu_r2.metrics.txt': No such file or directory
+=== CPU run cpu_r3 prompt=math ===
+[run] tag=cpu_r3 ngl=0 steps=16 ub=64 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=cpu_r3
+rc=0
+ngl=0
+steps=16
+ub=64
+prompt=math
+wall_ms=73920
+mem_before_kb=9883336
+mem_after_kb=9677228
+swapfree_before_kb=10794392
+swapfree_after_kb=10926284
+pswpout_before=268274191
+pswpout_after=268274191
+peak_swap_kb=0
+peak_rss_kb=4453484
+--- header
+0.00.252.019 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.06.488.149 I diffusion_params: - mask_token_id             llama_token      = 5
+0.06.488.158 I diffusion_params: - steps                     u32              = 16
+0.06.488.158 I diffusion_params: - max_length                u32              = 64
+0.06.488.159 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.06.488.160 I diffusion_params: - greedy                    bool             = true
+0.06.488.161 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.06.488.162 I diffusion_params: - temperature               f32              = 0.000
+0.06.488.162 I diffusion_params: - block_length              u32              = 32
+0.06.488.163 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.06.488.751 I 
+diffusion step: 0/16 [                                                  ] 0%0.13.575.117 I 
+diffusion step: 1/16 [===                                               ] 6%0.20.782.649 I 
+diffusion step: 2/16 [======                                            ] 12%0.27.862.574 I 
+diffusion step: 3/16 [=========                                         ] 18%0.34.983.633 I 
+diffusion step: 4/16 [============                                      ] 25%0.42.235.977 I 
+diffusion step: 5/16 [===============                                   ] 31%0.49.190.205 I 
+diffusion step: 6/16 [==================                                ] 37%0.57.583.824 I 
+diffusion step: 7/16 [=====================                             ] 43%1.05.259.693 I 
+diffusion step: 8/16 [=========================                         ] 50%1.12.973.632 I 
+total time: 66484.87ms, time per step: 4155.30ms, sampling time per step: 9.61ms
+--- tail
+0.00.252.019 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.06.488.149 I diffusion_params: - mask_token_id             llama_token      = 5
+0.06.488.158 I diffusion_params: - steps                     u32              = 16
+0.06.488.158 I diffusion_params: - max_length                u32              = 64
+0.06.488.159 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.06.488.160 I diffusion_params: - greedy                    bool             = true
+0.06.488.161 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.06.488.162 I diffusion_params: - temperature               f32              = 0.000
+0.06.488.162 I diffusion_params: - block_length              u32              = 32
+0.06.488.163 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.06.488.751 I 
+diffusion step: 0/16 [                                                  ] 0%0.13.575.117 I 
+diffusion step: 1/16 [===                                               ] 6%0.20.782.649 I 
+diffusion step: 2/16 [======                                            ] 12%0.27.862.574 I 
+diffusion step: 3/16 [=========                                         ] 18%0.34.983.633 I 
+diffusion step: 4/16 [============                                      ] 25%0.42.235.977 I 
+diffusion step: 5/16 [===============                                   ] 31%0.49.190.205 I 
+diffusion step: 6/16 [==================                                ] 37%0.57.583.824 I 
+diffusion step: 7/16 [=====================                             ] 43%1.05.259.693 I 
+diffusion step: 8/16 [=========================                         ] 50%1.12.973.632 I 
+total time: 66484.87ms, time per step: 4155.30ms, sampling time per step: 9.61ms
+[probe] wrote /data/local/tmp/llada/results/cpu_r3.json
+1.12.974.493 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.
+run_rc=0
+adb: error: cannot create file/directory '/d/llada-w0/device/w1-results/cpu_r3.json': No such file or directory
+adb: error: cannot create file/directory '/d/llada-w0/device/w1-results/cpu_r3.log': No such file or directory
+adb: error: cannot create file/directory '/d/llada-w0/device/w1-results/cpu_r3.metrics.txt': No such file or directory
+--- screen state after
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- gate status after
+== NPU gate status 2026-12-19 23:00:26 ==
+lock:   HELD project=llada pid=1522 since=2026-12-19 22:56:05 age=1s src=heartbeat
+token:  llada pid=1522 at=2026-12-19 22:56:05
+mem:    MemAvailable=9 GB (9671752 kB)

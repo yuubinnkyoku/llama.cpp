@@ -1,0 +1,15 @@
+tag=aba_cpu
+rc=0
+ngl=0
+steps=16
+ub=64
+prompt=math
+wall_ms=71070
+mem_before_kb=10405648
+mem_after_kb=10368808
+swapfree_before_kb=10573284
+swapfree_after_kb=10561584
+pswpout_before=270421462
+pswpout_after=270428181
+peak_swap_kb=0
+peak_rss_kb=4451820

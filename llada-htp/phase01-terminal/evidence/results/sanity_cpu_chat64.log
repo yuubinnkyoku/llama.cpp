@@ -1,0 +1,16 @@
+0.00.293.112 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.287.750 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.287.764 I diffusion_params: - steps                     u32              = 24
+0.08.287.765 I diffusion_params: - max_length                u32              = 96
+0.08.287.766 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.287.767 I diffusion_params: - greedy                    bool             = true
+0.08.287.767 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.287.769 I diffusion_params: - temperature               f32              = 0.000
+0.08.287.769 I diffusion_params: - block_length              u32              = 32
+0.08.287.770 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.288.514 I diffusion step: 0/24 [                                                  ] 0%0.18.969.158 I diffusion step: 1/24 [==                                                ] 4%0.29.050.471 I diffusion step: 2/24 [====                                              ] 8%0.39.122.305 I diffusion step: 3/24 [======                                            ] 12%0.48.680.777 I diffusion step: 4/24 [========                                          ] 16%0.59.254.129 I diffusion step: 5/24 [==========                                        ] 20%1.09.586.211 I diffusion step: 6/24 [============                                      ] 25%1.20.048.315 I diffusion step: 7/24 [==============                                    ] 29%1.30.328.467 I diffusion step: 8/24 [================                                  ] 33%1.40.302.338 I diffusion step: 9/24 [==================                                ] 37%1.50.811.506 I diffusion step: 10/24 [====================                              ] 41%2.00.641.660 I diffusion step: 11/24 [======================                            ] 45%2.11.193.088 I diffusion step: 12/24 [=========================                         ] 50%2.21.947.816 I diffusion step: 13/24 [===========================                       ] 54%2.33.357.182 I diffusion step: 14/24 [=============================                     ] 58%2.46.271.981 I diffusion step: 15/24 [===============================                   ] 62%2.56.886.181 I diffusion step: 16/24 [=================================                 ] 66%3.07.820.662 I 
+total time: 179532.14ms, time per step: 7480.51ms, sampling time per step: 15.72ms
+[probe] wrote /data/local/tmp/llada/results/sanity_cpu_chat64.json
+3.07.822.286 I 
+<think>
+Got it, let's tackle this. The user wants a short, in one sentenceent. Hello. First, I need to keep it simple. Maybe'say hello' one sentenceent Wait, but no, the user said "say hello in one short sentence." Please answer concisely. So

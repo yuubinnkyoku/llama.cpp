@@ -1,0 +1,38 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 21:43:19 ==
+lock:   HELD project=llada pid=1705 since=2026-12-19 21:43:17 age=1s src=heartbeat
+token:  llada pid=1705 at=2026-12-19 21:43:17
+mem:    MemAvailable=5 GB (5742556 kB)
+GATE_STATUS_END
+--- focus
+  mCurrentFocus=Window{9ad76e6 u0 jp.nicovideo.android/jp.nicovideo.android.MainProcessActivity}
+  mFocusedApp=ActivityRecord{227249503 u0 jp.nicovideo.android/.MainProcessActivity t6941}
+--- resumed
+    topResumedActivity=ActivityRecord{227249503 u0 jp.nicovideo.android/.MainProcessActivity t6941}
+  ResumedActivity: ActivityRecord{227249503 u0 jp.nicovideo.android/.MainProcessActivity t6941}
+--- media sessions
+    metadata: null
+      state=PlaybackState {state=PLAYING(3), position=9, buffered position=0, speed=1.0, updated=580728186, actions=279, custom actions=[], active item id=-1, error=null}
+      metadata: size=4, description=パンどろぼう 第11話「パンどろぼうとながれぼし」, パンどろぼう, null
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=569469576, actions=0, custom actions=[], active item id=-1, error=Bluetooth オーディオは接続を解除されています}
+      metadata: null
+--- audio playback
+(not logged)  AudioPlaybackConfiguration piid:111 deviceIds:[] type:android.media.SoundPool u/pid:1000/3644 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:119 deviceIds:[] type:android.media.SoundPool u/pid:10435/4807 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3531855 deviceIds:[] type:android.media.AudioTrack u/pid:11157/6615 state:idle attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0xA00 tags= bundle=null sessionId:3532841 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3531863 deviceIds:[3] type:android.media.AudioTrack u/pid:11157/6615 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0xA00 tags= bundle=null sessionId:3532849 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=48000}
+--- mem
+MemTotal:       15600624 kB
+MemAvailable:    5795700 kB
+SwapTotal:      12582908 kB
+SwapFree:        8335752 kB

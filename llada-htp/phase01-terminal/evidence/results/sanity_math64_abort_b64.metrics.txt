@@ -1,0 +1,15 @@
+tag=sanity_math64
+rc=134
+ngl=33
+steps=24
+ub=96
+prompt=math
+wall_ms=11330
+mem_before_kb=9879648
+mem_after_kb=8018092
+swapfree_before_kb=9544440
+swapfree_after_kb=9539568
+pswpout_before=271896403
+pswpout_after=271903349
+peak_swap_kb=0
+peak_rss_kb=519520

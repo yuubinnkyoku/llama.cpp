@@ -1,0 +1,9 @@
+source=D:\llada-w0\build-w1-android\bin\libggml-cpu.so
+llvm-objdump=D:\android-sdk\ndk\29.0.14206865\toolchains\llvm\prebuilt\windows-x86_64\bin\llvm-objdump.exe
+instruction_count=1120
+first_lines:
+47e44:      	sdot	v4.4s, v2.16b, v3.16b
+47f58:      	sdot	v4.4s, v2.16b, v3.16b
+4857c:      	sdot	v4.4s, v2.16b, v3.16b
+6cdd4:      	sdot	v2.4s, v1.16b, v3.16b
+6d394:      	sdot	v1.4s, v5.16b, v4.16b

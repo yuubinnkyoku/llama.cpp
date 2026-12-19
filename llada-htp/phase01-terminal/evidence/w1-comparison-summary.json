@@ -1,0 +1,95 @@
+{
+  "frozen_math32": {
+    "final_tokens_equal": true,
+    "step_state_snapshots_equal": false,
+    "greedy_selection_records_equal": false,
+    "first_ordered_selection_diff_step": 2,
+    "first_selection_set_diff_step": 3,
+    "first_state_snapshot_diff_index": 4,
+    "first_state_snapshot_diff_after_step": 3,
+    "at_step3_cpu_selected_position": 47,
+    "at_step3_cpu_selected_token": 520,
+    "at_step3_htp_selected_position": 48,
+    "at_step3_htp_selected_token": 348,
+    "at_step3_cpu_pos47_conf": 0.9140625,
+    "at_step3_htp_pos47_conf": 0.875,
+    "at_step3_cpu_pos48_conf": 0.88671875,
+    "at_step3_htp_pos48_conf": 0.8828125,
+    "at_step3_cpu_pos47_top1": 21.260025,
+    "at_step3_cpu_pos47_top2": 18.1170006,
+    "at_step3_cpu_pos47_gap": 3.1430244,
+    "at_step3_htp_pos48_top1": 18.8556538,
+    "at_step3_htp_pos48_top2": 15.8486233,
+    "at_step3_htp_pos48_gap": 3.0070305,
+    "at_step3_htp_pos47_top1": 20.9999981,
+    "at_step3_htp_pos47_top2": 18.2477074,
+    "at_step3_htp_pos47_gap": 2.7522907,
+    "at_step3_cpu_pos48_top1": 19.1943398,
+    "at_step3_cpu_pos48_top2": 16.1670532,
+    "at_step3_cpu_pos48_gap": 3.0272866
+  },
+  "sanity_math64": {
+    "htp_final_equal_cpu": false,
+    "first_state_snapshot_diff_index": 2,
+    "first_state_snapshot_diff_after_step": 1,
+    "first_final_diff_index": 55,
+    "at_step1_cpu": {
+      "37": {
+        "conf": 0.84375,
+        "top1": 16.3400497,
+        "top2": 14.1444874,
+        "gap": 2.1955623000000024
+      },
+      "40": {
+        "conf": 0.8515625,
+        "top1": 15.9663801,
+        "top2": 12.7378712,
+        "gap": 3.2285088999999996
+      }
+    },
+    "at_step1_htp": {
+      "37": {
+        "conf": 0.7890625,
+        "top1": 16.2986927,
+        "top2": 14.6670017,
+        "gap": 1.631691
+      },
+      "40": {
+        "conf": 0.625,
+        "top1": 14.9977989,
+        "top2": 13.4801636,
+        "gap": 1.5176353000000002
+      }
+    },
+    "htp_selected_step1": [
+      36,
+      38,
+      37,
+      39
+    ],
+    "cpu_selected_step1": [
+      36,
+      39,
+      38,
+      40
+    ]
+  },
+  "sanity_chat64": {
+    "htp_final_equal_cpu": false,
+    "first_state_snapshot_diff_index": 3,
+    "first_state_snapshot_diff_after_step": 2,
+    "first_final_diff_index": 41
+  },
+  "invalid_swap_attempt_1": {
+    "note": "first ABA attempt from w1-gate-htp-aba.log; files overwritten by valid retry",
+    "aba_cpu_peak_swap_kb": 2743552,
+    "aba_cpu_pswpout_before": 269563443,
+    "aba_cpu_pswpout_after": 270346970,
+    "aba_cpu_pswpout_delta": 783527
+  },
+  "invalid_swap_attempt_2": {
+    "tag": "sanity_cpu_math64_invalid_swap",
+    "peak_swap_kb": 1310976,
+    "wall_ms": 186010
+  }
+}

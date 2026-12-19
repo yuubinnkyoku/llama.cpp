@@ -1,0 +1,15 @@
+tag=htp33_smoke_verbose
+rc=0
+ngl=33
+steps=16
+ub=64
+prompt=math
+wall_ms=10240
+mem_before_kb=10308936
+mem_after_kb=7286872
+swapfree_before_kb=10373628
+swapfree_after_kb=10378764
+pswpout_before=269451631
+pswpout_after=269451631
+peak_swap_kb=0
+peak_rss_kb=571916

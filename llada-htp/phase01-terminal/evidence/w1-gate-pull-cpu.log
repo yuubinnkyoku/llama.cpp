@@ -1,0 +1,47 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 23:03:59 ==
+lock:   HELD project=llada pid=2542 since=2026-12-19 23:03:55 age=1s src=heartbeat
+token:  llada pid=2542 at=2026-12-19 23:03:55
+mem:    MemAvailable=9 GB (10449144 kB)
+GATE_STATUS_END
+--- remote results
+total 60
+-rw-rw-rw- 1 shell shell 12053 2026-12-19 22:57 cpu_r1.json
+-rw-rw-rw- 1 shell shell  2038 2026-12-19 22:57 cpu_r1.log
+-rw-rw-rw- 1 shell shell   247 2026-12-19 22:57 cpu_r1.metrics.txt
+-rw-rw-rw- 1 shell shell 12053 2026-12-19 22:58 cpu_r2.json
+-rw-rw-rw- 1 shell shell  2039 2026-12-19 22:58 cpu_r2.log
+-rw-rw-rw- 1 shell shell   246 2026-12-19 22:58 cpu_r2.metrics.txt
+-rw-rw-rw- 1 shell shell 12053 2026-12-19 23:00 cpu_r3.json
+-rw-rw-rw- 1 shell shell  2038 2026-12-19 23:00 cpu_r3.log
+-rw-rw-rw- 1 shell shell   245 2026-12-19 23:00 cpu_r3.metrics.txt
+--- pull results
+/data/local/tmp/llada/results/./: 9 files pulled, 0 skipped. 0.0 MB/s (43012 bytes in 1.907s)
+pull_rc=0
+--- local results
+合計 45
+-rw-r--r-- 1 yuubi yuubi 12053 12月 19 23:04 cpu_r1.json
+-rw-r--r-- 1 yuubi yuubi  2038 12月 19 23:04 cpu_r1.log
+-rw-r--r-- 1 yuubi yuubi   247 12月 19 23:04 cpu_r1.metrics.txt
+-rw-r--r-- 1 yuubi yuubi 12053 12月 19 23:04 cpu_r2.json
+-rw-r--r-- 1 yuubi yuubi  2039 12月 19 23:04 cpu_r2.log
+-rw-r--r-- 1 yuubi yuubi   246 12月 19 23:04 cpu_r2.metrics.txt
+-rw-r--r-- 1 yuubi yuubi 12053 12月 19 23:04 cpu_r3.json
+-rw-r--r-- 1 yuubi yuubi  2038 12月 19 23:04 cpu_r3.log
+-rw-r--r-- 1 yuubi yuubi   245 12月 19 23:04 cpu_r3.metrics.txt
+--- gate status after
+== NPU gate status 2026-12-19 23:04:08 ==
+lock:   HELD project=llada pid=2542 since=2026-12-19 23:03:55 age=1s src=heartbeat
+token:  llada pid=2542 at=2026-12-19 23:03:55
+mem:    MemAvailable=9 GB (10433400 kB)

@@ -1,0 +1,15 @@
+tag=htp33_smoke
+rc=0
+ngl=33
+steps=16
+ub=64
+prompt=math
+wall_ms=10250
+mem_before_kb=10570900
+mem_after_kb=10518576
+swapfree_before_kb=9921364
+swapfree_after_kb=9922900
+pswpout_before=269405476
+pswpout_after=269405476
+peak_swap_kb=0
+peak_rss_kb=207180

@@ -1,0 +1,39 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 23:48:23 ==
+lock:   HELD project=llada pid=768 since=2026-12-19 23:48:20 age=1s src=heartbeat
+token:  llada pid=768 at=2026-12-19 23:48:20
+mem:    MemAvailable=9 GB (9628084 kB)
+GATE_STATUS_END
+--- state before restore
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+1800000
+15
+--- rpcmem/dmabuf visibility check
+CmaTotal:         696320 kB
+CmaFree:          224308 kB
+ls: /sys/kernel/debug/dma_buf: No such file or directory
+ls: /sys/kernel/debug/dma_buf/bufinfo: No such file or directory
+head: /sys/kernel/debug/dma_buf/bufinfo: No such file or directory
+--- restore screen timeout and stayon setting
+--- state after restore
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+0
+--- gate status after
+== NPU gate status 2026-12-19 23:48:30 ==
+lock:   HELD project=llada pid=768 since=2026-12-19 23:48:20 age=0s src=heartbeat
+token:  llada pid=768 at=2026-12-19 23:48:20
+mem:    MemAvailable=9 GB (9648368 kB)

@@ -1,0 +1,15 @@
+tag=cpu_r1
+rc=0
+ngl=0
+steps=16
+ub=64
+prompt=math
+wall_ms=72550
+mem_before_kb=10182572
+mem_after_kb=10061824
+swapfree_before_kb=10595564
+swapfree_after_kb=10699240
+pswpout_before=268270861
+pswpout_after=268270861
+peak_swap_kb=0
+peak_rss_kb=4453092

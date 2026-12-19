@@ -1,0 +1,111 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+serial=192.168.55.12:5555
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 21:42:42 ==
+lock:   HELD project=llada pid=12 since=2026-12-19 21:42:40 age=1s src=heartbeat
+token:  llada pid=12 at=2026-12-19 21:42:40
+mem:    MemAvailable=5 GB (5818832 kB)
+GATE_STATUS_END
+--- device identity
+NX741J
+PQ85A01
+16
+arm64-v8a
+324753221196
+--- meminfo
+MemTotal:       15600624 kB
+MemFree:         1638748 kB
+MemAvailable:    5807920 kB
+Buffers:            1984 kB
+Cached:          4565628 kB
+SwapCached:        40000 kB
+Active:          4334188 kB
+Inactive:        3824544 kB
+--- meminfo summary
+Failed to write while dumping service meminfo: Broken pipe
+Applications Memory Usage (in Kilobytes):
+Uptime: 457174994 Realtime: 580971045
+
+
+Total RSS by process:
+    741,424K: system (pid 3644)
+    686,708K: jp.nicovideo.android (pid 6615 / activities)
+    580,248K: com.twitter.android.piko (pid 3705 / activities)
+    544,628K: com.google.android.gms (pid 32350)
+    486,668K: com.android.systemui (pid 4807)
+    441,612K: com.google.android.googlequicksearchbox:googleapp (pid 2643 / activities)
+    393,984K: net.waterfox.android.release (pid 20806)
+    357,104K: com.google.android.googlequicksearchbox:search (pid 2364 / activities)
+    285,404K: com.google.android.gms (pid 3720) (user 999)
+    283,712K: com.android.vending (pid 2317 / activities)
+    282,080K: jp.naver.line.android (pid 8252 / activities)
+    281,956K: com.facebook.aura (pid 6729 / activities)
+    278,468K: com.google.android.apps.messaging (pid 20181)
+    272,108K: de.mm20.launcher2.nightly (pid 32301 / activities)
+    268,320K: com.google.android.apps.maps (pid 13587 / activities)
+    259,844K: com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:6615_0 (pid 6822)
+    259,804K: net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProcessServices$zygoteTab:533a96c057654165ab4a0377b6319d80 (pid 23996)
+    246,636K: ai.mistral.chat (pid 17242 / activities)
+    243,984K: net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProcessServices$zygoteTab:2385bfe7c9094c9985318417b0a467f2 (pid 20873)
+    220,832K: com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:2643_0 (pid 10981)
+    217,632K: com.kazumaproject.markdownhelperkeyboard.npu (pid 2140)
+    216,892K: com.google.android.gms.unstable (pid 8088)
+    207,224K: com.google.android.gms.learning (pid 15359)
+    205,896K: surfaceflinger (pid 2466)
+    204,372K: com.google.android.apps.docs (pid 16049)
+    201,980K: com.google.android.gms.unstable (pid 15453) (user 999)
+    201,640K: net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProcessServices$zygoteTab:b6be268d6e444c2582341c93d8d0024d (pid 24460)
+    191,200K: com.google.android.apps.photos (pid 13586)
+    188,000K: app.morphe.android.youtube (pid 5218)
+    186,800K: com.android.vending:background (pid 3625)
+    178,360K: com.google.android.apps.walletnfcrel (pid 15522)
+    174,980K: com.google.android.apps.wellbeing (pid 5681)
+    174,628K: com.android.chrome (pid 19138)
+    174,180K: org.breezyweather (pid 6249)
+    172,636K: com.google.android.calendar (pid 20346)
+    171,084K: com.google.android.apps.tasks (pid 22114 / activities)
+    170,896K: org.thoughtcrime.securesms (pid 15676)
+    170,212K: com.google.android.gms:snet (pid 15185)
+    169,208K: com.google.android.gms:snet (pid 15210) (user 999)
+    166,020K: com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:3705_0 (pid 9039)
+--- top processes by RSS
+ 3644 system       742392 system_server
+ 6615 u0_a1157     615144 jp.nicovideo.android
+32350 u0_a372      542984 com.google.android.gms
+ 3705 u0_a1123     522800 com.twitter.android.piko
+ 4807 u0_a435      479320 com.android.systemui
+ 2643 u0_a375      441156 com.google.android.googlequicksearchbox:googleapp
+20806 u0_a895      394308 net.waterfox.android.release
+ 2364 u0_a375      356940 com.google.android.googlequicksearchbox:search
+ 3720 u999_a372    285500 com.google.android.gms
+ 2317 u0_a374      283224 com.android.vending
+ 8252 u0_a503      282044 jp.naver.line.android
+ 6729 u0_a1109     280880 com.facebook.aura
+20181 u0_a371      278492 com.google.android.apps.messaging
+32301 u0_a878      271236 de.mm20.launcher2.nightly
+13587 u0_a407      264744 com.google.android.apps.maps
+23996 u0_i6        260560 net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProc
+ 6822 u0_i9537     259972 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:66
+17242 u0_a793      246104 ai.mistral.chat
+20873 u0_i5        243952 net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProc
+10981 u0_i9541     221436 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:26
+ 8088 u0_a372      216856 com.google.android.gms.unstable
+ 2140 u0_a1023     216380 com.kazumaproject.markdownhelperkeyboard.npu
+15359 u0_a372      207348 com.google.android.gms.learning
+16049 u0_a383      204304 com.google.android.apps.docs
+24460 u0_i8        202832 net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProc
+--- screen
+  mWakefulness=Awake
+--- frequency caps
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq=3628800
+/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq=3628800
+/sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq=4608000

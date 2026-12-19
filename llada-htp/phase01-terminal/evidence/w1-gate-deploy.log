@@ -1,0 +1,107 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=7GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 21:52:40 ==
+lock:   HELD project=llada pid=1503 since=2026-12-19 21:52:29 age=3s src=heartbeat
+token:  llada pid=1503 at=2026-12-19 21:52:30
+mem:    MemAvailable=7 GB (7742440 kB)
+GATE_STATUS_END
+--- target serial and device list
+NPU_ADB=D:/android-sdk/platform-tools/adb.exe
+NPU_ADB_SERIAL=192.168.55.12:5555
+List of devices attached
+CB5A22PW8X             device product:lineage_z3tcw model:Xperia_Z3_Tablet_Compact_Wifi device:z3tcw transport_id:50
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:33
+
+--- storage before
+Filesystem       1K-blocks      Used Available Use% Mounted on
+/dev/block/dm-64 475982668 467276364   8575232  99% /data/user/0
+mkdir_rc=0
+push /data/local/tmp/llada/bin/llama-diffusion-cli size=1369584
+D:/llada-w0/build-w1-android/bin/llama-diffusion-cli: 1 file pushed, 0 skipped. 41.5 MB/s (1369584 bytes in 0.031s)
+push /data/local/tmp/llada/lib/libggml-base.so size=8664080
+D:/llada-w0/build-w1-android/bin/libggml-base.so: 1 file pushed, 0 skipped. 4.5 MB/s (8664080 bytes in 1.818s)
+push /data/local/tmp/llada/lib/libggml-cpu.so size=6146992
+D:/llada-w0/build-w1-android/bin/libggml-cpu.so: 1 file pushed, 0 skipped. 5.2 MB/s (6146992 bytes in 1.126s)
+push /data/local/tmp/llada/lib/libggml-hexagon.so size=10699336
+D:/llada-w0/build-w1-android/bin/libggml-hexagon.so: 1 file pushed, 0 skipped. 2.8 MB/s (10699336 bytes in 3.660s)
+push /data/local/tmp/llada/lib/libggml.so size=454072
+D:/llada-w0/build-w1-android/bin/libggml.so: 1 file pushed, 0 skipped. 60.6 MB/s (454072 bytes in 0.007s)
+push /data/local/tmp/llada/lib/libllama-common.so size=78765832
+D:/llada-w0/build-w1-android/bin/libllama-common.so: 1 file pushed, 0 skipped. 5.0 MB/s (78765832 bytes in 15.058s)
+push /data/local/tmp/llada/lib/libllama.so size=45550824
+D:/llada-w0/build-w1-android/bin/libllama.so: 1 file pushed, 0 skipped. 4.7 MB/s (45550824 bytes in 9.299s)
+push /data/local/tmp/llada/bin/llada-token-probe size=1574624
+D:/llada-w0/build-w1-android/llada-token-probe: 1 file pushed, 0 skipped. 72.9 MB/s (1574624 bytes in 0.021s)
+push /data/local/tmp/llada/lib/libggml-htp-v81.so size=2065512
+D:/llada-w0/build-w1-android/llama.cpp/ggml/src/ggml-hexagon/libggml-htp-v81.so: 1 file pushed, 0 skipped. 2.6 MB/s (2065512 bytes in 0.755s)
+push /data/local/tmp/llada/bin/run-probe-device.sh size=2003
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase01-terminal/scripts/run-probe-device.sh: 1 file pushed, 0 skipped. 3.5 MB/s (2003 bytes in 0.001s)
+push /data/local/tmp/llada/prompts/math.txt size=83
+D:/llada-w0/device/w1-prompts/math.txt: 1 file pushed, 0 skipped. 0.1 MB/s (83 bytes in 0.001s)
+push /data/local/tmp/llada/prompts/code.txt size=113
+D:/llada-w0/device/w1-prompts/code.txt: 1 file pushed, 0 skipped. 0.2 MB/s (113 bytes in 0.000s)
+push /data/local/tmp/llada/prompts/chat.txt size=106
+D:/llada-w0/device/w1-prompts/chat.txt: 1 file pushed, 0 skipped. 0.2 MB/s (106 bytes in 0.000s)
+push /data/local/tmp/llada/models/iLLaDA-8B-Instruct-Q4_0.gguf size=4454448640
+D:/llada-w0/out/q4_0/iLLaDA-8B-Instruct-Q4_0-run1.gguf: 1 file pushed, 0 skipped. 1.2 MB/s (4454448640 bytes in 3456.065s)
+chmod_rc=0
+--- storage after
+Filesystem       1K-blocks      Used Available Use% Mounted on
+/dev/block/dm-64 475982668 471791276   4060320 100% /data/user/0
+--- device sha256
+remote_sha256_rc=0
+bf76cbf50d604cb95ea933e16799aab90902755ed24d3c4b6ca45722a3f144a3  lib/libggml-base.so
+84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26  lib/libggml-cpu.so
+e724b05827cda5cc664b6ce2ad1f129919411b52a577332f70b8a3a0aebd6de4  lib/libggml-hexagon.so
+ad9abcfbb77117bbf595900efe740bbea5964eb67a97c46355c6f17d7edc4760  lib/libggml-htp-v81.so
+f80890b724b25b5d7185644611ecfbf2fc19be9f1f9245f81c7778ae9f115ae1  lib/libggml.so
+c0800d6206d1748c0b47b160d4d625ed495f3533f3e7230b321e6f4f09a908d1  lib/libllama-common.so
+af0ca6808453f911e18725cae71030d4243724d98d7dfde16a16497053a4ec58  lib/libllama.so
+609ae7ebf4d43c381b6d52b92076f679d266e9ce7bc48a406d81b77d6c333cf3  bin/llada-token-probe
+1bdbdb5886a6efe5fde3211cea82beaaf0b825784b266f3f1f6911cfc005c23d  bin/llama-diffusion-cli
+3d797611deb7da53bb1f47d020e9e3960de7d436ca2b0a3c2f272a690feaa208  bin/run-probe-device.sh
+e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9  prompts/chat.txt
+69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e  prompts/code.txt
+9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191  prompts/math.txt
+fb09e167e754c594972bdc2d92a16ac38e2fe6fdab3c7757344b2d4309a87e6f  models/iLLaDA-8B-Instruct-Q4_0.gguf
+--- expected
+FATAL: device sha256 mismatch
+1bdbdb5886a6efe5fde3211cea82beaaf0b825784b266f3f1f6911cfc005c23d  bin/llama-diffusion-cli
+3d797611deb7da53bb1f47d020e9e3960de7d436ca2b0a3c2f272a690feaa208  bin/run-probe-device.sh
+609ae7ebf4d43c381b6d52b92076f679d266e9ce7bc48a406d81b77d6c333cf3  bin/llada-token-probe
+69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e  prompts/code.txt
+84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26  lib/libggml-cpu.so
+9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191  prompts/math.txt
+ad9abcfbb77117bbf595900efe740bbea5964eb67a97c46355c6f17d7edc4760  lib/libggml-htp-v81.so
+af0ca6808453f911e18725cae71030d4243724d98d7dfde16a16497053a4ec58  lib/libllama.so
+bf76cbf50d604cb95ea933e16799aab90902755ed24d3c4b6ca45722a3f144a3  lib/libggml-base.so
+c0800d6206d1748c0b47b160d4d625ed495f3533f3e7230b321e6f4f09a908d1  lib/libllama-common.so
+e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9  prompts/chat.txt
+--- actual
+e724b05827cda5cc664b6ce2ad1f129919411b52a577332f70b8a3a0aebd6de4  lib/libggml-hexagon.so
+f80890b724b25b5d7185644611ecfbf2fc19be9f1f9245f81c7778ae9f115ae1  lib/libggml.so
+fb09e167e754c594972bdc2d92a16ac38e2fe6fdab3c7757344b2d4309a87e6f  models/iLLaDA-8B-Instruct-Q4_0.gguf
+1bdbdb5886a6efe5fde3211cea82beaaf0b825784b266f3f1f6911cfc005c23d  bin/llama-diffusion-cli
+3d797611deb7da53bb1f47d020e9e3960de7d436ca2b0a3c2f272a690feaa208  bin/run-probe-device.sh
+609ae7ebf4d43c381b6d52b92076f679d266e9ce7bc48a406d81b77d6c333cf3  bin/llada-token-probe
+69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e  prompts/code.txt
+84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26  lib/libggml-cpu.so
+9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191  prompts/math.txt
+ad9abcfbb77117bbf595900efe740bbea5964eb67a97c46355c6f17d7edc4760  lib/libggml-htp-v81.so
+af0ca6808453f911e18725cae71030d4243724d98d7dfde16a16497053a4ec58  lib/libllama.so
+bf76cbf50d604cb95ea933e16799aab90902755ed24d3c4b6ca45722a3f144a3  lib/libggml-base.so
+c0800d6206d1748c0b47b160d4d625ed495f3533f3e7230b321e6f4f09a908d1  lib/libllama-common.so
+e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9  prompts/chat.txt
+e724b05827cda5cc664b6ce2ad1f129919411b52a577332f70b8a3a0aebd6de4  lib/libggml-hexagon.so
+f80890b724b25b5d7185644611ecfbf2fc19be9f1f9245f81c7778ae9f115ae1  lib/libggml.so
+fb09e167e754c594972bdc2d92a16ac38e2fe6fdab3c7757344b2d4309a87e6f  models/iLLaDA-8B-Instruct-Q4_0.gguf

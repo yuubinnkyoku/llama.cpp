@@ -1,0 +1,34 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 23:44:02 ==
+lock:   HELD project=llada pid=686 since=2026-12-19 23:44:00 age=0s src=heartbeat
+token:  llada pid=686 at=2026-12-19 23:44:00
+mem:    MemAvailable=8 GB (9220372 kB)
+GATE_STATUS_END
+--- before mem
+MemAvailable:    9217912 kB
+SwapFree:       10502140 kB
+--- before focus
+  mCurrentFocus=Window{e1489d7 u0 com.ichi2.anki/com.ichi2.anki.Reviewer}
+  mFocusedApp=ActivityRecord{227807615 u0 com.ichi2.anki/.Reviewer t6967}
+--- am kill-all
+rc=0
+--- after mem
+MemAvailable:   10118956 kB
+SwapFree:       10604340 kB
+--- after focus
+  mCurrentFocus=Window{e1489d7 u0 com.ichi2.anki/com.ichi2.anki.Reviewer}
+  mFocusedApp=ActivityRecord{227807615 u0 com.ichi2.anki/.Reviewer t6967}
+--- after audio state
+      state=PlaybackState {state=PLAYING(3), position=11681, buffered position=0, speed=1.0, updated=585731838, actions=8615, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=569469576, actions=0, custom actions=[], active item id=-1, error=Bluetooth オーディオは接続を解除されています}
+      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=1.0, updated=585351558, actions=0, custom actions=[], active item id=-1, error=null}

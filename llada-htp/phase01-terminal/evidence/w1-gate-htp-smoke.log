@@ -1,0 +1,90 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=10GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 23:07:58 ==
+lock:   HELD project=llada pid=1889 since=2026-12-19 23:07:54 age=0s src=heartbeat
+token:  llada pid=1889 at=2026-12-19 23:07:54
+mem:    MemAvailable=10 GB (10534400 kB)
+GATE_STATUS_END
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- HTP smoke: ngl=33, debug env=GGML_SCHED_DEBUG=2
+[run] tag=htp33_smoke ngl=33 steps=16 ub=64 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=htp33_smoke
+rc=0
+ngl=33
+steps=16
+ub=64
+prompt=math
+wall_ms=10250
+mem_before_kb=10570900
+mem_after_kb=10518576
+swapfree_before_kb=9921364
+swapfree_after_kb=9922900
+pswpout_before=269405476
+pswpout_after=269405476
+peak_swap_kb=0
+peak_rss_kb=207180
+--- header
+0.00.305.979 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.976.085 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.976.098 I diffusion_params: - steps                     u32              = 16
+0.07.976.099 I diffusion_params: - max_length                u32              = 64
+0.07.976.100 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.976.100 I diffusion_params: - greedy                    bool             = true
+0.07.976.101 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.976.103 I diffusion_params: - temperature               f32              = 0.000
+0.07.976.103 I diffusion_params: - block_length              u32              = 32
+0.07.976.104 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.976.963 I 
+diffusion step: 0/16 [                                                  ] 0%0.08.302.036 I 
+diffusion step: 1/16 [===                                               ] 6%0.08.467.505 I 
+diffusion step: 2/16 [======                                            ] 12%0.08.618.488 I 
+diffusion step: 3/16 [=========                                         ] 18%0.08.764.780 I 
+diffusion step: 4/16 [============                                      ] 25%0.08.911.339 I 
+diffusion step: 5/16 [===============                                   ] 31%0.09.054.451 I 
+diffusion step: 6/16 [==================                                ] 37%0.09.191.062 I 
+diffusion step: 7/16 [=====================                             ] 43%0.09.314.562 I 
+diffusion step: 8/16 [=========================                         ] 50%0.09.434.824 I 
+total time: 1457.86ms, time per step: 91.12ms, sampling time per step: 13.82ms
+--- tail
+0.00.305.979 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.976.085 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.976.098 I diffusion_params: - steps                     u32              = 16
+0.07.976.099 I diffusion_params: - max_length                u32              = 64
+0.07.976.100 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.976.100 I diffusion_params: - greedy                    bool             = true
+0.07.976.101 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.976.103 I diffusion_params: - temperature               f32              = 0.000
+0.07.976.103 I diffusion_params: - block_length              u32              = 32
+0.07.976.104 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.976.963 I 
+diffusion step: 0/16 [                                                  ] 0%0.08.302.036 I 
+diffusion step: 1/16 [===                                               ] 6%0.08.467.505 I 
+diffusion step: 2/16 [======                                            ] 12%0.08.618.488 I 
+diffusion step: 3/16 [=========                                         ] 18%0.08.764.780 I 
+diffusion step: 4/16 [============                                      ] 25%0.08.911.339 I 
+diffusion step: 5/16 [===============                                   ] 31%0.09.054.451 I 
+diffusion step: 6/16 [==================                                ] 37%0.09.191.062 I 
+diffusion step: 7/16 [=====================                             ] 43%0.09.314.562 I 
+diffusion step: 8/16 [=========================                         ] 50%0.09.434.824 I 
+total time: 1457.86ms, time per step: 91.12ms, sampling time per step: 13.82ms
+[probe] wrote /data/local/tmp/llada/results/htp33_smoke.json
+0.09.436.057 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.
+smoke_rc=0
+/data/local/tmp/llada/results/htp33_smoke.json: 1 file pulled, 0 skipped. 0.3 MB/s (12071 bytes in 0.043s)
+/data/local/tmp/llada/results/htp33_smoke.log: 1 file pulled, 0 skipped. 0.1 MB/s (2041 bytes in 0.020s)
+/data/local/tmp/llada/results/htp33_smoke.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (250 bytes in 0.017s)

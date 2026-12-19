@@ -1,0 +1,36 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+bootstrap serial expected: 192.168.55.15:5555
+started: 2026-12-19 21:40:45 +0900
+adb start-server:
+rc=0
+adb connect:
+cannot connect to 192.168.55.15:5555: 接続済みの呼び出し先が一定の時間を過ぎても正しく応答しなかったため、接続できませんでした。または接続済みのホストが応答しなかったため、確立された接続は失敗しました。 (10060)
+rc=0
+adb devices -l:
+List of devices attached
+CB5A22PW8X             device product:lineage_z3tcw model:Xperia_Z3_Tablet_Compact_Wifi device:z3tcw transport_id:50
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:33
+
+rc=0
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 21:41:09 ==
+lock:   HELD project=llada pid=477 since=2026-12-19 21:40:44 age=1s src=heartbeat
+token:  (none)
+mem:    端末到達不能（adbを確認）
+GATE_STATUS_END rc=0
+gate project assertion: PASS
+NPU_ADB_SERIAL=192.168.55.15:5555
+adb devices:
+List of devices attached
+CB5A22PW8X	device
+192.168.55.12:5555	device
+

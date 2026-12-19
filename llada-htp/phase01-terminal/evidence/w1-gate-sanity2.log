@@ -1,0 +1,315 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 23:34:07 ==
+lock:   HELD project=llada pid=1897 since=2026-12-19 23:34:04 age=1s src=heartbeat
+token:  llada pid=1897 at=2026-12-19 23:34:04
+mem:    MemAvailable=9 GB (9751620 kB)
+GATE_STATUS_END
+=== sanity sanity_math64 prompt=math steps=24 ub=96 ngl=33 ===
+[run] tag=sanity_math64 ngl=33 steps=24 ub=96 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=sanity_math64
+rc=0
+ngl=33
+steps=24
+ub=96
+prompt=math
+wall_ms=12300
+mem_before_kb=9748292
+mem_after_kb=9695824
+swapfree_before_kb=9649344
+swapfree_after_kb=9663708
+pswpout_before=271903349
+pswpout_after=271903349
+peak_swap_kb=0
+peak_rss_kb=231320
+--- header
+0.00.316.272 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.559.280 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.559.294 I diffusion_params: - steps                     u32              = 24
+0.08.559.295 I diffusion_params: - max_length                u32              = 96
+0.08.559.296 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.559.297 I diffusion_params: - greedy                    bool             = true
+0.08.559.297 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.559.300 I diffusion_params: - temperature               f32              = 0.000
+0.08.559.301 I diffusion_params: - block_length              u32              = 32
+0.08.559.302 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.560.060 I 
+diffusion step: 0/24 [                                                  ] 0%0.08.938.237 I 
+diffusion step: 1/24 [==                                                ] 4%0.09.109.676 I 
+diffusion step: 2/24 [====                                              ] 8%0.09.281.021 I 
+diffusion step: 3/24 [======                                            ] 12%0.09.437.940 I 
+diffusion step: 4/24 [========                                          ] 16%0.09.590.999 I 
+diffusion step: 5/24 [==========                                        ] 20%0.09.736.375 I 
+diffusion step: 6/24 [============                                      ] 25%0.09.875.078 I 
+diffusion step: 7/24 [==============                                    ] 29%0.10.011.797 I 
+diffusion step: 8/24 [================                                  ] 33%0.10.192.859 I 
+diffusion step: 9/24 [==================                                ] 37%0.10.361.712 I 
+diffusion step: 10/24 [====================                              ] 41%0.10.529.208 I 
+diffusion step: 11/24 [======================                            ] 45%0.10.685.415 I 
+diffusion step: 12/24 [=========================                         ] 50%0.10.838.542 I 
+diffusion step: 13/24 [===========================                       ] 54%0.10.990.199 I 
+diffusion step: 14/24 [=============================                     ] 58%0.11.133.424 I 
+diffusion step: 15/24 [===============================                   ] 62%0.11.269.724 I 
+diffusion step: 16/24 [=================================                 ] 66%0.11.405.392 I 
+total time: 2845.32ms, time per step: 118.56ms, sampling time per step: 18.21ms
+--- tail
+0.00.316.272 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.559.280 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.559.294 I diffusion_params: - steps                     u32              = 24
+0.08.559.295 I diffusion_params: - max_length                u32              = 96
+0.08.559.296 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.559.297 I diffusion_params: - greedy                    bool             = true
+0.08.559.297 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.559.300 I diffusion_params: - temperature               f32              = 0.000
+0.08.559.301 I diffusion_params: - block_length              u32              = 32
+0.08.559.302 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.560.060 I 
+diffusion step: 0/24 [                                                  ] 0%0.08.938.237 I 
+diffusion step: 1/24 [==                                                ] 4%0.09.109.676 I 
+diffusion step: 2/24 [====                                              ] 8%0.09.281.021 I 
+diffusion step: 3/24 [======                                            ] 12%0.09.437.940 I 
+diffusion step: 4/24 [========                                          ] 16%0.09.590.999 I 
+diffusion step: 5/24 [==========                                        ] 20%0.09.736.375 I 
+diffusion step: 6/24 [============                                      ] 25%0.09.875.078 I 
+diffusion step: 7/24 [==============                                    ] 29%0.10.011.797 I 
+diffusion step: 8/24 [================                                  ] 33%0.10.192.859 I 
+diffusion step: 9/24 [==================                                ] 37%0.10.361.712 I 
+diffusion step: 10/24 [====================                              ] 41%0.10.529.208 I 
+diffusion step: 11/24 [======================                            ] 45%0.10.685.415 I 
+diffusion step: 12/24 [=========================                         ] 50%0.10.838.542 I 
+diffusion step: 13/24 [===========================                       ] 54%0.10.990.199 I 
+diffusion step: 14/24 [=============================                     ] 58%0.11.133.424 I 
+diffusion step: 15/24 [===============================                   ] 62%0.11.269.724 I 
+diffusion step: 16/24 [=================================                 ] 66%0.11.405.392 I 
+total time: 2845.32ms, time per step: 118.56ms, sampling time per step: 18.21ms
+[probe] wrote /data/local/tmp/llada/results/sanity_math64.json
+0.11.407.058 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25 is 42. So,, to answer the,, the,,, the,,, the, the, the, the, the, the, the, the, the, the,
+run_rc=0
+/data/local/tmp/llada/results/sanity_math64.json: 1 file pulled, 0 skipped. 0.7 MB/s (25159 bytes in 0.036s)
+/data/local/tmp/llada/results/sanity_math64.log: 1 file pulled, 0 skipped. 0.2 MB/s (2852 bytes in 0.016s)
+/data/local/tmp/llada/results/sanity_math64.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (250 bytes in 0.015s)
+=== sanity sanity_chat64 prompt=chat steps=24 ub=96 ngl=33 ===
+[run] tag=sanity_chat64 ngl=33 steps=24 ub=96 prompt=chat
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=sanity_chat64
+rc=0
+ngl=33
+steps=24
+ub=96
+prompt=chat
+wall_ms=11260
+mem_before_kb=9819784
+mem_after_kb=7649544
+swapfree_before_kb=9778632
+swapfree_after_kb=9788740
+pswpout_before=271903349
+pswpout_after=271903349
+peak_swap_kb=0
+peak_rss_kb=385768
+--- header
+0.00.331.289 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.050.292 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.050.351 I diffusion_params: - steps                     u32              = 24
+0.08.050.355 I diffusion_params: - max_length                u32              = 96
+0.08.050.360 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.050.361 I diffusion_params: - greedy                    bool             = true
+0.08.050.362 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.050.366 I diffusion_params: - temperature               f32              = 0.000
+0.08.050.366 I diffusion_params: - block_length              u32              = 32
+0.08.050.367 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.051.796 I 
+diffusion step: 0/24 [                                                  ] 0%0.08.440.970 I 
+diffusion step: 1/24 [==                                                ] 4%0.08.619.868 I 
+diffusion step: 2/24 [====                                              ] 8%0.08.799.055 I 
+diffusion step: 3/24 [======                                            ] 12%0.08.964.204 I 
+diffusion step: 4/24 [========                                          ] 16%0.09.116.078 I 
+diffusion step: 5/24 [==========                                        ] 20%0.09.270.588 I 
+diffusion step: 6/24 [============                                      ] 25%0.09.411.799 I 
+diffusion step: 7/24 [==============                                    ] 29%0.09.549.705 I 
+diffusion step: 8/24 [================                                  ] 33%0.09.731.052 I 
+diffusion step: 9/24 [==================                                ] 37%0.09.902.437 I 
+diffusion step: 10/24 [====================                              ] 41%0.10.074.524 I 
+diffusion step: 11/24 [======================                            ] 45%0.10.241.405 I 
+diffusion step: 12/24 [=========================                         ] 50%0.10.406.707 I 
+diffusion step: 13/24 [===========================                       ] 54%0.10.552.947 I 
+diffusion step: 14/24 [=============================                     ] 58%0.10.692.644 I 
+diffusion step: 15/24 [===============================                   ] 62%0.10.832.110 I 
+diffusion step: 16/24 [=================================                 ] 66%0.10.966.612 I 
+total time: 2914.80ms, time per step: 121.45ms, sampling time per step: 20.45ms
+--- tail
+0.00.331.289 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.08.050.292 I diffusion_params: - mask_token_id             llama_token      = 5
+0.08.050.351 I diffusion_params: - steps                     u32              = 24
+0.08.050.355 I diffusion_params: - max_length                u32              = 96
+0.08.050.360 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.08.050.361 I diffusion_params: - greedy                    bool             = true
+0.08.050.362 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.08.050.366 I diffusion_params: - temperature               f32              = 0.000
+0.08.050.366 I diffusion_params: - block_length              u32              = 32
+0.08.050.367 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.08.051.796 I 
+diffusion step: 0/24 [                                                  ] 0%0.08.440.970 I 
+diffusion step: 1/24 [==                                                ] 4%0.08.619.868 I 
+diffusion step: 2/24 [====                                              ] 8%0.08.799.055 I 
+diffusion step: 3/24 [======                                            ] 12%0.08.964.204 I 
+diffusion step: 4/24 [========                                          ] 16%0.09.116.078 I 
+diffusion step: 5/24 [==========                                        ] 20%0.09.270.588 I 
+diffusion step: 6/24 [============                                      ] 25%0.09.411.799 I 
+diffusion step: 7/24 [==============                                    ] 29%0.09.549.705 I 
+diffusion step: 8/24 [================                                  ] 33%0.09.731.052 I 
+diffusion step: 9/24 [==================                                ] 37%0.09.902.437 I 
+diffusion step: 10/24 [====================                              ] 41%0.10.074.524 I 
+diffusion step: 11/24 [======================                            ] 45%0.10.241.405 I 
+diffusion step: 12/24 [=========================                         ] 50%0.10.406.707 I 
+diffusion step: 13/24 [===========================                       ] 54%0.10.552.947 I 
+diffusion step: 14/24 [=============================                     ] 58%0.10.692.644 I 
+diffusion step: 15/24 [===============================                   ] 62%0.10.832.110 I 
+diffusion step: 16/24 [=================================                 ] 66%0.10.966.612 I 
+total time: 2914.80ms, time per step: 121.45ms, sampling time per step: 20.45ms
+[probe] wrote /data/local/tmp/llada/results/sanity_chat64.json
+0.10.969.019 I 
+<think>
+Got it, let's see. The user wants me to say hello in one short sentence,isely, no markdown. First, I need to keep it simple. Maybe'sHello! How to help you today? Wait, no, need to be concise.. Let, no, Let'sHello
+run_rc=0
+/data/local/tmp/llada/results/sanity_chat64.json: 1 file pulled, 0 skipped. 0.5 MB/s (25884 bytes in 0.054s)
+/data/local/tmp/llada/results/sanity_chat64.log: 1 file pulled, 0 skipped. 0.2 MB/s (2916 bytes in 0.016s)
+/data/local/tmp/llada/results/sanity_chat64.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (250 bytes in 0.015s)
+=== sanity sanity_code64 prompt=code steps=48 ub=96 ngl=33 ===
+[run] tag=sanity_code64 ngl=33 steps=48 ub=96 prompt=code
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=sanity_code64
+rc=0
+ngl=33
+steps=48
+ub=96
+prompt=code
+wall_ms=14330
+mem_before_kb=9739336
+mem_after_kb=9735836
+swapfree_before_kb=9802980
+swapfree_after_kb=9935000
+pswpout_before=271903349
+pswpout_after=271903349
+peak_swap_kb=0
+peak_rss_kb=408256
+--- header
+0.00.307.706 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.911.839 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.911.852 I diffusion_params: - steps                     u32              = 48
+0.07.911.853 I diffusion_params: - max_length                u32              = 96
+0.07.911.854 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.911.855 I diffusion_params: - greedy                    bool             = true
+0.07.911.856 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.911.858 I diffusion_params: - temperature               f32              = 0.000
+0.07.911.859 I diffusion_params: - block_length              u32              = 32
+0.07.911.860 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.912.721 I 
+diffusion step: 0/48 [                                                  ] 0%0.08.264.307 I 
+diffusion step: 1/48 [=                                                 ] 2%0.08.449.499 I 
+diffusion step: 2/48 [==                                                ] 4%0.08.627.807 I 
+diffusion step: 3/48 [===                                               ] 6%0.08.796.830 I 
+diffusion step: 4/48 [====                                              ] 8%0.08.960.297 I 
+diffusion step: 5/48 [=====                                             ] 10%0.09.121.752 I 
+diffusion step: 6/48 [======                                            ] 12%0.09.278.839 I 
+diffusion step: 7/48 [=======                                           ] 14%0.09.435.957 I 
+diffusion step: 8/48 [========                                          ] 16%0.09.591.284 I 
+diffusion step: 9/48 [=========                                         ] 18%0.09.744.341 I 
+diffusion step: 10/48 [==========                                        ] 20%0.09.889.958 I 
+diffusion step: 11/48 [===========                                       ] 22%0.10.034.298 I 
+diffusion step: 12/48 [============                                      ] 25%0.10.175.618 I 
+diffusion step: 13/48 [=============                                     ] 27%0.10.315.894 I 
+diffusion step: 14/48 [==============                                    ] 29%0.10.451.505 I 
+diffusion step: 15/48 [===============                                   ] 31%0.10.585.942 I 
+diffusion step: 16/48 [================                                  ] 33%0.10.765.536 I 
+diffusion step: 17/48 [=================                                 ] 35%0.10.942.101 I 
+diffusion step: 18/48 [==================                                ] 37%0.11.117.664 I 
+diffusion step: 19/48 [===================                               ] 39%0.11.289.919 I 
+diffusion step: 20/48 [====================                              ] 41%0.11.456.194 I 
+diffusion step: 21/48 [=====================                             ] 43%0.11.619.565 I 
+diffusion step: 22/48 [======================                            ] 45%0.11.780.358 I 
+diffusion step: 23/48 [=======================                           ] 47%0.11.934.128 I 
+diffusion step: 24/48 [=========================                         ] 50%0.12.083.515 I 
+diffusion step: 25/48 [==========================                        ] 52%0.12.232.671 I 
+diffusion step: 26/48 [===========================                       ] 54%0.12.380.905 I 
+diffusion step: 27/48 [============================                      ] 56%0.12.525.967 I 
+diffusion step: 28/48 [=============================                     ] 58%0.12.674.895 I 
+diffusion step: 29/48 [==============================                    ] 60%0.12.824.202 I 
+diffusion step: 30/48 [===============================                   ] 62%0.12.962.471 I 
+diffusion step: 31/48 [================================                  ] 64%0.13.095.931 I 
+diffusion step: 32/48 [=================================                 ] 66%0.13.226.880 I 
+total time: 5314.15ms, time per step: 110.71ms, sampling time per step: 16.87ms
+--- tail
+0.00.307.706 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.911.839 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.911.852 I diffusion_params: - steps                     u32              = 48
+0.07.911.853 I diffusion_params: - max_length                u32              = 96
+0.07.911.854 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.07.911.855 I diffusion_params: - greedy                    bool             = true
+0.07.911.856 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.911.858 I diffusion_params: - temperature               f32              = 0.000
+0.07.911.859 I diffusion_params: - block_length              u32              = 32
+0.07.911.860 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.912.721 I 
+diffusion step: 0/48 [                                                  ] 0%0.08.264.307 I 
+diffusion step: 1/48 [=                                                 ] 2%0.08.449.499 I 
+diffusion step: 2/48 [==                                                ] 4%0.08.627.807 I 
+diffusion step: 3/48 [===                                               ] 6%0.08.796.830 I 
+diffusion step: 4/48 [====                                              ] 8%0.08.960.297 I 
+diffusion step: 5/48 [=====                                             ] 10%0.09.121.752 I 
+diffusion step: 6/48 [======                                            ] 12%0.09.278.839 I 
+diffusion step: 7/48 [=======                                           ] 14%0.09.435.957 I 
+diffusion step: 8/48 [========                                          ] 16%0.09.591.284 I 
+diffusion step: 9/48 [=========                                         ] 18%0.09.744.341 I 
+diffusion step: 10/48 [==========                                        ] 20%0.09.889.958 I 
+diffusion step: 11/48 [===========                                       ] 22%0.10.034.298 I 
+diffusion step: 12/48 [============                                      ] 25%0.10.175.618 I 
+diffusion step: 13/48 [=============                                     ] 27%0.10.315.894 I 
+diffusion step: 14/48 [==============                                    ] 29%0.10.451.505 I 
+diffusion step: 15/48 [===============                                   ] 31%0.10.585.942 I 
+diffusion step: 16/48 [================                                  ] 33%0.10.765.536 I 
+diffusion step: 17/48 [=================                                 ] 35%0.10.942.101 I 
+diffusion step: 18/48 [==================                                ] 37%0.11.117.664 I 
+diffusion step: 19/48 [===================                               ] 39%0.11.289.919 I 
+diffusion step: 20/48 [====================                              ] 41%0.11.456.194 I 
+diffusion step: 21/48 [=====================                             ] 43%0.11.619.565 I 
+diffusion step: 22/48 [======================                            ] 45%0.11.780.358 I 
+diffusion step: 23/48 [=======================                           ] 47%0.11.934.128 I 
+diffusion step: 24/48 [=========================                         ] 50%0.12.083.515 I 
+diffusion step: 25/48 [==========================                        ] 52%0.12.232.671 I 
+diffusion step: 26/48 [===========================                       ] 54%0.12.380.905 I 
+diffusion step: 27/48 [============================                      ] 56%0.12.525.967 I 
+diffusion step: 28/48 [=============================                     ] 58%0.12.674.895 I 
+diffusion step: 29/48 [==============================                    ] 60%0.12.824.202 I 
+diffusion step: 30/48 [===============================                   ] 62%0.12.962.471 I 
+diffusion step: 31/48 [================================                  ] 64%0.13.095.931 I 
+diffusion step: 32/48 [=================================                 ] 66%0.13.226.880 I 
+total time: 5314.15ms, time per step: 110.71ms, sampling time per step: 16.87ms
+[probe] wrote /data/local/tmp/llada/results/sanity_code64.json
+0.13.230.402 I 
+<think>
+Got it, let's see. I need to write a Python function called add that returns the sum of two integers. First, I should remember about functions. The function should take two parameters, probably a and b, and return a + b. Wait, in Python, parameters are in parentheses,
+run_rc=0
+/data/local/tmp/llada/results/sanity_code64.json: 1 file pulled, 0 skipped. 0.1 MB/s (46119 bytes in 0.462s)
+/data/local/tmp/llada/results/sanity_code64.log: 1 file pulled, 0 skipped. 0.2 MB/s (4474 bytes in 0.019s)
+/data/local/tmp/llada/results/sanity_code64.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (250 bytes in 0.026s)
+--- gate status after
+== NPU gate status 2026-12-19 23:35:16 ==
+lock:   HELD project=llada pid=1897 since=2026-12-19 23:34:04 age=0s src=heartbeat
+token:  llada pid=1897 at=2026-12-19 23:34:04
+mem:    MemAvailable=9 GB (9781816 kB)

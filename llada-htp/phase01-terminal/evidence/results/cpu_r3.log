@@ -1,0 +1,16 @@
+0.00.252.019 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.06.488.149 I diffusion_params: - mask_token_id             llama_token      = 5
+0.06.488.158 I diffusion_params: - steps                     u32              = 16
+0.06.488.158 I diffusion_params: - max_length                u32              = 64
+0.06.488.159 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.06.488.160 I diffusion_params: - greedy                    bool             = true
+0.06.488.161 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.06.488.162 I diffusion_params: - temperature               f32              = 0.000
+0.06.488.162 I diffusion_params: - block_length              u32              = 32
+0.06.488.163 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.06.488.751 I diffusion step: 0/16 [                                                  ] 0%0.13.575.117 I diffusion step: 1/16 [===                                               ] 6%0.20.782.649 I diffusion step: 2/16 [======                                            ] 12%0.27.862.574 I diffusion step: 3/16 [=========                                         ] 18%0.34.983.633 I diffusion step: 4/16 [============                                      ] 25%0.42.235.977 I diffusion step: 5/16 [===============                                   ] 31%0.49.190.205 I diffusion step: 6/16 [==================                                ] 37%0.57.583.824 I diffusion step: 7/16 [=====================                             ] 43%1.05.259.693 I diffusion step: 8/16 [=========================                         ] 50%1.12.973.632 I 
+total time: 66484.87ms, time per step: 4155.30ms, sampling time per step: 9.61ms
+[probe] wrote /data/local/tmp/llada/results/cpu_r3.json
+1.12.974.493 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.

@@ -1,0 +1,14 @@
+/data/local/tmp/llada/bin/llama-diffusion-cli	D:\llada-w0\build-w1-android\bin\llama-diffusion-cli	1bdbdb5886a6efe5fde3211cea82beaaf0b825784b266f3f1f6911cfc005c23d
+/data/local/tmp/llada/lib/libggml-base.so	D:\llada-w0\build-w1-android\bin\libggml-base.so	bf76cbf50d604cb95ea933e16799aab90902755ed24d3c4b6ca45722a3f144a3
+/data/local/tmp/llada/lib/libggml-cpu.so	D:\llada-w0\build-w1-android\bin\libggml-cpu.so	84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26
+/data/local/tmp/llada/lib/libggml-hexagon.so	D:\llada-w0\build-w1-android\bin\libggml-hexagon.so	e724b05827cda5cc664b6ce2ad1f129919411b52a577332f70b8a3a0aebd6de4
+/data/local/tmp/llada/lib/libggml.so	D:\llada-w0\build-w1-android\bin\libggml.so	f80890b724b25b5d7185644611ecfbf2fc19be9f1f9245f81c7778ae9f115ae1
+/data/local/tmp/llada/lib/libllama-common.so	D:\llada-w0\build-w1-android\bin\libllama-common.so	c0800d6206d1748c0b47b160d4d625ed495f3533f3e7230b321e6f4f09a908d1
+/data/local/tmp/llada/lib/libllama.so	D:\llada-w0\build-w1-android\bin\libllama.so	af0ca6808453f911e18725cae71030d4243724d98d7dfde16a16497053a4ec58
+/data/local/tmp/llada/bin/llada-token-probe	D:\llada-w0\build-w1-android\llada-token-probe	609ae7ebf4d43c381b6d52b92076f679d266e9ce7bc48a406d81b77d6c333cf3
+/data/local/tmp/llada/lib/libggml-htp-v81.so	D:\llada-w0\build-w1-android\llama.cpp\ggml\src\ggml-hexagon\libggml-htp-v81.so	ad9abcfbb77117bbf595900efe740bbea5964eb67a97c46355c6f17d7edc4760
+/data/local/tmp/llada/bin/run-probe-device.sh	D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase01-terminal\scripts\run-probe-device.sh	3d797611deb7da53bb1f47d020e9e3960de7d436ca2b0a3c2f272a690feaa208
+/data/local/tmp/llada/prompts/math.txt	D:\llada-w0\device\w1-prompts\math.txt	9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191
+/data/local/tmp/llada/prompts/code.txt	D:\llada-w0\device\w1-prompts\code.txt	69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e
+/data/local/tmp/llada/prompts/chat.txt	D:\llada-w0\device\w1-prompts\chat.txt	e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9
+/data/local/tmp/llada/models/iLLaDA-8B-Instruct-Q4_0.gguf	D:\llada-w0\out\q4_0\iLLaDA-8B-Instruct-Q4_0-run1.gguf	fb09e167e754c594972bdc2d92a16ac38e2fe6fdab3c7757344b2d4309a87e6f

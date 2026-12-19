@@ -1,0 +1,15 @@
+tag=aba_htp_r3
+rc=0
+ngl=33
+steps=16
+ub=64
+prompt=math
+wall_ms=9210
+mem_before_kb=10572200
+mem_after_kb=10409420
+swapfree_before_kb=10533312
+swapfree_after_kb=10554028
+pswpout_before=270421462
+pswpout_after=270421462
+peak_swap_kb=0
+peak_rss_kb=429092

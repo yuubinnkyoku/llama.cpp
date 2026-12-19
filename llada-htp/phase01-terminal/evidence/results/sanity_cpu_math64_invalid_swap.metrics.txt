@@ -1,0 +1,15 @@
+tag=sanity_cpu_math64
+rc=0
+ngl=0
+steps=24
+ub=96
+prompt=math
+wall_ms=186010
+mem_before_kb=9416164
+mem_after_kb=9483660
+swapfree_before_kb=10061240
+swapfree_after_kb=10553684
+pswpout_before=271903349
+pswpout_after=272407869
+peak_swap_kb=1310976
+peak_rss_kb=4448404

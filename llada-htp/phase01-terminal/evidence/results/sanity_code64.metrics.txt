@@ -1,0 +1,15 @@
+tag=sanity_code64
+rc=0
+ngl=33
+steps=48
+ub=96
+prompt=code
+wall_ms=14330
+mem_before_kb=9739336
+mem_after_kb=9735836
+swapfree_before_kb=9802980
+swapfree_after_kb=9935000
+pswpout_before=271903349
+pswpout_after=271903349
+peak_swap_kb=0
+peak_rss_kb=408256

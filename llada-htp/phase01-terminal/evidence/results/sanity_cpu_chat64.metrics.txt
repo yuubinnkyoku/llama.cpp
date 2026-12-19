@@ -1,0 +1,15 @@
+tag=sanity_cpu_chat64
+rc=0
+ngl=0
+steps=24
+ub=96
+prompt=chat
+wall_ms=188800
+mem_before_kb=9468676
+mem_after_kb=9144384
+swapfree_before_kb=10561368
+swapfree_after_kb=10486440
+pswpout_before=272407869
+pswpout_after=272450692
+peak_swap_kb=0
+peak_rss_kb=4471220

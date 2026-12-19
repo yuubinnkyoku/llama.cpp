@@ -1,0 +1,39 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-19 22:55:44 ==
+lock:   HELD project=llada pid=1375 since=2026-12-19 22:55:41 age=2s src=heartbeat
+token:  llada pid=1375 at=2026-12-19 22:55:41
+mem:    MemAvailable=9 GB (9853828 kB)
+GATE_STATUS_END
+--- before
+  mWakefulness=Dozing
+  mWakefulnessChanging=false
+30000
+  mCurrentFocus=Window{f1ec66e u0 NotificationShade}
+  mFocusedApp=ActivityRecord{227249503 u0 jp.nicovideo.android/.MainProcessActivity t6941}
+--- wake and keep screen on
+--- after
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+1800000
+  mCurrentFocus=Window{f1ec66e u0 NotificationShade}
+  mFocusedApp=ActivityRecord{227249503 u0 jp.nicovideo.android/.MainProcessActivity t6941}
+--- frequency caps
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq=3628800
+/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq=3628800
+/sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq=4608000
+--- gate status after
+== NPU gate status 2026-12-19 22:55:54 ==
+lock:   HELD project=llada pid=1375 since=2026-12-19 22:55:41 age=1s src=heartbeat
+token:  llada pid=1375 at=2026-12-19 22:55:41
+mem:    MemAvailable=9 GB (10213936 kB)
