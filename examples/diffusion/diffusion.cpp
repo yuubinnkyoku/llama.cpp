@@ -156,6 +156,7 @@ void diffusion_generate(llama_context *          ctx,
     }
 
     const llama_model * model = llama_get_model(ctx);
+    const llama_token   eos_token = llama_vocab_eos(llama_model_get_vocab(model));
 
     // Initialize with input and pad with mask tokens
     std::copy(input_tokens, input_tokens + n_input, output_tokens);
@@ -216,6 +217,7 @@ void diffusion_generate(llama_context *          ctx,
     int64_t total_sampling_time = 0;
     int64_t total_time          = 0;
     int64_t time_start          = ggml_time_us();
+    int32_t n_output_tokens     = params.max_length;
 
     for (int block_num = 0; block_num < num_blocks; block_num++) {
         int32_t block_start = (params.schedule == DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED) ? n_input + block_num * params.block_length : 0;
@@ -473,6 +475,22 @@ void diffusion_generate(llama_context *          ctx,
             int64_t time_end_sampling = ggml_time_us();
             total_sampling_time += time_end_sampling - time_start_sampling;
         }
+
+        // Stage A: check EOS only after all steps of this block are complete.
+        if (params.early_stop) {
+            bool stop_after_block = false;
+            for (int32_t i = n_input; i < block_end; i++) {
+                if (output_tokens[i] == eos_token) {
+                    n_output_tokens   = i + 1;
+                    stop_after_block = true;
+                    LOG_INF("diffusion early stop: first EOS at token %d (block %d)\n", i, block_num);
+                    break;
+                }
+            }
+            if (stop_after_block) {
+                break;
+            }
+        }
     }
 
     int64_t time_end = ggml_time_us();
@@ -486,5 +504,5 @@ void diffusion_generate(llama_context *          ctx,
     llama_sampler_free(sampler);
     llama_sampler_free(dist_sampler);
 
-    n_generated = params.max_length;
+    n_generated = n_output_tokens;
 }

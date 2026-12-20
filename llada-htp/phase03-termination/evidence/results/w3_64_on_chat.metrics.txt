@@ -1,0 +1,15 @@
+tag=w3_64_on_chat
+rc=0
+ngl=33
+steps=96
+ub=96
+prompt=chat
+wall_ms=25720
+mem_before_kb=10656712
+mem_after_kb=10499680
+swapfree_before_kb=10138616
+swapfree_after_kb=10162848
+pswpout_before=330043469
+pswpout_after=330043469
+peak_swap_kb=0
+peak_rss_kb=194220

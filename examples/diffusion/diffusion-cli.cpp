@@ -106,11 +106,16 @@ int main(int argc, char ** argv) {
 
     common_params params;
 
-    bool diffusion_greedy = false;
-    int  argc_filtered    = 1;
+    bool diffusion_greedy    = false;
+    bool diffusion_early_stop = false;
+    int  argc_filtered       = 1;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--diffusion-greedy") == 0) {
             diffusion_greedy = true;
+            continue;
+        }
+        if (strcmp(argv[i], "--diffusion-early-stop") == 0) {
+            diffusion_early_stop = true;
             continue;
         }
         argv[argc_filtered++] = argv[i];
@@ -229,6 +234,7 @@ int main(int argc, char ** argv) {
     diff_params.visual_mode      = params.diffusion.visual_mode;
     diff_params.add_gumbel_noise = params.diffusion.add_gumbel_noise;
     diff_params.greedy           = diffusion_greedy;
+    diff_params.early_stop       = diffusion_early_stop;
 
     diff_params.step_callback           = diffusion_step_callback;
     callback_data cb_data               = { &diff_params, vocab, n_input };
@@ -257,6 +263,9 @@ int main(int argc, char ** argv) {
     if (diff_params.greedy) {
         LOG_INF("diffusion_params: - %-25s bool             = true\n", "greedy");
     }
+    if (diff_params.early_stop) {
+        LOG_INF("diffusion_params: - %-25s bool             = true\n", "early_stop");
+    }
     LOG_INF("diffusion_params: - %-25s enum             = %d (%s)\n", "schedule", diff_params.schedule, sched_name);
     LOG_INF("diffusion_params: - %-25s f32              = %.3f\n", "temperature", diff_params.temperature);
     if (diff_params.schedule == DIFFUSION_TRANSFER_SCHEDULE_TIMESTEP_BASED) {
@@ -271,6 +280,7 @@ int main(int argc, char ** argv) {
     diffusion_generate(ctx, input_tokens.data(), output_tokens.data(), n_input, diff_params, n_generated);
 
     if (n_generated > 0) {
+        output_tokens.resize(n_generated);
         if (visual_mode) {
             //clear screen and move cursor to top-left
             LOG_INF("\033[2J\033[H");

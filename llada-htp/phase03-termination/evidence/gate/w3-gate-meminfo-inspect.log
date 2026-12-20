@@ -1,0 +1,59 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+mkdir: ディレクトリ `/dev/shm' を作成できません: Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: ディレクトリ `/dev/mqueue' を作成できません: Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+MemAvailable:    8693868 kB
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+Applications Memory Usage (in Kilobytes):
+Uptime: 492953229 Realtime: 625268466
+
+** MEMINFO in pid 16448 [net.waterfox.android.release] **
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    19092                          40288
+         Native Heap:    21000                          22044
+                Code:    44916                         254568
+               Stack:     2444                           2452
+            Graphics:    20498                          20502
+       Private Other:   131072
+              System:    37401
+             Unknown:                                  140952
+ 
+           TOTAL PSS:   276423            TOTAL RSS:   480806       TOTAL SWAP PSS:      152
+ 
+ Objects
+               Views:       48         ViewRootImpl:        1
+         AppContexts:        8           Activities:        1
+              Assets:       42        AssetManagers:        0
+       Local Binders:       64        Proxy Binders:      100
+       Parcel memory:      178         Parcel count:     1250
+    Death Recipients:       18             WebViews:        0
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      535                             49
+ Other (nonmalloced):      154                            107
+   Bitmap (malloced):       36                            656
+ 
+ SQL
+Failed to write while dumping service meminfo: Broken pipe

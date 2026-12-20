@@ -1,0 +1,74 @@
+[
+  {
+    "local": "D:\\llada-w0\\build-w1-android\\llada-token-probe",
+    "remote": "/data/local/tmp/llada/bin/llada-token-probe",
+    "size": 1585648,
+    "sha256": "9f95cceb45c0ab731931a351593ccbefec3cdbb5e5acc62f0bcd8c1c88d4176f"
+  },
+  {
+    "local": "D:\\llada-w0\\build-w1-android\\bin\\llama-diffusion-cli",
+    "remote": "/data/local/tmp/llada/bin/llama-diffusion-cli",
+    "size": 1377008,
+    "sha256": "022c3ebb9fb92bfe278f96830c86ea15eb8769fdea866a410fa9864df7c915b6"
+  },
+  {
+    "local": "D:\\ghq\\github.com\\yuubinnkyoku\\llama.cpp-w0\\llada-htp\\phase01-terminal\\scripts\\run-probe-device.sh",
+    "remote": "/data/local/tmp/llada/bin/run-probe-device.sh",
+    "size": 2445,
+    "sha256": "f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637"
+  },
+  {
+    "local": "D:\\llada-w0\\device\\w2-prompts\\math.txt",
+    "remote": "/data/local/tmp/llada/prompts/math.txt",
+    "size": 83,
+    "sha256": "9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191"
+  },
+  {
+    "local": "D:\\llada-w0\\device\\w2-prompts\\code.txt",
+    "remote": "/data/local/tmp/llada/prompts/code.txt",
+    "size": 113,
+    "sha256": "69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e"
+  },
+  {
+    "local": "D:\\llada-w0\\device\\w2-prompts\\chat.txt",
+    "remote": "/data/local/tmp/llada/prompts/chat.txt",
+    "size": 106,
+    "sha256": "e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9"
+  },
+  {
+    "local": "D:\\llada-w0\\device\\w2-prompts\\math2.txt",
+    "remote": "/data/local/tmp/llada/prompts/math2.txt",
+    "size": 87,
+    "sha256": "055e283d735d6d0a104389c29bed43a3873d63855bf28044c0ba64e9bfb7d2b3"
+  },
+  {
+    "local": "D:\\llada-w0\\device\\w2-prompts\\explain1.txt",
+    "remote": "/data/local/tmp/llada/prompts/explain1.txt",
+    "size": 114,
+    "sha256": "8d793025ad2e8f92a69547456a550c2c4534f08a1143057e1fde14ad5a278db8"
+  },
+  {
+    "local": "D:\\llada-w0\\device\\w2-prompts\\dialogue2.txt",
+    "remote": "/data/local/tmp/llada/prompts/dialogue2.txt",
+    "size": 103,
+    "sha256": "be3f369cfa998ba437d63b3f0d1ccc62a85fbc6d30cee942af97cf8d354d6863"
+  },
+  {
+    "local": "D:\\llada-w0\\device\\w2-prompts\\code2.txt",
+    "remote": "/data/local/tmp/llada/prompts/code2.txt",
+    "size": 103,
+    "sha256": "110b35d6caf6015cc996ce335dc8e5a7e6875852b4831d4d5838b5badd29317a"
+  },
+  {
+    "local": "D:\\llada-w0\\device\\w2-prompts\\knowledge1.txt",
+    "remote": "/data/local/tmp/llada/prompts/knowledge1.txt",
+    "size": 113,
+    "sha256": "084f0e913421e12e366deec51dadca6054f924becb2b55ff6b7839f6e4efe06c"
+  },
+  {
+    "local": "D:\\llada-w0\\out\\q6_K\\iLLaDA-8B-Instruct-Q6_K-run1.gguf",
+    "remote": "/data/local/tmp/llada/models/iLLaDA-8B-Instruct-Q6_K.gguf",
+    "size": 6253805056,
+    "sha256": "1bd3712adba143c89a334834b4b8e38b9eebfa11a5618f346dc6dad55b85d98c"
+  }
+]

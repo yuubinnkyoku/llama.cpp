@@ -20,6 +20,7 @@ The diffusion CLI supports various parameters to control the generation process:
   - More documentation here https://github.com/DreamLM/Dream
 - `--diffusion-visual`: Enable live visualization during generation
 - `--diffusion-greedy`: Use argmax tokens and raw-logit softmax confidence (requires `--temp 0` and `--diffusion-algorithm 4`)
+- `--diffusion-early-stop`: Stop after the block that first contains the EOS token (default: off). The current block is completed first; output includes the first EOS and excludes later tokens. With no EOS in the generation window this gives the same output as the default.
 
 ### Scheduling Parameters
 Choose one of the following scheduling methods:

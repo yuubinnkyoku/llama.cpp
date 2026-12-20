@@ -54,6 +54,7 @@ struct diffusion_params {
     bool                      visual_mode             = false;
     bool                      shift_logits            = false;  // Shift logits by -1 after decode
     bool                                   greedy                              = false;
+    bool                                   early_stop                          = false;  // Stop after the block that contains EOS
     diffusion_greedy_selection_callback_t  greedy_selection_callback           = nullptr;
     void *                                 greedy_selection_callback_user_data = nullptr;
     diffusion_greedy_candidates_callback_t greedy_candidates_callback          = nullptr;

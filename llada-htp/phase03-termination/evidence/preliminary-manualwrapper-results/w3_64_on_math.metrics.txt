@@ -1,0 +1,15 @@
+tag=w3_64_on_math
+rc=0
+ngl=33
+steps=96
+ub=96
+prompt=math
+wall_ms=27790
+mem_before_kb=10723396
+mem_after_kb=10506084
+swapfree_before_kb=10159336
+swapfree_after_kb=10169268
+pswpout_before=310087974
+pswpout_after=310097574
+peak_swap_kb=0
+peak_rss_kb=129236

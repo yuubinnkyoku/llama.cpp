@@ -149,6 +149,19 @@ static void llada_probe_generate(
 
     diffusion_generate(ctx, input_tokens, output_tokens, n_input, probe_params, n_generated);
 
+    int32_t first_eos_position = -1;
+    for (int32_t i = n_input; i < n_generated; i++) {
+        if (output_tokens[i] == 2) {
+            first_eos_position = i - n_input;
+            break;
+        }
+    }
+    int32_t first_eos_block = -1;
+    if (first_eos_position >= 0 && params.block_length > 0) {
+        first_eos_block = first_eos_position / params.block_length;
+    }
+    const bool early_stopped = params.early_stop && first_eos_position >= 0;
+
     const char * out_path = std::getenv("LLADA_PROBE_OUT");
     if (out_path == nullptr) {
         return;
@@ -173,6 +186,13 @@ static void llada_probe_generate(
     out << "  \"top_p\": " << params.top_p << ",\n";
     out << "  \"shift_logits\": " << (params.shift_logits ? "true" : "false") << ",\n";
     out << "  \"greedy\": " << (params.greedy ? "true" : "false") << ",\n";
+    out << "  \"early_stop_enabled\": " << (params.early_stop ? "true" : "false") << ",\n";
+    out << "  \"early_stopped\": " << (early_stopped ? "true" : "false") << ",\n";
+    out << "  \"early_stop_block\": " << (early_stopped ? first_eos_block : -1) << ",\n";
+    out << "  \"first_eos_position\": " << first_eos_position << ",\n";
+    out << "  \"first_eos_block\": " << first_eos_block << ",\n";
+    out << "  \"n_output_tokens\": " << (n_generated - n_input) << ",\n";
+    out << "  \"n_forward\": " << g_probe_step_tokens.size() << ",\n";
     out << "  \"input_tokens\": ";
     write_token_array(out, input_tokens, n_input);
     out << ",\n  \"output_tokens\": ";

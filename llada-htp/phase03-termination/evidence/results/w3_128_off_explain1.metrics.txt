@@ -1,0 +1,15 @@
+tag=w3_128_off_explain1
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=explain1
+wall_ms=45110
+mem_before_kb=10675672
+mem_after_kb=10116776
+swapfree_before_kb=10200252
+swapfree_after_kb=10448492
+pswpout_before=326857102
+pswpout_after=327041867
+peak_swap_kb=54528
+peak_rss_kb=300424

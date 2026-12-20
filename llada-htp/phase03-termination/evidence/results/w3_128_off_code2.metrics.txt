@@ -1,0 +1,15 @@
+tag=w3_128_off_code2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=code2
+wall_ms=46110
+mem_before_kb=10664840
+mem_after_kb=7777260
+swapfree_before_kb=10179412
+swapfree_after_kb=10179692
+pswpout_before=327243677
+pswpout_after=327338673
+peak_swap_kb=54656
+peak_rss_kb=408400

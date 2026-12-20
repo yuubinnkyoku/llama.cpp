@@ -1,0 +1,15 @@
+tag=w3_64_off_knowledge1
+rc=0
+ngl=33
+steps=96
+ub=96
+prompt=knowledge1
+wall_ms=26700
+mem_before_kb=10534044
+mem_after_kb=5209888
+swapfree_before_kb=10297856
+swapfree_after_kb=10318684
+pswpout_before=310215505
+pswpout_after=310215505
+peak_swap_kb=0
+peak_rss_kb=134392

@@ -1,0 +1,34 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-20 10:06:35 ==
+lock:   HELD project=llada pid=884 since=2026-12-20 10:06:30 age=1s src=heartbeat
+token:  llada pid=884 at=2026-12-20 10:06:31
+mem:    MemAvailable=6 GB (6716852 kB)
+GATE_STATUS_END
+--- before mem
+MemAvailable:    6683504 kB
+SwapFree:       11404736 kB
+--- before focus
+  mCurrentFocus=Window{ec4a4e1 u0 dev.maxxing.github.app/dev.maxxing.github.app.MainActivity}
+  mFocusedApp=ActivityRecord{267665164 u0 dev.maxxing.github.app/.MainActivity t6999}
+--- am kill-all
+rc=0
+--- after mem
+MemAvailable:    8944376 kB
+SwapFree:       11406084 kB
+--- after focus
+  mCurrentFocus=Window{ec4a4e1 u0 dev.maxxing.github.app/dev.maxxing.github.app.MainActivity}
+  mFocusedApp=ActivityRecord{267665164 u0 dev.maxxing.github.app/.MainActivity t6999}
+--- after audio state
+      state=PlaybackState {state=PAUSED(2), position=503544, buffered position=0, speed=1.0, updated=624106761, actions=8615, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=569469576, actions=0, custom actions=[], active item id=-1, error=Bluetooth オーディオは接続を解除されています}
+      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=1.0, updated=624663310, actions=0, custom actions=[], active item id=-1, error=null}

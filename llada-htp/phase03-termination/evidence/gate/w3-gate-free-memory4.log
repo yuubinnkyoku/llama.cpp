@@ -1,0 +1,34 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-20 10:01:25 ==
+lock:   HELD project=llada pid=1127 since=2026-12-20 10:01:21 age=1s src=heartbeat
+token:  llada pid=1127 at=2026-12-20 10:01:21
+mem:    MemAvailable=8 GB (8418596 kB)
+GATE_STATUS_END
+--- before mem
+MemAvailable:    8395048 kB
+SwapFree:       11394284 kB
+--- before focus
+  mCurrentFocus=Window{3133b24 u0 dev.shiggy.cord/com.discord.main.MainDefault}
+  mFocusedApp=ActivityRecord{58075362 u0 dev.shiggy.cord/com.discord.main.MainDefault t6982}
+--- am kill-all
+rc=0
+--- after mem
+MemAvailable:    9370004 kB
+SwapFree:       11394284 kB
+--- after focus
+  mCurrentFocus=Window{3133b24 u0 dev.shiggy.cord/com.discord.main.MainDefault}
+  mFocusedApp=ActivityRecord{58075362 u0 dev.shiggy.cord/com.discord.main.MainDefault t6982}
+--- after audio state
+      state=PlaybackState {state=PAUSED(2), position=503544, buffered position=0, speed=1.0, updated=624106761, actions=8615, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=569469576, actions=0, custom actions=[], active item id=-1, error=Bluetooth オーディオは接続を解除されています}
+      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=1.0, updated=624663310, actions=0, custom actions=[], active item id=-1, error=null}

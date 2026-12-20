@@ -1,0 +1,15 @@
+tag=w3_128_off_dialogue2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=dialogue2
+wall_ms=46260
+mem_before_kb=10417492
+mem_after_kb=6862396
+swapfree_before_kb=10371148
+swapfree_after_kb=10343228
+pswpout_before=307558685
+pswpout_after=307589758
+peak_swap_kb=0
+peak_rss_kb=570408
