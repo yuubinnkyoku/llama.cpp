@@ -382,7 +382,9 @@
       "median_wall_ms": 19035.0,
       "mean_total_ms": 13139.12375,
       "mean_wall_ms": 18787.5,
-      "total_forward": 1508
+      "total_forward": 1508,
+      "early_stop_blocks": 40,
+      "finalized_tokens": 228
     }
   },
   "5": {
@@ -710,7 +712,9 @@
       "median_wall_ms": 21625.0,
       "mean_total_ms": 15074.07625,
       "mean_wall_ms": 21084.375,
-      "total_forward": 1692
+      "total_forward": 1692,
+      "early_stop_blocks": 24,
+      "finalized_tokens": 108
     }
   },
   "2": {
@@ -1145,7 +1149,9 @@
       "median_wall_ms": 16985.0,
       "mean_total_ms": 10748.0725,
       "mean_wall_ms": 17363.75,
-      "total_forward": 586
+      "total_forward": 586,
+      "early_stop_blocks": 27,
+      "finalized_tokens": 282
     }
   }
 }

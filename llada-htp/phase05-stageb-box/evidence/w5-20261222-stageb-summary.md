@@ -7,8 +7,8 @@ Conditions: IQ4_XS, steps160, block32, c192, ub160, ggl33, algorithm4 greedy, se
 | k | mechanical natural | manual natural | quality gate | repeats (hash equal) | median internal ms (all runs) | median wall ms (all runs) | mean internal ms | mean wall ms | total forward (all runs) | events | finalized tokens |
 | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2 | 6/8 | 4/8 | FAIL | 1 (True) | 10477.9 | 16985 | 10748.1 | 17363.8 | 586 | 27 | 282 |
-| 3 | 7/8 | 7/8 | FAIL | 2 (True) | 13573.5 | 19035 | 13139.1 | 18787.5 | 1508 | 20 | 114 |
-| 5 | 8/8 | 8/8 | PASS | 2 (True) | 15791.3 | 21625 | 15074.1 | 21084.4 | 1692 | 12 | 54 |
+| 3 | 7/8 | 7/8 | FAIL | 2 (True) | 13573.5 | 19035 | 13139.1 | 18787.5 | 1508 | 40 | 228 |
+| 5 | 8/8 | 8/8 | PASS | 2 (True) | 15791.3 | 21625 | 15074.1 | 21084.4 | 1692 | 24 | 108 |
 - W4.1 on baseline for comparison: median internal 22,849.3 ms, median wall 32,845.0 ms, mean 20,211.3/31,000 ms, total forward 901 for 8 prompts (1,802 for 2 repeats).
 - **k=3 (predeclared gate) FAILS** because dialogue2 ends in a collapsed "sentences sentences ..." repetition (machine flagged `same_token_run`).
 - **k=5 (sensitivity) PASSES** 8/8 machine0 and 8/8 DSH manual natural, with two-run token hash identity. It is the Stage B adoption candidate. It is below the 25,000 ms wall target: median 21,625 ms (all 16 runs), mean 21,084 ms. Vibe makes the adoption decision.

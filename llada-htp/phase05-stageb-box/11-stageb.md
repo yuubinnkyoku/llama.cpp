@@ -107,8 +107,8 @@ Aggregates over all runs in each set (8 prompt values for k2, 16 for k3/k5):
 | k | median internal ms | median wall ms | mean internal ms | mean wall ms | total forward | early-stop events | finalized tokens |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2 | 10,477.9 | 16,985 | 10,748.1 | 17,363.8 | 586 | 27 | 282 |
-| 3 | 13,573.5 | 19,035 | 13,139.1 | 18,787.5 | 1,508 | 20 | 114 |
-| 5 | 15,791.3 | 21,625 | 15,074.1 | 21,084.4 | 1,692 | 12 | 54 |
+| 3 | 13,573.5 | 19,035 | 13,139.1 | 18,787.5 | 1,508 | 40 | 228 |
+| 5 | 15,791.3 | 21,625 | 15,074.1 | 21,084.4 | 1,692 | 24 | 108 |
 | W4.1 on baseline (8 prompts, no StageB) | 22,849.3 | 32,845 | 20,211.3 | 31,000 | 901 | - | - |
 
 k5 is below the 25,000 ms wall target: median 21,625 ms, mean 21,084 ms. Against W4.1 on

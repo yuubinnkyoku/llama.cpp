@@ -102,6 +102,7 @@ def main():
             },
         }
         all_totals, all_walls, all_forward = [], [], 0
+        all_events, all_finalized = 0, 0
         for rep in REPS[k]:
             for id in IDS:
                 p = RES / f"w5_20261222_stageb_k{k}_r{rep}_{id}.log"
@@ -110,6 +111,10 @@ def main():
                 all_walls.append(int(dict(x.split("=", 1) for x in mp.read_text().splitlines() if "=" in x)["wall_ms"]))
                 dp = RES / f"w5_20261222_stageb_k{k}_r{rep}_{id}.json"
                 all_forward += load(dp)["n_forward"]
+                lp = RES / f"w5_20261222_stageb_k{k}_r{rep}_{id}.log"
+                es = EVENT.findall(lp.read_text(errors="replace"))
+                all_events += len(es)
+                all_finalized += sum(int(e[3]) for e in es)
         out[str(k)]["aggregate_all_runs"] = {
             "n": len(all_totals),
             "median_total_ms": statistics.median(all_totals),
@@ -117,6 +122,8 @@ def main():
             "mean_total_ms": statistics.mean(all_totals),
             "mean_wall_ms": statistics.mean(all_walls),
             "total_forward": all_forward,
+            "early_stop_blocks": all_events,
+            "finalized_tokens": all_finalized,
         }
     OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     for k in ["3", "5", "2"]:
