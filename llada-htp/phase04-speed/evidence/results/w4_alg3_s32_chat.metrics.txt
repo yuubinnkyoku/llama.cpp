@@ -1,0 +1,15 @@
+tag=w4_alg3_s32_chat
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=chat
+wall_ms=45150
+mem_before_kb=10490836
+mem_after_kb=5164804
+swapfree_before_kb=10585120
+swapfree_after_kb=10591612
+pswpout_before=368608132
+pswpout_after=368608132
+peak_swap_kb=0
+peak_rss_kb=502428

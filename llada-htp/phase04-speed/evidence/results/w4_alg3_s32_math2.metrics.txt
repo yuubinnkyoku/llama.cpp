@@ -1,0 +1,15 @@
+tag=w4_alg3_s32_math2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math2
+wall_ms=50550
+mem_before_kb=10502360
+mem_after_kb=6265756
+swapfree_before_kb=10592124
+swapfree_after_kb=10598832
+pswpout_before=368608132
+pswpout_after=368608132
+peak_swap_kb=0
+peak_rss_kb=570864

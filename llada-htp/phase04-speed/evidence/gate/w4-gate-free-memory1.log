@@ -1,0 +1,33 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-20 23:12:42 ==
+lock:   HELD project=llada pid=1024 since=2026-12-20 23:12:40 age=0s src=heartbeat
+token:  llada pid=1024 at=2026-12-20 23:12:40
+mem:    MemAvailable=9 GB (9873764 kB)
+GATE_STATUS_END
+--- before mem
+MemAvailable:    9871304 kB
+SwapFree:       10871244 kB
+--- before focus
+  mCurrentFocus=Window{f1ec66e u0 NotificationShade}
+  mFocusedApp=null
+--- am kill-all
+rc=0
+--- after mem
+MemAvailable:    9986032 kB
+SwapFree:       10871244 kB
+--- after focus
+  mCurrentFocus=Window{f1ec66e u0 NotificationShade}
+  mFocusedApp=null
+--- after audio state
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=569469576, actions=0, custom actions=[], active item id=-1, error=Bluetooth オーディオは接続を解除されています}
+      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=1.0, updated=672613285, actions=0, custom actions=[], active item id=-1, error=null}

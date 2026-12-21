@@ -1,0 +1,36 @@
+0.00.378.324 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.19.652.565 I diffusion_params: - mask_token_id             llama_token      = 5
+0.19.652.659 I diffusion_params: - steps                     u32              = 60
+0.19.652.668 I diffusion_params: - max_length                u32              = 160
+0.19.652.686 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.19.652.687 I diffusion_params: - greedy                    bool             = true
+0.19.652.688 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.19.652.691 I diffusion_params: - temperature               f32              = 0.000
+0.19.652.692 I diffusion_params: - block_length              u32              = 32
+0.19.652.693 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.19.654.046 I diffusion step: 0/60 [                                                  ] 0%0.20.226.549 I diffusion step: 1/60 [                                                  ] 1%0.20.503.039 I diffusion step: 2/60 [=                                                 ] 3%0.20.774.099 I diffusion step: 3/60 [==                                                ] 5%0.21.039.680 I diffusion step: 4/60 [===                                               ] 6%0.21.301.210 I diffusion step: 5/60 [====                                              ] 8%0.21.556.345 I diffusion step: 6/60 [=====                                             ] 10%0.21.804.070 I diffusion step: 7/60 [=====                                             ] 11%0.22.044.102 I diffusion step: 8/60 [======                                            ] 13%0.22.279.248 I diffusion step: 9/60 [=======                                           ] 15%0.22.516.547 I diffusion step: 10/60 [========                                          ] 16%0.22.753.246 I diffusion step: 11/60 [=========                                         ] 18%0.22.988.007 I diffusion step: 12/60 [==========                                        ] 20%0.23.286.933 I diffusion step: 13/60 [==========                                        ] 21%0.23.573.143 I diffusion step: 14/60 [===========                                       ] 23%0.23.854.324 I diffusion step: 15/60 [============                                      ] 25%0.24.129.712 I diffusion step: 16/60 [=============                                     ] 26%0.24.400.151 I diffusion step: 17/60 [==============                                    ] 28%0.24.666.523 I diffusion step: 18/60 [===============                                   ] 30%0.24.927.168 I diffusion step: 19/60 [===============                                   ] 31%0.25.184.968 I diffusion step: 20/60 [================                                  ] 33%0.25.440.216 I diffusion step: 21/60 [=================                                 ] 35%0.25.692.379 I diffusion step: 22/60 [==================                                ] 36%0.25.943.021 I diffusion step: 23/60 [===================                               ] 38%0.26.191.353 I diffusion step: 24/60 [====================                              ] 40%0.26.504.368 I diffusion step: 25/60 [====================                              ] 41%0.26.799.843 I diffusion step: 26/60 [=====================                             ] 43%0.27.081.365 I diffusion step: 27/60 [======================                            ] 45%0.27.348.044 I diffusion step: 28/60 [=======================                           ] 46%0.27.610.740 I diffusion step: 29/60 [========================                          ] 48%0.27.875.729 I diffusion step: 30/60 [=========================                         ] 50%0.28.140.300 I diffusion step: 31/60 [=========================                         ] 51%0.28.416.403 I diffusion step: 32/60 [==========================                        ] 53%0.28.693.806 I diffusion step: 33/60 [===========================                       ] 55%0.28.964.028 I diffusion step: 34/60 [============================                      ] 56%0.29.231.965 I diffusion step: 35/60 [=============================                     ] 58%0.29.498.020 I diffusion step: 36/60 [==============================                    ] 60%0.29.831.311 I diffusion step: 37/60 [==============================                    ] 61%0.30.145.042 I diffusion step: 38/60 [===============================                   ] 63%0.30.450.863 I diffusion step: 39/60 [================================                  ] 65%0.30.745.034 I diffusion step: 40/60 [=================================                 ] 66%0.31.016.939 I diffusion step: 41/60 [==================================                ] 68%0.31.294.890 I diffusion step: 42/60 [===================================               ] 70%0.31.587.459 I diffusion step: 43/60 [===================================               ] 71%0.31.864.756 I diffusion step: 44/60 [====================================              ] 73%0.32.137.919 I diffusion step: 45/60 [=====================================             ] 75%0.32.417.426 I diffusion step: 46/60 [======================================            ] 76%0.32.691.283 I diffusion step: 47/60 [=======================================           ] 78%0.32.960.418 I diffusion step: 48/60 [========================================          ] 80%0.33.224.643 I 
+total time: 13570.60ms, time per step: 226.18ms, sampling time per step: 24.47ms
+[probe] wrote /data/local/tmp/llada/results/w4_step_s12_r1_knowledge1.json
+0.33.233.303 I 
+<think>
+Got it, let's see. The question is asking for the capital of France, and I need to answer with only the city name, short and clear. First, I remember that the capital of France is Paris. Let me make sure: yes, Paris is the capital city of France. No other words needed. Just the city name.</think>Parisuser
+Write a the following of the format::
+":
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:
+:

@@ -1,0 +1,15 @@
+tag=w4_c1_IQ4_XS_r1_math
+rc=0
+ngl=33
+steps=96
+ub=96
+prompt=math
+wall_ms=14490
+mem_before_kb=10056196
+mem_after_kb=10797900
+swapfree_before_kb=10029372
+swapfree_after_kb=9870392
+pswpout_before=374085696
+pswpout_after=374223063
+peak_swap_kb=24448
+peak_rss_kb=106412

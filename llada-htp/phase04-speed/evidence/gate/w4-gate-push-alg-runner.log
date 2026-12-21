@@ -1,0 +1,23 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+[gate] MemAvailable=10GB >= 9GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-21 00:46:46 ==
+lock:   HELD project=llada pid=642 since=2026-12-21 00:46:42 age=0s src=heartbeat
+token:  llada pid=642 at=2026-12-21 00:46:42
+mem:    MemAvailable=10 GB (10921456 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase04-speed/scripts/run-probe-device-alg.sh: 1 file pushed, 0 skipped. 3.4 MB/s (2458 bytes in 0.001s)
+push_rc=0
+runner_sha_local=a1e24cd025051d41647444d1b98a3e4c824ce21b9687b520da3983f4ba5a1865
+runner_sha_remote=a1e24cd025051d41647444d1b98a3e4c824ce21b9687b520da3983f4ba5a1865
+alg_runner_sha_match=PASS

@@ -1,0 +1,15 @@
+tag=w4_skip_high_noise_s24_dialogue2
+rc=0
+ngl=33
+steps=120
+ub=160
+prompt=dialogue2
+wall_ms=36980
+mem_before_kb=10678952
+mem_after_kb=10687324
+swapfree_before_kb=10685472
+swapfree_after_kb=10691932
+pswpout_before=370981591
+pswpout_after=370981591
+peak_swap_kb=0
+peak_rss_kb=496800

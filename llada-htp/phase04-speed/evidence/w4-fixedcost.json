@@ -1,0 +1,1470 @@
+{
+  "description": "W4 step sweep fixed-cost timestamps. t_params_s = log timestamp of diffusion_params line, before llama_diffusion generation; preadd_ms=wall_ms-total_ms; residual_ms=preadd_ms-t_params_s*1000.",
+  "first_two_s32_runs": [
+    {
+      "tag": "w4_step_s32_r1_math",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "math",
+      "t_params_s": 8.078018,
+      "internal_ms": 29783.48,
+      "wall_ms": 39060,
+      "preadd_ms": 9276.52,
+      "residual_ms": 1198.5020000000004
+    },
+    {
+      "tag": "w4_step_s32_r1_code",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "code",
+      "t_params_s": 7.588102,
+      "internal_ms": 32372.8,
+      "wall_ms": 40970,
+      "preadd_ms": 8597.2,
+      "residual_ms": 1009.0980000000009
+    }
+  ],
+  "by_rep": {
+    "1": {
+      "t_params_s": {
+        "n": 40,
+        "mean": 15.237220025,
+        "median": 16.481039,
+        "min": 7.588102,
+        "max": 19.652565000000003
+      },
+      "preadd_ms": {
+        "n": 40,
+        "mean": 15923.45175,
+        "median": 16998.754999999997,
+        "min": 8597.2,
+        "max": 19989.4
+      },
+      "residual_ms": {
+        "n": 40,
+        "mean": 686.2317250000003,
+        "median": 598.4249999999984,
+        "min": 219.95100000000093,
+        "max": 1265.5970000000016
+      }
+    },
+    "2": {
+      "t_params_s": {
+        "n": 40,
+        "mean": 16.82869385,
+        "median": 16.5502605,
+        "min": 15.073906000000001,
+        "max": 19.652638
+      },
+      "preadd_ms": {
+        "n": 40,
+        "mean": 17622.39875,
+        "median": 17365.800000000003,
+        "min": 15737.99,
+        "max": 20457.87
+      },
+      "residual_ms": {
+        "n": 40,
+        "mean": 793.7049,
+        "median": 758.7639999999983,
+        "min": 263.3649999999998,
+        "max": 1249.3580000000002
+      }
+    },
+    "3": {
+      "t_params_s": {
+        "n": 40,
+        "mean": 16.3790555,
+        "median": 16.2444075,
+        "min": 12.602759,
+        "max": 19.575702
+      },
+      "preadd_ms": {
+        "n": 40,
+        "mean": 17072.8095,
+        "median": 17010.14,
+        "min": 13437.119999999999,
+        "max": 20671.48
+      },
+      "residual_ms": {
+        "n": 40,
+        "mean": 693.7540000000002,
+        "median": 656.3850000000002,
+        "min": 177.1750000000029,
+        "max": 1244.1090000000004
+      }
+    }
+  },
+  "by_rep_s32": {
+    "1": {
+      "t_params_s": {
+        "n": 8,
+        "mean": 10.456411625,
+        "median": 10.740836000000002,
+        "min": 7.588102,
+        "max": 12.782409
+      },
+      "preadd_ms": {
+        "n": 8,
+        "mean": 11232.157500000001,
+        "median": 11340.855,
+        "min": 8597.2,
+        "max": 13201.5
+      }
+    },
+    "2": {
+      "t_params_s": {
+        "n": 8,
+        "mean": 16.8686285,
+        "median": 16.7298665,
+        "min": 16.103476,
+        "max": 17.602343
+      },
+      "preadd_ms": {
+        "n": 8,
+        "mean": 17576.00375,
+        "median": 17582.875,
+        "min": 16708.870000000003,
+        "max": 18560.6
+      }
+    },
+    "3": {
+      "t_params_s": {
+        "n": 8,
+        "mean": 16.479324,
+        "median": 16.516239,
+        "min": 15.953679999999999,
+        "max": 17.175016
+      },
+      "preadd_ms": {
+        "n": 8,
+        "mean": 17194.0475,
+        "median": 17020.36,
+        "min": 16741.690000000002,
+        "max": 18021.260000000002
+      }
+    }
+  },
+  "rows": [
+    {
+      "tag": "w4_step_s32_r1_math",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "math",
+      "t_params_s": 8.078018,
+      "internal_ms": 29783.48,
+      "wall_ms": 39060,
+      "preadd_ms": 9276.52,
+      "residual_ms": 1198.5020000000004
+    },
+    {
+      "tag": "w4_step_s32_r1_code",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "code",
+      "t_params_s": 7.588102,
+      "internal_ms": 32372.8,
+      "wall_ms": 40970,
+      "preadd_ms": 8597.2,
+      "residual_ms": 1009.0980000000009
+    },
+    {
+      "tag": "w4_step_s32_r1_chat",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "chat",
+      "t_params_s": 12.065379,
+      "internal_ms": 32908.5,
+      "wall_ms": 46110,
+      "preadd_ms": 13201.5,
+      "residual_ms": 1136.1209999999992
+    },
+    {
+      "tag": "w4_step_s32_r1_math2",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "math2",
+      "t_params_s": 11.582445,
+      "internal_ms": 32680.11,
+      "wall_ms": 44900,
+      "preadd_ms": 12219.89,
+      "residual_ms": 637.4449999999997
+    },
+    {
+      "tag": "w4_step_s32_r1_explain1",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "explain1",
+      "t_params_s": 9.899227000000002,
+      "internal_ms": 32368.41,
+      "wall_ms": 42820,
+      "preadd_ms": 10451.59,
+      "residual_ms": 552.3629999999994
+    },
+    {
+      "tag": "w4_step_s32_r1_dialogue2",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "dialogue2",
+      "t_params_s": 9.886629,
+      "internal_ms": 33438.18,
+      "wall_ms": 43900,
+      "preadd_ms": 10461.82,
+      "residual_ms": 575.1910000000007
+    },
+    {
+      "tag": "w4_step_s32_r1_code2",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "code2",
+      "t_params_s": 11.769084,
+      "internal_ms": 33520.17,
+      "wall_ms": 46010,
+      "preadd_ms": 12489.830000000002,
+      "residual_ms": 720.7460000000028
+    },
+    {
+      "tag": "w4_step_s32_r1_knowledge1",
+      "rep": 1,
+      "spb": 32,
+      "prompt": "knowledge1",
+      "t_params_s": 12.782409,
+      "internal_ms": 32961.09,
+      "wall_ms": 46120,
+      "preadd_ms": 13158.910000000003,
+      "residual_ms": 376.50100000000384
+    },
+    {
+      "tag": "w4_step_s24_r1_math",
+      "rep": 1,
+      "spb": 24,
+      "prompt": "math",
+      "t_params_s": 11.836094000000001,
+      "internal_ms": 24558.68,
+      "wall_ms": 36810,
+      "preadd_ms": 12251.32,
+      "residual_ms": 415.22599999999875
+    },
+    {
+      "tag": "w4_step_s24_r1_code",
+      "rep": 1,
+      "spb": 24,
+      "prompt": "code",
+      "t_params_s": 13.397685000000001,
+      "internal_ms": 25114.71,
+      "wall_ms": 39050,
+      "preadd_ms": 13935.29,
+      "residual_ms": 537.6049999999996
+    },
+    {
+      "tag": "w4_step_s24_r1_chat",
+      "rep": 1,
+      "spb": 24,
+      "prompt": "chat",
+      "t_params_s": 12.622546,
+      "internal_ms": 24604.42,
+      "wall_ms": 38040,
+      "preadd_ms": 13435.580000000002,
+      "residual_ms": 813.0340000000015
+    },
+    {
+      "tag": "w4_step_s24_r1_math2",
+      "rep": 1,
+      "spb": 24,
+      "prompt": "math2",
+      "t_params_s": 12.439717,
+      "internal_ms": 24936.48,
+      "wall_ms": 37920,
+      "preadd_ms": 12983.52,
+      "residual_ms": 543.8029999999999
+    },
+    {
+      "tag": "w4_step_s24_r1_explain1",
+      "rep": 1,
+      "spb": 24,
+      "prompt": "explain1",
+      "t_params_s": 12.732375999999999,
+      "internal_ms": 24558.07,
+      "wall_ms": 37940,
+      "preadd_ms": 13381.93,
+      "residual_ms": 649.5540000000019
+    },
+    {
+      "tag": "w4_step_s24_r1_dialogue2",
+      "rep": 1,
+      "spb": 24,
+      "prompt": "dialogue2",
+      "t_params_s": 11.414012,
+      "internal_ms": 24832.56,
+      "wall_ms": 36930,
+      "preadd_ms": 12097.439999999999,
+      "residual_ms": 683.4279999999999
+    },
+    {
+      "tag": "w4_step_s24_r1_code2",
+      "rep": 1,
+      "spb": 24,
+      "prompt": "code2",
+      "t_params_s": 18.830094,
+      "internal_ms": 26007.92,
+      "wall_ms": 45410,
+      "preadd_ms": 19402.08,
+      "residual_ms": 571.9860000000044
+    },
+    {
+      "tag": "w4_step_s24_r1_knowledge1",
+      "rep": 1,
+      "spb": 24,
+      "prompt": "knowledge1",
+      "t_params_s": 17.006272,
+      "internal_ms": 25912.05,
+      "wall_ms": 43330,
+      "preadd_ms": 17417.95,
+      "residual_ms": 411.6779999999999
+    },
+    {
+      "tag": "w4_step_s16_r1_math",
+      "rep": 1,
+      "spb": 16,
+      "prompt": "math",
+      "t_params_s": 16.343436,
+      "internal_ms": 17251.21,
+      "wall_ms": 34030,
+      "preadd_ms": 16778.79,
+      "residual_ms": 435.3540000000012
+    },
+    {
+      "tag": "w4_step_s16_r1_code",
+      "rep": 1,
+      "spb": 16,
+      "prompt": "code",
+      "t_params_s": 18.102386,
+      "internal_ms": 17042.82,
+      "wall_ms": 36210,
+      "preadd_ms": 19167.18,
+      "residual_ms": 1064.7940000000017
+    },
+    {
+      "tag": "w4_step_s16_r1_chat",
+      "rep": 1,
+      "spb": 16,
+      "prompt": "chat",
+      "t_params_s": 18.018832,
+      "internal_ms": 17150.18,
+      "wall_ms": 36160,
+      "preadd_ms": 19009.82,
+      "residual_ms": 990.9880000000012
+    },
+    {
+      "tag": "w4_step_s16_r1_math2",
+      "rep": 1,
+      "spb": 16,
+      "prompt": "math2",
+      "t_params_s": 18.286944000000002,
+      "internal_ms": 17393.56,
+      "wall_ms": 36270,
+      "preadd_ms": 18876.44,
+      "residual_ms": 589.4959999999955
+    },
+    {
+      "tag": "w4_step_s16_r1_explain1",
+      "rep": 1,
+      "spb": 16,
+      "prompt": "explain1",
+      "t_params_s": 16.910432,
+      "internal_ms": 16999.54,
+      "wall_ms": 35090,
+      "preadd_ms": 18090.46,
+      "residual_ms": 1180.0279999999984
+    },
+    {
+      "tag": "w4_step_s16_r1_dialogue2",
+      "rep": 1,
+      "spb": 16,
+      "prompt": "dialogue2",
+      "t_params_s": 16.646467,
+      "internal_ms": 16622.41,
+      "wall_ms": 34000,
+      "preadd_ms": 17377.59,
+      "residual_ms": 731.1229999999996
+    },
+    {
+      "tag": "w4_step_s16_r1_code2",
+      "rep": 1,
+      "spb": 16,
+      "prompt": "code2",
+      "t_params_s": 17.77392,
+      "internal_ms": 16797.92,
+      "wall_ms": 35120,
+      "preadd_ms": 18322.08,
+      "residual_ms": 548.1599999999999
+    },
+    {
+      "tag": "w4_step_s16_r1_knowledge1",
+      "rep": 1,
+      "spb": 16,
+      "prompt": "knowledge1",
+      "t_params_s": 16.299333,
+      "internal_ms": 17202.5,
+      "wall_ms": 34050,
+      "preadd_ms": 16847.5,
+      "residual_ms": 548.1669999999995
+    },
+    {
+      "tag": "w4_step_s12_r1_math",
+      "rep": 1,
+      "spb": 12,
+      "prompt": "math",
+      "t_params_s": 16.758409999999998,
+      "internal_ms": 12921.34,
+      "wall_ms": 29900,
+      "preadd_ms": 16978.66,
+      "residual_ms": 220.25000000000364
+    },
+    {
+      "tag": "w4_step_s12_r1_code",
+      "rep": 1,
+      "spb": 12,
+      "prompt": "code",
+      "t_params_s": 16.713588,
+      "internal_ms": 12841.15,
+      "wall_ms": 29860,
+      "preadd_ms": 17018.85,
+      "residual_ms": 305.2619999999988
+    },
+    {
+      "tag": "w4_step_s12_r1_chat",
+      "rep": 1,
+      "spb": 12,
+      "prompt": "chat",
+      "t_params_s": 16.116286,
+      "internal_ms": 13166.36,
+      "wall_ms": 29890,
+      "preadd_ms": 16723.64,
+      "residual_ms": 607.3540000000012
+    },
+    {
+      "tag": "w4_step_s12_r1_math2",
+      "rep": 1,
+      "spb": 12,
+      "prompt": "math2",
+      "t_params_s": 15.982937,
+      "internal_ms": 12862.48,
+      "wall_ms": 29920,
+      "preadd_ms": 17057.52,
+      "residual_ms": 1074.5830000000005
+    },
+    {
+      "tag": "w4_step_s12_r1_explain1",
+      "rep": 1,
+      "spb": 12,
+      "prompt": "explain1",
+      "t_params_s": 17.702903,
+      "internal_ms": 12981.5,
+      "wall_ms": 31950,
+      "preadd_ms": 18968.5,
+      "residual_ms": 1265.5970000000016
+    },
+    {
+      "tag": "w4_step_s12_r1_dialogue2",
+      "rep": 1,
+      "spb": 12,
+      "prompt": "dialogue2",
+      "t_params_s": 16.012754,
+      "internal_ms": 13107.08,
+      "wall_ms": 29940,
+      "preadd_ms": 16832.92,
+      "residual_ms": 820.1659999999974
+    },
+    {
+      "tag": "w4_step_s12_r1_code2",
+      "rep": 1,
+      "spb": 12,
+      "prompt": "code2",
+      "t_params_s": 18.971956,
+      "internal_ms": 13687.92,
+      "wall_ms": 33230,
+      "preadd_ms": 19542.08,
+      "residual_ms": 570.1240000000034
+    },
+    {
+      "tag": "w4_step_s12_r1_knowledge1",
+      "rep": 1,
+      "spb": 12,
+      "prompt": "knowledge1",
+      "t_params_s": 19.652565000000003,
+      "internal_ms": 13570.6,
+      "wall_ms": 33560,
+      "preadd_ms": 19989.4,
+      "residual_ms": 336.8349999999991
+    },
+    {
+      "tag": "w4_step_s8_r1_math",
+      "rep": 1,
+      "spb": 8,
+      "prompt": "math",
+      "t_params_s": 16.181454000000002,
+      "internal_ms": 9068.94,
+      "wall_ms": 25810,
+      "preadd_ms": 16741.059999999998,
+      "residual_ms": 559.6059999999961
+    },
+    {
+      "tag": "w4_step_s8_r1_code",
+      "rep": 1,
+      "spb": 8,
+      "prompt": "code",
+      "t_params_s": 17.869997,
+      "internal_ms": 9529.79,
+      "wall_ms": 27970,
+      "preadd_ms": 18440.21,
+      "residual_ms": 570.2129999999961
+    },
+    {
+      "tag": "w4_step_s8_r1_chat",
+      "rep": 1,
+      "spb": 8,
+      "prompt": "chat",
+      "t_params_s": 18.870154,
+      "internal_ms": 9364.66,
+      "wall_ms": 29040,
+      "preadd_ms": 19675.34,
+      "residual_ms": 805.1860000000015
+    },
+    {
+      "tag": "w4_step_s8_r1_math2",
+      "rep": 1,
+      "spb": 8,
+      "prompt": "math2",
+      "t_params_s": 16.618641999999998,
+      "internal_ms": 9371.45,
+      "wall_ms": 26890,
+      "preadd_ms": 17518.55,
+      "residual_ms": 899.9080000000031
+    },
+    {
+      "tag": "w4_step_s8_r1_explain1",
+      "rep": 1,
+      "spb": 8,
+      "prompt": "explain1",
+      "t_params_s": 17.629448,
+      "internal_ms": 9460.42,
+      "wall_ms": 27980,
+      "preadd_ms": 18519.58,
+      "residual_ms": 890.1320000000014
+    },
+    {
+      "tag": "w4_step_s8_r1_dialogue2",
+      "rep": 1,
+      "spb": 8,
+      "prompt": "dialogue2",
+      "t_params_s": 17.108249,
+      "internal_ms": 9491.8,
+      "wall_ms": 26820,
+      "preadd_ms": 17328.2,
+      "residual_ms": 219.95100000000093
+    },
+    {
+      "tag": "w4_step_s8_r1_code2",
+      "rep": 1,
+      "spb": 8,
+      "prompt": "code2",
+      "t_params_s": 17.61929,
+      "internal_ms": 9245.95,
+      "wall_ms": 27870,
+      "preadd_ms": 18624.05,
+      "residual_ms": 1004.7599999999984
+    },
+    {
+      "tag": "w4_step_s8_r1_knowledge1",
+      "rep": 1,
+      "spb": 8,
+      "prompt": "knowledge1",
+      "t_params_s": 17.368329,
+      "internal_ms": 9102.72,
+      "wall_ms": 26850,
+      "preadd_ms": 17747.28,
+      "residual_ms": 378.95100000000093
+    },
+    {
+      "tag": "w4_step_s32_r2_math",
+      "rep": 2,
+      "spb": 32,
+      "prompt": "math",
+      "t_params_s": 17.33334,
+      "internal_ms": 34874.6,
+      "wall_ms": 52780,
+      "preadd_ms": 17905.4,
+      "residual_ms": 572.0600000000013
+    },
+    {
+      "tag": "w4_step_s32_r2_code",
+      "rep": 2,
+      "spb": 32,
+      "prompt": "code",
+      "t_params_s": 16.769454999999997,
+      "internal_ms": 34459.76,
+      "wall_ms": 51610,
+      "preadd_ms": 17150.239999999998,
+      "residual_ms": 380.78499999999985
+    },
+    {
+      "tag": "w4_step_s32_r2_chat",
+      "rep": 2,
+      "spb": 32,
+      "prompt": "chat",
+      "t_params_s": 17.429541999999998,
+      "internal_ms": 34179.4,
+      "wall_ms": 52740,
+      "preadd_ms": 18560.6,
+      "residual_ms": 1131.058000000001
+    },
+    {
+      "tag": "w4_step_s32_r2_math2",
+      "rep": 2,
+      "spb": 32,
+      "prompt": "math2",
+      "t_params_s": 16.66626,
+      "internal_ms": 34186.64,
+      "wall_ms": 51570,
+      "preadd_ms": 17383.36,
+      "residual_ms": 717.0999999999985
+    },
+    {
+      "tag": "w4_step_s32_r2_explain1",
+      "rep": 2,
+      "spb": 32,
+      "prompt": "explain1",
+      "t_params_s": 16.690278000000003,
+      "internal_ms": 33857.61,
+      "wall_ms": 51640,
+      "preadd_ms": 17782.39,
+      "residual_ms": 1092.1119999999974
+    },
+    {
+      "tag": "w4_step_s32_r2_dialogue2",
+      "rep": 2,
+      "spb": 32,
+      "prompt": "dialogue2",
+      "t_params_s": 16.103476,
+      "internal_ms": 33704.62,
+      "wall_ms": 50580,
+      "preadd_ms": 16875.379999999997,
+      "residual_ms": 771.9039999999968
+    },
+    {
+      "tag": "w4_step_s32_r2_code2",
+      "rep": 2,
+      "spb": 32,
+      "prompt": "code2",
+      "t_params_s": 16.354333999999998,
+      "internal_ms": 33801.13,
+      "wall_ms": 50510,
+      "preadd_ms": 16708.870000000003,
+      "residual_ms": 354.5360000000055
+    },
+    {
+      "tag": "w4_step_s32_r2_knowledge1",
+      "rep": 2,
+      "spb": 32,
+      "prompt": "knowledge1",
+      "t_params_s": 17.602343,
+      "internal_ms": 34408.21,
+      "wall_ms": 52650,
+      "preadd_ms": 18241.79,
+      "residual_ms": 639.4470000000001
+    },
+    {
+      "tag": "w4_step_s24_r2_math",
+      "rep": 2,
+      "spb": 24,
+      "prompt": "math",
+      "t_params_s": 17.867682000000002,
+      "internal_ms": 25282.96,
+      "wall_ms": 44400,
+      "preadd_ms": 19117.04,
+      "residual_ms": 1249.3580000000002
+    },
+    {
+      "tag": "w4_step_s24_r2_code",
+      "rep": 2,
+      "spb": 24,
+      "prompt": "code",
+      "t_params_s": 16.042801,
+      "internal_ms": 25250.4,
+      "wall_ms": 42310,
+      "preadd_ms": 17059.6,
+      "residual_ms": 1016.7989999999972
+    },
+    {
+      "tag": "w4_step_s24_r2_chat",
+      "rep": 2,
+      "spb": 24,
+      "prompt": "chat",
+      "t_params_s": 16.218915,
+      "internal_ms": 25396.62,
+      "wall_ms": 42270,
+      "preadd_ms": 16873.38,
+      "residual_ms": 654.465000000002
+    },
+    {
+      "tag": "w4_step_s24_r2_math2",
+      "rep": 2,
+      "spb": 24,
+      "prompt": "math2",
+      "t_params_s": 16.082204,
+      "internal_ms": 25436.32,
+      "wall_ms": 42300,
+      "preadd_ms": 16863.68,
+      "residual_ms": 781.4759999999987
+    },
+    {
+      "tag": "w4_step_s24_r2_explain1",
+      "rep": 2,
+      "spb": 24,
+      "prompt": "explain1",
+      "t_params_s": 17.880833,
+      "internal_ms": 25501.84,
+      "wall_ms": 44510,
+      "preadd_ms": 19008.16,
+      "residual_ms": 1127.3270000000011
+    },
+    {
+      "tag": "w4_step_s24_r2_dialogue2",
+      "rep": 2,
+      "spb": 24,
+      "prompt": "dialogue2",
+      "t_params_s": 15.901372,
+      "internal_ms": 25530.94,
+      "wall_ms": 42270,
+      "preadd_ms": 16739.06,
+      "residual_ms": 837.6880000000019
+    },
+    {
+      "tag": "w4_step_s24_r2_code2",
+      "rep": 2,
+      "spb": 24,
+      "prompt": "code2",
+      "t_params_s": 16.098982,
+      "internal_ms": 25678.92,
+      "wall_ms": 42270,
+      "preadd_ms": 16591.08,
+      "residual_ms": 492.0980000000018
+    },
+    {
+      "tag": "w4_step_s24_r2_knowledge1",
+      "rep": 2,
+      "spb": 24,
+      "prompt": "knowledge1",
+      "t_params_s": 15.840486,
+      "internal_ms": 25703.89,
+      "wall_ms": 42290,
+      "preadd_ms": 16586.11,
+      "residual_ms": 745.6239999999998
+    },
+    {
+      "tag": "w4_step_s16_r2_math",
+      "rep": 2,
+      "spb": 16,
+      "prompt": "math",
+      "t_params_s": 15.992127000000002,
+      "internal_ms": 17319.63,
+      "wall_ms": 34040,
+      "preadd_ms": 16720.37,
+      "residual_ms": 728.2429999999968
+    },
+    {
+      "tag": "w4_step_s16_r2_code",
+      "rep": 2,
+      "spb": 16,
+      "prompt": "code",
+      "t_params_s": 16.120192,
+      "internal_ms": 17274.62,
+      "wall_ms": 34000,
+      "preadd_ms": 16725.38,
+      "residual_ms": 605.1880000000019
+    },
+    {
+      "tag": "w4_step_s16_r2_chat",
+      "rep": 2,
+      "spb": 16,
+      "prompt": "chat",
+      "t_params_s": 19.652638,
+      "internal_ms": 17862.13,
+      "wall_ms": 38320,
+      "preadd_ms": 20457.87,
+      "residual_ms": 805.232
+    },
+    {
+      "tag": "w4_step_s16_r2_math2",
+      "rep": 2,
+      "spb": 16,
+      "prompt": "math2",
+      "t_params_s": 17.258292,
+      "internal_ms": 17772.5,
+      "wall_ms": 36230,
+      "preadd_ms": 18457.5,
+      "residual_ms": 1199.2079999999987
+    },
+    {
+      "tag": "w4_step_s16_r2_explain1",
+      "rep": 2,
+      "spb": 16,
+      "prompt": "explain1",
+      "t_params_s": 16.434261,
+      "internal_ms": 17668.65,
+      "wall_ms": 35120,
+      "preadd_ms": 17451.35,
+      "residual_ms": 1017.0889999999999
+    },
+    {
+      "tag": "w4_step_s16_r2_dialogue2",
+      "rep": 2,
+      "spb": 16,
+      "prompt": "dialogue2",
+      "t_params_s": 16.317295,
+      "internal_ms": 17711.76,
+      "wall_ms": 35060,
+      "preadd_ms": 17348.24,
+      "residual_ms": 1030.9449999999997
+    },
+    {
+      "tag": "w4_step_s16_r2_code2",
+      "rep": 2,
+      "spb": 16,
+      "prompt": "code2",
+      "t_params_s": 16.056604,
+      "internal_ms": 17510.14,
+      "wall_ms": 34030,
+      "preadd_ms": 16519.86,
+      "residual_ms": 463.2560000000012
+    },
+    {
+      "tag": "w4_step_s16_r2_knowledge1",
+      "rep": 2,
+      "spb": 16,
+      "prompt": "knowledge1",
+      "t_params_s": 16.308135,
+      "internal_ms": 17428.5,
+      "wall_ms": 34000,
+      "preadd_ms": 16571.5,
+      "residual_ms": 263.3649999999998
+    },
+    {
+      "tag": "w4_step_s12_r2_math",
+      "rep": 2,
+      "spb": 12,
+      "prompt": "math",
+      "t_params_s": 15.073906000000001,
+      "internal_ms": 13112.01,
+      "wall_ms": 28850,
+      "preadd_ms": 15737.99,
+      "residual_ms": 664.0839999999989
+    },
+    {
+      "tag": "w4_step_s12_r2_code",
+      "rep": 2,
+      "spb": 12,
+      "prompt": "code",
+      "t_params_s": 16.396623,
+      "internal_ms": 13116.19,
+      "wall_ms": 29950,
+      "preadd_ms": 16833.809999999998,
+      "residual_ms": 437.18699999999444
+    },
+    {
+      "tag": "w4_step_s12_r2_chat",
+      "rep": 2,
+      "spb": 12,
+      "prompt": "chat",
+      "t_params_s": 16.168508,
+      "internal_ms": 13135.2,
+      "wall_ms": 29960,
+      "preadd_ms": 16824.8,
+      "residual_ms": 656.2919999999995
+    },
+    {
+      "tag": "w4_step_s12_r2_math2",
+      "rep": 2,
+      "spb": 12,
+      "prompt": "math2",
+      "t_params_s": 18.289516000000003,
+      "internal_ms": 13682.84,
+      "wall_ms": 33170,
+      "preadd_ms": 19487.16,
+      "residual_ms": 1197.6439999999966
+    },
+    {
+      "tag": "w4_step_s12_r2_explain1",
+      "rep": 2,
+      "spb": 12,
+      "prompt": "explain1",
+      "t_params_s": 18.674105,
+      "internal_ms": 13177.14,
+      "wall_ms": 33080,
+      "preadd_ms": 19902.86,
+      "residual_ms": 1228.755000000001
+    },
+    {
+      "tag": "w4_step_s12_r2_dialogue2",
+      "rep": 2,
+      "spb": 12,
+      "prompt": "dialogue2",
+      "t_params_s": 17.694881,
+      "internal_ms": 13265.96,
+      "wall_ms": 31990,
+      "preadd_ms": 18724.04,
+      "residual_ms": 1029.1590000000033
+    },
+    {
+      "tag": "w4_step_s12_r2_code2",
+      "rep": 2,
+      "spb": 12,
+      "prompt": "code2",
+      "t_params_s": 16.36428,
+      "internal_ms": 13030.93,
+      "wall_ms": 29900,
+      "preadd_ms": 16869.07,
+      "residual_ms": 504.78999999999905
+    },
+    {
+      "tag": "w4_step_s12_r2_knowledge1",
+      "rep": 2,
+      "spb": 12,
+      "prompt": "knowledge1",
+      "t_params_s": 18.384784,
+      "internal_ms": 13069.09,
+      "wall_ms": 32110,
+      "preadd_ms": 19040.91,
+      "residual_ms": 656.1260000000002
+    },
+    {
+      "tag": "w4_step_s8_r2_math",
+      "rep": 2,
+      "spb": 8,
+      "prompt": "math",
+      "t_params_s": 17.061023,
+      "internal_ms": 8662.85,
+      "wall_ms": 26780,
+      "preadd_ms": 18117.15,
+      "residual_ms": 1056.127000000004
+    },
+    {
+      "tag": "w4_step_s8_r2_code",
+      "rep": 2,
+      "spb": 8,
+      "prompt": "code",
+      "t_params_s": 17.269568,
+      "internal_ms": 8872.38,
+      "wall_ms": 26880,
+      "preadd_ms": 18007.620000000003,
+      "residual_ms": 738.0520000000033
+    },
+    {
+      "tag": "w4_step_s8_r2_chat",
+      "rep": 2,
+      "spb": 8,
+      "prompt": "chat",
+      "t_params_s": 17.425307,
+      "internal_ms": 8857.65,
+      "wall_ms": 26840,
+      "preadd_ms": 17982.35,
+      "residual_ms": 557.0429999999978
+    },
+    {
+      "tag": "w4_step_s8_r2_math2",
+      "rep": 2,
+      "spb": 8,
+      "prompt": "math2",
+      "t_params_s": 16.917355,
+      "internal_ms": 9003.03,
+      "wall_ms": 26880,
+      "preadd_ms": 17876.97,
+      "residual_ms": 959.6150000000016
+    },
+    {
+      "tag": "w4_step_s8_r2_explain1",
+      "rep": 2,
+      "spb": 8,
+      "prompt": "explain1",
+      "t_params_s": 16.989157000000002,
+      "internal_ms": 8892.18,
+      "wall_ms": 26790,
+      "preadd_ms": 17897.82,
+      "residual_ms": 908.6629999999968
+    },
+    {
+      "tag": "w4_step_s8_r2_dialogue2",
+      "rep": 2,
+      "spb": 8,
+      "prompt": "dialogue2",
+      "t_params_s": 16.33285,
+      "internal_ms": 8822.05,
+      "wall_ms": 25780,
+      "preadd_ms": 16957.95,
+      "residual_ms": 625.1000000000004
+    },
+    {
+      "tag": "w4_step_s8_r2_code2",
+      "rep": 2,
+      "spb": 8,
+      "prompt": "code2",
+      "t_params_s": 17.070896,
+      "internal_ms": 8894.56,
+      "wall_ms": 27020,
+      "preadd_ms": 18125.440000000002,
+      "residual_ms": 1054.5440000000017
+    },
+    {
+      "tag": "w4_step_s8_r2_knowledge1",
+      "rep": 2,
+      "spb": 8,
+      "prompt": "knowledge1",
+      "t_params_s": 16.013148,
+      "internal_ms": 8948.2,
+      "wall_ms": 25760,
+      "preadd_ms": 16811.8,
+      "residual_ms": 798.6519999999982
+    },
+    {
+      "tag": "w4_step_s32_r3_math",
+      "rep": 3,
+      "spb": 32,
+      "prompt": "math",
+      "t_params_s": 15.953679999999999,
+      "internal_ms": 34451.91,
+      "wall_ms": 51560,
+      "preadd_ms": 17108.089999999997,
+      "residual_ms": 1154.409999999998
+    },
+    {
+      "tag": "w4_step_s32_r3_code",
+      "rep": 3,
+      "spb": 32,
+      "prompt": "code",
+      "t_params_s": 17.175016,
+      "internal_ms": 34618.74,
+      "wall_ms": 52640,
+      "preadd_ms": 18021.260000000002,
+      "residual_ms": 846.2440000000024
+    },
+    {
+      "tag": "w4_step_s32_r3_chat",
+      "rep": 3,
+      "spb": 32,
+      "prompt": "chat",
+      "t_params_s": 16.63576,
+      "internal_ms": 34587.51,
+      "wall_ms": 51550,
+      "preadd_ms": 16962.489999999998,
+      "residual_ms": 326.7299999999959
+    },
+    {
+      "tag": "w4_step_s32_r3_math2",
+      "rep": 3,
+      "spb": 32,
+      "prompt": "math2",
+      "t_params_s": 16.640264000000002,
+      "internal_ms": 34584.74,
+      "wall_ms": 51570,
+      "preadd_ms": 16985.260000000002,
+      "residual_ms": 344.9959999999992
+    },
+    {
+      "tag": "w4_step_s32_r3_explain1",
+      "rep": 3,
+      "spb": 32,
+      "prompt": "explain1",
+      "t_params_s": 16.213194,
+      "internal_ms": 34534.54,
+      "wall_ms": 51590,
+      "preadd_ms": 17055.46,
+      "residual_ms": 842.2659999999978
+    },
+    {
+      "tag": "w4_step_s32_r3_dialogue2",
+      "rep": 3,
+      "spb": 32,
+      "prompt": "dialogue2",
+      "t_params_s": 16.396718,
+      "internal_ms": 34731.78,
+      "wall_ms": 51600,
+      "preadd_ms": 16868.22,
+      "residual_ms": 471.5020000000004
+    },
+    {
+      "tag": "w4_step_s32_r3_code2",
+      "rep": 3,
+      "spb": 32,
+      "prompt": "code2",
+      "t_params_s": 16.83103,
+      "internal_ms": 34830.09,
+      "wall_ms": 52640,
+      "preadd_ms": 17809.910000000003,
+      "residual_ms": 978.8800000000047
+    },
+    {
+      "tag": "w4_step_s32_r3_knowledge1",
+      "rep": 3,
+      "spb": 32,
+      "prompt": "knowledge1",
+      "t_params_s": 15.98893,
+      "internal_ms": 34858.31,
+      "wall_ms": 51600,
+      "preadd_ms": 16741.690000000002,
+      "residual_ms": 752.760000000002
+    },
+    {
+      "tag": "w4_step_s24_r3_math",
+      "rep": 3,
+      "spb": 24,
+      "prompt": "math",
+      "t_params_s": 16.472067000000003,
+      "internal_ms": 25662.1,
+      "wall_ms": 43290,
+      "preadd_ms": 17627.9,
+      "residual_ms": 1155.8329999999987
+    },
+    {
+      "tag": "w4_step_s24_r3_code",
+      "rep": 3,
+      "spb": 24,
+      "prompt": "code",
+      "t_params_s": 17.280426000000002,
+      "internal_ms": 25769.43,
+      "wall_ms": 43330,
+      "preadd_ms": 17560.57,
+      "residual_ms": 280.1439999999966
+    },
+    {
+      "tag": "w4_step_s24_r3_chat",
+      "rep": 3,
+      "spb": 24,
+      "prompt": "chat",
+      "t_params_s": 16.676031,
+      "internal_ms": 25635.55,
+      "wall_ms": 43390,
+      "preadd_ms": 17754.45,
+      "residual_ms": 1078.4190000000017
+    },
+    {
+      "tag": "w4_step_s24_r3_math2",
+      "rep": 3,
+      "spb": 24,
+      "prompt": "math2",
+      "t_params_s": 17.153619,
+      "internal_ms": 26995.93,
+      "wall_ms": 44490,
+      "preadd_ms": 17494.07,
+      "residual_ms": 340.45100000000093
+    },
+    {
+      "tag": "w4_step_s24_r3_explain1",
+      "rep": 3,
+      "spb": 24,
+      "prompt": "explain1",
+      "t_params_s": 16.580778,
+      "internal_ms": 27768.42,
+      "wall_ms": 45470,
+      "preadd_ms": 17701.58,
+      "residual_ms": 1120.8020000000033
+    },
+    {
+      "tag": "w4_step_s24_r3_dialogue2",
+      "rep": 3,
+      "spb": 24,
+      "prompt": "dialogue2",
+      "t_params_s": 19.427371,
+      "internal_ms": 29128.52,
+      "wall_ms": 49800,
+      "preadd_ms": 20671.48,
+      "residual_ms": 1244.1090000000004
+    },
+    {
+      "tag": "w4_step_s24_r3_code2",
+      "rep": 3,
+      "spb": 24,
+      "prompt": "code2",
+      "t_params_s": 19.575702,
+      "internal_ms": 27501.29,
+      "wall_ms": 47640,
+      "preadd_ms": 20138.71,
+      "residual_ms": 563.007999999998
+    },
+    {
+      "tag": "w4_step_s24_r3_knowledge1",
+      "rep": 3,
+      "spb": 24,
+      "prompt": "knowledge1",
+      "t_params_s": 15.674396999999999,
+      "internal_ms": 25232.39,
+      "wall_ms": 41140,
+      "preadd_ms": 15907.61,
+      "residual_ms": 233.21300000000156
+    },
+    {
+      "tag": "w4_step_s16_r3_math",
+      "rep": 3,
+      "spb": 16,
+      "prompt": "math",
+      "t_params_s": 17.09387,
+      "internal_ms": 17107.32,
+      "wall_ms": 35100,
+      "preadd_ms": 17992.68,
+      "residual_ms": 898.8100000000013
+    },
+    {
+      "tag": "w4_step_s16_r3_code",
+      "rep": 3,
+      "spb": 16,
+      "prompt": "code",
+      "t_params_s": 15.817578000000001,
+      "internal_ms": 17164.27,
+      "wall_ms": 34030,
+      "preadd_ms": 16865.73,
+      "residual_ms": 1048.1519999999982
+    },
+    {
+      "tag": "w4_step_s16_r3_chat",
+      "rep": 3,
+      "spb": 16,
+      "prompt": "chat",
+      "t_params_s": 15.940868,
+      "internal_ms": 16964.98,
+      "wall_ms": 34000,
+      "preadd_ms": 17035.02,
+      "residual_ms": 1094.152
+    },
+    {
+      "tag": "w4_step_s16_r3_math2",
+      "rep": 3,
+      "spb": 16,
+      "prompt": "math2",
+      "t_params_s": 15.533336,
+      "internal_ms": 16782.72,
+      "wall_ms": 32960,
+      "preadd_ms": 16177.279999999999,
+      "residual_ms": 643.9439999999977
+    },
+    {
+      "tag": "w4_step_s16_r3_explain1",
+      "rep": 3,
+      "spb": 16,
+      "prompt": "explain1",
+      "t_params_s": 15.8278,
+      "internal_ms": 16970.25,
+      "wall_ms": 33010,
+      "preadd_ms": 16039.75,
+      "residual_ms": 211.95000000000073
+    },
+    {
+      "tag": "w4_step_s16_r3_dialogue2",
+      "rep": 3,
+      "spb": 16,
+      "prompt": "dialogue2",
+      "t_params_s": 16.25061,
+      "internal_ms": 17082.01,
+      "wall_ms": 34050,
+      "preadd_ms": 16967.99,
+      "residual_ms": 717.3799999999992
+    },
+    {
+      "tag": "w4_step_s16_r3_code2",
+      "rep": 3,
+      "spb": 16,
+      "prompt": "code2",
+      "t_params_s": 16.781724999999998,
+      "internal_ms": 17091.1,
+      "wall_ms": 34050,
+      "preadd_ms": 16958.9,
+      "residual_ms": 177.1750000000029
+    },
+    {
+      "tag": "w4_step_s16_r3_knowledge1",
+      "rep": 3,
+      "spb": 16,
+      "prompt": "knowledge1",
+      "t_params_s": 16.238205,
+      "internal_ms": 17163.88,
+      "wall_ms": 34040,
+      "preadd_ms": 16876.12,
+      "residual_ms": 637.914999999999
+    },
+    {
+      "tag": "w4_step_s12_r3_math",
+      "rep": 3,
+      "spb": 12,
+      "prompt": "math",
+      "t_params_s": 16.11052,
+      "internal_ms": 12731.07,
+      "wall_ms": 29910,
+      "preadd_ms": 17178.93,
+      "residual_ms": 1068.4099999999999
+    },
+    {
+      "tag": "w4_step_s12_r3_code",
+      "rep": 3,
+      "spb": 12,
+      "prompt": "code",
+      "t_params_s": 16.687202000000003,
+      "internal_ms": 12765.84,
+      "wall_ms": 29890,
+      "preadd_ms": 17124.16,
+      "residual_ms": 436.9579999999987
+    },
+    {
+      "tag": "w4_step_s12_r3_chat",
+      "rep": 3,
+      "spb": 12,
+      "prompt": "chat",
+      "t_params_s": 15.708145,
+      "internal_ms": 12711.71,
+      "wall_ms": 28850,
+      "preadd_ms": 16138.29,
+      "residual_ms": 430.14500000000044
+    },
+    {
+      "tag": "w4_step_s12_r3_math2",
+      "rep": 3,
+      "spb": 12,
+      "prompt": "math2",
+      "t_params_s": 15.848478,
+      "internal_ms": 12439.63,
+      "wall_ms": 28840,
+      "preadd_ms": 16400.370000000003,
+      "residual_ms": 551.8920000000035
+    },
+    {
+      "tag": "w4_step_s12_r3_explain1",
+      "rep": 3,
+      "spb": 12,
+      "prompt": "explain1",
+      "t_params_s": 15.751228999999999,
+      "internal_ms": 12474.75,
+      "wall_ms": 28880,
+      "preadd_ms": 16405.25,
+      "residual_ms": 654.0210000000006
+    },
+    {
+      "tag": "w4_step_s12_r3_dialogue2",
+      "rep": 3,
+      "spb": 12,
+      "prompt": "dialogue2",
+      "t_params_s": 15.820735,
+      "internal_ms": 12552.0,
+      "wall_ms": 28870,
+      "preadd_ms": 16318.0,
+      "residual_ms": 497.2649999999994
+    },
+    {
+      "tag": "w4_step_s12_r3_code2",
+      "rep": 3,
+      "spb": 12,
+      "prompt": "code2",
+      "t_params_s": 15.704791,
+      "internal_ms": 12526.46,
+      "wall_ms": 28890,
+      "preadd_ms": 16363.54,
+      "residual_ms": 658.7489999999998
+    },
+    {
+      "tag": "w4_step_s12_r3_knowledge1",
+      "rep": 3,
+      "spb": 12,
+      "prompt": "knowledge1",
+      "t_params_s": 15.783173,
+      "internal_ms": 12650.92,
+      "wall_ms": 28880,
+      "preadd_ms": 16229.08,
+      "residual_ms": 445.90700000000106
+    },
+    {
+      "tag": "w4_step_s8_r3_math",
+      "rep": 3,
+      "spb": 8,
+      "prompt": "math",
+      "t_params_s": 15.642104999999999,
+      "internal_ms": 8615.65,
+      "wall_ms": 24700,
+      "preadd_ms": 16084.35,
+      "residual_ms": 442.2450000000008
+    },
+    {
+      "tag": "w4_step_s8_r3_code",
+      "rep": 3,
+      "spb": 8,
+      "prompt": "code",
+      "t_params_s": 15.770305,
+      "internal_ms": 8594.55,
+      "wall_ms": 24740,
+      "preadd_ms": 16145.45,
+      "residual_ms": 375.14500000000044
+    },
+    {
+      "tag": "w4_step_s8_r3_chat",
+      "rep": 3,
+      "spb": 8,
+      "prompt": "chat",
+      "t_params_s": 16.104723,
+      "internal_ms": 8614.06,
+      "wall_ms": 25780,
+      "preadd_ms": 17165.940000000002,
+      "residual_ms": 1061.2170000000024
+    },
+    {
+      "tag": "w4_step_s8_r3_math2",
+      "rep": 3,
+      "spb": 8,
+      "prompt": "math2",
+      "t_params_s": 16.282573,
+      "internal_ms": 8734.83,
+      "wall_ms": 25800,
+      "preadd_ms": 17065.17,
+      "residual_ms": 782.5969999999998
+    },
+    {
+      "tag": "w4_step_s8_r3_explain1",
+      "rep": 3,
+      "spb": 8,
+      "prompt": "explain1",
+      "t_params_s": 17.089436,
+      "internal_ms": 8300.67,
+      "wall_ms": 25870,
+      "preadd_ms": 17569.33,
+      "residual_ms": 479.89400000000387
+    },
+    {
+      "tag": "w4_step_s8_r3_dialogue2",
+      "rep": 3,
+      "spb": 8,
+      "prompt": "dialogue2",
+      "t_params_s": 16.451979,
+      "internal_ms": 8400.28,
+      "wall_ms": 25710,
+      "preadd_ms": 17309.72,
+      "residual_ms": 857.7409999999982
+    },
+    {
+      "tag": "w4_step_s8_r3_code2",
+      "rep": 3,
+      "spb": 8,
+      "prompt": "code2",
+      "t_params_s": 17.645091999999998,
+      "internal_ms": 8044.54,
+      "wall_ms": 26700,
+      "preadd_ms": 18655.46,
+      "residual_ms": 1010.3680000000022
+    },
+    {
+      "tag": "w4_step_s8_r3_knowledge1",
+      "rep": 3,
+      "spb": 8,
+      "prompt": "knowledge1",
+      "t_params_s": 12.602759,
+      "internal_ms": 8082.88,
+      "wall_ms": 21520,
+      "preadd_ms": 13437.119999999999,
+      "residual_ms": 834.360999999999
+    }
+  ]
+}

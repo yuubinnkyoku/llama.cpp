@@ -1,0 +1,15 @@
+tag=w4_step_s16_r2_chat
+rc=0
+ngl=33
+steps=80
+ub=160
+prompt=chat
+wall_ms=36070
+mem_before_kb=10043596
+mem_after_kb=10438548
+swapfree_before_kb=10157824
+swapfree_after_kb=10035424
+pswpout_before=337422000
+pswpout_after=337526366
+peak_swap_kb=49280
+peak_rss_kb=520976

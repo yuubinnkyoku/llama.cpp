@@ -1,0 +1,15 @@
+tag=w4_step_s8_r2_math
+rc=0
+ngl=33
+steps=40
+ub=160
+prompt=math
+wall_ms=26780
+mem_before_kb=9969156
+mem_after_kb=9937012
+swapfree_before_kb=10207996
+swapfree_after_kb=10108928
+pswpout_before=359204240
+pswpout_after=359250110
+peak_swap_kb=0
+peak_rss_kb=526732

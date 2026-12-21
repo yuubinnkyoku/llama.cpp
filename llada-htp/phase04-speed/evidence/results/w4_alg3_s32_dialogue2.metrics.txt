@@ -1,0 +1,15 @@
+tag=w4_alg3_s32_dialogue2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=dialogue2
+wall_ms=52570
+mem_before_kb=10422580
+mem_after_kb=10767824
+swapfree_before_kb=10601904
+swapfree_after_kb=10548308
+pswpout_before=368608132
+pswpout_after=368681757
+peak_swap_kb=54144
+peak_rss_kb=408880

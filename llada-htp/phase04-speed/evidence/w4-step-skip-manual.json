@@ -1,0 +1,33 @@
+{
+  "high_noise_s16": {
+    "manual_pass": false,
+    "natural_count_dsh": 1,
+    "blocking_examples": [
+      "chat: Maybe'something / punctuation fragments",
+      "math2: unclosed think> marker",
+      "code2: theing-l loops",
+      "dialogue2: missingicking",
+      "explain1: the the electrons"
+    ]
+  },
+  "low_noise_s16": {
+    "manual_pass": false,
+    "blocking_examples": [
+      "mechanical flags on explain1/dialogue2/knowledge1"
+    ]
+  },
+  "high_noise_s24": {
+    "manual_pass": false,
+    "blocking_examples": [
+      "mechanical collapsed math",
+      "code grammar/word damage",
+      "math2 malformed marker"
+    ]
+  },
+  "low_noise_s24": {
+    "manual_pass": false,
+    "blocking_examples": [
+      "mechanical flags on explain1/dialogue2/code2/knowledge1"
+    ]
+  }
+}

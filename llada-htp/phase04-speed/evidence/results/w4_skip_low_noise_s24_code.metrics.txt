@@ -1,0 +1,15 @@
+tag=w4_skip_low_noise_s24_code
+rc=0
+ngl=33
+steps=120
+ub=160
+prompt=code
+wall_ms=35950
+mem_before_kb=10661948
+mem_after_kb=10516640
+swapfree_before_kb=10803804
+swapfree_after_kb=10804060
+pswpout_before=370981591
+pswpout_after=370981591
+peak_swap_kb=0
+peak_rss_kb=570420

@@ -1,0 +1,15 @@
+tag=w4_c2_IQ4_XS_r1_dialogue2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=dialogue2
+wall_ms=29730
+mem_before_kb=10815160
+mem_after_kb=10554936
+swapfree_before_kb=10505528
+swapfree_after_kb=10609268
+pswpout_before=376326101
+pswpout_after=376326101
+peak_swap_kb=0
+peak_rss_kb=106332

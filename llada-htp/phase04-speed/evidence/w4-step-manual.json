@@ -1,0 +1,172 @@
+{
+  "32": {
+    "math": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "code": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "chat": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "math2": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "explain1": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "dialogue2": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "code2": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "knowledge1": {
+      "verdict": "natural",
+      "note": ""
+    }
+  },
+  "24": {
+    "math": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "code": {
+      "verdict": "damaged",
+      "note": "basic basic"
+    },
+    "chat": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "math2": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "explain1": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "dialogue2": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "code2": {
+      "verdict": "damaged",
+      "note": "theing / s[::-::-1]"
+    },
+    "knowledge1": {
+      "verdict": "natural",
+      "note": ""
+    }
+  },
+  "16": {
+    "math": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "code": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "chat": {
+      "verdict": "collapsed",
+      "note": "let let ... loop"
+    },
+    "math2": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "explain1": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "dialogue2": {
+      "verdict": "damaged",
+      "note": "LetFirst,: / donick"
+    },
+    "code2": {
+      "verdict": "damaged",
+      "note": "that ways / both's"
+    },
+    "knowledge1": {
+      "verdict": "natural",
+      "note": ""
+    }
+  },
+  "12": {
+    "math": {
+      "verdict": "damaged",
+      "note": "malformed think> marker"
+    },
+    "code": {
+      "verdict": "damaged",
+      "note": "I use and b"
+    },
+    "chat": {
+      "verdict": "collapsed",
+      "note": "quote/punctuation repetition"
+    },
+    "math2": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "explain1": {
+      "verdict": "damaged",
+      "note": "the it's / eyes reflects"
+    },
+    "dialogue2": {
+      "verdict": "damaged",
+      "note": "LetFirst / punctuation"
+    },
+    "code2": {
+      "verdict": "collapsed",
+      "note": "Theing / repeated fragments"
+    },
+    "knowledge1": {
+      "verdict": "natural",
+      "note": ""
+    }
+  },
+  "8": {
+    "math": {
+      "verdict": "natural",
+      "note": ""
+    },
+    "code": {
+      "verdict": "collapsed",
+      "note": "collapsed repetition"
+    },
+    "chat": {
+      "verdict": "collapsed",
+      "note": "quote repetition loop"
+    },
+    "math2": {
+      "verdict": "damaged",
+      "note": "First, 3 break 37..."
+    },
+    "explain1": {
+      "verdict": "damaged",
+      "note": "garbled words / fragments"
+    },
+    "dialogue2": {
+      "verdict": "collapsed",
+      "note": "repeated words / fragments"
+    },
+    "code2": {
+      "verdict": "collapsed",
+      "note": "liner repetition loop"
+    },
+    "knowledge1": {
+      "verdict": "damaged",
+      "note": "I, I Paris / malformed closing"
+    }
+  }
+}

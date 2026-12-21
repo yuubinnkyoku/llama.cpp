@@ -1,0 +1,15 @@
+tag=w4_skip_high_noise_s24_code2
+rc=0
+ngl=33
+steps=120
+ub=160
+prompt=code2
+wall_ms=36990
+mem_before_kb=10776024
+mem_after_kb=9082212
+swapfree_before_kb=10692976
+swapfree_after_kb=10701448
+pswpout_before=370981591
+pswpout_after=370981591
+peak_swap_kb=0
+peak_rss_kb=500356

@@ -1,0 +1,15 @@
+tag=w4_skip_high_noise_s16_explain1
+rc=0
+ngl=33
+steps=80
+ub=160
+prompt=explain1
+wall_ms=27640
+mem_before_kb=10792128
+mem_after_kb=9702236
+swapfree_before_kb=10569940
+swapfree_after_kb=10595708
+pswpout_before=370847171
+pswpout_after=370847171
+peak_swap_kb=0
+peak_rss_kb=577068

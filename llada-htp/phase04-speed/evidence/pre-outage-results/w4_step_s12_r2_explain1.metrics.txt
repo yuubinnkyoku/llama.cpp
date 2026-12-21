@@ -1,0 +1,15 @@
+tag=w4_step_s12_r2_explain1
+rc=0
+ngl=33
+steps=60
+ub=160
+prompt=explain1
+wall_ms=24570
+mem_before_kb=10308044
+mem_after_kb=10596672
+swapfree_before_kb=9832664
+swapfree_after_kb=9833240
+pswpout_before=338233473
+pswpout_after=338308006
+peak_swap_kb=17536
+peak_rss_kb=559940

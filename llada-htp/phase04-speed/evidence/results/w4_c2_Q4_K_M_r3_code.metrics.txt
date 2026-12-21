@@ -1,0 +1,15 @@
+tag=w4_c2_Q4_K_M_r3_code
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=code
+wall_ms=41240
+mem_before_kb=9078156
+mem_after_kb=7014456
+swapfree_before_kb=9999100
+swapfree_after_kb=9916076
+pswpout_before=387210192
+pswpout_after=387252324
+peak_swap_kb=0
+peak_rss_kb=430348

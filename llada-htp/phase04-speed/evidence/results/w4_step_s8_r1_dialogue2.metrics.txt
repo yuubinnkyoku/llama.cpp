@@ -1,0 +1,15 @@
+tag=w4_step_s8_r1_dialogue2
+rc=0
+ngl=33
+steps=40
+ub=160
+prompt=dialogue2
+wall_ms=26820
+mem_before_kb=10657068
+mem_after_kb=5331328
+swapfree_before_kb=10576828
+swapfree_after_kb=10562696
+pswpout_before=357316640
+pswpout_after=357356252
+peak_swap_kb=0
+peak_rss_kb=477940

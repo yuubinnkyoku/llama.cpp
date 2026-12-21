@@ -1,0 +1,15 @@
+tag=w4_alg0_s32_code
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=code
+wall_ms=37050
+mem_before_kb=10844092
+mem_after_kb=10811500
+swapfree_before_kb=10329176
+swapfree_after_kb=10361668
+pswpout_before=368253780
+pswpout_after=368253780
+peak_swap_kb=0
+peak_rss_kb=577140

@@ -1,0 +1,15 @@
+tag=w4_skip_high_noise_s16_knowledge1
+rc=0
+ngl=33
+steps=80
+ub=160
+prompt=knowledge1
+wall_ms=27700
+mem_before_kb=10781676
+mem_after_kb=6173964
+swapfree_before_kb=10652648
+swapfree_after_kb=10652912
+pswpout_before=370847171
+pswpout_after=370847171
+peak_swap_kb=0
+peak_rss_kb=576952

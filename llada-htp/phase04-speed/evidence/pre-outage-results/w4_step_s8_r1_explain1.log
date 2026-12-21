@@ -1,0 +1,28 @@
+0.00.312.667 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.13.303.871 I diffusion_params: - mask_token_id             llama_token      = 5
+0.13.303.881 I diffusion_params: - steps                     u32              = 40
+0.13.303.881 I diffusion_params: - max_length                u32              = 160
+0.13.303.883 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.13.303.884 I diffusion_params: - greedy                    bool             = true
+0.13.303.884 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.13.303.886 I diffusion_params: - temperature               f32              = 0.000
+0.13.303.887 I diffusion_params: - block_length              u32              = 32
+0.13.303.888 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.13.304.636 I diffusion step: 0/40 [                                                  ] 0%0.13.777.198 I diffusion step: 1/40 [=                                                 ] 2%0.14.025.099 I diffusion step: 2/40 [==                                                ] 5%0.14.266.838 I diffusion step: 3/40 [===                                               ] 7%0.14.512.278 I diffusion step: 4/40 [=====                                             ] 10%0.14.755.125 I diffusion step: 5/40 [======                                            ] 12%0.14.982.453 I diffusion step: 6/40 [=======                                           ] 15%0.15.202.665 I diffusion step: 7/40 [========                                          ] 17%0.15.415.250 I diffusion step: 8/40 [==========                                        ] 20%0.15.669.389 I diffusion step: 9/40 [===========                                       ] 22%0.15.918.136 I diffusion step: 10/40 [============                                      ] 25%0.16.167.921 I diffusion step: 11/40 [=============                                     ] 27%0.16.407.150 I diffusion step: 12/40 [===============                                   ] 30%0.16.639.709 I diffusion step: 13/40 [================                                  ] 32%0.16.867.649 I diffusion step: 14/40 [=================                                 ] 35%0.17.088.077 I diffusion step: 15/40 [==================                                ] 37%0.17.304.148 I diffusion step: 16/40 [====================                              ] 40%0.17.558.360 I diffusion step: 17/40 [=====================                             ] 42%0.17.807.419 I diffusion step: 18/40 [======================                            ] 45%0.18.057.251 I diffusion step: 19/40 [=======================                           ] 47%0.18.304.457 I diffusion step: 20/40 [=========================                         ] 50%0.18.546.142 I diffusion step: 21/40 [==========================                        ] 52%0.18.769.971 I diffusion step: 22/40 [===========================                       ] 55%0.18.990.820 I diffusion step: 23/40 [============================                      ] 57%0.19.206.793 I diffusion step: 24/40 [==============================                    ] 60%0.19.466.537 I diffusion step: 25/40 [===============================                   ] 62%0.19.723.146 I diffusion step: 26/40 [================================                  ] 65%0.19.975.098 I diffusion step: 27/40 [=================================                 ] 67%0.20.225.080 I diffusion step: 28/40 [===================================               ] 70%0.20.456.313 I diffusion step: 29/40 [====================================              ] 72%0.20.694.207 I diffusion step: 30/40 [=====================================             ] 75%0.20.928.890 I diffusion step: 31/40 [======================================            ] 77%0.21.143.683 I diffusion step: 32/40 [========================================          ] 80%0.21.359.332 I 
+total time: 8054.68ms, time per step: 201.37ms, sampling time per step: 23.13ms
+[probe] wrote /data/local/tmp/llada/results/w4_step_s8_r1_explain1.json
+0.21.365.867 I 
+<think>
+Got it, let's tackle the question: "Why is the sky blue?" First, I need to remember the key points:Rayleigh scattering, the wavelengths of light, and the blue. 
+
+1. 
+
+First, Ray is scattering: the's how light scat by small particles (like air molecules or molecules). 
+
+,. 
+
+,, light has made of of different wavelengths (like red, orange, yellow, green, blue, indigo, violet). 
+
+,. 
+
+Now, blue light sc scatters than other wavelengths. Because the shorter wavelengths scatters more, the blue sc blue

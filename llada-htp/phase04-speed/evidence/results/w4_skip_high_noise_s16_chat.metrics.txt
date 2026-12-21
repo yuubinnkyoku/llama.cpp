@@ -1,0 +1,15 @@
+tag=w4_skip_high_noise_s16_chat
+rc=0
+ngl=33
+steps=80
+ub=160
+prompt=chat
+wall_ms=25630
+mem_before_kb=10913156
+mem_after_kb=10848060
+swapfree_before_kb=10476120
+swapfree_after_kb=10509556
+pswpout_before=370847171
+pswpout_after=370847171
+peak_swap_kb=0
+peak_rss_kb=576988

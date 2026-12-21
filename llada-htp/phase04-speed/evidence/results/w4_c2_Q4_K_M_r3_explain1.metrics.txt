@@ -1,0 +1,15 @@
+tag=w4_c2_Q4_K_M_r3_explain1
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=explain1
+wall_ms=42280
+mem_before_kb=10182188
+mem_after_kb=10102772
+swapfree_before_kb=10396148
+swapfree_after_kb=10420868
+pswpout_before=387473851
+pswpout_after=387473851
+peak_swap_kb=0
+peak_rss_kb=207588

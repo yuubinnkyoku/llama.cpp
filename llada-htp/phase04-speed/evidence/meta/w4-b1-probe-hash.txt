@@ -1,0 +1,5 @@
+W4 B1 post-change Android probe SHA256=207f81d4f87c87e465846889d7fad070c701458fe4a018e4050f7d236664eddf
+W4 B1 post-change Android CLI SHA256=80f345d24097dde8174243b3a0c56917d76de65e16536243a1ba2876b1920992
+W4 B1 post-change libggml-cpu.so SHA256=84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26
+W4 sdot count=1120 (see build/w4-sdot.txt)
+Default-off host math32 output hash=8a24eb62cb7ce6084bc1104ec447ff82fc946ec0f14f1d460bf5cb5d7583e4c6 (see meta/w4-host-q6-math32-off.json)

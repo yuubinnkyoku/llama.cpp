@@ -1,0 +1,42 @@
+{
+  "0": {
+    "math": "damaged",
+    "code": "damaged",
+    "chat": "damaged",
+    "math2": "damaged",
+    "explain1": "damaged",
+    "dialogue2": "damaged",
+    "code2": "damaged",
+    "knowledge1": "damaged"
+  },
+  "1": {
+    "math": "damaged",
+    "code": "damaged",
+    "chat": "damaged",
+    "math2": "damaged",
+    "explain1": "damaged",
+    "dialogue2": "damaged",
+    "code2": "damaged",
+    "knowledge1": "damaged"
+  },
+  "2": {
+    "math": "damaged",
+    "code": "damaged",
+    "chat": "natural",
+    "math2": "damaged",
+    "explain1": "damaged",
+    "dialogue2": "damaged",
+    "code2": "natural",
+    "knowledge1": "damaged"
+  },
+  "3": {
+    "math": "damaged",
+    "code": "damaged",
+    "chat": "damaged",
+    "math2": "damaged",
+    "explain1": "damaged",
+    "dialogue2": "damaged",
+    "code2": "damaged",
+    "knowledge1": "damaged"
+  }
+}

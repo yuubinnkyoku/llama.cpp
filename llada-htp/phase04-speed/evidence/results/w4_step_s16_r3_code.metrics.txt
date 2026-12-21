@@ -1,0 +1,15 @@
+tag=w4_step_s16_r3_code
+rc=0
+ngl=33
+steps=80
+ub=160
+prompt=code
+wall_ms=34030
+mem_before_kb=10338612
+mem_after_kb=10267172
+swapfree_before_kb=9396692
+swapfree_after_kb=9471576
+pswpout_before=361261221
+pswpout_after=361261221
+peak_swap_kb=0
+peak_rss_kb=501348

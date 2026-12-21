@@ -1,0 +1,15 @@
+tag=w4_step_s8_r2_knowledge1
+rc=0
+ngl=33
+steps=40
+ub=160
+prompt=knowledge1
+wall_ms=25760
+mem_before_kb=10753272
+mem_after_kb=10577108
+swapfree_before_kb=10170216
+swapfree_after_kb=10295856
+pswpout_before=359708450
+pswpout_after=359708450
+peak_swap_kb=0
+peak_rss_kb=151780

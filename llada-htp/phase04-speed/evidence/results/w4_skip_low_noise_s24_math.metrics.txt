@@ -1,0 +1,15 @@
+tag=w4_skip_low_noise_s24_math
+rc=0
+ngl=33
+steps=120
+ub=160
+prompt=math
+wall_ms=35940
+mem_before_kb=10683568
+mem_after_kb=10648836
+swapfree_before_kb=10708896
+swapfree_after_kb=10801472
+pswpout_before=370981591
+pswpout_after=370981591
+peak_swap_kb=0
+peak_rss_kb=522220

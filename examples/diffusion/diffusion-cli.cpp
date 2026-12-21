@@ -106,9 +106,10 @@ int main(int argc, char ** argv) {
 
     common_params params;
 
-    bool diffusion_greedy    = false;
+    bool diffusion_greedy     = false;
     bool diffusion_early_stop = false;
-    int  argc_filtered       = 1;
+    int  diffusion_step_skip  = 0;
+    int  argc_filtered        = 1;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--diffusion-greedy") == 0) {
             diffusion_greedy = true;
@@ -116,6 +117,22 @@ int main(int argc, char ** argv) {
         }
         if (strcmp(argv[i], "--diffusion-early-stop") == 0) {
             diffusion_early_stop = true;
+            continue;
+        }
+        if (strcmp(argv[i], "--diffusion-step-skip") == 0) {
+            if (i + 1 >= argc) {
+                LOG_ERR("error: --diffusion-step-skip requires high-noise or low-noise\n");
+                return 1;
+            }
+            i++;
+            if (strcmp(argv[i], "high-noise") == 0) {
+                diffusion_step_skip = 1;
+            } else if (strcmp(argv[i], "low-noise") == 0) {
+                diffusion_step_skip = 2;
+            } else {
+                LOG_ERR("error: unknown --diffusion-step-skip mode '%s'\n", argv[i]);
+                return 1;
+            }
             continue;
         }
         argv[argc_filtered++] = argv[i];
@@ -235,6 +252,7 @@ int main(int argc, char ** argv) {
     diff_params.add_gumbel_noise = params.diffusion.add_gumbel_noise;
     diff_params.greedy           = diffusion_greedy;
     diff_params.early_stop       = diffusion_early_stop;
+    diff_params.step_skip_mode   = diffusion_step_skip;
 
     diff_params.step_callback           = diffusion_step_callback;
     callback_data cb_data               = { &diff_params, vocab, n_input };
@@ -265,6 +283,9 @@ int main(int argc, char ** argv) {
     }
     if (diff_params.early_stop) {
         LOG_INF("diffusion_params: - %-25s bool             = true\n", "early_stop");
+    }
+    if (diff_params.step_skip_mode != 0) {
+        LOG_INF("diffusion_params: - %-25s int              = %d\n", "step_skip_mode", diff_params.step_skip_mode);
     }
     LOG_INF("diffusion_params: - %-25s enum             = %d (%s)\n", "schedule", diff_params.schedule, sched_name);
     LOG_INF("diffusion_params: - %-25s f32              = %.3f\n", "temperature", diff_params.temperature);

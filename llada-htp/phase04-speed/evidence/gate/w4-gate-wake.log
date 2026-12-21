@@ -1,0 +1,37 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 9GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-20 13:35:05 ==
+lock:   HELD project=llada pid=1207 since=2026-12-20 13:35:02 age=0s src=heartbeat
+token:  llada pid=1207 at=2026-12-20 13:35:02
+mem:    MemAvailable=9 GB (10101080 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+--- state before
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+0
+recorded_original_screen_off_timeout=30000
+recorded_original_stay_on_while_plugged_in=0
+screen_off_timeout=30000
+stay_on_while_plugged_in=0
+--- wake and keep screen on
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+--- gate status after
+== NPU gate status 2026-12-20 13:35:17 ==
+lock:   HELD project=llada pid=1207 since=2026-12-20 13:35:02 age=1s src=heartbeat
+token:  llada pid=1207 at=2026-12-20 13:35:02
+mem:    MemAvailable=9 GB (10076456 kB)

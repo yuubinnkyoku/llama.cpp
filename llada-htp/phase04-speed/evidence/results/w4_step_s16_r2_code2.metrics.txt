@@ -1,0 +1,15 @@
+tag=w4_step_s16_r2_code2
+rc=0
+ngl=33
+steps=80
+ub=160
+prompt=code2
+wall_ms=34030
+mem_before_kb=10603652
+mem_after_kb=6856308
+swapfree_before_kb=10343184
+swapfree_after_kb=10377972
+pswpout_before=358376292
+pswpout_after=358383513
+peak_swap_kb=0
+peak_rss_kb=113048

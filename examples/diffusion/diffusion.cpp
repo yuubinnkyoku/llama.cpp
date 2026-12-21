@@ -233,7 +233,23 @@ void diffusion_generate(llama_context *          ctx,
                     block_mask_count++;
                 }
             }
-            num_transfer_tokens = get_num_transfer_tokens(block_mask_count, steps_per_block);
+            if (params.step_skip_mode == 0 || steps_per_block <= 1 || block_mask_count <= 0) {
+                num_transfer_tokens = get_num_transfer_tokens(block_mask_count, steps_per_block);
+            } else {
+                // high-noise first (mode 1) spreads transfers toward late steps;
+                // low-noise first (mode 2) spreads them toward early steps.
+                const double exponent = params.step_skip_mode == 1 ? 2.0 : 0.5;
+                num_transfer_tokens.assign(steps_per_block, 0);
+                int32_t previous_cumulative = 0;
+                for (int32_t i = 0; i < steps_per_block; i++) {
+                    int32_t cumulative = (int32_t) std::lround(
+                        block_mask_count * std::pow((double) (i + 1) / steps_per_block, exponent));
+                    cumulative = std::max(cumulative, previous_cumulative);
+                    num_transfer_tokens[i] = cumulative - previous_cumulative;
+                    previous_cumulative = cumulative;
+                }
+                num_transfer_tokens[steps_per_block - 1] += block_mask_count - previous_cumulative;
+            }
         }
 
         for (int32_t step = 0; step < steps_per_block; step++) {
