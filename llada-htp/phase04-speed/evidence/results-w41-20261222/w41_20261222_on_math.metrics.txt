@@ -1,0 +1,15 @@
+tag=w41_20261222_on_math
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math
+wall_ms=22500
+mem_before_kb=9156560
+mem_after_kb=8969192
+swapfree_before_kb=10271540
+swapfree_after_kb=10335688
+pswpout_before=4136298
+pswpout_after=4136298
+peak_swap_kb=0
+peak_rss_kb=553700

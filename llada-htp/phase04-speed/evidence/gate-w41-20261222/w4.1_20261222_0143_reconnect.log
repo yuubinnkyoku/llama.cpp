@@ -1,0 +1,36 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 01:43:37 ==
+lock:   HELD project=llada pid=1395 since=2026-12-22 01:43:34 age=1s src=heartbeat
+token:  llada pid=1395 at=2026-12-22 01:43:34
+mem:    MemAvailable=7 GB (7643176 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+--- devices before connect
+List of devices attached
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:3
+
+--- try network serial
+already connected to 192.168.55.12:5555
+adb_connect_rc=0
+--- devices after connect
+List of devices attached
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:3
+
+--- get-state configured serial (192.168.55.12:5555)
+device
+get_state_rc=0
+--- gate status after
+== NPU gate status 2026-12-22 01:43:43 ==
+lock:   HELD project=llada pid=1395 since=2026-12-22 01:43:34 age=0s src=heartbeat
+token:  llada pid=1395 at=2026-12-22 01:43:34
+mem:    MemAvailable=7 GB (7663760 kB)

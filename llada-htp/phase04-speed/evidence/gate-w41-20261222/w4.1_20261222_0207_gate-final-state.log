@@ -1,0 +1,47 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 02:07:16 ==
+lock:   HELD project=llada pid=1410 since=2026-12-22 02:07:13 age=1s src=heartbeat
+token:  llada pid=1410 at=2026-12-22 02:07:13
+mem:    MemAvailable=8 GB (8704004 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+--- recorded W4.1 screen original
+screen_off_timeout=30000
+stay_on_while_plugged_in=0
+--- state before restore
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+60000
+15
+--- state after restore
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+0
+--- final model state
+total 4197500
+-rw-r--r-- 1 shell shell 4294016512 2026-12-20 14:04 iLLaDA-8B-Instruct-IQ4_XS.gguf
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+Q4_K_M_absent
+--- final device binaries
+022c3ebb9fb92bfe278f96830c86ea15eb8769fdea866a410fa9864df7c915b6  /data/local/tmp/llada/bin/llama-diffusion-cli
+207f81d4f87c87e465846889d7fad070c701458fe4a018e4050f7d236664eddf  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+--- storage
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 441G   13G  98% /data/user/0
+--- gate status after
+== NPU gate status 2026-12-22 02:07:31 ==
+lock:   HELD project=llada pid=1410 since=2026-12-22 02:07:13 age=1s src=heartbeat
+token:  llada pid=1410 at=2026-12-22 02:07:13
+mem:    MemAvailable=7 GB (8063076 kB)

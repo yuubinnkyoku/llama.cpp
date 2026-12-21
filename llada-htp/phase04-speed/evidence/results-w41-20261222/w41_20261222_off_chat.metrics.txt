@@ -1,0 +1,15 @@
+tag=w41_20261222_off_chat
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=chat
+wall_ms=31830
+mem_before_kb=8747888
+mem_after_kb=9142776
+swapfree_before_kb=10485784
+swapfree_after_kb=10373808
+pswpout_before=4140086
+pswpout_after=4222729
+peak_swap_kb=54144
+peak_rss_kb=526816

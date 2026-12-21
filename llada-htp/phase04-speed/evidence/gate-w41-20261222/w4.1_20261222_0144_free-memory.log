@@ -1,0 +1,42 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 01:41:36 ==
+lock:   HELD project=llada pid=917 since=2026-12-22 01:41:34 age=0s src=heartbeat
+token:  llada pid=917 at=2026-12-22 01:41:34
+mem:    MemAvailable=4 GB (4896440 kB)
+GATE_STATUS_END
+--- before mem
+MemAvailable:    4913360 kB
+SwapFree:        6372840 kB
+--- before focus
+  mCurrentFocus=null
+  mFocusedApp=null
+  mCurrentFocus=null
+  mFocusedApp=null
+Failed to write while dumping service window: Broken pipe
+--- am kill-all
+rc=0
+--- after mem
+MemAvailable:    8112776 kB
+SwapFree:       10289040 kB
+--- after focus
+  mCurrentFocus=null
+  mFocusedApp=null
+  mCurrentFocus=null
+  mFocusedApp=null
+Failed to write while dumping service window: Broken pipe
+--- after audio state
+      state=PlaybackState {state=PAUSED(2), position=18132, buffered position=0, speed=0.0, updated=4837240, actions=404132, custom actions=[Action:mName='コレクションに追加, mIcon=2131233319, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Radioを聴く, mIcon=2131233333, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='リピートを切り替え, mIcon=2131233320, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=-1, error=null}
+      state=PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=4600059, actions=8192, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=29376, actions=0, custom actions=[], active item id=-1, error=Bluetooth オーディオは接続を解除されています}
+      state=PlaybackState {state=PAUSED(2), position=93915, buffered position=242641, speed=0.0, updated=89350, actions=7340029, custom actions=[Action:mName='いいね, mIcon=2131231155, mExtras=Bundle[EMPTY_PARCEL], Action:mName='リピートモード OFF, mIcon=2131231606, mExtras=Bundle[EMPTY_PARCEL], Action:mName='シャッフル ON, mIcon=2131231627, mExtras=Bundle[EMPTY_PARCEL], Action:mName='ラジオを再生, mIcon=2131231601, mExtras=Bundle[EMPTY_PARCEL]], active item id=2, error=null}
+      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=1.0, updated=93471, actions=0, custom actions=[], active item id=-1, error=null}
