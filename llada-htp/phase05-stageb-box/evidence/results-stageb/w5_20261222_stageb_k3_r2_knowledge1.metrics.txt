@@ -1,0 +1,15 @@
+tag=w5_20261222_stageb_k3_r2_knowledge1
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=knowledge1
+wall_ms=15410
+mem_before_kb=11175656
+mem_after_kb=11365552
+swapfree_before_kb=10971144
+swapfree_after_kb=11092372
+pswpout_before=8860918
+pswpout_after=8860918
+peak_swap_kb=0
+peak_rss_kb=107060

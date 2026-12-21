@@ -1,0 +1,14 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.869.961 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.01.983.346 I diffusion_params: - mask_token_id             llama_token      = 5
+0.01.983.366 I diffusion_params: - steps                     u32              = 160
+0.01.983.368 I diffusion_params: - max_length                u32              = 160
+0.01.983.372 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.01.983.373 I diffusion_params: - greedy                    bool             = true
+0.01.983.376 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.01.983.386 I diffusion_params: - temperature               f32              = 0.000
+0.01.983.388 I diffusion_params: - block_length              u32              = 32
+0.01.983.390 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.01.984.454 I diffusion step: 0/160 [                                                  ] 0%0.38.871.458 I diffusion step: 1/160 [                                                  ] 0%1.05.807.887 I diffusion step: 2/160 [                                                  ] 1%1.36.221.832 I diffusion step: 3/160 [                                                  ] 1%2.02.567.288 I diffusion step: 4/160 [=                                                 ] 2%2.42.027.738 I diffusion step: 5/160 [=                                                 ] 3%3.22.593.380 I diffusion step: 6/160 [=                                                 ] 3%4.03.224.479 I diffusion step: 7/160 [==                                                ] 4%4.38.658.679 I diffusion step: 8/160 [==                                                ] 5%5.10.741.706 I diffusion step: 9/160 [==                                                ] 5%5.40.860.885 I diffusion step: 10/160 [===                                               ] 6%

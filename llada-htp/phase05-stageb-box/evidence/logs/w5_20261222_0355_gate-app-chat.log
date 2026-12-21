@@ -1,0 +1,55 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 03:55:54 ==
+lock:   HELD project=llada pid=1339 since=2026-12-22 03:55:42 age=1s src=heartbeat
+token:  llada pid=1339 at=2026-12-22 03:55:43
+mem:    MemAvailable=9 GB (9523868 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+current_user=0
+prompt_id=chat
+uptime_start=12950.93
+--- am start
+Starting: Intent { cmp=com.box.gallery.qwen4/com.box.gallery.llada.LladaActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.box.gallery.qwen4/com.box.gallery.llada.LladaActivity
+TotalTime: 205
+WaitTime: 206
+Complete
+am_start_rc=0
+result_summary_seen_iter=1
+uptime_end=12961.44
+result_found=1
+/sdcard/Android/data/com.box.gallery.qwen4/files/llada-out/llada_native.log: 1 file pulled, 0 skipped. 0.4 MB/s (8121 bytes in 0.020s)
+/sdcard/Android/data/com.box.gallery.qwen4/files/llada-out/last_result.json: 1 file pulled, 0 skipped. 0.6 MB/s (148158 bytes in 0.246s)
+/sdcard/Android/data/com.box.gallery.qwen4/files/llada-out/last_result_summary.txt: 1 file pulled, 0 skipped. 0.0 MB/s (149 bytes in 0.027s)
+--- app summary
+token_hash=9fc36896fabf3928ab3c25554d60e2531f278d5058181091a76514639dabce4c
+n_forward=96
+n_output_tokens=91
+first_eos_position=90
+early_stopped=true
+app_token_hash=9fc36896fabf3928ab3c25554d60e2531f278d5058181091a76514639dabce4c
+cli_reference_hash=9fc36896fabf3928ab3c25554d60e2531f278d5058181091a76514639dabce4c
+app_forward=96
+cli_reference_forward=96
+APP_HASH_MATCH=PASS
+app_force_stopped=0
+--- gate status after
+== NPU gate status 2026-12-22 03:56:49 ==
+lock:   HELD project=llada pid=1339 since=2026-12-22 03:55:42 age=2s src=heartbeat
+token:  llada pid=1339 at=2026-12-22 03:55:43
+mem:    端末到達不能（adbを確認）

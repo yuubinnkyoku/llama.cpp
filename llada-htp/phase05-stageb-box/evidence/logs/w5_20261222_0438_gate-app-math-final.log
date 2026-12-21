@@ -1,0 +1,59 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 04:38:06 ==
+lock:   HELD project=llada pid=1427 since=2026-12-22 04:37:57 age=0s src=heartbeat
+token:  llada pid=1427 at=2026-12-22 04:37:57
+mem:    MemAvailable=9 GB (10370532 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+current_user=0
+prompt_id=math
+uptime_start=15486.37
+--- am start
+Starting: Intent { cmp=com.box.gallery.qwen4/com.box.gallery.llada.LladaActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.box.gallery.qwen4/com.box.gallery.llada.LladaActivity
+TotalTime: 145
+WaitTime: 146
+Complete
+am_start_rc=0
+result_summary_seen_iter=6
+uptime_end=15512.15
+result_found=1
+/sdcard/Android/data/com.box.gallery.qwen4/files/llada-out/llada_native.log: 1 file pulled, 0 skipped. 0.0 MB/s (10572 bytes in 0.219s)
+/sdcard/Android/data/com.box.gallery.qwen4/files/llada-out/last_result.json: 1 file pulled, 0 skipped. 1.3 MB/s (143829 bytes in 0.102s)
+/sdcard/Android/data/com.box.gallery.qwen4/files/llada-out/last_result_summary.txt: 1 file pulled, 0 skipped. 0.0 MB/s (149 bytes in 0.019s)
+--- app summary
+token_hash=dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a
+n_forward=96
+n_output_tokens=67
+first_eos_position=66
+early_stopped=true
+app_token_hash=dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a
+cli_reference_hash=dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a
+app_forward=96
+cli_reference_forward=96
+APP_HASH_MATCH=PASS
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: cannot connect to daemon
+app_force_stopped=1
+--- gate status after
+== NPU gate status 2026-12-22 04:39:14 ==
+lock:   HELD project=llada pid=1427 since=2026-12-22 04:37:57 age=2s src=heartbeat
+token:  llada pid=1427 at=2026-12-22 04:37:57
+mem:    MemAvailable=10 GB (10683732 kB)

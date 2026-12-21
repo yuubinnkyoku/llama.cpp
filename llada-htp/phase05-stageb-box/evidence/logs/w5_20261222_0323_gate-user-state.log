@@ -1,0 +1,34 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 03:23:05 ==
+lock:   HELD project=llada pid=1476 since=2026-12-22 03:23:02 age=1s src=heartbeat
+token:  llada pid=1476 at=2026-12-22 03:23:02
+mem:    MemAvailable=9 GB (10373160 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+current_user=0
+--- qwen4 package by user
+user 0: package:com.box.gallery.qwen4
+package:com.box.gallery.qwen4.loyal
+user 10: package:com.box.gallery.qwen4
+package:com.box.gallery.qwen4.loyal
+--- installed path/version for qwen4 (all users via pm path)
+package:/data/app/~~WGM2eAMb6_ChfvhsmmkNPw==/com.box.gallery.qwen4-c6jzmehHe6b4o_t1ns7sfQ==/base.apk
+    versionCode=54 minSdk=35 targetSdk=37
+    versionName=1.0.12
+--- top activity
+--- screen
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+MemAvailable:   10355092 kB

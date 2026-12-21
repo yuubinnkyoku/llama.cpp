@@ -1,0 +1,28 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.407.830 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.01.401.484 I diffusion_params: - mask_token_id             llama_token      = 5
+0.01.401.499 I diffusion_params: - steps                     u32              = 16
+0.01.401.501 I diffusion_params: - max_length                u32              = 64
+0.01.401.502 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.01.401.503 I diffusion_params: - greedy                    bool             = true
+0.01.401.505 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.01.401.508 I diffusion_params: - temperature               f32              = 0.000
+0.01.401.509 I diffusion_params: - block_length              u32              = 32
+0.01.401.510 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.01.402.072 I 
+diffusion step: 0/16 [                                                  ] 0%0.05.670.641 I 
+diffusion step: 1/16 [===                                               ] 6%0.09.264.943 I 
+diffusion step: 2/16 [======                                            ] 12%0.12.904.223 I 
+diffusion step: 3/16 [=========                                         ] 18%0.16.190.478 I 
+diffusion step: 4/16 [============                                      ] 25%0.19.883.320 I 
+diffusion step: 5/16 [===============                                   ] 31%0.23.647.660 I 
+diffusion step: 6/16 [==================                                ] 37%0.26.843.034 I 
+diffusion step: 7/16 [=====================                             ] 43%0.30.183.382 I 
+diffusion step: 8/16 [=========================                         ] 50%0.33.482.752 I 
+total time: 32080.65ms, time per step: 2005.04ms, sampling time per step: 23.93ms
+[probe] wrote D:\llada-w0\logs\w5_20261222_host_q6_math32_default_off.json
+0.33.497.696 I 
+<think>
+Got it, let's see. The question is asking for 17 plus 25. I need to add those two numbers.

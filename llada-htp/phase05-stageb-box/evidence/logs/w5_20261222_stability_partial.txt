@@ -1,0 +1,172 @@
+=== host_q6_off
+math [(20, 2), (8, 3), (None, 0), (14, 5)]
+code [(13, 14), (30, 2), (24, 4), (4, 3)]
+chat [(20, 2), (31, 1), (24, 5), (28, 2)]
+math2 [(12, 2), (13, 17), (14, 4), (1, 5)]
+knowledge1 [(12, 4), (16, 1), (16, 3), (9, 4)]
+{
+  "blocks": 20,
+  "first_before_20": 12,
+  "first_28_or_later": 3,
+  "no_stable": 1,
+  "first_values": [
+    20,
+    8,
+    null,
+    14,
+    13,
+    30,
+    24,
+    4,
+    20,
+    31,
+    24,
+    28,
+    12,
+    13,
+    14,
+    1,
+    12,
+    16,
+    16,
+    9
+  ],
+  "zero_transfer_blocks": 0,
+  "first_before_20_by_prompt": {
+    "math": 2,
+    "code": 2,
+    "chat": 0,
+    "math2": 4,
+    "knowledge1": 4
+  },
+  "for_k": {
+    "2": {
+      "before_20": 6,
+      "at_or_after_28": 8,
+      "no_run": 3
+    },
+    "3": {
+      "before_20": 2,
+      "at_or_after_28": 7,
+      "no_run": 8
+    },
+    "5": {
+      "before_20": 2,
+      "at_or_after_28": 2,
+      "no_run": 15
+    }
+  }
+}
+=== host_iq4xs_off_partial
+math [(30, 2), (13, 3), (30, 1), (1, 20)]
+{
+  "blocks": 4,
+  "first_before_20": 2,
+  "first_28_or_later": 2,
+  "no_stable": 0,
+  "first_values": [
+    30,
+    13,
+    30,
+    1
+  ],
+  "zero_transfer_blocks": 0,
+  "first_before_20_by_prompt": {
+    "math": 2
+  },
+  "for_k": {
+    "2": {
+      "before_20": 1,
+      "at_or_after_28": 2,
+      "no_run": 1
+    },
+    "3": {
+      "before_20": 1,
+      "at_or_after_28": 1,
+      "no_run": 2
+    },
+    "5": {
+      "before_20": 1,
+      "at_or_after_28": 0,
+      "no_run": 3
+    }
+  }
+}
+=== device_w41_off_crosscheck
+math [(26, 2), (26, 6), (11, 21), (27, 2)]
+code [(25, 5), (30, 2), (31, 1), (None, 0)]
+chat [(25, 7), (28, 4), (18, 1), (None, 0)]
+math2 [(25, 7), (15, 17), (28, 4), (10, 3)]
+explain1 [(27, 1), (26, 2), (27, 2), (31, 1)]
+dialogue2 [(18, 2), (29, 1), (None, 0), (17, 5)]
+code2 [(18, 4), (28, 2), (25, 2), (None, 0)]
+knowledge1 [(22, 2), (27, 2), (7, 13), (9, 19)]
+{
+  "blocks": 32,
+  "first_before_20": 9,
+  "first_28_or_later": 7,
+  "no_stable": 4,
+  "first_values": [
+    26,
+    26,
+    11,
+    27,
+    25,
+    30,
+    31,
+    null,
+    25,
+    28,
+    18,
+    null,
+    25,
+    15,
+    28,
+    10,
+    27,
+    26,
+    27,
+    31,
+    18,
+    29,
+    null,
+    17,
+    18,
+    28,
+    25,
+    null,
+    22,
+    27,
+    7,
+    9
+  ],
+  "zero_transfer_blocks": 0,
+  "first_before_20_by_prompt": {
+    "math": 1,
+    "code": 0,
+    "chat": 1,
+    "math2": 2,
+    "explain1": 0,
+    "dialogue2": 2,
+    "code2": 1,
+    "knowledge1": 2
+  },
+  "for_k": {
+    "2": {
+      "before_20": 5,
+      "at_or_after_28": 9,
+      "no_run": 9
+    },
+    "3": {
+      "before_20": 3,
+      "at_or_after_28": 5,
+      "no_run": 19
+    },
+    "5": {
+      "before_20": 3,
+      "at_or_after_28": 5,
+      "no_run": 23
+    }
+  }
+}
+wrote D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase05-stageb-box\evidence\w5-20261222-stability.json

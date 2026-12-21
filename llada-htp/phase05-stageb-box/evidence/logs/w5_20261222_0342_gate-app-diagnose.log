@@ -1,0 +1,98 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 03:41:35 ==
+lock:   HELD project=llada pid=1851 since=2026-12-22 03:41:33 age=1s src=heartbeat
+token:  llada pid=1851 at=2026-12-22 03:41:33
+mem:    MemAvailable=8 GB (8856612 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+uptime=12071.64
+--- process
+ 1049     2    03:21:11      0 [kworker/R-policy_probe_wq]
+ 2760     1    03:20:59   2828 traced_probes
+26982  2300       17:49 189832 com.box.gallery.qwen4
+--- service
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  (nothing)
+--- top activity
+  ResumedActivity: ActivityRecord{89157171 u0 de.mm20.launcher2.nightly/de.mm20.launcher2.ui.launcher.LauncherActivity t7323}
+--- external mirror
+total 4
+-rw-rw---- 1 u0_a1165 ext_data_rw 1.4K 2026-12-22 03:24 llada_native.log
+0.06.379.806 I diffusion_params: - max_length                u32              = 160
+0.06.379.807 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.06.379.807 I diffusion_params: - greedy                    bool             = true
+0.06.379.807 I diffusion_params: - early_stop                bool             = true
+0.06.379.808 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.06.379.809 I diffusion_params: - temperature               f32              = 0.000
+0.06.379.809 I diffusion_params: - block_length              u32              = 32
+0.06.379.809 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.06.380.166 I 
+diffusion step: 0/160 [                                                  ] 0%D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/ggml/src/ggml-hexagon/ggml-hexagon.cpp:3170: ggml-hex: HTP0 get-tensor-async failed : dsp-error NO-SUPPORT
+
+0.06.449.493 E ggml-hex: HTP0 dspcall : dsp-rsp NO-SUPPORT
+0: 0x5d85276dcc 
+1: 0x5d85276cd8 
+2: 0x5d85276f5c 
+3: 0x5d8522b9a0 
+4: 0x5d84d483b4 
+5: 0x5d84d29500 
+6: 0x5d84d22880 
+7: 0x5d84d21150 
+8: 0x72067566fc __libc_init
+--- run-as internal listing
+run-as: package not debuggable: com.box.gallery.qwen4
+--- app data stat attempt
+ls: /data/user/0/com.box.gallery.qwen4/files/llada/models: Permission denied
+--- disk/mem/screen
+/dev/block/dm-64 454G 449G  4.8G  99% /data/user/0
+MemAvailable:    8889128 kB
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+--- logcat probe tail (may be restricted)
+12-22 03:03:20.198 18345 12795 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[全部まともに] right=[] input=[ツカエソ]
+12-22 03:03:20.210 18345 12795 I zenz-bridge: candidate_evaluate: PASS, score=-0.074320
+12-22 03:03:20.412 18345 12795 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[全部まともに] right=[] input=[ツカエソウ]
+12-22 03:03:20.426 18345 12795 I zenz-bridge: candidate_evaluate: PASS, score=-0.055717
+12-22 03:03:20.746 18345 12795 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[全部まともに] right=[] input=[ツカエソウカ]
+12-22 03:03:20.759 18345 12795 I zenz-bridge: candidate_evaluate: PASS, score=-0.057173
+12-22 03:03:21.125 18345 12795 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[全部まともに] right=[] input=[ツカエソウカシ]
+12-22 03:03:21.143 18345 12795 I zenz-bridge: candidate_evaluate: FIX_REQUIRED at pos 36, prefix=使えそ
+12-22 03:03:21.145 18345 12795 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[全部まともに] right=[] input=[ツカエソウカシ]
+12-22 03:03:21.150 18345 12795 I zenz-bridge: candidate_evaluate: PASS, score=-0.512476
+12-22 03:03:21.439 18345 12795 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[全部まともに] right=[] input=[ツカエソウカシラ]
+12-22 03:03:21.454 18345 12795 I zenz-bridge: candidate_evaluate: PASS, score=-0.075541
+12-22 03:03:21.810 18345 12795 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[全部まともに] right=[] input=[ツカエソウカシラベ]
+12-22 03:03:21.822 18345 12795 I zenz-bridge: candidate_evaluate: PASS, score=-0.057961
+12-22 03:03:21.981 18345 12795 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[全部まともに] right=[] input=[ツカエソウカシラベテ]
+12-22 03:03:21.994 18345 12795 I zenz-bridge: candidate_evaluate: PASS, score=-0.058073
+12-22 03:29:36.406 31482 31499 I zenz-bridge: setNpuEnabled: 1
+12-22 03:29:36.406 31482 31499 I zenz-bridge: setMarginTau: 0.00
+12-22 03:29:36.412 31482 31499 I zenz-bridge: initModel: /data/user/0/com.kazumaproject.markdownhelperkeyboard.npu/files/ggml-model-small-Q5_K_M.gguf
+12-22 03:29:36.412 31482 31499 I zenz-bridge: initModel: ADSP_LIBRARY_PATH=/data/app/~~KJrudLWZvOqcyRGrMcpvNA==/com.kazumaproject.markdownhelperkeyboard.npu-SXA5y4IzW8qIz1avedVv9g==/lib/arm64
+12-22 03:29:36.838 31482 31499 I zenz-bridge: initModel: loaded use_npu=1
+12-22 03:29:36.838 31482 31499 I zenz-bridge: setRuntimeConfig: n_ctx=1024, n_threads=8
+12-22 03:29:36.839 31482 31499 I zenz-bridge: setRuntimeConfig: n_ctx=1024, n_threads=8
+12-22 03:29:36.839 31482 31499 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[とGrok4.8] right=[] input=[ク、クル]
+12-22 03:29:36.845 31482 31499 I zenz-bridge: llama_context created: n_ctx=1024, n_threads=8, n_batch=1024
+12-22 03:29:36.859 31482 31499 I zenz-bridge: candidate_evaluate: FIX_REQUIRED at pos 33, prefix=ク
+12-22 03:29:36.860 31482 31499 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[とGrok4.8] right=[] input=[ク、クル]
+12-22 03:29:36.865 31482 31499 I zenz-bridge: candidate_evaluate: FIX_REQUIRED at pos 35, prefix=ク、ク
+12-22 03:29:36.865 31482 31499 I zenz-bridge: prompt: profile=[職業:プログラマー] left=[とGrok4.8] right=[] input=[ク、クル]
+12-22 03:29:36.869 31482 31499 I zenz-bridge: candidate_evaluate: PASS, score=-0.821032
+--- gate status after
+== NPU gate status 2026-12-22 03:41:44 ==
+lock:   HELD project=llada pid=1851 since=2026-12-22 03:41:33 age=1s src=heartbeat
+token:  llada pid=1851 at=2026-12-22 03:41:33
+mem:    MemAvailable=8 GB (8879308 kB)

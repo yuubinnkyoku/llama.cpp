@@ -1,0 +1,4 @@
+[1/4] Building CXX object llama.cpp\examples\diffusion\CMakeFiles\llama-diffusion-cli.dir\diffusion-cli.cpp.obj
+[2/4] Building CXX object CMakeFiles\llada-token-probe.dir\diffusion-token-probe.cpp.obj
+[3/4] Linking CXX executable bin\llama-diffusion-cli.exe
+[4/4] Linking CXX executable llada-token-probe.exe

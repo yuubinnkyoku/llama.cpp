@@ -1,0 +1,46 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 03:21:14 ==
+lock:   HELD project=llada pid=1908 since=2026-12-22 03:21:09 age=1s src=heartbeat
+token:  llada pid=1908 at=2026-12-22 03:21:09
+mem:    MemAvailable=9 GB (9560596 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- before package/version
+    versionCode=53 minSdk=35 targetSdk=37
+    versionName=1.0.12
+--- install W5 APK
+Performing Streamed Install
+Success
+install_rc=0
+--- after package/version
+    versionCode=54 minSdk=35 targetSdk=37
+    versionName=1.0.12
+--- stage IQ4_XS model to app external files
+-rw-r--r-- 1 shell shell 4294016512 2026-12-20 14:04 /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+/dev/block/dm-64 454G 441G   13G  98% /data/user/0
+copy_external_rc=0
+external_model_sha=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+external_model_want=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+external_model_sha_match=PASS
+--- after staging
+-rw-r----- 1 shell ext_data_rw 3.9G 2026-12-22 03:22 /sdcard/Android/data/com.box.gallery.qwen4/files/llada/iLLaDA-8B-Instruct-IQ4_XS.gguf
+/dev/block/dm-64 454G 445G  8.8G  99% /data/user/0
+MemAvailable:    9092556 kB
+--- gate status after
+== NPU gate status 2026-12-22 03:22:14 ==
+lock:   HELD project=llada pid=1908 since=2026-12-22 03:21:09 age=2s src=heartbeat
+token:  llada pid=1908 at=2026-12-22 03:21:09
+mem:    MemAvailable=8 GB (9071068 kB)

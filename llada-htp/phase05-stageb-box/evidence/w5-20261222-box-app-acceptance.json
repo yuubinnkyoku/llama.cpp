@@ -1,0 +1,49 @@
+{
+  "runs": {
+    "math": {
+      "app_token_hash": "dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a",
+      "reference_hash": "dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a",
+      "match": true,
+      "n_forward": 96,
+      "n_output_tokens": 67,
+      "first_eos_position": 66,
+      "early_stopped": true,
+      "summary_file": "D:\\llada-w0\\device\\w5-results-20261222\\app_20261222_math_last_result_summary.txt",
+      "result_json": "D:\\llada-w0\\device\\w5-results-20261222\\app_20261222_math_last_result.json",
+      "native_log": "D:\\llada-w0\\device\\w5-results-20261222\\app_20261222_math_llada_native.log"
+    },
+    "chat": {
+      "app_token_hash": "9fc36896fabf3928ab3c25554d60e2531f278d5058181091a76514639dabce4c",
+      "reference_hash": "9fc36896fabf3928ab3c25554d60e2531f278d5058181091a76514639dabce4c",
+      "match": true,
+      "n_forward": 96,
+      "n_output_tokens": 91,
+      "first_eos_position": 90,
+      "early_stopped": true,
+      "summary_file": "D:\\llada-w0\\device\\w5-results-20261222\\app_20261222_chat_last_result_summary.txt",
+      "result_json": "D:\\llada-w0\\device\\w5-results-20261222\\app_20261222_chat_last_result.json",
+      "native_log": "D:\\llada-w0\\device\\w5-results-20261222\\app_20261222_chat_llada_native.log"
+    },
+    "knowledge1": {
+      "app_token_hash": "68f6ac0ac10ca01bd8f380ac3d490c2cef805744bcf3306dd1554d4f9c6a940f",
+      "reference_hash": "68f6ac0ac10ca01bd8f380ac3d490c2cef805744bcf3306dd1554d4f9c6a940f",
+      "match": true,
+      "n_forward": 64,
+      "n_output_tokens": 58,
+      "first_eos_position": 57,
+      "early_stopped": true,
+      "summary_file": "D:\\llada-w0\\device\\w5-results-20261222\\app_20261222_knowledge1_last_result_summary.txt",
+      "result_json": "D:\\llada-w0\\device\\w5-results-20261222\\app_20261222_knowledge1_last_result.json",
+      "native_log": "D:\\llada-w0\\device\\w5-results-20261222\\app_20261222_knowledge1_llada_native.log"
+    }
+  },
+  "apk": {
+    "path": "D:\\ghq\\github.com\\yuubinnkyoku\\Box\\Android\\src\\app\\build\\outputs\\apk\\release\\app-release.apk",
+    "bytes": 215617399,
+    "sha256": "050533946711a380b5e5b375bc469d26b35212ae1cf6dda3b0ea3abf0186512a",
+    "versionCode": 54,
+    "versionName": "1.0.12",
+    "branch": "codex/llada-w5",
+    "commit": "89842e6"
+  }
+}

@@ -218,6 +218,10 @@ void diffusion_generate(llama_context *          ctx,
     int64_t total_time          = 0;
     int64_t time_start          = ggml_time_us();
     int32_t n_output_tokens     = params.max_length;
+    int32_t step_early_stop_blocks = 0;
+    int32_t step_early_stop_tokens = 0;
+    std::vector<int32_t> step_early_stable(params.max_length, 0);
+    std::vector<int32_t> step_early_prev(params.max_length, -1);
 
     for (int block_num = 0; block_num < num_blocks; block_num++) {
         int32_t block_start = (params.schedule == DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED) ? n_input + block_num * params.block_length : 0;
@@ -249,6 +253,10 @@ void diffusion_generate(llama_context *          ctx,
                     previous_cumulative = cumulative;
                 }
                 num_transfer_tokens[steps_per_block - 1] += block_mask_count - previous_cumulative;
+            }
+            if (params.step_early_stop > 0) {
+                std::fill(step_early_stable.begin(), step_early_stable.end(), 0);
+                std::fill(step_early_prev.begin(), step_early_prev.end(), -1);
             }
         }
 
@@ -413,6 +421,18 @@ void diffusion_generate(llama_context *          ctx,
                     confidences.emplace_back(conf, i);
                 }
 
+                if (params.step_early_stop > 0) {
+                    for (size_t i = 0; i < mask_positions.size(); i++) {
+                        int32_t pos = mask_positions[i];
+                        if (step_early_prev[pos] == sampled_tokens[i]) {
+                            step_early_stable[pos]++;
+                        } else {
+                            step_early_stable[pos] = 1;
+                        }
+                        step_early_prev[pos] = sampled_tokens[i];
+                    }
+                }
+
                 if (params.greedy && params.greedy_candidates_callback != nullptr) {
                     params.greedy_candidates_callback(
                         global_step, params.steps, mask_positions.data(), sampled_tokens.data(),
@@ -488,6 +508,34 @@ void diffusion_generate(llama_context *          ctx,
                 }
             }
 
+            if (params.step_early_stop > 0) {
+                int32_t remaining = 0;
+                bool    all_stable = true;
+                for (size_t i = 0; i < mask_positions.size(); i++) {
+                    int32_t pos = mask_positions[i];
+                    if (output_tokens[pos] == params.mask_token_id) {
+                        remaining++;
+                        if (step_early_stable[pos] < params.step_early_stop) {
+                            all_stable = false;
+                        }
+                    }
+                }
+                if (remaining > 0 && all_stable) {
+                    for (size_t i = 0; i < mask_positions.size(); i++) {
+                        int32_t pos = mask_positions[i];
+                        if (output_tokens[pos] == params.mask_token_id) {
+                            output_tokens[pos] = step_early_prev[pos];
+                        }
+                    }
+                    step_early_stop_blocks++;
+                    step_early_stop_tokens += remaining;
+                    LOG_INF("diffusion step early stop: block=%d step=%d k=%d finalized=%d skipped_steps=%d\n",
+                            block_num, step, params.step_early_stop, remaining,
+                            steps_per_block - 1 - step);
+                    break;
+                }
+            }
+
             int64_t time_end_sampling = ggml_time_us();
             total_sampling_time += time_end_sampling - time_start_sampling;
         }
@@ -512,6 +560,10 @@ void diffusion_generate(llama_context *          ctx,
     int64_t time_end = ggml_time_us();
     total_time += time_end - time_start;
 
+    if (params.step_early_stop > 0) {
+        LOG_INF("diffusion step early stop summary: k=%d blocks=%d finalized_tokens=%d\n",
+                params.step_early_stop, step_early_stop_blocks, step_early_stop_tokens);
+    }
     LOG_INF("\ntotal time: %0.2fms, time per step: %0.2fms, sampling time per step: %0.2fms\n",
             total_time / 1000.0,
             total_time / 1000.0 / params.steps,

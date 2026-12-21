@@ -1,0 +1,28 @@
+{
+  "3": {
+    "manual_pass": false,
+    "manual_natural": 7,
+    "manual_blocking": [
+      "dialogue2: sentence template collapses into repeated 'sentences ...' dots"
+    ],
+    "mechanical_natural": 7
+  },
+  "5": {
+    "manual_pass": true,
+    "manual_natural": 8,
+    "manual_blocking": [],
+    "mechanical_natural": 8,
+    "note": "k5 math2 truncates mid closing tag at 128 tokens after a correct 1702 answer; treated like the baseline max-token cut, not a quality failure."
+  },
+  "2": {
+    "manual_pass": false,
+    "manual_natural": 4,
+    "manual_blocking": [
+      "explain1: huge comma repetition",
+      "dialogue2: repeated 'the train train' plus comma soup",
+      "code2: one-l? / trailing ...",
+      "knowledge1: 'the of of is Paris'"
+    ],
+    "mechanical_natural": 6
+  }
+}

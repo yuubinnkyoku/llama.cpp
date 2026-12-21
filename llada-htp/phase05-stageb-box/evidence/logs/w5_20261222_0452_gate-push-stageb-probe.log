@@ -1,0 +1,22 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 04:52:58 ==
+lock:   HELD project=llada pid=381 since=2026-12-22 04:52:54 age=1s src=heartbeat
+token:  llada pid=381 at=2026-12-22 04:52:54
+mem:    MemAvailable=10 GB (11250184 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+D:/llada-w0/build-w1-android/llada-token-probe: 1 file pushed, 0 skipped. 50.8 MB/s (1607832 bytes in 0.030s)
+push_rc=0
+stageb_probe_sha_local=00151e7b88c1696e296f2dacb2f1123984942fe13532dcf1f600a52c4a7e5229
+stageb_probe_sha_remote=00151e7b88c1696e296f2dacb2f1123984942fe13532dcf1f600a52c4a7e5229
+stageb_probe_sha_match=PASS

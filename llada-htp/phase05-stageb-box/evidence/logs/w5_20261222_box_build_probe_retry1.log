@@ -1,0 +1,236 @@
+[1/127] Linking CXX static library llama.cpp\vendor\cpp-httplib\libcpp-httplib.a
+[2/127] Generating htp_iface_skel.c, htp_iface_stub.c, htp_iface.h
+[3/127] Building C object llama.cpp/ggml/src/ggml-hexagon/CMakeFiles/htp_iface.dir/htp_iface_stub.c.o
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:3:
+D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface.h:186:28: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  186 |          FARF(level, msg , ##__VA_ARGS__); \
+      |                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:6:
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:102:65: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  102 | #define FARF(x, ...) _FARF_PASTE(_FARF_,_FARF_VAL(FARF_##x))(x, ##__VA_ARGS__)
+      |                                                                 ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:249:73: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  249 |                 _HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                         ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:253:106: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  253 |                         HAP_debug_runtime(FARF_##x##_LEVEL ^ HAP_LEVEL_RUNTIME , __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                                                          ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:258:76: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  258 |                     HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:3:
+D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface.h:186:28: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  186 |          FARF(level, msg , ##__VA_ARGS__); \
+      |                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:6:
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:102:65: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  102 | #define FARF(x, ...) _FARF_PASTE(_FARF_,_FARF_VAL(FARF_##x))(x, ##__VA_ARGS__)
+      |                                                                 ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:249:73: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  249 |                 _HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                         ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:253:106: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  253 |                         HAP_debug_runtime(FARF_##x##_LEVEL ^ HAP_LEVEL_RUNTIME , __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                                                          ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:258:76: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  258 |                     HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:3:
+D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface.h:186:28: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  186 |          FARF(level, msg , ##__VA_ARGS__); \
+      |                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:6:
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:102:65: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  102 | #define FARF(x, ...) _FARF_PASTE(_FARF_,_FARF_VAL(FARF_##x))(x, ##__VA_ARGS__)
+      |                                                                 ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:249:73: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  249 |                 _HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                         ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:253:106: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  253 |                         HAP_debug_runtime(FARF_##x##_LEVEL ^ HAP_LEVEL_RUNTIME , __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                                                          ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:258:76: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  258 |                     HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:3:
+D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface.h:186:28: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  186 |          FARF(level, msg , ##__VA_ARGS__); \
+      |                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:6:
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:102:65: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  102 | #define FARF(x, ...) _FARF_PASTE(_FARF_,_FARF_VAL(FARF_##x))(x, ##__VA_ARGS__)
+      |                                                                 ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:249:73: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  249 |                 _HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                         ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:253:106: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  253 |                         HAP_debug_runtime(FARF_##x##_LEVEL ^ HAP_LEVEL_RUNTIME , __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                                                          ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:258:76: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  258 |                     HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:3:
+D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface.h:186:28: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  186 |          FARF(level, msg , ##__VA_ARGS__); \
+      |                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:6:
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:102:65: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  102 | #define FARF(x, ...) _FARF_PASTE(_FARF_,_FARF_VAL(FARF_##x))(x, ##__VA_ARGS__)
+      |                                                                 ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:249:73: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  249 |                 _HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                         ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:253:106: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  253 |                         HAP_debug_runtime(FARF_##x##_LEVEL ^ HAP_LEVEL_RUNTIME , __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                                                          ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:258:76: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  258 |                     HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                            ^
+D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:386:70: warning: cast from 'const struct htp_iface_pmu_conf *' to 'unsigned int *' drops const qualifier [-Wcast-qual]
+  386 |    return _stub_method_4(_handle, _mid, (uint32_t*)&mode, (uint32_t*)pmu);
+      |                                                                      ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:3:
+D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface.h:186:28: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  186 |          FARF(level, msg , ##__VA_ARGS__); \
+      |                            ^
+In file included from D:/llada-w0/build-w5-box-android/llama.cpp/ggml/src/ggml-hexagon/htp_iface_stub.c:6:
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:102:65: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  102 | #define FARF(x, ...) _FARF_PASTE(_FARF_,_FARF_VAL(FARF_##x))(x, ##__VA_ARGS__)
+      |                                                                 ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:249:73: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  249 |                 _HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                         ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:253:106: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  253 |                         HAP_debug_runtime(FARF_##x##_LEVEL ^ HAP_LEVEL_RUNTIME , __FILENAME__, __LINE__, ##__VA_ARGS__); \
+      |                                                                                                          ^
+C:/Qualcomm/Hexagon_SDK/6.6.0.0/incs/HAP_farf.h:258:76: warning: token pasting of ',' and __VA_ARGS__ is a GNU extension [-Wgnu-zero-variadic-macro-arguments]
+  258 |                     HAP_debug_v2(FARF_##x##_LEVEL, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+
+      |                                                                            ^
+
+31 warnings generated.
+
+[4/127] Building CXX object llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+[5/127] Building CXX object llama.cpp/ggml/src/ggml-hexagon/CMakeFiles/ggml-hexagon.dir/htp-opnode.cpp.o
+[6/127] Building CXX object llama.cpp/ggml/src/ggml-hexagon/CMakeFiles/ggml-hexagon.dir/htp-drv.cpp.o
+[7/127] Building CXX object llama.cpp/ggml/src/ggml-hexagon/CMakeFiles/ggml-hexagon.dir/htp-lower.cpp.o
+[8/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o
+[9/127] Building CXX object llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[10/127] Building CXX object llama.cpp/ggml/src/ggml-hexagon/CMakeFiles/ggml-hexagon.dir/htp-fusion.cpp.o
+[11/127] Building CXX object llama.cpp/ggml/src/ggml-hexagon/CMakeFiles/ggml-hexagon.dir/htp-kparams.cpp.o
+[12/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o
+[13/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o
+[14/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o
+[15/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o
+[16/127] Building CXX object llama.cpp/ggml/src/ggml-hexagon/CMakeFiles/ggml-hexagon.dir/htp-repack.cpp.o
+[17/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o
+[18/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o
+[19/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o
+[20/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
+[21/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.o
+[22/127] Building CXX object llama.cpp/ggml/src/ggml-hexagon/CMakeFiles/ggml-hexagon.dir/ggml-hexagon.cpp.o
+[23/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
+[24/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+[25/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o
+[26/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
+[27/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
+[28/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
+[29/127] Linking CXX static library llama.cpp\ggml\src\ggml-hexagon\libggml-hexagon.a
+[30/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+[31/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+[32/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-io.cpp.o
+[33/127] Linking CXX static library llama.cpp\ggml\src\libggml.a
+[34/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-impl.cpp.o
+[35/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.o
+[36/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o
+[37/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
+[38/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+[39/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.o
+[40/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
+[41/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
+[42/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o
+[43/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o
+[44/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+[45/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+[46/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+[47/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+[48/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+[49/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+[50/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+[51/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+[52/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+[53/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+[54/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+[55/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+[56/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/parsers.cpp.o
+[57/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+[58/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/cohere2moe.cpp.o
+[59/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/apertus.cpp.o
+[60/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/functionary-v3-2.cpp.o
+[61/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/deepseek.cpp.o
+[62/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/unicode-data.cpp.o
+[63/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o
+[64/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/gpt-oss.cpp.o
+[65/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/gemma4.cpp.o
+[66/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/gigachat-v3.cpp.o
+[67/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o
+[68/127] Building CXX object llama.cpp/src/CMakeFiles/llama.dir/unicode.cpp.o
+[69/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/harmony-xml.cpp.o
+[70/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/k2-horizon.cpp.o
+[71/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/kimi-k2.cpp.o
+[72/127] Linking CXX static library llama.cpp\src\libllama.a
+[73/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/inkling.cpp.o
+[74/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/kimi-k3.cpp.o
+[75/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/ling3.cpp.o
+[76/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/minicpm5.cpp.o
+[77/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/minimax-m3.cpp.o
+[78/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/ministral3.cpp.o
+[79/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/lfm2.cpp.o
+[80/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/llm-jp-harmony.cpp.o
+[81/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/muse-glimmer.cpp.o
+[82/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/translate-gemma.cpp.o
+[83/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/muse-spark.cpp.o
+[84/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/olala.cpp.o
+[85/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/parsers/qwen3-coder.cpp.o
+[86/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/chat-auto-parser-generator.cpp.o
+[87/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/chat-auto-parser-helpers.cpp.o
+[88/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/chat-tts-norm.cpp.o
+[89/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/console.cpp.o
+[90/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/debug.cpp.o
+[91/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/fit.cpp.o
+[92/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/chat-peg-parser.cpp.o
+[93/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/file-lock.cpp.o
+[94/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/imatrix-loader.cpp.o
+[95/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/common.cpp.o
+[96/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/llguidance.cpp.o
+[97/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/hf-cache.cpp.o
+[98/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/json-schema.cpp.o
+[99/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/chat-diff-analyzer.cpp.o
+[100/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/log.cpp.o
+[101/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/download.cpp.o
+[102/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/ngram-cache.cpp.o
+[103/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/json-schema-to-grammar.cpp.o
+[104/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/chat.cpp.o
+[105/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/ngram-map.cpp.o
+[106/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/ngram-mod.cpp.o
+[107/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/reasoning-budget.cpp.o
+[108/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/arg.cpp.o
+[109/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/subproc.cpp.o
+[110/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/unicode.cpp.o
+[111/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/json.cpp.o
+[112/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/trie.cpp.o
+[113/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/sampling.cpp.o
+[114/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/jinja/string.cpp.o
+[115/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/preset.cpp.o
+[116/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/jinja/lexer.cpp.o
+[117/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/peg-parser.cpp.o
+[118/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/jinja/parser.cpp.o
+[119/127] Building CXX object llama.cpp/examples/diffusion/CMakeFiles/llama-diffusion.dir/diffusion.cpp.o
+[120/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/jinja/runtime.cpp.o
+[121/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/jinja/caps.cpp.o
+[122/127] Building CXX object CMakeFiles/llada-token-probe.dir/diffusion-token-probe.cpp.o
+[123/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/speculative.cpp.o
+[124/127] Building CXX object llama.cpp/common/CMakeFiles/llama-common.dir/jinja/value.cpp.o
+[125/127] Linking CXX static library llama.cpp\common\libllama-common.a
+[126/127] Linking CXX static library llama.cpp\examples\diffusion\libllama-diffusion.a
+[127/127] Linking CXX executable llada-token-probe

@@ -1,0 +1,25 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 03:09:27 ==
+lock:   HELD project=llada pid=336 since=2026-12-22 03:09:18 age=1s src=heartbeat
+token:  llada pid=336 at=2026-12-22 03:09:18
+mem:    MemAvailable=5 GB (5607612 kB)
+GATE_STATUS_END
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+adb_start_server_rc=0
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: failed to check server version: cannot connect to daemon
+get_state=error: device '192.168.55.12:5555' not found
+FATAL: configured serial is not device

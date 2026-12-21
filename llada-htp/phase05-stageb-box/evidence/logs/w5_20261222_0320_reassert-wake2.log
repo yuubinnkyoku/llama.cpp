@@ -1,0 +1,27 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 03:19:04 ==
+lock:   HELD project=llada pid=1038 since=2026-12-22 03:18:58 age=1s src=heartbeat
+token:  (none)
+mem:    端末到達不能（adbを確認）
+GATE_STATUS_END
+adb_start_server_rc=0
+get_state_attempt=1 state=error: device '192.168.55.12:5555' not found
+get_state_attempt=2 state=error: device '192.168.55.12:5555' not found
+get_state_attempt=3 state=error: device '192.168.55.12:5555' not found
+get_state_attempt=4 state=error: device '192.168.55.12:5555' not found
+get_state_attempt=5 state=error: device '192.168.55.12:5555' not found
+get_state_attempt=6 state=error: device '192.168.55.12:5555' not found
+List of devices attached
+
+get_state=error: device '192.168.55.12:5555' not found
+FATAL: configured serial is not device

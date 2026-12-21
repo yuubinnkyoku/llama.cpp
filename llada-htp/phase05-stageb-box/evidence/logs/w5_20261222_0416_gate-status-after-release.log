@@ -1,0 +1,14 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+== NPU gate status 2026-12-22 04:27:22 ==
+lock:   free
+token:  (none)
+mem:    MemAvailable=9 GB (10249372 kB)

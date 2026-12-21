@@ -109,6 +109,7 @@ int main(int argc, char ** argv) {
     bool diffusion_greedy     = false;
     bool diffusion_early_stop = false;
     int  diffusion_step_skip  = 0;
+    int  diffusion_step_early_stop = 0;
     int  argc_filtered        = 1;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--diffusion-greedy") == 0) {
@@ -133,6 +134,20 @@ int main(int argc, char ** argv) {
                 LOG_ERR("error: unknown --diffusion-step-skip mode '%s'\n", argv[i]);
                 return 1;
             }
+            continue;
+        }
+        if (strcmp(argv[i], "--diffusion-step-early-stop") == 0) {
+            if (i + 1 >= argc) {
+                LOG_ERR("error: --diffusion-step-early-stop requires a positive k\n");
+                return 1;
+            }
+            i++;
+            int k = atoi(argv[i]);
+            if (k <= 0) {
+                LOG_ERR("error: invalid --diffusion-step-early-stop value '%s'\n", argv[i]);
+                return 1;
+            }
+            diffusion_step_early_stop = k;
             continue;
         }
         argv[argc_filtered++] = argv[i];
@@ -253,6 +268,7 @@ int main(int argc, char ** argv) {
     diff_params.greedy           = diffusion_greedy;
     diff_params.early_stop       = diffusion_early_stop;
     diff_params.step_skip_mode   = diffusion_step_skip;
+    diff_params.step_early_stop  = diffusion_step_early_stop;
 
     diff_params.step_callback           = diffusion_step_callback;
     callback_data cb_data               = { &diff_params, vocab, n_input };
@@ -286,6 +302,9 @@ int main(int argc, char ** argv) {
     }
     if (diff_params.step_skip_mode != 0) {
         LOG_INF("diffusion_params: - %-25s int              = %d\n", "step_skip_mode", diff_params.step_skip_mode);
+    }
+    if (diff_params.step_early_stop != 0) {
+        LOG_INF("diffusion_params: - %-25s int              = %d\n", "step_early_stop", diff_params.step_early_stop);
     }
     LOG_INF("diffusion_params: - %-25s enum             = %d (%s)\n", "schedule", diff_params.schedule, sched_name);
     LOG_INF("diffusion_params: - %-25s f32              = %.3f\n", "temperature", diff_params.temperature);

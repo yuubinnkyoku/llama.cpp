@@ -1,0 +1,32 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 03:14:18 ==
+lock:   HELD project=llada pid=766 since=2026-12-22 03:14:07 age=1s src=heartbeat
+token:  (none)
+mem:    MemAvailable=6 GB (7034080 kB)
+GATE_STATUS_END
+--- before mem
+MemAvailable:    6926384 kB
+SwapFree:        7311264 kB
+--- before focus
+  mCurrentFocus=Window{ac2595d u10 com.perol.play.pixez/com.perol.pixez.MainActivity}
+  mFocusedApp=ActivityRecord{218884561 u10 com.perol.play.pixez/com.perol.pixez.MainActivity t7352}
+--- am kill-all
+rc=0
+--- after mem
+MemAvailable:    9713332 kB
+SwapFree:       10589392 kB
+--- after focus
+  mCurrentFocus=Window{ac2595d u10 com.perol.play.pixez/com.perol.pixez.MainActivity}
+  mFocusedApp=ActivityRecord{218884561 u10 com.perol.play.pixez/com.perol.pixez.MainActivity t7352}
+--- after audio state
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=29376, actions=0, custom actions=[], active item id=-1, error=Bluetooth オーディオは接続を解除されています}

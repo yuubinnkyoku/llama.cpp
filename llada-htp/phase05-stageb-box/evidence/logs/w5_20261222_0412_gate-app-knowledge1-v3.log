@@ -1,0 +1,55 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=10GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 04:13:17 ==
+lock:   HELD project=llada pid=505 since=2026-12-22 04:13:07 age=0s src=heartbeat
+token:  llada pid=505 at=2026-12-22 04:13:07
+mem:    MemAvailable=10 GB (11294508 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+current_user=0
+prompt_id=knowledge1
+uptime_start=13985.83
+--- am start
+Starting: Intent { cmp=com.box.gallery.qwen4/com.box.gallery.llada.LladaActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.box.gallery.qwen4/com.box.gallery.llada.LladaActivity
+TotalTime: 205
+WaitTime: 206
+Complete
+am_start_rc=0
+result_summary_seen_iter=5
+uptime_end=14007.50
+result_found=1
+/sdcard/Android/data/com.box.gallery.qwen4/files/llada-out/llada_native.log: 1 file pulled, 0 skipped. 0.8 MB/s (7566 bytes in 0.009s)
+/sdcard/Android/data/com.box.gallery.qwen4/files/llada-out/last_result.json: 1 file pulled, 0 skipped. 0.2 MB/s (94815 bytes in 0.468s)
+/sdcard/Android/data/com.box.gallery.qwen4/files/llada-out/last_result_summary.txt: 1 file pulled, 0 skipped. 0.0 MB/s (149 bytes in 0.026s)
+--- app summary
+token_hash=68f6ac0ac10ca01bd8f380ac3d490c2cef805744bcf3306dd1554d4f9c6a940f
+n_forward=64
+n_output_tokens=58
+first_eos_position=57
+early_stopped=true
+app_token_hash=68f6ac0ac10ca01bd8f380ac3d490c2cef805744bcf3306dd1554d4f9c6a940f
+cli_reference_hash=68f6ac0ac10ca01bd8f380ac3d490c2cef805744bcf3306dd1554d4f9c6a940f
+app_forward=64
+cli_reference_forward=64
+APP_HASH_MATCH=PASS
+app_force_stopped=0
+--- gate status after
+== NPU gate status 2026-12-22 04:14:09 ==
+lock:   HELD project=llada pid=505 since=2026-12-22 04:13:07 age=2s src=heartbeat
+token:  llada pid=505 at=2026-12-22 04:13:07
+mem:    MemAvailable=10 GB (11246744 kB)

@@ -22,6 +22,7 @@ The diffusion CLI supports various parameters to control the generation process:
 - `--diffusion-greedy`: Use argmax tokens and raw-logit softmax confidence (requires `--temp 0` and `--diffusion-algorithm 4`)
 - `--diffusion-early-stop`: Stop after the block that first contains the EOS token (default: off). The current block is completed first; output includes the first EOS and excludes later tokens. With no EOS in the generation window this gives the same output as the default.
 - `--diffusion-step-skip high-noise|low-noise`: Experimental block transfer schedule (default: uniform). `high-noise` uses an exponent-2 cumulative token-transfer curve (more steps early); `low-noise` uses exponent 0.5 (more steps late). Default-off behavior is unchanged.
+- `--diffusion-step-early-stop <k>`: Experimental greedy block convergence stop (default: off). After a step, if all still-masked positions have the same top-1 prediction for k consecutive steps, commit those predictions and end the block. The default-off path is unchanged.
 
 ### Scheduling Parameters
 Choose one of the following scheduling methods:

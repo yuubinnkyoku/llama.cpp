@@ -1,0 +1,15 @@
+tag=w5_20261222_stageb_k5_r1_code2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=code2
+wall_ms=24710
+mem_before_kb=11389156
+mem_after_kb=11404956
+swapfree_before_kb=11225528
+swapfree_after_kb=11227644
+pswpout_before=8860918
+pswpout_after=8860918
+peak_swap_kb=0
+peak_rss_kb=107528

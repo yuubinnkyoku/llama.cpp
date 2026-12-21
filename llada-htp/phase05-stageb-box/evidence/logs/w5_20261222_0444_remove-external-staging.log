@@ -1,0 +1,31 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 04:45:02 ==
+lock:   HELD project=llada pid=726 since=2026-12-22 04:44:56 age=3s src=heartbeat
+token:  llada pid=726 at=2026-12-22 04:44:56
+mem:    MemAvailable=10 GB (11101364 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- external staging before
+-rw-r----- 1 shell ext_data_rw 3.9G 2026-12-22 03:22 /sdcard/Android/data/com.box.gallery.qwen4/files/llada/iLLaDA-8B-Instruct-IQ4_XS.gguf
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /sdcard/Android/data/com.box.gallery.qwen4/files/llada/iLLaDA-8B-Instruct-IQ4_XS.gguf
+EXTERNAL_STAGING_REMOVED
+--- after
+total 0
+/dev/block/dm-64 454G 445G  8.9G  99% /data/user/0
+MemAvailable:   11068708 kB
+== NPU gate status 2026-12-22 04:45:23 ==
+lock:   HELD project=llada pid=726 since=2026-12-22 04:44:56 age=1s src=heartbeat
+token:  llada pid=726 at=2026-12-22 04:44:56
+mem:    MemAvailable=10 GB (11067912 kB)

@@ -1,0 +1,35 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-22 03:16:06 ==
+lock:   HELD project=llada pid=38 since=2026-12-22 03:15:25 age=3s src=heartbeat
+token:  (none)
+mem:    MemAvailable=9 GB (9682968 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+List of devices attached
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:1
+
+get_state=device
+board_serial=324753221196
+--- recorded original (must not be overwritten now)
+screen_off_timeout=30000
+stay_on_while_plugged_in=0
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: cannot connect to daemon
+* daemon not running; starting now at tcp:5037
+could not read ok from ADB Server
+* failed to start daemon
+adb.exe: cannot connect to daemon
+FATAL: stored original is not 30000/0
