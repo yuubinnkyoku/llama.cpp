@@ -1,0 +1,5 @@
+token_hash=68f6ac0ac10ca01bd8f380ac3d490c2cef805744bcf3306dd1554d4f9c6a940f
+n_forward=64
+n_output_tokens=58
+first_eos_position=57
+early_stopped=true

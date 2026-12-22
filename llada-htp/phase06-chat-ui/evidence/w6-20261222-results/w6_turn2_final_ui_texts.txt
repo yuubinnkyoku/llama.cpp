@@ -1,0 +1,37 @@
+You
+---
+What is the capital of France? Answer with only the city name. The final answer should be short and clear please.
+---
+Model on NPU
+---
+�
+---
+Got it, let's tackle this question: "What is the capital of France?" First, I need to remember that the capital of France is Paris. The user asked for only the city name, short and clear. So the answer is Paris.Paris
+---
+TTFT 15.9s / 3.7 tok/s
+---
+15.9 s
+---
+You
+---
+What is 17 + 25? Answer with only the number. The answer should be short and clear.
+---
+Model on NPU
+---
+�
+---
+Got it, let's see. The question is asking for 17 + 25. First, I need to do the addition. 17 plus 
+---
+TTFT 12.7s / 3.0 tok/s
+---
+12.7 s
+---
+Context
+---
+~128 / 128 tokens
+---
+Type prompt…
+---
+AI Chat
+---
+Oasis

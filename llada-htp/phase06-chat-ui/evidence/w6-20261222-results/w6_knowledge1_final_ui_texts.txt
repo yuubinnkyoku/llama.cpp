@@ -1,0 +1,23 @@
+You
+---
+What is the capital of France? Answer with only the city name. The final answer should be short and clear please.
+---
+Model on NPU
+---
+�
+---
+Got it, let's tackle this question: "What is the capital of France?" First, I need to remember that the capital of France is Paris. The user asked for only the city name, short and clear. So the answer is Paris.Paris
+---
+TTFT 15.9s / 3.7 tok/s
+---
+15.9 s
+---
+Context
+---
+~86 / 128 tokens
+---
+Type prompt…
+---
+AI Chat
+---
+Oasis

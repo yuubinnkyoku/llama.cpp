@@ -1,0 +1,16 @@
+{
+  "box_base": "89842e6",
+  "box_branch": "codex/llada-w6",
+  "box_commit": "d920973",
+  "llama_base": "ba5403d6b",
+  "apk_path": "D:/ghq/github.com/yuubinnkyoku/Box/Android/src/app/build/outputs/apk/release/app-release.apk",
+  "apk_bytes": 215596627,
+  "apk_sha256": "e47a2e10a652e8983e1b14f87023b18ac79a8e58875dab8f22775e7721310102",
+  "versionCode": 55,
+  "versionName": "1.0.13",
+  "package": "com.box.gallery.qwen4",
+  "sdot": 1120,
+  "fixed_probe_sha256": "00151e7b88c1696e296f2dacb2f1123984942fe13532dcf1f600a52c4a7e5229",
+  "actual_serial": "100.108.106.81:5555",
+  "board_serial": "324753221196"
+}

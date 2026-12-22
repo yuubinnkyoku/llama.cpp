@@ -1,0 +1,23 @@
+You
+---
+Say hello in one short sentence. Please answer concisely. Give only the final answer. Do not use Markdown.
+---
+Model on NPU
+---
+�
+---
+Got it, let's tackle this. The user wants a short, concise "hello" sentence without markdown. First, I need to keep it simple and friendly. Maybe something like "Hi there! How can I help you today?" Wait, but does it fit the requirements? Let's check: short sentence, no markdown, final answer. Yeah, that works.Hi there! How can I help you today?
+---
+TTFT 20.5s / 4.4 tok/s
+---
+20.5 s
+---
+Context
+---
+~117 / 128 tokens
+---
+Type prompt…
+---
+AI Chat
+---
+Oasis

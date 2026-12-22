@@ -1,0 +1,29 @@
+# W6 gate status excerpts
+
+All measurement calls were gated with --project llada --min-mem 7. The accepted driver logs contain `[gate] MemAvailable=... >= 7GB OK`; the explicit status snapshots below are from the final cleanup gate and the after-release call.
+
+## final cleanup gate, HELD (w6_20261222_1932_restore-ime-screen.log)
+
+```
+== NPU gate status 2026-12-22 19:06:38 ==
+lock:   HELD project=llada pid=1035 since=2026-12-22 19:06:35 age=1s src=heartbeat
+token:  llada pid=1035 at=2026-12-22 19:06:35
+mem:    MemAvailable=10 GB (10609720 kB)
+```
+
+## after release (w6_20261222_1949_gate-status-after-final.log)
+
+```
+== NPU gate status 2026-12-22 19:15:07 ==
+lock:   free
+token:  (none)
+mem:    MemAvailable=7 GB (8055268 kB)
+```
+
+## accepted math measurement gate line (w6_20261222_1923_driver-math-final.log)
+
+```
+[gate] MemAvailable=9GB >= 7GB OK
+SUMMARY: token_hash=dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a | n_forward=96 | n_output_tokens=67 | first_eos_position=66 | early_stopped=true | 
+HASH_MATCH=PASS dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a
+```

@@ -1,0 +1,23 @@
+You
+---
+What is 17 + 25? Answer with only the number. The answer should be short and clear.
+---
+Model on NPU
+---
+�
+---
+Got it, let's see. The question is asking for 17 + 25. That's a simple addition problem. I just need to add the two numbers together. 17 plus 25 is 42. So the answer should be 42.42
+---
+TTFT 17.8s / 3.8 tok/s
+---
+17.8 s
+---
+Context
+---
+~70 / 128 tokens
+---
+Type prompt…
+---
+AI Chat
+---
+Oasis

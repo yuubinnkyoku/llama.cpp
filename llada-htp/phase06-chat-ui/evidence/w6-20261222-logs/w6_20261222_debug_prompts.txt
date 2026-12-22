@@ -1,0 +1,4 @@
+--- turns=1
+user:len=83:What is 17 + 25? Answer with only the number. The answer should be short and clear.
+--- prompt_len=119
+<[BOS]>user\nWhat is 17 + 25? Answer with only the number. The answer should be short and clear.<[EOS]><[BOS]>assistant\n
