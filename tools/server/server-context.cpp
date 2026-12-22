@@ -28,6 +28,9 @@
 #include <algorithm>
 #include <cstddef>
 #include <cinttypes>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <deque>
 #include <exception>
 #include <memory>
@@ -46,6 +49,68 @@
 #endif
 
 constexpr int HTTP_POLLING_SECONDS = 1;
+
+static bool spec_trace_enabled() {
+    const char * v = std::getenv("LLAMA_SPEC_TRACE");
+    return v != nullptr && v[0] != '\0' && std::strcmp(v, "0") != 0;
+}
+
+static FILE * spec_trace_file() {
+    static FILE * f = nullptr;
+    static bool tried = false;
+    if (!tried) {
+        tried = true;
+        const char * path = std::getenv("LLAMA_SPEC_TRACE_FILE");
+        if (path == nullptr || path[0] == '\0') {
+            path = "llama-spec-trace.txt";
+        }
+        f = std::fopen(path, "a");
+    }
+    return f;
+}
+
+static void spec_trace_logits(
+        llama_context * ctx, int32_t idx, llama_pos pos, int32_t seq_id, const char * mode,
+        llama_token draft_id, int32_t accepted_draft, int32_t n_draft, int32_t n_accepted) {
+    if (!spec_trace_enabled()) {
+        return;
+    }
+    FILE * f = spec_trace_file();
+    if (f == nullptr) {
+        return;
+    }
+    float * logits = llama_get_logits_ith(ctx, idx);
+    if (logits == nullptr) {
+        return;
+    }
+    const llama_vocab * vocab = llama_model_get_vocab(llama_get_model(ctx));
+    const int32_t n_vocab = llama_vocab_n_tokens(vocab);
+    int32_t top1_id = -1;
+    int32_t top2_id = -1;
+    float top1_logit = -INFINITY;
+    float top2_logit = -INFINITY;
+    for (int32_t i = 0; i < n_vocab; ++i) {
+        const float v = logits[i];
+        if (v > top1_logit) {
+            top2_logit = top1_logit;
+            top2_id = top1_id;
+            top1_logit = v;
+            top1_id = i;
+        } else if (v > top2_logit) {
+            top2_logit = v;
+            top2_id = i;
+        }
+    }
+    static std::atomic<uint64_t> step{0};
+    const uint64_t s = step.fetch_add(1, std::memory_order_relaxed);
+    std::fprintf(f,
+            "step=%" PRIu64 " pos=%d seq=%d mode=%s top1_id=%d top1_logit=%.9g"
+            " top2_id=%d top2_logit=%.9g draft_id=%d accepted_draft=%d n_draft=%d n_accepted=%d\n",
+            s, (int) pos, seq_id, mode, (int) top1_id, (double) top1_logit,
+            (int) top2_id, (double) top2_logit, (int) draft_id,
+            accepted_draft, n_draft, n_accepted);
+    std::fflush(f);
+}
 
 static common_speculative_output_limits server_output_limits(const common_params & params) {
     if (!params.mmproj.path.empty()) {
@@ -5294,6 +5359,9 @@ private:
                 id = common_sampler_sample(slot.smpl.get(), slot.ctx_tgt, tok_idx);
             }
 
+            spec_trace_logits(slot.ctx_tgt, tok_idx, slot.prompt.tokens.pos_next() - 1,
+                    slot.id, "plain", LLAMA_TOKEN_NULL, -1, 0, 0);
+
             slot.i_batch = -1;
 
             common_sampler_accept(slot.smpl.get(), id, true);
@@ -5373,6 +5441,18 @@ private:
                 }
 
                 GGML_ASSERT(accepted.size() >= 1);
+
+                const llama_pos trace_pos0 = slot.prompt.tokens.pos_next() - (llama_pos) n_draft - 1;
+                const int32_t trace_n_accepted = (int32_t) accepted.size() - 1;
+                for (size_t i = 0; i < accepted.size(); ++i) {
+                    const llama_token trace_draft_id =
+                            i < n_draft ? slot.spec_draft[i] : LLAMA_TOKEN_NULL;
+                    const int32_t trace_accepted_draft =
+                            i + 1 < accepted.size() ? 1 : 0;
+                    spec_trace_logits(slot.ctx_tgt, spec_i_batch[i], trace_pos0 + (llama_pos) i,
+                            slot.id, "spec", trace_draft_id, trace_accepted_draft,
+                            (int32_t) n_draft, trace_n_accepted);
+                }
 
                 const uint32_t n_rollback = slot.spec_draft.size() + 1 - accepted.size();
 
