@@ -1,0 +1,15 @@
+tag=w7_20261222_s_r32_rr2_off_math
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math
+wall_ms=25630
+mem_before_kb=11037920
+mem_after_kb=10935136
+swapfree_before_kb=10724224
+swapfree_after_kb=10735760
+pswpout_before=42610991
+pswpout_after=42610991
+peak_swap_kb=0
+peak_rss_kb=482000

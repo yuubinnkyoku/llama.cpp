@@ -1,0 +1,15 @@
+tag=w7_20261222_q_r32_on_r2_dialogue2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=dialogue2
+wall_ms=32800
+mem_before_kb=10661692
+mem_after_kb=10413616
+swapfree_before_kb=10613092
+swapfree_after_kb=10630400
+pswpout_before=41936606
+pswpout_after=41936606
+peak_swap_kb=0
+peak_rss_kb=361212

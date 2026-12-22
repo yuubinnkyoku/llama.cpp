@@ -1,0 +1,15 @@
+tag=w7_20261222_q_r32_on_r1_code2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=code2
+wall_ms=32850
+mem_before_kb=10280348
+mem_after_kb=6713860
+swapfree_before_kb=10529048
+swapfree_after_kb=10585164
+pswpout_before=41971103
+pswpout_after=41971103
+peak_swap_kb=0
+peak_rss_kb=418324

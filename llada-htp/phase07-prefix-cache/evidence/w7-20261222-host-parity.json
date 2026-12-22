@@ -1,0 +1,95 @@
+{
+  "checks": {
+    "off_hash_equals_w2_reference": true,
+    "r1_hash_equals_w2_reference": true,
+    "r1_output_tokens_equal_off": true,
+    "r1_input_tokens_equal_off": true,
+    "r1_step_tokens_equal_off": true,
+    "r1_greedy_selections_equal_off": true,
+    "r1_greedy_candidates_equal_off": true,
+    "r1_n_forward_equal_off": true,
+    "iq4_off_hash_equals_reference": true,
+    "iq4_r1_hash_equals_off": true,
+    "iq4_r1_output_tokens_equal_off": true,
+    "iq4_r1_step_tokens_equal_off": true,
+    "iq4_r1_greedy_selections_equal_off": true,
+    "iq4_r1_greedy_candidates_equal_off": true,
+    "iq4_r1_n_forward_equal_off": true,
+    "r1_all_refresh_9_calls": true,
+    "r32_has_active_forward": true,
+    "iq4_r1_all_refresh_9_calls": true
+  },
+  "all_checks_pass": true,
+  "w2_trajectory_observations_not_a_w7_criterion": {
+    "off_matches_w2_step_tokens": false,
+    "off_matches_w2_greedy_selections": false,
+    "r1_matches_w2_step_tokens": false,
+    "r1_matches_w2_greedy_selections": false
+  },
+  "host_off": {
+    "hash": "8a24eb62cb7ce6084bc1104ec447ff82fc946ec0f14f1d460bf5cb5d7583e4c6",
+    "n_input": 32,
+    "n_generated": 64,
+    "n_forward": 9,
+    "step_count": 9,
+    "selection_count": 8
+  },
+  "host_r1": {
+    "hash": "8a24eb62cb7ce6084bc1104ec447ff82fc946ec0f14f1d460bf5cb5d7583e4c6",
+    "n_input": 32,
+    "n_forward": 9,
+    "step_count": 9,
+    "selection_count": 8,
+    "stats": {
+      "R": 1,
+      "refresh_calls": 9,
+      "refresh_rows": 576,
+      "refresh_time_ms": 51522.416,
+      "active_calls": 0,
+      "active_rows": 0,
+      "active_time_ms": 0.0,
+      "graph_reused": 8,
+      "graph_reallocs_same": 0,
+      "graph_reallocs_diff": 0
+    }
+  },
+  "host_r32_smoke": {
+    "hash": "f99788171063d18831a93fbd695ccb42d726a30fc713043afa2da12b50b49234",
+    "n_forward": 9,
+    "stats": {
+      "R": 32,
+      "refresh_calls": 2,
+      "refresh_rows": 128,
+      "refresh_time_ms": 12877.076,
+      "active_calls": 7,
+      "active_rows": 224,
+      "active_time_ms": 20385.157,
+      "graph_reused": 6,
+      "graph_reallocs_same": 0,
+      "graph_reallocs_diff": 0
+    },
+    "changed_as_expected": true
+  },
+  "host_iq4xs_off": {
+    "hash": "8a24eb62cb7ce6084bc1104ec447ff82fc946ec0f14f1d460bf5cb5d7583e4c6",
+    "n_input": 32,
+    "n_forward": 9
+  },
+  "host_iq4xs_r1": {
+    "hash": "8a24eb62cb7ce6084bc1104ec447ff82fc946ec0f14f1d460bf5cb5d7583e4c6",
+    "n_input": 32,
+    "n_forward": 9,
+    "stats": {
+      "R": 1,
+      "refresh_calls": 9,
+      "refresh_rows": 576,
+      "refresh_time_ms": 50114.811,
+      "active_calls": 0,
+      "active_rows": 0,
+      "active_time_ms": 0.0,
+      "graph_reused": 8,
+      "graph_reallocs_same": 0,
+      "graph_reallocs_diff": 0
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "quality": {
+    "log": "D:\\llada-w0\\logs\\w7_20261223_0221_quality-r32.log",
+    "snapshot_blocks": 48,
+    "before": 24,
+    "after": 24,
+    "bad": 0,
+    "all_held_llada": true
+  },
+  "paired": {
+    "log": "D:\\llada-w0\\logs\\w7_20261223_0239_paired-r32.log",
+    "snapshot_blocks": 64,
+    "before": 32,
+    "after": 32,
+    "bad": 0,
+    "all_held_llada": true
+  }
+}

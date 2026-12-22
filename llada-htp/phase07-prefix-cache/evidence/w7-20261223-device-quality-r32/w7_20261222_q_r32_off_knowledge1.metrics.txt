@@ -1,0 +1,15 @@
+tag=w7_20261222_q_r32_off_knowledge1
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=knowledge1
+wall_ms=20460
+mem_before_kb=10273836
+mem_after_kb=10249884
+swapfree_before_kb=10666900
+swapfree_after_kb=10678860
+pswpout_before=41971103
+pswpout_after=41971103
+peak_swap_kb=0
+peak_rss_kb=331692

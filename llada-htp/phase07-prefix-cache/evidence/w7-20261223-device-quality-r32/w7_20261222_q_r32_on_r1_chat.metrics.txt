@@ -1,0 +1,15 @@
+tag=w7_20261222_q_r32_on_r1_chat
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=chat
+wall_ms=29650
+mem_before_kb=9923604
+mem_after_kb=7038404
+swapfree_before_kb=10554768
+swapfree_after_kb=10538172
+pswpout_before=41604439
+pswpout_after=41613646
+peak_swap_kb=0
+peak_rss_kb=107240

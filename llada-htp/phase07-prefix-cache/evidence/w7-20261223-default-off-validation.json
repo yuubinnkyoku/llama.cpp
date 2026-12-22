@@ -1,0 +1,14 @@
+{
+  "run": "w7_20261222_default_off_math",
+  "hash": "3bc4772c4c3dc4ab7f165d36c577e29b43796fa76661178c58e295a3143c279e",
+  "expected_hash": "3bc4772c4c3dc4ab7f165d36c577e29b43796fa76661178c58e295a3143c279e",
+  "hash_match": true,
+  "n_input": 32,
+  "n_forward": 129,
+  "n_output_tokens": 128,
+  "first_eos_position": 66,
+  "early_stopped": false,
+  "rc": 0,
+  "wall_ms": 26580,
+  "peak_swap_kb": 0
+}
