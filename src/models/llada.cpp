@@ -87,7 +87,14 @@ llama_model_llada::graph::graph(const llm_graph_params & params) : llm_graph_con
     ggml_tensor * inp_pos = build_inp_pos();
 
     // Non-causal attention for diffusion
-    auto * inp_attn = build_attn_inp_no_cache();
+    const bool use_kv_cache = cparams.diffusion_prefix_cache;
+    llm_graph_input_attn_no_cache * inp_attn_no_cache = nullptr;
+    llm_graph_input_attn_kv * inp_attn_kv = nullptr;
+    if (use_kv_cache) {
+        inp_attn_kv = build_attn_inp_kv();
+    } else {
+        inp_attn_no_cache = build_attn_inp_no_cache();
+    }
 
     ggml_tensor * inp_out_ids = build_inp_out_ids();
 
@@ -111,9 +118,15 @@ llama_model_llada::graph::graph(const llm_graph_params & params) : llm_graph_con
             cb(Kcur, "Kcur", il);
             cb(Vcur, "Vcur", il);
 
-            cur = build_attn(inp_attn,
-                    model.layers[il].wo, NULL,
-                    Qcur, Kcur, Vcur, nullptr, nullptr, nullptr, 1.0f / sqrtf(float(n_embd_head)), il);
+            if (use_kv_cache) {
+                cur = build_attn(inp_attn_kv,
+                        model.layers[il].wo, NULL,
+                        Qcur, Kcur, Vcur, nullptr, nullptr, nullptr, 1.0f / sqrtf(float(n_embd_head)), il);
+            } else {
+                cur = build_attn(inp_attn_no_cache,
+                        model.layers[il].wo, NULL,
+                        Qcur, Kcur, Vcur, nullptr, nullptr, nullptr, 1.0f / sqrtf(float(n_embd_head)), il);
+            }
         }
         if (il == n_layer - 1 && inp_out_ids) {
             cur   = ggml_get_rows(ctx0, cur, inp_out_ids);

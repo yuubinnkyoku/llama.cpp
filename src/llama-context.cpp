@@ -5,6 +5,7 @@
 #include "llama-graph.h"
 #include "llama-impl.h"
 #include "llama-batch.h"
+#include "llama-kv-cache.h"
 #include "llama-io.h"
 #include "llama-memory.h"
 #include "llama-mmap.h"
@@ -386,7 +387,21 @@ llama_context::llama_context(
 
     cparams.op_offload     = params.op_offload;
     cparams.kv_unified     = params.kv_unified;
+    cparams.diffusion_prefix_cache = params.diffusion_prefix_cache;
     cparams.kv_quantized   = ggml_is_quantized(params.type_k) || ggml_is_quantized(params.type_v);
+
+    if (cparams.diffusion_prefix_cache) {
+        if (model.arch != LLM_ARCH_LLADA) {
+            throw std::runtime_error("diffusion_prefix_cache is only supported by the LLaDA architecture");
+        }
+        if (cparams.causal_attn) {
+            throw std::runtime_error("diffusion_prefix_cache requires non-causal attention");
+        }
+        if (cparams.n_seq_max != 1) {
+            throw std::runtime_error("diffusion_prefix_cache requires n_seq_max == 1");
+        }
+    }
+    balloc->allow_reused_positions = cparams.diffusion_prefix_cache;
 
     // the Hy4 flash pools gather their members from a single KV stream
     if (model.arch == LLM_ARCH_HY_V4_FLASH && !cparams.kv_unified && cparams.n_seq_max > 1) {
@@ -570,6 +585,13 @@ llama_context::llama_context(
         };
 
         memory.reset(model.create_memory(params_mem, cparams));
+        if (!memory && cparams.diffusion_prefix_cache) {
+            memory.reset(new llama_kv_cache(
+                    model, model.no_alloc(), hparams, params.type_k, params.type_v,
+                    !cparams.flash_attn, cparams.offload_kqv, cparams.kv_unified,
+                    cparams.n_ctx_seq, cparams.n_seq_max, hparams.n_swa, hparams.swa_type,
+                    nullptr, nullptr, nullptr, nullptr));
+        }
     }
 
     // init backends
@@ -4546,6 +4568,7 @@ llama_context_params llama_context_default_params() {
         /*.op_offload                  =*/ true,
         /*.swa_full                    =*/ true,
         /*.kv_unified                  =*/ false,
+        /*.diffusion_prefix_cache      =*/ false,
         /*.sampler                     =*/ nullptr,
         /*.n_sampler                   =*/ 0,
         /*.ctx_other                   =*/ nullptr,

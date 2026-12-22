@@ -108,8 +108,10 @@ int main(int argc, char ** argv) {
 
     bool diffusion_greedy     = false;
     bool diffusion_early_stop = false;
+    bool diffusion_prefix_cache = false;
     int  diffusion_step_skip  = 0;
     int  diffusion_step_early_stop = 0;
+    int  diffusion_cache_refresh = 1;
     int  argc_filtered        = 1;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--diffusion-greedy") == 0) {
@@ -118,6 +120,23 @@ int main(int argc, char ** argv) {
         }
         if (strcmp(argv[i], "--diffusion-early-stop") == 0) {
             diffusion_early_stop = true;
+            continue;
+        }
+        if (strcmp(argv[i], "--diffusion-prefix-cache") == 0) {
+            diffusion_prefix_cache = true;
+            continue;
+        }
+        if (strcmp(argv[i], "--diffusion-cache-refresh") == 0) {
+            if (i + 1 >= argc) {
+                LOG_ERR("error: --diffusion-cache-refresh requires a positive integer\n");
+                return 1;
+            }
+            i++;
+            diffusion_cache_refresh = atoi(argv[i]);
+            if (diffusion_cache_refresh <= 0) {
+                LOG_ERR("error: invalid --diffusion-cache-refresh value '%s'\n", argv[i]);
+                return 1;
+            }
             continue;
         }
         if (strcmp(argv[i], "--diffusion-step-skip") == 0) {
@@ -198,6 +217,7 @@ int main(int argc, char ** argv) {
     ctx_params.no_perf              = params.no_perf;
     ctx_params.type_k               = params.cache_type_k;
     ctx_params.type_v               = params.cache_type_v;
+    ctx_params.diffusion_prefix_cache = diffusion_prefix_cache;
 
     llama_context * ctx = llama_init_from_model(model, ctx_params);
     if (!ctx) {
@@ -269,6 +289,8 @@ int main(int argc, char ** argv) {
     diff_params.early_stop       = diffusion_early_stop;
     diff_params.step_skip_mode   = diffusion_step_skip;
     diff_params.step_early_stop  = diffusion_step_early_stop;
+    diff_params.prefix_cache         = diffusion_prefix_cache;
+    diff_params.prefix_cache_refresh = diffusion_cache_refresh;
 
     diff_params.step_callback           = diffusion_step_callback;
     callback_data cb_data               = { &diff_params, vocab, n_input };
@@ -305,6 +327,10 @@ int main(int argc, char ** argv) {
     }
     if (diff_params.step_early_stop != 0) {
         LOG_INF("diffusion_params: - %-25s int              = %d\n", "step_early_stop", diff_params.step_early_stop);
+    }
+    if (diff_params.prefix_cache) {
+        LOG_INF("diffusion_params: - %-25s int              = %d\n", "prefix_cache_refresh", diff_params.prefix_cache_refresh);
+        LOG_INF("diffusion_params: - %-25s bool             = true\n", "prefix_cache");
     }
     LOG_INF("diffusion_params: - %-25s enum             = %d (%s)\n", "schedule", diff_params.schedule, sched_name);
     LOG_INF("diffusion_params: - %-25s f32              = %.3f\n", "temperature", diff_params.temperature);

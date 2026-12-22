@@ -23,6 +23,8 @@ The diffusion CLI supports various parameters to control the generation process:
 - `--diffusion-early-stop`: Stop after the block that first contains the EOS token (default: off). The current block is completed first; output includes the first EOS and excludes later tokens. With no EOS in the generation window this gives the same output as the default.
 - `--diffusion-step-skip high-noise|low-noise`: Experimental block transfer schedule (default: uniform). `high-noise` uses an exponent-2 cumulative token-transfer curve (more steps early); `low-noise` uses exponent 0.5 (more steps late). Default-off behavior is unchanged.
 - `--diffusion-step-early-stop <k>`: Experimental greedy block convergence stop (default: off). After a step, if all still-masked positions have the same top-1 prediction for k consecutive steps, commit those predictions and end the block. The default-off path is unchanged.
+- `--diffusion-prefix-cache`: Experimental LLaDA-only block-wise prefix KV cache (default: off). A block starts with one full-canvas forward; the other steps recompute only the active block and read the frozen prefix K/V. Requires block-based scheduling, non-causal attention and `shift_logits=false`.
+- `--diffusion-cache-refresh <R>`: Refresh the full-canvas prefix KV cache every R steps of a block (default: 1). R=1 uses the full-canvas forward every step. Only used with `--diffusion-prefix-cache`.
 
 ### Scheduling Parameters
 Choose one of the following scheduling methods:

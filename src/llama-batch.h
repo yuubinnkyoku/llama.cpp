@@ -203,6 +203,9 @@ public:
     llama_pos seq_pos_min(llama_seq_id seq_id) const;
     llama_pos seq_pos_max(llama_seq_id seq_id) const;
 
+    // LLaDA prefix cache reuses active-block positions that were removed from the KV cache.
+    bool allow_reused_positions = false;
+
     // call once before splitting the batch to reset the internal state
     void split_reset();
 

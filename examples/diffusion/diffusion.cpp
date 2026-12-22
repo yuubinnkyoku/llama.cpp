@@ -155,6 +155,25 @@ void diffusion_generate(llama_context *          ctx,
         return;
     }
 
+    if (params.prefix_cache) {
+        if (params.schedule != DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED || params.block_length <= 0) {
+            LOG_ERR("diffusion_generate: prefix cache requires block-based scheduling\n");
+            return;
+        }
+        if (params.prefix_cache_refresh < 1) {
+            LOG_ERR("diffusion_generate: prefix cache requires a positive refresh interval\n");
+            return;
+        }
+        if (params.cfg_scale > 0.0f) {
+            LOG_ERR("diffusion_generate: prefix cache does not support CFG\n");
+            return;
+        }
+        if (params.shift_logits) {
+            LOG_ERR("diffusion_generate: prefix cache requires shift_logits=false\n");
+            return;
+        }
+    }
+
     const llama_model * model = llama_get_model(ctx);
     const llama_token   eos_token = llama_vocab_eos(llama_model_get_vocab(model));
 
@@ -165,6 +184,11 @@ void diffusion_generate(llama_context *          ctx,
     std::mt19937 rng(params.seed);
 
     llama_set_causal_attn(ctx, false);
+    llama_memory_t memory = params.prefix_cache ? llama_get_memory(ctx) : nullptr;
+    if (params.prefix_cache && memory == nullptr) {
+        LOG_ERR("diffusion_generate: prefix cache requires a context memory\n");
+        return;
+    }
 
     int32_t n_vocab = llama_vocab_n_tokens(llama_model_get_vocab(model));
 
@@ -222,6 +246,15 @@ void diffusion_generate(llama_context *          ctx,
     int32_t step_early_stop_tokens = 0;
     std::vector<int32_t> step_early_stable(params.max_length, 0);
     std::vector<int32_t> step_early_prev(params.max_length, -1);
+    int64_t prefix_refresh_calls = 0;
+    int64_t prefix_active_calls  = 0;
+    int64_t prefix_refresh_rows  = 0;
+    int64_t prefix_active_rows   = 0;
+    int64_t prefix_refresh_us    = 0;
+    int64_t prefix_active_us     = 0;
+    if (params.prefix_cache) {
+        llama_perf_context_reset(ctx);
+    }
 
     for (int block_num = 0; block_num < num_blocks; block_num++) {
         int32_t block_start = (params.schedule == DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED) ? n_input + block_num * params.block_length : 0;
@@ -270,10 +303,32 @@ void diffusion_generate(llama_context *          ctx,
                 }
             }
 
+            bool    prefix_refresh = false;
+            int32_t prefix_rows    = 0;
+            if (params.prefix_cache) {
+                prefix_refresh = (step % params.prefix_cache_refresh) == 0;
+                if (prefix_refresh) {
+                    llama_memory_clear(memory, true);
+                    prefix_rows = params.max_length;
+                } else {
+                    if (!llama_memory_seq_rm(memory, 0, block_start, block_end)) {
+                        LOG_ERR("diffusion prefix-cache: failed to remove active positions\n");
+                        break;
+                    }
+                    prefix_rows = block_end - block_start;
+                }
+            }
+
             // Setup batch
             batch.clear();
-            for (int32_t i = 0; i < params.max_length; i++) {
-                batch.add(output_tokens[i], i, 0, true);
+            if (params.prefix_cache && !prefix_refresh) {
+                for (int32_t i = block_start; i < block_end; i++) {
+                    batch.add(output_tokens[i], i, 0, true);
+                }
+            } else {
+                for (int32_t i = 0; i < params.max_length; i++) {
+                    batch.add(output_tokens[i], i, 0, true);
+                }
             }
 
             float * logits = nullptr;
@@ -311,7 +366,20 @@ void diffusion_generate(llama_context *          ctx,
                 }
                 logits = cond_logits_buffer.data();
             } else {
+                int64_t prefix_forward_start = params.prefix_cache ? ggml_time_us() : 0;
                 int ret = llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch.get());
+                if (params.prefix_cache) {
+                    const int64_t elapsed = ggml_time_us() - prefix_forward_start;
+                    if (prefix_refresh) {
+                        prefix_refresh_calls++;
+                        prefix_refresh_rows += prefix_rows;
+                        prefix_refresh_us += elapsed;
+                    } else {
+                        prefix_active_calls++;
+                        prefix_active_rows += prefix_rows;
+                        prefix_active_us += elapsed;
+                    }
+                }
                 if (ret != 0) {
                     LOG_ERR("%s: failed to decode at step %d, ret = %d\n", __func__, global_step, ret);
                     break;
@@ -327,6 +395,9 @@ void diffusion_generate(llama_context *          ctx,
             auto get_logits_for_pos = [&](int32_t pos) -> const float * {
                 if (params.shift_logits) {
                     return pos == 0 ? logits : logits + (pos - 1) * n_vocab;
+                }
+                if (params.prefix_cache && !prefix_refresh) {
+                    return logits + (pos - block_start) * n_vocab;
                 }
                 return logits + pos * n_vocab;
             };
@@ -563,6 +634,17 @@ void diffusion_generate(llama_context *          ctx,
     if (params.step_early_stop > 0) {
         LOG_INF("diffusion step early stop summary: k=%d blocks=%d finalized_tokens=%d\n",
                 params.step_early_stop, step_early_stop_blocks, step_early_stop_tokens);
+    }
+    if (params.prefix_cache) {
+        const llama_perf_context_data perf = llama_perf_context(ctx);
+        LOG_INF("diffusion prefix-cache stats: R=%d refresh_calls=%lld refresh_rows=%lld refresh_time_ms=%.3f "
+                "active_calls=%lld active_rows=%lld active_time_ms=%.3f "
+                "graph_reused=%d graph_reallocs_same=%d graph_reallocs_diff=%d\n",
+                params.prefix_cache_refresh,
+                (long long) prefix_refresh_calls, (long long) prefix_refresh_rows, prefix_refresh_us / 1000.0,
+                (long long) prefix_active_calls, (long long) prefix_active_rows, prefix_active_us / 1000.0,
+                perf.n_reused, perf.n_reallocs_same, perf.n_reallocs_diff);
+        llama_memory_clear(memory, true);
     }
     LOG_INF("\ntotal time: %0.2fms, time per step: %0.2fms, sampling time per step: %0.2fms\n",
             total_time / 1000.0,

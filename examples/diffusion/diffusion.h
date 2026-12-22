@@ -74,6 +74,9 @@ struct diffusion_params {
     int32_t step_skip_mode   = 0;      // 0 = uniform, 1 = high-noise first, 2 = low-noise first
     int32_t step_early_stop  = 0;      // 0 = off, k >= 1 = stop after k stable masked predictions
 
+    bool    prefix_cache         = false; // LLaDA-only frozen prefix KV cache
+    int32_t prefix_cache_refresh = 1;     // refresh the full canvas every R steps
+
     int32_t max_length = 0;            // Maximum sequence length
 };
 
