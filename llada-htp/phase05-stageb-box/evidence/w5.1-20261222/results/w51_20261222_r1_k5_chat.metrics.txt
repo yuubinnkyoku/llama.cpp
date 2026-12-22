@@ -1,0 +1,15 @@
+tag=w51_20261222_r1_k5_chat
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=chat
+wall_ms=22560
+mem_before_kb=10280996
+mem_after_kb=6743612
+swapfree_before_kb=10258456
+swapfree_after_kb=10310420
+pswpout_before=13680899
+pswpout_after=13680899
+peak_swap_kb=0
+peak_rss_kb=577376

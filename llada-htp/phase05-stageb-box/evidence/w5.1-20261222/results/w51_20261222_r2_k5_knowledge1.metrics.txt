@@ -1,0 +1,15 @@
+tag=w51_20261222_r2_k5_knowledge1
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=knowledge1
+wall_ms=23680
+mem_before_kb=10296860
+mem_after_kb=8750676
+swapfree_before_kb=10716212
+swapfree_after_kb=10719228
+pswpout_before=13742782
+pswpout_after=13742782
+peak_swap_kb=0
+peak_rss_kb=134420

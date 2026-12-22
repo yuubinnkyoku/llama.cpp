@@ -1,0 +1,15 @@
+tag=w51_20261222_r1_off_code
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=code
+wall_ms=26630
+mem_before_kb=10406056
+mem_after_kb=10393364
+swapfree_before_kb=10134024
+swapfree_after_kb=10205916
+pswpout_before=13680899
+pswpout_after=13680899
+peak_swap_kb=0
+peak_rss_kb=283528
