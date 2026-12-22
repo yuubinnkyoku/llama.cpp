@@ -1,0 +1,10 @@
+{
+  "head": "c277d08d707603d4c5c0a8fa56fc7086833f6302",
+  "w7_status": "blocked at Task A precondition; no source edits",
+  "precondition_full_canvas": "confirmed: params.max_length=n_ubatch=160 every step; batch.add all 160 tokens",
+  "kv_cache_graph": "absent: src/models/llada.cpp calls build_attn_inp_no_cache() and build_attn(no_cache); src/llama-graph.cpp says there is no KV cache",
+  "scope_blocker": "A KV-cache-capable LLaDA graph requires src/models/llada.cpp or src/llama-graph.cpp (and likely context API) changes, outside the allowed examples/diffusion-only scope",
+  "sdot": 1120,
+  "sdot_lib_sha": "84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26",
+  "gate_status_at_204050": "free / none / MemAvailable 6GB (6514584 kB)"
+}
