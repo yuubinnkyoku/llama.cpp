@@ -92,6 +92,7 @@ size_t opt_vmem       = HTP_OP_MAX_VMEM_DEFAULT;  // max available va space for 
 int    opt_etm        = 0;
 int    opt_verbose    = 0;
 int    opt_profile    = 0; // profiling mode (0-disabled, 1-basic, 2-pmu)
+bool   opt_htp_op_timing = false;
 bool   opt_hostbuf    = true;
 bool   opt_dma64      = false;
 int    opt_power_mode = HTP_POWER_MODE_BURST; // DCVS/HMX power profile requested at session start
@@ -2712,6 +2713,7 @@ static void ggml_hexagon_graph_append_opnode(
 
 static ggml_status ggml_backend_hexagon_graph_compute(ggml_backend_t backend, ggml_cgraph * graph) {
     auto sess = static_cast<ggml_hexagon_session *>(backend->context);
+    const int64_t htp_op_timing_t0 = opt_htp_op_timing ? ggml_time_us() : 0;
 
     if (sess->last_error > HTP_STATUS_OK) {
         return GGML_STATUS_FAILED;
@@ -2765,11 +2767,17 @@ static ggml_status ggml_backend_hexagon_graph_compute(ggml_backend_t backend, gg
         return GGML_STATUS_FAILED;
     }
 
+    if (opt_htp_op_timing) {
+        GGML_LOG_INFO("ggml-hex: %s HTP_OP_TIMING graph_compute_us=%" PRId64 " nodes=%d\n",
+                sess->c_name(), ggml_time_us() - htp_op_timing_t0, graph->n_nodes);
+    }
+
     return GGML_STATUS_SUCCESS;
 }
 
 static void ggml_backend_hexagon_synchronize(ggml_backend_t backend) {
     auto sess = static_cast<ggml_hexagon_session *>(backend->context);
+    const int64_t htp_op_timing_t0 = opt_htp_op_timing ? ggml_time_us() : 0;
 
     HEX_VERBOSE("ggml-hex: %s synchronize\n", sess->c_name());
 
@@ -2777,6 +2785,10 @@ static void ggml_backend_hexagon_synchronize(ggml_backend_t backend) {
     sess->flush_sync();
     if (sess->last_error > HTP_STATUS_OK) {
         GGML_ABORT("ggml-hex: %s synchronize failed : dsp-error %s\n", sess->c_name(), status_to_str(sess->last_error));
+    }
+    if (opt_htp_op_timing) {
+        GGML_LOG_INFO("ggml-hex: %s HTP_OP_TIMING synchronize_us=%" PRId64 "\n",
+                sess->c_name(), ggml_time_us() - htp_op_timing_t0);
     }
 }
 
@@ -4065,6 +4077,13 @@ static void ggml_hexagon_init(ggml_backend_reg * reg) {
         if (opt_profile == 1) opt_pmu_evt = {};
         GGML_LOG_INFO("ggml-hex: Profiling mode %u : pmu-evt [ %s ]\n", opt_profile,
                 vec_to_str<uint32_t, 16>(opt_pmu_evt).c_str());
+    }
+
+    const char * str_htp_op_timing = getenv("GGML_HTP_OP_TIMING");
+    opt_htp_op_timing = str_htp_op_timing != nullptr && atoi(str_htp_op_timing) != 0;
+    if (opt_htp_op_timing && opt_profile == 0) {
+        opt_profile = 1;
+        GGML_LOG_INFO("ggml-hex: HTP_OP_TIMING enabled (uses existing profile mode 1)\n");
     }
 
     reg->context = new ggml_hexagon_registry(reg);

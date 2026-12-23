@@ -28,6 +28,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cinttypes>
+#include <cstdlib>
 #include <deque>
 #include <exception>
 #include <memory>
@@ -874,6 +875,11 @@ struct server_slot {
         }
 
         common_speculative_print_stats(spec);
+
+        const char * htp_op_timing = std::getenv("GGML_HTP_OP_TIMING");
+        if (htp_op_timing != nullptr && std::atoi(htp_op_timing) != 0) {
+            common_perf_print(ctx_tgt, smpl.get());
+        }
     }
 
     json to_json(bool only_metrics = false) const {
