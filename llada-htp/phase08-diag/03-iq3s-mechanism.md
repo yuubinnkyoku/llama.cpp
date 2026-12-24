@@ -143,4 +143,3 @@
 - [w82-20261225-repack-bytes.json](evidence/w82-20261225-repack-bytes.json): tile形式、被覆、225重みの内訳と総bytes、比、コード引用、ソースSHA256。
 - スクリプト: [15_w82_mem_analysis.py](scripts/15_w82_mem_analysis.py), [16_w82_repack_bytes.py](scripts/16_w82_repack_bytes.py)。
 - 入力: [W8.1 session analysis](evidence/w81-20261224-session-analysis.json), [W8.1 IQ3_S census](evidence/w81-20261224-iq3s-type-census.json), [W8 IQ4_XS census](evidence/w8-20261223-type-census.json), および [W8.1 run5 device evidence](evidence/w81-20261224-device-run5/) の4本の `clock_mem.tsv` とログ。
-
