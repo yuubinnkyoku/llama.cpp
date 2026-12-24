@@ -1,0 +1,424 @@
+{
+  "analysis": "W8.2 Task B static repack tile format and repacked byte accounting",
+  "git_head": "2aa722eb2f6ed3ca8e36203771267156fa25a81a",
+  "inputs": {
+    "w81_census": "llada-htp\\phase08-diag\\evidence\\w81-20261224-iq3s-type-census.json",
+    "w8_census": "llada-htp\\phase08-diag\\evidence\\w8-20261223-type-census.json",
+    "session_analysis": "llada-htp\\phase08-diag\\evidence\\w81-20261224-session-analysis.json"
+  },
+  "source_sha256": {
+    "ggml/src/ggml-hexagon/htp-repack.cpp": "b8b226775e912bce5f20c4d4b4f6164b0891ba9ce75aa6573e730d8a13e13a07",
+    "ggml/src/ggml-hexagon/htp-repack.h": "2731c9da8d8012b97cc1152e7845bf2e986b335c735299ea76784add5e6b7fa2",
+    "ggml/src/ggml-hexagon/htp/htp-tensor.h": "469809f55707bf9ecd9145bee883149cde5391e60fe18b351131306a3396b3ab",
+    "ggml/src/ggml-common.h": "3ac6eed12695ceea1acd18f556845023a45f92f6ce0530c18c70bb10450207ea"
+  },
+  "tile_layouts": {
+    "IQ3_S": {
+      "tile_bytes": 456,
+      "constant": "HTP_TENSOR_TILE_SIZE_IQ3_S",
+      "rows": 32,
+      "k": 32,
+      "format": "8 planes x 32 B grid indices + 32 rows x 4 B signs + 32 rows x 1 B index high bits + 32 B scales + 4 FP16 d",
+      "field_offsets": {
+        "qs": 0,
+        "signs": 256,
+        "d": 384,
+        "qh": 392,
+        "scales": 424
+      },
+      "layout_bytes": {
+        "grid_indices_qs": 256,
+        "signs": 128,
+        "index_high_bits_qh": 32,
+        "scale_bytes": 32,
+        "fp16_d": 8
+      },
+      "expanded_to_w8a8": false
+    },
+    "IQ4_XS": {
+      "tile_bytes": 576,
+      "constant": "HTP_TENSOR_TILE_SIZE_IQ4_NL",
+      "rows": 32,
+      "k": 32,
+      "format": "4 planes x 128 B 4-bit nibble indices (bit-pair rearrangement) + 32 rows x FP16 scale",
+      "field_offsets": {
+        "nibble_indices": 0,
+        "fp16_scale": 512
+      },
+      "layout_bytes": {
+        "four_bit_nibble_indices": 512,
+        "fp16_scale": 64
+      },
+      "expanded_to_w8a8": false
+    }
+  },
+  "other_matmul_types_needed_for_225_total": {
+    "Q4_K": {
+      "tile_bytes": 640,
+      "constant": "HTP_TENSOR_TILE_SIZE_Q4_K",
+      "rows": 32,
+      "k": 32
+    },
+    "Q5_K": {
+      "tile_bytes": 768,
+      "constant": "HTP_TENSOR_TILE_SIZE_Q5_K",
+      "rows": 32,
+      "k": 32
+    },
+    "Q6_K": {
+      "tile_bytes": 896,
+      "constant": "HTP_TENSOR_TILE_SIZE_Q6_K",
+      "rows": 32,
+      "k": 32
+    }
+  },
+  "tile_coverage": {
+    "tile_rows_ne1": 32,
+    "tile_k_elements_ne0": 32,
+    "elements_per_tile": 1024,
+    "tile_count_formula": "ceil(ne1/32) * ceil(ne0/32) * ne2 * ne3",
+    "total_formula": "sum over 225 matmul weights of ceil(ne1/32)*ceil(ne0/32)*tile_bytes",
+    "note": "All 450 involved weight tensors have ne0 and ne1 multiples of 32; no padding rows/columns in these two models."
+  },
+  "models": {
+    "IQ3_S": {
+      "model": "IQ3_S",
+      "model_file": "D:\\llada-w0\\out\\w81_quants\\iLLaDA-8B-Instruct-IQ3_S-run1.gguf",
+      "model_sha256": "acc5640f44a1b638b053b7809443a67dd8196c4e9295643981f4a2163066ab9d",
+      "n_matmul_weights": 225,
+      "type_counts_all_tensors": {
+        "F32": 65,
+        "Q6_K": 1,
+        "IQ3_S": 192,
+        "Q4_K": 32
+      },
+      "all_tensor_payload_bytes": 3539075072,
+      "matmul_weight_payload_bytes": 3538010112,
+      "repacked_matmul_weight_bytes": 3688103936,
+      "repack_over_native_matmul": 1.0424232320566076,
+      "total_tiles": 7436288,
+      "by_type": {
+        "Q6_K": {
+          "count": 1,
+          "native_bytes": 521256960,
+          "repacked_bytes": 556007424,
+          "tiles": 620544,
+          "repack_over_native": 1.0666666666666667,
+          "repacked_bytes_per_element": 0.875
+        },
+        "IQ3_S": {
+          "count": 192,
+          "native_bytes": 2941255680,
+          "repacked_bytes": 3048210432,
+          "tiles": 6684672,
+          "repack_over_native": 1.0363636363636364,
+          "repacked_bytes_per_element": 0.4453125
+        },
+        "Q4_K": {
+          "count": 32,
+          "native_bytes": 75497472,
+          "repacked_bytes": 83886080,
+          "tiles": 131072,
+          "repack_over_native": 1.1111111111111112,
+          "repacked_bytes_per_element": 0.625
+        }
+      },
+      "by_shape": {
+        "Q6_K:4096x155136": {
+          "type": "Q6_K",
+          "shape": [
+            4096,
+            155136
+          ],
+          "count": 1,
+          "n_col_tiles": 4848,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 620544,
+          "repacked_bytes_per_tensor": 556007424
+        },
+        "IQ3_S:4096x1024": {
+          "type": "IQ3_S",
+          "shape": [
+            4096,
+            1024
+          ],
+          "count": 32,
+          "n_col_tiles": 32,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 4096,
+          "repacked_bytes_per_tensor": 1867776
+        },
+        "IQ3_S:4096x4096": {
+          "type": "IQ3_S",
+          "shape": [
+            4096,
+            4096
+          ],
+          "count": 64,
+          "n_col_tiles": 128,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 16384,
+          "repacked_bytes_per_tensor": 7471104
+        },
+        "Q4_K:4096x1024": {
+          "type": "Q4_K",
+          "shape": [
+            4096,
+            1024
+          ],
+          "count": 32,
+          "n_col_tiles": 32,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 4096,
+          "repacked_bytes_per_tensor": 2621440
+        },
+        "IQ3_S:14336x4096": {
+          "type": "IQ3_S",
+          "shape": [
+            14336,
+            4096
+          ],
+          "count": 32,
+          "n_col_tiles": 128,
+          "n_k_tiles": 448,
+          "tiles_per_tensor": 57344,
+          "repacked_bytes_per_tensor": 26148864
+        },
+        "IQ3_S:4096x14336": {
+          "type": "IQ3_S",
+          "shape": [
+            4096,
+            14336
+          ],
+          "count": 64,
+          "n_col_tiles": 448,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 57344,
+          "repacked_bytes_per_tensor": 26148864
+        }
+      },
+      "shapes_not_multiple_of_32": []
+    },
+    "IQ4_XS": {
+      "model": "IQ4_XS",
+      "model_file": "D:\\llada-w0\\out\\w4_quants\\iLLaDA-8B-Instruct-IQ4_XS-run1.gguf",
+      "model_sha256": "c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346",
+      "n_matmul_weights": 225,
+      "type_counts_all_tensors": {
+        "F32": 65,
+        "Q6_K": 1,
+        "IQ4_XS": 188,
+        "Q5_K": 36
+      },
+      "all_tensor_payload_bytes": 4287758336,
+      "matmul_weight_payload_bytes": 4286693376,
+      "repacked_matmul_weight_bytes": 4551081984,
+      "repack_over_native_matmul": 1.0616765849127996,
+      "total_tiles": 7436288,
+      "by_type": {
+        "Q6_K": {
+          "count": 1,
+          "native_bytes": 521256960,
+          "repacked_bytes": 556007424,
+          "tiles": 620544,
+          "repack_over_native": 1.0666666666666667,
+          "repacked_bytes_per_element": 0.875
+        },
+        "IQ4_XS": {
+          "count": 188,
+          "native_bytes": 3511681024,
+          "repacked_bytes": 3718250496,
+          "tiles": 6455296,
+          "repack_over_native": 1.0588235294117647,
+          "repacked_bytes_per_element": 0.5625
+        },
+        "Q5_K": {
+          "count": 36,
+          "native_bytes": 253755392,
+          "repacked_bytes": 276824064,
+          "tiles": 360448,
+          "repack_over_native": 1.0909090909090908,
+          "repacked_bytes_per_element": 0.75
+        }
+      },
+      "by_shape": {
+        "Q6_K:4096x155136": {
+          "type": "Q6_K",
+          "shape": [
+            4096,
+            155136
+          ],
+          "count": 1,
+          "n_col_tiles": 4848,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 620544,
+          "repacked_bytes_per_tensor": 556007424
+        },
+        "IQ4_XS:4096x1024": {
+          "type": "IQ4_XS",
+          "shape": [
+            4096,
+            1024
+          ],
+          "count": 32,
+          "n_col_tiles": 32,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 4096,
+          "repacked_bytes_per_tensor": 2359296
+        },
+        "IQ4_XS:4096x4096": {
+          "type": "IQ4_XS",
+          "shape": [
+            4096,
+            4096
+          ],
+          "count": 64,
+          "n_col_tiles": 128,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 16384,
+          "repacked_bytes_per_tensor": 9437184
+        },
+        "Q5_K:4096x1024": {
+          "type": "Q5_K",
+          "shape": [
+            4096,
+            1024
+          ],
+          "count": 32,
+          "n_col_tiles": 32,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 4096,
+          "repacked_bytes_per_tensor": 3145728
+        },
+        "Q5_K:14336x4096": {
+          "type": "Q5_K",
+          "shape": [
+            14336,
+            4096
+          ],
+          "count": 4,
+          "n_col_tiles": 128,
+          "n_k_tiles": 448,
+          "tiles_per_tensor": 57344,
+          "repacked_bytes_per_tensor": 44040192
+        },
+        "IQ4_XS:4096x14336": {
+          "type": "IQ4_XS",
+          "shape": [
+            4096,
+            14336
+          ],
+          "count": 64,
+          "n_col_tiles": 448,
+          "n_k_tiles": 128,
+          "tiles_per_tensor": 57344,
+          "repacked_bytes_per_tensor": 33030144
+        },
+        "IQ4_XS:14336x4096": {
+          "type": "IQ4_XS",
+          "shape": [
+            14336,
+            4096
+          ],
+          "count": 28,
+          "n_col_tiles": 128,
+          "n_k_tiles": 448,
+          "tiles_per_tensor": 57344,
+          "repacked_bytes_per_tensor": 33030144
+        }
+      },
+      "shapes_not_multiple_of_32": []
+    }
+  },
+  "comparison": {
+    "repacked_ratio_iq3s_over_iq4xs": 0.8103795864293531,
+    "nominal_matmul_payload_ratio": 0.825347138614656,
+    "nominal_all_tensor_payload_ratio": 0.8253905175312567,
+    "nominal_file_size_ratio": 0.8256449964950671,
+    "repacked_ratio_minus_nominal_matmul_ratio": -0.01496755218530288,
+    "repacked_bytes_iq3s_growth_over_native": 1.0424232320566076,
+    "repacked_bytes_iq4xs_growth_over_native": 1.0616765849127996,
+    "repacked_total_bytes_iq3s": 3688103936,
+    "repacked_total_bytes_iq4xs": 4551081984,
+    "repacked_total_difference_iq3s_minus_iq4xs": -862978048
+  },
+  "criterion_application": {
+    "criterion": "repacked bytes ratio >=2.0 -> A; <=1.2 -> B; 1.2-2.0 -> report both",
+    "repacked_bytes_ratio": 0.8103795864293531,
+    "result": "candidate_B_confirmed",
+    "reason": "0.8103795864 <= 1.2; IQ3_S does not expand to w8a8-sized data. This is close to nominal 0.825, not close to the measured 2.817 time ratio."
+  },
+  "cross_check_with_measured_time": {
+    "IQ3_S_effective_bw_using_repacked_bytes_gb_s": 9.66021469601909,
+    "IQ4_XS_effective_bw_using_repacked_bytes_gb_s": 33.58020887058437,
+    "ratio_iq3s_over_iq4xs": 0.2876758370756072,
+    "same_session_mean_per_forward_ms": {
+      "IQ3_S": 381.7828125,
+      "IQ4_XS": 135.52869791666666,
+      "time_ratio_iq3s_over_iq4xs": 2.8169887143367163
+    },
+    "if_equal_bandwidth_expected_iq3s_ms": 109.82969016701706
+  },
+  "code_quotes": [
+    {
+      "file": "ggml/src/ggml-hexagon/htp-repack.cpp",
+      "line_start": 1673,
+      "line_end": 1697,
+      "text": "// --- IQ3_S (456 B tile: 8 planes of 32 B of grid indices, 32 rows x 4 B of signs,\n// 32 rows x 1 B of index high bits, 32 scale bytes, 4 FP16 d) ---\n\n#define IQ3_S_SIGN_OFF      256\n#define IQ3_S_D_OFF         384\n#define IQ3_S_QH_OFF        392\n#define IQ3_S_SCALE_OFF     424\n#define IQ3_S_D_PER_KT      4\n\nstatic void repack_iq3_s_tiled(ggml_tensor * t, const void * data, size_t offset, size_t size) {\n    repack_kquant_to_tiled_grid<block_iq3_s>(t, data, offset, size, HTP_TENSOR_TILE_SIZE_IQ3_S,\n        [](uint8_t * tile, const block_iq3_s * b, int row, int kt_local) {\n            ggml_half * dd_pl = (ggml_half *) (tile + IQ3_S_D_OFF);\n            for (int j = 0; j < 8; j++) {\n                tile[32 * j + row] = b->qs[8 * kt_local + j];\n            }\n            memcpy(tile + IQ3_S_SIGN_OFF + row * 4, b->signs + 4 * kt_local, 4);\n            tile[IQ3_S_QH_OFF + row] = b->qh[kt_local];\n            // one tile holds one 32 k of the 64 k that share a scale byte\n            tile[IQ3_S_SCALE_OFF + row] = (uint8_t) ((kt_local & 1) ? (b->scales[kt_local >> 1] >> 4) :\n                                                                     (b->scales[kt_local >> 1] & 0x0F));\n            if (row / IQ3_S_D_PER_KT == kt_local) {\n                dd_pl[row % IQ3_S_D_PER_KT] = b->d;\n            }\n        });"
+    },
+    {
+      "file": "ggml/src/ggml-hexagon/htp-repack.cpp",
+      "line_start": 1475,
+      "line_end": 1481,
+      "text": "static void repack_iq4_xs_tiled(ggml_tensor * t, const void * data, size_t offset, size_t size) {\n    repack_kquant_to_tiled_grid<block_iq4_xs>(t, data, offset, size, HTP_TENSOR_TILE_SIZE_IQ4_NL,\n        [](uint8_t * tile, const block_iq4_xs * b, int row, int kt_local) {\n            ggml_half * scale_dst = (ggml_half *) (tile + IQ4_XS_SCALE_OFF);\n            repack_4bit_wb_row(b->qs + kt_local * IQ4_XS_QS_PER_KT, tile, row);\n            scale_dst[row] = GGML_FP32_TO_FP16(GGML_FP16_TO_FP32(b->d) * (float) iq4_xs_get_scale(b, kt_local));\n        });"
+    },
+    {
+      "file": "ggml/src/ggml-hexagon/htp-repack.cpp",
+      "line_start": 355,
+      "line_end": 364,
+      "text": "static inline void repack_4bit_wb_row(const uint8_t * qs, uint8_t * tile_dst, int row) {\n#if defined(__ARM_NEON) || defined(__aarch64__)\n    repack_neon_4bit_wb_row(qs, tile_dst, row);\n#else\n    for (int j = 0; j < 4; ++j) {\n        tile_dst[0 * 128 + row * 4 + j] = (uint8_t) (((qs[4 + j] & 0x0F) << 4) | (qs[0 + j] & 0x0F));\n        tile_dst[1 * 128 + row * 4 + j] = (uint8_t) (((qs[12 + j] & 0x0F) << 4) | (qs[8 + j] & 0x0F));\n        tile_dst[2 * 128 + row * 4 + j] = (uint8_t) ((qs[4 + j] & 0xF0) | (qs[0 + j] >> 4));\n        tile_dst[3 * 128 + row * 4 + j] = (uint8_t) ((qs[12 + j] & 0xF0) | (qs[8 + j] >> 4));\n    }"
+    },
+    {
+      "file": "ggml/src/ggml-hexagon/htp-repack.cpp",
+      "line_start": 756,
+      "line_end": 795,
+      "text": "static void repack_kquant_to_tiled_grid(ggml_tensor * t, const void * data, size_t offset, size_t size,\n                                        size_t tile_size, PackKtFn && pack_kt) {\n    GGML_ASSERT(offset == 0);\n    GGML_UNUSED(size);\n\n    const BlockT * src_matrix = (const BlockT *) data;\n    const int64_t ne0 = t->ne[0];\n    const int64_t ne1 = t->ne[1];\n    const int64_t ne2 = t->ne[2];\n    const int64_t ne3 = t->ne[3];\n    GGML_ASSERT(ne0 % QK_K == 0);\n\n    const int n_col_tiles    = hex_round_up(ne1, 32) / 32;\n    const int n_k_tiles      = hex_round_up(ne0, 32) / 32;\n    const size_t matrix_size = (size_t) n_col_tiles * n_k_tiles * tile_size;\n    const int64_t sb_per_row = ne0 / QK_K;\n\n    for (int64_t slice_idx = 0; slice_idx < ne2 * ne3; slice_idx++) {\n        const BlockT * src_slice = src_matrix + slice_idx * (ne1 * sb_per_row);\n        uint8_t * matrix_dst     = (uint8_t *) t->data + slice_idx * matrix_size;\n        const size_t ct_bytes    = (size_t) n_k_tiles * tile_size;\n\n        repack_parallel_for_ct(matrix_size, n_col_tiles, [&](int ct0, int ct1) {\n            // Padding rows and OR-ed bit planes require zeroed tiles\n            memset(matrix_dst + (size_t) ct0 * ct_bytes, 0, (size_t) (ct1 - ct0) * ct_bytes);\n\n            const int64_t r0 = (int64_t) ct0 * 32;\n            const int64_t r1 = (std::min)((int64_t) ct1 * 32, ne1);\n            for (int64_t r = r0; r < r1; r++) {\n                const int ct  = (int) (r / 32);\n                const int row = (int) (r % 32);\n                const BlockT * src_row = src_slice + r * sb_per_row;\n\n                for (int kt = 0; kt < n_k_tiles; kt++) {\n                    uint8_t * tile = matrix_dst + ((size_t) ct * n_k_tiles + kt) * tile_size;\n                    pack_kt(tile, &src_row[kt / 8], row, kt % 8);\n                }\n            }\n        });\n    }"
+    },
+    {
+      "file": "ggml/src/ggml-hexagon/htp-repack.h",
+      "line_start": 53,
+      "line_end": 56,
+      "text": "    if (type == GGML_TYPE_IQ3_S) {\n        // one 456 B tile holds 32 rows x 32 k, so a row costs 456 / 32 B per 32 k\n        const size_t bytes = (size_t) (ne0 / 32) * HTP_TENSOR_TILE_SIZE_IQ3_S;\n        return (bytes + 31) / 32;"
+    },
+    {
+      "file": "ggml/src/ggml-hexagon/htp/htp-tensor.h",
+      "line_start": 61,
+      "line_end": 61,
+      "text": "#define HTP_TENSOR_TILE_SIZE_IQ3_S      456   // 256 B of qs + 128 B of signs + 32 B of index high bits + 32 B of scales + 8 B of d"
+    },
+    {
+      "file": "ggml/src/ggml-hexagon/htp/htp-tensor.h",
+      "line_start": 22,
+      "line_end": 22,
+      "text": "#define HTP_TENSOR_TILE_SIZE_IQ4_NL 576"
+    },
+    {
+      "file": "ggml/src/ggml-hexagon/htp-repack.cpp",
+      "line_start": 1476,
+      "line_end": 1476,
+      "text": "    repack_kquant_to_tiled_grid<block_iq4_xs>(t, data, offset, size, HTP_TENSOR_TILE_SIZE_IQ4_NL,"
+    },
+    {
+      "file": "ggml/src/ggml-hexagon/htp-repack.cpp",
+      "line_start": 1683,
+      "line_end": 1683,
+      "text": "    repack_kquant_to_tiled_grid<block_iq3_s>(t, data, offset, size, HTP_TENSOR_TILE_SIZE_IQ3_S,"
+    }
+  ],
+  "notes": [
+    "IQ3_S is stored as grid indices + signs + index high bits + per-32-element scale bytes + FP16 d, not as expanded int8 weights.",
+    "IQ4_XS repack uses an IQ4_NL-style tile: 4-bit nibble pairs in 4 planes, plus a per-32-k FP16 scale. Its 576 B tile is also not an int8 expansion.",
+    "The comparison is over all 225 MUL_MAT weights of each model. The F32 norm tensors are excluded because they are not MUL_MAT weights.",
+    "The repack byte count is the tile storage of weights only. It excludes runtime activation/workspace/context buffers and other heap allocation."
+  ]
+}
