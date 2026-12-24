@@ -1,0 +1,15 @@
+tag=w81_20261224_soak03_iq4xs
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math
+wall_ms=26910
+mem_before_kb=10484892
+mem_after_kb=10612156
+swapfree_before_kb=10509444
+swapfree_after_kb=10532096
+pswpout_before=38912860
+pswpout_after=38912860
+peak_swap_kb=0
+peak_rss_kb=467732

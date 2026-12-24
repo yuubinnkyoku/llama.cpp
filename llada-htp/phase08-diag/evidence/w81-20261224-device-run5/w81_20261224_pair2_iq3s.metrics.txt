@@ -1,0 +1,15 @@
+tag=w81_20261224_pair2_iq3s
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math
+wall_ms=49940
+mem_before_kb=7225180
+mem_after_kb=5661196
+swapfree_before_kb=7893836
+swapfree_after_kb=9997348
+pswpout_before=38641079
+pswpout_after=38912856
+peak_swap_kb=33920
+peak_rss_kb=326760

@@ -1,0 +1,75 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=7GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 20:10:48 ==
+lock:   HELD project=llada pid=967 since=2026-12-24 20:10:46 age=1s src=heartbeat
+token:  llada pid=967 at=2026-12-24 20:10:46
+mem:    MemAvailable=7 GB (8286520 kB)
+GATE_STATUS_END
+board_serial=324753221196
+--- df
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 453G  1.0G 100% /data/user/0
+/dev/block/dm-64 454G 453G  1.0G 100% /data/user/0
+/dev/block/dm-64 454G 453G  1.0G 100% /data/user/0
+--- llada top sizes
+2.8M	/data/local/tmp/llada/bin
+145M	/data/local/tmp/llada/lib
+4.0G	/data/local/tmp/llada/models
+36K	/data/local/tmp/llada/prompts
+146M	/data/local/tmp/llada/results
+4.0K	/data/local/tmp/llada/w2_screen_original.txt
+4.0K	/data/local/tmp/llada/w3_screen_original.txt
+4.0K	/data/local/tmp/llada/w4.1_screen_original_20261222.txt
+4.0K	/data/local/tmp/llada/w5.1_screen_original_20261222.txt
+4.0K	/data/local/tmp/llada/w5_screen_original_20261222.txt
+4.0K	/data/local/tmp/llada/w6_screen_original_20261222.txt
+4.0K	/data/local/tmp/llada/w7_screen_original_20261222.txt
+4.0K	/data/local/tmp/llada/w81_screen_original_20261224.txt
+4.0K	/data/local/tmp/llada/w8_screen_original_20261223.txt
+146M	/data/local/tmp/llada/results
+--- models
+total 4.0M
+-rw-r--r-- 1 shell shell 3.9G 2026-12-20 14:04 iLLaDA-8B-Instruct-IQ4_XS.gguf
+--- results top20 by size
+total 148956
+-rw-rw-rw- 1 shell shell 66322210 2026-12-24 16:57 w8_20261223_graphdump.log
+-rw-rw-rw- 1 shell shell  3920890 2026-12-20 00:01 followup_math64_ngl32_verbose.log
+-rw-rw-rw- 1 shell shell  2671171 2026-12-19 23:16 htp33_smoke_verbose.log
+-rw-rw-rw- 1 shell shell  2671112 2026-12-20 03:23 q6_math32_check.log
+-rw-rw-rw- 1 shell shell   205056 2026-12-23 02:29 w7_20261222_q_r32_on_r1_explain1.json
+-rw-rw-rw- 1 shell shell   205056 2026-12-23 02:30 w7_20261222_q_r32_on_r2_explain1.json
+-rw-rw-rw- 1 shell shell   205056 2026-12-23 02:45 w7_20261222_s_r32_rr1_on_explain1.json
+-rw-rw-rw- 1 shell shell   205056 2026-12-23 02:55 w7_20261222_s_r32_rr2_on_explain1.json
+-rw-rw-rw- 1 shell shell   205029 2026-12-22 01:59 w41_20261222_off_explain1.json
+-rw-rw-rw- 1 shell shell   205029 2026-12-21 03:41 w4_c2_IQ4_XS_r1_explain1.json
+-rw-rw-rw- 1 shell shell   205029 2026-12-21 03:46 w4_c2_IQ4_XS_r2_explain1.json
+-rw-rw-rw- 1 shell shell   205029 2026-12-21 03:51 w4_c2_IQ4_XS_r3_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-22 02:00 w41_20261222_on_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-22 15:48 w51_20261222_r1_k5_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-22 15:47 w51_20261222_r1_off_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-22 15:56 w51_20261222_r2_k5_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-22 15:57 w51_20261222_r2_off_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-22 05:09 w5_20261222_stageb_k5_r1_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-22 05:20 w5_20261222_stageb_k5_r2_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-23 02:29 w7_20261222_q_r32_off_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-23 02:44 w7_20261222_s_r32_rr1_off_explain1.json
+-rw-rw-rw- 1 shell shell   205028 2026-12-23 02:56 w7_20261222_s_r32_rr2_off_explain1.json
+-rw-rw-rw- 1 shell shell   204867 2026-12-20 12:53 w3_128_off_chat.json
+-rw-rw-rw- 1 shell shell   204867 2026-12-20 23:15 w4_step_s32_r1_chat.json
+--- maybe other large dirs under /data/local/tmp
+sort: Unknown option 'h' (see "sort --help")
+--- final gate status
+== NPU gate status 2026-12-24 20:10:52 ==
+lock:   HELD project=llada pid=967 since=2026-12-24 20:10:46 age=0s src=heartbeat
+token:  llada pid=967 at=2026-12-24 20:10:46
+mem:    MemAvailable=7 GB (8269068 kB)

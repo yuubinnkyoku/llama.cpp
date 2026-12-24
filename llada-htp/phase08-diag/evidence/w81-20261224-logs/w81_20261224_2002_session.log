@@ -1,0 +1,66 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=7GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 20:01:53 ==
+lock:   HELD project=llada pid=893 since=2026-12-24 20:01:17 age=1s src=heartbeat
+token:  llada pid=893 at=2026-12-24 20:01:17
+mem:    MemAvailable=7 GB (7452524 kB)
+GATE_STATUS_END
+SESSION_START_HOST=2026-12-24T20:01:56+09:00
+serial_arg=100.108.106.81:5555
+RESULT_DIR=D:/llada-w0/device/w81-iq3s-20261224
+List of devices attached
+100.108.106.81:5555    device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:10
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:9
+
+board_serial=324753221196
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+probe_sha=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725
+iq4_sha=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 453G  792M 100% /data/user/0
+total 4.0M
+-rw-r--r-- 1 shell shell 3.9G 2026-12-20 14:04 iLLaDA-8B-Instruct-IQ4_XS.gguf
+--- session start battery
+Current Battery Service state:
+  AC powered: false
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 0
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +1d2h12m5s855ms
+  Max charging voltage: 0
+  Charge counter: 4769000
+  status: 3
+  health: 2
+  present: true
+  level: 85
+  scale: 100
+  voltage: 4225
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +1d2h22m52s976ms
+ The last voltage value sent via the battery changed broadcast: 4225
+  temperature: 300
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+---power_supply---
+Discharging
+---temperature---
+310
+---capacity---
+85
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/51-w81-run-sampler-device.sh: 1 file pushed, 0 skipped. 7.6 MB/s (2348 bytes in 0.000s)
+device_sampler_push_rc=0
+3ca460b349b527fdeb8d92e01391da19650fff7699ee0989006be1d47c5b8ac3  /data/local/tmp/llada/bin/w81_run_sampler.sh
+--- push IQ3_S model

@@ -1,0 +1,52 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=7GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 19:58:04 ==
+lock:   HELD project=llada pid=2111 since=2026-12-24 19:58:02 age=0s src=heartbeat
+token:  llada pid=2111 at=2026-12-24 19:58:02
+mem:    MemAvailable=7 GB (7599984 kB)
+GATE_STATUS_END
+serial_arg=100.108.106.81:5555
+List of devices attached
+100.108.106.81:5555    device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:10
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:9
+
+board_serial=324753221196
+--- before preflight
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+0
+MemAvailable:    7594308 kB
+ 19:58:09 up 1 day,  2:21,  0 users,  load average: 6.51, 6.85, 6.00
+d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+original_screen_timeout=30000
+original_stay_on=0
+--- recorded W8.1 screen original
+screen_off_timeout=30000
+stay_on_while_plugged_in=0
+--- after wake
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+MemAvailable:    7621620 kB
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- gate status after
+== NPU gate status 2026-12-24 19:58:22 ==
+lock:   HELD project=llada pid=2111 since=2026-12-24 19:58:02 age=0s src=heartbeat
+token:  llada pid=2111 at=2026-12-24 19:58:02
+mem:    MemAvailable=7 GB (7600808 kB)

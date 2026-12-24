@@ -1,0 +1,200 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 20:13:46 ==
+lock:   HELD project=llada pid=1621 since=2026-12-24 20:13:44 age=1s src=heartbeat
+token:  llada pid=1621 at=2026-12-24 20:13:44
+mem:    MemAvailable=9 GB (9547352 kB)
+GATE_STATUS_END
+SESSION_START_HOST=2026-12-24T20:13:48+09:00
+serial_arg=100.108.106.81:5555
+RESULT_DIR=D:/llada-w0/device/w81-iq3s-20261224-run2
+List of devices attached
+100.108.106.81:5555    device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:10
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:9
+
+board_serial=324753221196
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+probe_sha=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725
+iq4_sha=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 453G  928M 100% /data/user/0
+total 4.0M
+-rw-r--r-- 1 shell shell 3.9G 2026-12-20 14:04 iLLaDA-8B-Instruct-IQ4_XS.gguf
+--- mem before am kill-all
+MemAvailable:    9872260 kB
+am_kill_all_rc=0
+--- mem after am kill-all
+MemAvailable:    9941240 kB
+Filesystem       Size Used Avail Use% Mounted on
+tmpfs            7.4G    0  7.4G   0% /tmp
+/dev/block/dm-64 454G 453G  927M 100% /data/user/0
+--- session start battery
+Current Battery Service state:
+  AC powered: false
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 0
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +1d2h12m5s855ms
+  Max charging voltage: 0
+  Charge counter: 4599000
+  status: 3
+  health: 2
+  present: true
+  level: 82
+  scale: 100
+  voltage: 4200
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +1d2h35m20s739ms
+ The last voltage value sent via the battery changed broadcast: 4199
+  temperature: 330
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+---power_supply---
+Discharging
+---temperature---
+330
+---capacity---
+82
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/51-w81-run-sampler-device.sh: 1 file pushed, 0 skipped. 6.3 MB/s (2348 bytes in 0.000s)
+device_sampler_push_rc=0
+3ca460b349b527fdeb8d92e01391da19650fff7699ee0989006be1d47c5b8ac3  /data/local/tmp/llada/bin/w81_run_sampler.sh
+--- push IQ3_S model
+D:/llada-w0/out/w81_quants/iLLaDA-8B-Instruct-IQ3_S-run1.gguf: 1 file pushed, 0 skipped. 7.9 MB/s (3545333248 bytes in 426.506s)
+iq3s_push_rc=0
+iq3s_device_sha=acc5640f44a1b638b053b7809443a67dd8196c4e9295643981f4a2163066ab9d
+iq3s_expected_sha=acc5640f44a1b638b053b7809443a67dd8196c4e9295643981f4a2163066ab9d
+total 4.0M
+-rw-r--r-- 1 shell shell 3.9G 2026-12-20 14:04 iLLaDA-8B-Instruct-IQ4_XS.gguf
+GATE_STATUS_RUN_BEGIN tag=w81_20261224_verify_iq3s
+== NPU gate status 2026-12-24 20:21:07 ==
+lock:   HELD project=llada pid=1621 since=2026-12-24 20:13:44 age=1s src=heartbeat
+token:  llada pid=1621 at=2026-12-24 20:13:44
+mem:    MemAvailable=5 GB (6239324 kB)
+GATE_STATUS_RUN_END tag=w81_20261224_verify_iq3s
+=== w81_20261224_verify_iq3s validation: IQ3_S, GGML_HEXAGON_VERBOSE=1 GGML_SCHED_DEBUG=2 --verbose
+[run] tag=w81_20261224_verify_iq3s ngl=33 steps=160 ub=160 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=w81_20261224_verify_iq3s
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math
+wall_ms=47110
+mem_before_kb=6342112
+mem_after_kb=6492932
+swapfree_before_kb=10475484
+swapfree_after_kb=6500384
+pswpout_before=29873971
+pswpout_after=32310706
+peak_swap_kb=49920
+peak_rss_kb=116272
+--- header
+0.00.085.232 I llama_model_loader: loaded meta data with 37 key-value pairs and 290 tensors from /tmp/iLLaDA-8B-Instruct-IQ3_S.gguf (version GGUF V3 (latest))
+0.00.085.252 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.085.255 I llama_model_loader: - kv   0:                       general.architecture str              = llada
+0.00.085.256 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.085.257 I llama_model_loader: - kv   2:                               general.name str              = iLLaDA 8B Instruct Hf
+0.00.085.257 I llama_model_loader: - kv   3:                           general.finetune str              = Instruct-hf
+0.00.085.258 I llama_model_loader: - kv   4:                           general.basename str              = iLLaDA
+0.00.085.259 I llama_model_loader: - kv   5:                         general.size_label str              = 8B
+0.00.085.260 I llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+0.00.085.263 I llama_model_loader: - kv   7:                               general.tags arr[str,1]       = ["text-generation"]
+0.00.085.265 I llama_model_loader: - kv   8:                          llada.block_count u32              = 32
+0.00.085.266 I llama_model_loader: - kv   9:                       llada.context_length u32              = 8192
+--- tail
+0.46.739.367 D ggml-hex: HTP0 synchronize
+0.46.739.374 D ~llama_context:       HTP0 compute buffer size is 102.1875 MiB, matches expectation of 102.1875 MiB
+0.46.739.375 D ~llama_context:  HTP0-HOST compute buffer size is  24.1495 MiB, matches expectation of  24.1495 MiB
+0.46.740.614 D ggml-hex: HTP0 release ref on buffer: base 0x7766600000 size 100663296 fd 8
+0.46.746.348 D ggml-hex: HTP0 unmapped buffer: base 0x776e200000 size 109051904 fd 28
+0.46.746.355 D ggml-hex: HTP0 release ref on buffer: base 0x776e200000 size 109051904 fd 28
+0.46.746.866 D ggml-hex: HTP0 unmapped buffer: base 0x776c800000 size 27262976 fd 29
+0.46.746.871 D ggml-hex: HTP0 release ref on buffer: base 0x776c800000 size 27262976 fd 29
+0.46.747.800 D ggml-hex: HTP0 unmapped buffer: base 0x7777a00000 size 522190848 fd 27
+0.46.747.806 D ggml-hex: HTP0 release ref on buffer: base 0x7777a00000 size 522190848 fd 27
+0.46.749.993 D ggml-hex: HTP0 unmapped buffer: base 0x7834600000 size 1046478848 fd 23
+0.46.750.004 D ggml-hex: HTP0 release ref on buffer: base 0x7834600000 size 1046478848 fd 23
+0.46.753.735 D ggml-hex: HTP0 unmapped buffer: base 0x77fa000000 size 979369984 fd 24
+0.46.753.742 D ggml-hex: HTP0 release ref on buffer: base 0x77fa000000 size 979369984 fd 24
+0.46.756.940 D ggml-hex: HTP0 unmapped buffer: base 0x77bfa00000 size 979369984 fd 25
+0.46.756.946 D ggml-hex: HTP0 release ref on buffer: base 0x77bfa00000 size 979369984 fd 25
+0.46.760.011 D ggml-hex: HTP0 unmapped buffer: base 0x7796c00000 size 685768704 fd 26
+0.46.760.017 D ggml-hex: HTP0 release ref on buffer: base 0x7796c00000 size 685768704 fd 26
+verify_run_rc=0
+/data/local/tmp/llada/results/w81_20261224_verify_iq3s.json: 1 file pulled, 0 skipped. 4.1 MB/s (143360 bytes in 0.034s)
+/data/local/tmp/llada/results/w81_20261224_verify_iq3s.log: 1 file pulled, 0 skipped. 8.1 MB/s (67526055 bytes in 7.991s)
+/data/local/tmp/llada/results/w81_20261224_verify_iq3s.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (266 bytes in 0.011s)
+GATE_STATUS_RUN_AFTER_BEGIN tag=w81_20261224_verify_iq3s
+== NPU gate status 2026-12-24 20:22:05 ==
+lock:   HELD project=llada pid=1621 since=2026-12-24 20:13:44 age=1s src=heartbeat
+token:  llada pid=1621 at=2026-12-24 20:13:44
+mem:    MemAvailable=6 GB (6349128 kB)
+GATE_STATUS_RUN_AFTER_END tag=w81_20261224_verify_iq3s
+=== validating IQ3_S HMX coverage
+{
+  "tag": "w81_20261224_verify_iq3s",
+  "all_checks_pass": false,
+  "checks": {
+    "blocks_have_splits": true,
+    "all_split_0_HTP0": false,
+    "all_node_lines_parsed": true,
+    "all_node_backends_HTP0": false,
+    "all_node_op_sequences_same": false,
+    "all_execute_records_start_HTP0": true,
+    "all_execute_chunks_same": true,
+    "all_225_weights_once": true,
+    "all_matmul_kernels_hmx": true
+  },
+  "weights": 225,
+  "weights_once": [
+    1
+  ],
+  "kernel_classes": {
+    "MUL_MAT": {
+      "hmx-w8a8": 33,
+      "hmx-tiled": 1
+    },
+    "MUL_MAT+ADD": {
+      "hmx-tiled": 63
+    },
+    "MUL_MAT_NX": {
+      "hmx-tiled": 32
+    },
+    "MUL_MAT_NX_SWIGLU": {
+      "hmx-tiled+norm": 32
+    }
+  },
+  "type_combos": {
+    "MUL_MAT": {
+      "q4_K x f16": 32,
+      "iq3_s x f16": 1,
+      "q6_K x f32": 1
+    },
+    "MUL_MAT+ADD": {
+      "iq3_s x f16 x f16": 63
+    },
+    "MUL_MAT_NX": {
+      "iq3_s x iq3_s x f16": 32
+    },
+    "MUL_MAT_NX_SWIGLU": {
+      "iq3_s x iq3_s x f16 x f32": 32
+    }
+  }
+}
+iq3s_validation_exit=2
+FATAL: IQ3_S HMX validation failed; stop before pair measurement

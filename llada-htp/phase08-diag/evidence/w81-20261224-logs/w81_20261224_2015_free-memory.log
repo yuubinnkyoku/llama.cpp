@@ -1,0 +1,69 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=7GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 20:13:21 ==
+lock:   HELD project=llada pid=1466 since=2026-12-24 20:13:19 age=1s src=heartbeat
+token:  llada pid=1466 at=2026-12-24 20:13:19
+mem:    MemAvailable=7 GB (7899624 kB)
+GATE_STATUS_END
+serial=100.108.106.81:5555
+--- before
+MemAvailable:    7895856 kB
+ 3035 780992 system_server
+13954 682684 dev.shiggy.cord
+11907 652152 com.aeriumbrowser.android:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:117
+11777 486340 com.aeriumbrowser.android
+28815 469496 com.google.android.googlequicksearchbox:googleapp
+ 4033 461812 com.android.systemui
+27657 415612 com.facebook.aura
+11421 412160 com.google.android.gms
+ 6929 348144 de.mm20.launcher2.nightly
+11863 300284 com.aeriumbrowser.android:privileged_process0
+20581 292572 com.google.android.gms
+29640 272480 net.waterfox.android.release
+ 6295 266736 com.kazumaproject.markdownhelperkeyboard.npu
+11971 265056 com.aeriumbrowser.android:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:117
+ 4485 263012 com.zte.mifavor.launcher
+10609 252372 com.google.android.apps.messaging
+14520 241660 com.aeriumbrowser.android:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:117
+26843 234636 com.google.android.googlequicksearchbox:search
+--- am kill-all (owner authorized: close the apps ourselves)
+am_kill_all_rc=0
+--- after am kill-all
+MemAvailable:    9727520 kB
+ 3035 812372 system_server
+11907 652024 com.aeriumbrowser.android:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:117
+11777 478860 com.aeriumbrowser.android
+ 4033 462096 com.android.systemui
+27657 416188 com.facebook.aura
+11421 412416 com.google.android.gms
+ 6929 344084 de.mm20.launcher2.nightly
+11863 299920 com.aeriumbrowser.android:privileged_process0
+ 6295 266864 com.kazumaproject.markdownhelperkeyboard.npu
+11971 265184 com.aeriumbrowser.android:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:117
+ 4485 263012 com.zte.mifavor.launcher
+14520 241660 com.aeriumbrowser.android:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:117
+11835 208992 com.aeriumbrowser.android:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:117
+20652 191224 com.android.vending
+ 4853 178388 com.google.android.ext.services
+ 7094 173856 com.zte.powersavemode
+ 6306 165408 com.google.android.as
+14565 164368 com.windscribe.vpn
+--- trim caches
+trim_caches_rc=0
+--- mem after trim
+MemAvailable:    9784908 kB
+--- gate status after
+== NPU gate status 2026-12-24 20:13:29 ==
+lock:   HELD project=llada pid=1466 since=2026-12-24 20:13:19 age=1s src=heartbeat
+token:  llada pid=1466 at=2026-12-24 20:13:19
+mem:    MemAvailable=9 GB (9636428 kB)

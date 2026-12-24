@@ -1,0 +1,161 @@
+{
+  "order": [
+    "IQ3_S",
+    "IQ3_XXS",
+    "IQ2_XS"
+  ],
+  "checks": {
+    "IQ3_S": {
+      "tiled_type_member": true,
+      "matmul_check_case_count": 2,
+      "repack_dispatch_case": true,
+      "repack_function": true,
+      "tile_size_456_present": true,
+      "source_lines_any": {
+        "tiled_type": [
+          18,
+          46,
+          53,
+          55
+        ],
+        "matmul_check": [
+          1318,
+          1375
+        ],
+        "repack": [
+          1673,
+          1676,
+          1677,
+          1678,
+          1679,
+          1680,
+          1683,
+          1685,
+          1689,
+          1690,
+          1692,
+          1694,
+          1695,
+          1701,
+          1705,
+          1709,
+          1710,
+          1712,
+          1713,
+          1716,
+          1717,
+          1924,
+          2009
+        ],
+        "tensor_tile": [
+          61,
+          172,
+          191,
+          217
+        ]
+      },
+      "available": true
+    },
+    "IQ3_XXS": {
+      "tiled_type_member": true,
+      "matmul_check_case_count": 2,
+      "repack_dispatch_case": true,
+      "repack_function": true,
+      "tile_size_456_present": null,
+      "source_lines_any": {
+        "tiled_type": [
+          17
+        ],
+        "matmul_check": [
+          1317,
+          1374
+        ],
+        "repack": [
+          1633,
+          1636,
+          1637,
+          1638,
+          1641,
+          1643,
+          1648,
+          1649,
+          1650,
+          1656,
+          1661,
+          1665,
+          1666,
+          1667,
+          1921,
+          2006
+        ],
+        "tensor_tile": [
+          60,
+          171,
+          191,
+          216
+        ]
+      },
+      "available": true
+    },
+    "IQ2_XS": {
+      "tiled_type_member": true,
+      "matmul_check_case_count": 2,
+      "repack_dispatch_case": true,
+      "repack_function": true,
+      "tile_size_456_present": null,
+      "source_lines_any": {
+        "tiled_type": [
+          16,
+          76,
+          77
+        ],
+        "matmul_check": [
+          1315,
+          1372
+        ],
+        "repack": [
+          1552,
+          1554,
+          1555,
+          1556,
+          1557,
+          1558,
+          1559,
+          1562,
+          1564,
+          1565,
+          1566,
+          1567,
+          1568,
+          1569,
+          1575,
+          1579,
+          1580,
+          1581,
+          1582,
+          1583,
+          1584,
+          1915,
+          2000
+        ],
+        "tensor_tile": [
+          37,
+          38,
+          169,
+          189,
+          214
+        ]
+      },
+      "available": true
+    }
+  },
+  "three_places_definition": [
+    "htp_is_tiled_weight_type (htp-repack.h)",
+    "htp_matmul_check_types (htp-kparams.cpp; MUL_MAT and MUL_MAT_ID branches)",
+    "htp_repack_tensor_tiled / repack_iq3_s_tiled (htp-repack.cpp)"
+  ],
+  "all_three_available": true,
+  "chosen_type": "IQ3_S",
+  "chosen_index": 0,
+  "note": "All three candidates are present in all three places, so the predeclared first candidate IQ3_S is selected."
+}

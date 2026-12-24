@@ -1,0 +1,34 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=7GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 20:11:58 ==
+lock:   HELD project=llada pid=1231 since=2026-12-24 20:11:57 age=1s src=heartbeat
+token:  llada pid=1231 at=2026-12-24 20:11:57
+mem:    MemAvailable=7 GB (8289808 kB)
+GATE_STATUS_END
+board_serial=324753221196
+--- df before
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 453G  1.0G 100% /data/user/0
+/dev/block/dm-64 454G 453G  1.0G 100% /data/user/0
+--- pm trim-caches
+trim_rc=0
+--- df after trim
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 453G  1.0G 100% /data/user/0
+/dev/block/dm-64 454G 453G  1.0G 100% /data/user/0
+MemAvailable:    8291804 kB
+--- gate status after
+== NPU gate status 2026-12-24 20:12:04 ==
+lock:   HELD project=llada pid=1231 since=2026-12-24 20:11:57 age=1s src=heartbeat
+token:  llada pid=1231 at=2026-12-24 20:11:57
+mem:    MemAvailable=7 GB (8283536 kB)

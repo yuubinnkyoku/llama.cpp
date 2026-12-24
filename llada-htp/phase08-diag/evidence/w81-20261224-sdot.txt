@@ -1,0 +1,7 @@
+date=2026-12-24
+source=D:\llada-w0\build-w1-android\bin\libggml-cpu.so
+source_sha256=84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26
+objdump_input=D:\llada-w0\logs\w81_20261224_2125_objdump-ggml-cpu.txt
+tool=C:\Program Files\LLVM\bin\llvm-objdump.exe -d --no-show-raw-insn
+instruction_count=1120
+unchanged from W8 W7 (same lib SHA256 and same 1120 count)

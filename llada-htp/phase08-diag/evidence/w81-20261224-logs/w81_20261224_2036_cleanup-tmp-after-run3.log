@@ -1,0 +1,41 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 20:37:32 ==
+lock:   HELD project=llada pid=1158 since=2026-12-24 20:37:31 age=1s src=heartbeat
+token:  llada pid=1158 at=2026-12-24 20:37:31
+mem:    MemAvailable=6 GB (7317772 kB)
+GATE_STATUS_END
+board_serial=324753221196
+--- before cleanup
+MemAvailable:    7333940 kB
+-rw-rw-rw- 1 shell shell 3.3G 2026-12-24 19:54 /tmp/iLLaDA-8B-Instruct-IQ3_S.gguf
+Filesystem      Size Used Avail Use% Mounted on
+tmpfs           7.4G 3.3G  4.1G  45% /tmp
+-rw-rw-rw- 1 shell shell  4313 2026-12-24 20:35 /data/local/tmp/llada/results/w81_20261224_pair1_iq3s_clock_cpu.tsv
+-rw-rw-rw- 1 shell shell   672 2026-12-24 20:35 /data/local/tmp/llada/results/w81_20261224_pair1_iq3s_clock_mem.tsv
+-rw-rw-rw- 1 shell shell 14861 2026-12-24 20:35 /data/local/tmp/llada/results/w81_20261224_pair1_iq3s_clock_thermal.tsv
+-rw-rw-rw- 1 shell shell  2399 2026-12-24 20:34 /data/local/tmp/llada/results/w81_20261224_pair1_iq3s_clock_thermal_types.tsv
+-rw-rw-rw- 1 shell shell  2399 2026-12-24 20:35 /data/local/tmp/llada/results/w81_20261224_pair1_iq4xs_clock_cpu.tsv
+-rw-rw-rw- 1 shell shell   383 2026-12-24 20:35 /data/local/tmp/llada/results/w81_20261224_pair1_iq4xs_clock_mem.tsv
+-rw-rw-rw- 1 shell shell  8187 2026-12-24 20:35 /data/local/tmp/llada/results/w81_20261224_pair1_iq4xs_clock_thermal.tsv
+-rw-rw-rw- 1 shell shell  2399 2026-12-24 20:35 /data/local/tmp/llada/results/w81_20261224_pair1_iq4xs_clock_thermal_types.tsv
+rm_rc=0
+--- after cleanup
+MemAvailable:   10814540 kB
+Filesystem      Size Used Avail Use% Mounted on
+tmpfs           7.4G    0  7.4G   0% /tmp
+ls: /tmp/iLLaDA-8B-Instruct-IQ3_S.gguf: No such file or directory
+--- gate status after
+== NPU gate status 2026-12-24 20:37:37 ==
+lock:   HELD project=llada pid=1158 since=2026-12-24 20:37:31 age=1s src=heartbeat
+token:  llada pid=1158 at=2026-12-24 20:37:31
+mem:    MemAvailable=10 GB (10807856 kB)
