@@ -1,0 +1,324 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 17:03:27 ==
+lock:   HELD project=llada pid=1167 since=2026-12-24 17:03:21 age=2s src=heartbeat
+token:  llada pid=1167 at=2026-12-24 17:03:21
+mem:    MemAvailable=9 GB (10386040 kB)
+GATE_STATUS_END
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+board_serial=324753221196
+probe_sha=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725
+model_sha=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+GATE_STATUS_RUN_BEGIN tag=w8_20261224_diag_math_1s
+== NPU gate status 2026-12-24 17:03:39 ==
+lock:   HELD project=llada pid=1167 since=2026-12-24 17:03:21 age=1s src=heartbeat
+token:  llada pid=1167 at=2026-12-24 17:03:21
+mem:    MemAvailable=9 GB (10344188 kB)
+GATE_STATUS_RUN_END tag=w8_20261224_diag_math_1s
+SAMPLER_START uptime_s=84421.93 id=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+screen_before=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- environment seen by run-probe wrapper
+ANDROID_ART_ROOT=/apex/com.android.art
+ANDROID_ASSETS=/system/app
+ANDROID_BOOTLOGO=1
+ANDROID_DATA=/data
+ANDROID_I18N_ROOT=/apex/com.android.i18n
+ANDROID_ROOT=/system
+ANDROID_SOCKET_adbd=31
+ANDROID_STORAGE=/storage
+ANDROID_TZDATA_ROOT=/apex/com.android.tzdata
+HOME=/
+PATH=/product/bin:/apex/com.android.runtime/bin:/apex/com.android.art/bin:/apex/com.android.virt/bin:/system_ext/bin:/system/bin:/system/xbin:/odm/bin:/vendor/bin:/vendor/xbin
+SHELL=/bin/sh
+USER=shell
+RUN_WRAPPER_PID=24503
+[run] tag=w8_20261224_diag_math_1s ngl=33 steps=160 ub=160 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+PROBE_PID=24515
+--- metrics
+tag=w8_20261224_diag_math_1s
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math
+wall_ms=16430
+mem_before_kb=10321212
+mem_after_kb=10235624
+swapfree_before_kb=10759192
+swapfree_after_kb=10759448
+pswpout_before=27520461
+pswpout_after=27520461
+peak_swap_kb=0
+peak_rss_kb=106900
+--- header
+0.00.115.240 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.04.555.580 I diffusion_params: - mask_token_id             llama_token      = 5
+0.04.555.589 I diffusion_params: - steps                     u32              = 160
+0.04.555.590 I diffusion_params: - max_length                u32              = 160
+0.04.555.590 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.04.555.590 I diffusion_params: - greedy                    bool             = true
+0.04.555.591 I diffusion_params: - early_stop                bool             = true
+0.04.555.591 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.04.555.592 I diffusion_params: - temperature               f32              = 0.000
+0.04.555.592 I diffusion_params: - block_length              u32              = 32
+0.04.555.592 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.04.555.874 I 
+diffusion step: 0/160 [                                                  ] 0%0.04.735.791 I 
+diffusion step: 1/160 [                                                  ] 0%0.04.849.326 I 
+diffusion step: 2/160 [                                                  ] 1%0.04.968.409 I 
+diffusion step: 3/160 [                                                  ] 1%0.05.085.814 I 
+diffusion step: 4/160 [=                                                 ] 2%0.05.199.996 I 
+diffusion step: 5/160 [=                                                 ] 3%0.05.312.594 I 
+diffusion step: 6/160 [=                                                 ] 3%0.05.425.216 I 
+diffusion step: 7/160 [==                                                ] 4%0.05.538.089 I 
+diffusion step: 8/160 [==                                                ] 5%0.05.650.931 I 
+diffusion step: 9/160 [==                                                ] 5%0.05.763.829 I 
+diffusion step: 10/160 [===                                               ] 6%0.05.877.747 I 
+diffusion step: 11/160 [===                                               ] 6%0.05.996.234 I 
+diffusion step: 12/160 [===                                               ] 7%0.06.108.538 I 
+diffusion step: 13/160 [====                                              ] 8%0.06.219.485 I 
+diffusion step: 14/160 [====                                              ] 8%0.06.330.395 I 
+diffusion step: 15/160 [====                                              ] 9%0.06.441.333 I 
+diffusion step: 16/160 [=====                                             ] 10%0.06.552.640 I 
+diffusion step: 17/160 [=====                                             ] 10%0.06.663.831 I 
+diffusion step: 18/160 [=====                                             ] 11%0.06.776.683 I 
+diffusion step: 19/160 [=====                                             ] 11%0.06.889.897 I 
+diffusion step: 20/160 [======                                            ] 12%0.07.002.666 I 
+diffusion step: 21/160 [======                                            ] 13%0.07.114.200 I 
+diffusion step: 22/160 [======                                            ] 13%0.07.228.075 I 
+diffusion step: 23/160 [=======                                           ] 14%0.07.340.753 I 
+diffusion step: 24/160 [=======                                           ] 15%0.07.453.511 I 
+diffusion step: 25/160 [=======                                           ] 15%0.07.565.378 I 
+diffusion step: 26/160 [========                                          ] 16%0.07.677.845 I 
+diffusion step: 27/160 [========                                          ] 16%0.07.790.237 I 
+diffusion step: 28/160 [========                                          ] 17%0.07.902.778 I 
+diffusion step: 29/160 [=========                                         ] 18%0.08.016.016 I 
+diffusion step: 30/160 [=========                                         ] 18%0.08.128.231 I 
+diffusion step: 31/160 [=========                                         ] 19%0.08.240.750 I 
+diffusion step: 32/160 [==========                                        ] 20%0.08.365.938 I 
+diffusion step: 33/160 [==========                                        ] 20%0.08.486.583 I 
+diffusion step: 34/160 [==========                                        ] 21%0.08.610.383 I 
+diffusion step: 35/160 [==========                                        ] 21%0.08.731.549 I 
+diffusion step: 36/160 [===========                                       ] 22%0.08.850.722 I 
+diffusion step: 37/160 [===========                                       ] 23%0.08.969.815 I 
+diffusion step: 38/160 [===========                                       ] 23%0.09.089.020 I 
+diffusion step: 39/160 [============                                      ] 24%0.09.207.654 I 
+diffusion step: 40/160 [============                                      ] 25%0.09.331.083 I 
+diffusion step: 41/160 [============                                      ] 25%0.09.458.029 I 
+diffusion step: 42/160 [=============                                     ] 26%0.09.591.705 I 
+diffusion step: 43/160 [=============                                     ] 26%0.09.720.686 I 
+diffusion step: 44/160 [=============                                     ] 27%0.09.839.546 I 
+diffusion step: 45/160 [==============                                    ] 28%0.09.956.799 I 
+diffusion step: 46/160 [==============                                    ] 28%0.10.089.032 I 
+diffusion step: 47/160 [==============                                    ] 29%0.10.205.998 I 
+diffusion step: 48/160 [===============                                   ] 30%0.10.323.189 I 
+diffusion step: 49/160 [===============                                   ] 30%0.10.452.561 I 
+diffusion step: 50/160 [===============                                   ] 31%0.10.573.388 I 
+diffusion step: 51/160 [===============                                   ] 31%0.10.691.698 I 
+diffusion step: 52/160 [================                                  ] 32%0.10.819.654 I 
+diffusion step: 53/160 [================                                  ] 33%0.10.944.211 I 
+diffusion step: 54/160 [================                                  ] 33%0.11.071.898 I 
+diffusion step: 55/160 [=================                                 ] 34%0.11.199.597 I 
+diffusion step: 56/160 [=================                                 ] 35%0.11.328.012 I 
+diffusion step: 57/160 [=================                                 ] 35%0.11.454.922 I 
+diffusion step: 58/160 [==================                                ] 36%0.11.579.917 I 
+diffusion step: 59/160 [==================                                ] 36%0.11.697.919 I 
+diffusion step: 60/160 [==================                                ] 37%0.11.819.442 I 
+diffusion step: 61/160 [===================                               ] 38%0.11.936.885 I 
+diffusion step: 62/160 [===================                               ] 38%0.12.056.743 I 
+diffusion step: 63/160 [===================                               ] 39%0.12.174.606 I 
+diffusion step: 64/160 [====================                              ] 40%0.12.301.550 I 
+diffusion step: 65/160 [====================                              ] 40%0.12.423.545 I 
+diffusion step: 66/160 [====================                              ] 41%0.12.550.650 I 
+diffusion step: 67/160 [====================                              ] 41%0.12.675.702 I 
+diffusion step: 68/160 [=====================                             ] 42%0.12.808.695 I 
+diffusion step: 69/160 [=====================                             ] 43%0.12.927.557 I 
+diffusion step: 70/160 [=====================                             ] 43%0.13.048.260 I 
+diffusion step: 71/160 [======================                            ] 44%0.13.168.670 I 
+diffusion step: 72/160 [======================                            ] 45%0.13.289.822 I 
+diffusion step: 73/160 [======================                            ] 45%0.13.410.208 I 
+diffusion step: 74/160 [=======================                           ] 46%0.13.544.807 I 
+diffusion step: 75/160 [=======================                           ] 46%0.13.665.677 I 
+diffusion step: 76/160 [=======================                           ] 47%0.13.785.294 I 
+diffusion step: 77/160 [========================                          ] 48%0.13.904.765 I 
+diffusion step: 78/160 [========================                          ] 48%0.14.025.276 I 
+diffusion step: 79/160 [========================                          ] 49%0.14.145.150 I 
+diffusion step: 80/160 [=========================                         ] 50%0.14.277.895 I 
+diffusion step: 81/160 [=========================                         ] 50%0.14.396.260 I 
+diffusion step: 82/160 [=========================                         ] 51%0.14.514.438 I 
+diffusion step: 83/160 [=========================                         ] 51%0.14.645.595 I 
+diffusion step: 84/160 [==========================                        ] 52%0.14.763.691 I 
+diffusion step: 85/160 [==========================                        ] 53%0.14.884.466 I 
+diffusion step: 86/160 [==========================                        ] 53%0.15.008.318 I 
+diffusion step: 87/160 [===========================                       ] 54%0.15.135.737 I 
+diffusion step: 88/160 [===========================                       ] 55%0.15.265.606 I 
+diffusion step: 89/160 [===========================                       ] 55%0.15.393.765 I 
+diffusion step: 90/160 [============================                      ] 56%0.15.517.382 I 
+diffusion step: 91/160 [============================                      ] 56%0.15.636.081 I 
+diffusion step: 92/160 [============================                      ] 57%0.15.755.288 I 
+diffusion step: 93/160 [=============================                     ] 58%0.15.872.564 I 
+diffusion step: 94/160 [=============================                     ] 58%0.15.989.421 I 
+diffusion step: 95/160 [=============================                     ] 59%0.16.107.447 I diffusion early stop: first EOS at token 98 (block 2)
+--- tail
+0.00.115.240 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.04.555.580 I diffusion_params: - mask_token_id             llama_token      = 5
+0.04.555.589 I diffusion_params: - steps                     u32              = 160
+0.04.555.590 I diffusion_params: - max_length                u32              = 160
+0.04.555.590 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.04.555.590 I diffusion_params: - greedy                    bool             = true
+0.04.555.591 I diffusion_params: - early_stop                bool             = true
+0.04.555.591 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.04.555.592 I diffusion_params: - temperature               f32              = 0.000
+0.04.555.592 I diffusion_params: - block_length              u32              = 32
+0.04.555.592 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.04.555.874 I 
+diffusion step: 0/160 [                                                  ] 0%0.04.735.791 I 
+diffusion step: 1/160 [                                                  ] 0%0.04.849.326 I 
+diffusion step: 2/160 [                                                  ] 1%0.04.968.409 I 
+diffusion step: 3/160 [                                                  ] 1%0.05.085.814 I 
+diffusion step: 4/160 [=                                                 ] 2%0.05.199.996 I 
+diffusion step: 5/160 [=                                                 ] 3%0.05.312.594 I 
+diffusion step: 6/160 [=                                                 ] 3%0.05.425.216 I 
+diffusion step: 7/160 [==                                                ] 4%0.05.538.089 I 
+diffusion step: 8/160 [==                                                ] 5%0.05.650.931 I 
+diffusion step: 9/160 [==                                                ] 5%0.05.763.829 I 
+diffusion step: 10/160 [===                                               ] 6%0.05.877.747 I 
+diffusion step: 11/160 [===                                               ] 6%0.05.996.234 I 
+diffusion step: 12/160 [===                                               ] 7%0.06.108.538 I 
+diffusion step: 13/160 [====                                              ] 8%0.06.219.485 I 
+diffusion step: 14/160 [====                                              ] 8%0.06.330.395 I 
+diffusion step: 15/160 [====                                              ] 9%0.06.441.333 I 
+diffusion step: 16/160 [=====                                             ] 10%0.06.552.640 I 
+diffusion step: 17/160 [=====                                             ] 10%0.06.663.831 I 
+diffusion step: 18/160 [=====                                             ] 11%0.06.776.683 I 
+diffusion step: 19/160 [=====                                             ] 11%0.06.889.897 I 
+diffusion step: 20/160 [======                                            ] 12%0.07.002.666 I 
+diffusion step: 21/160 [======                                            ] 13%0.07.114.200 I 
+diffusion step: 22/160 [======                                            ] 13%0.07.228.075 I 
+diffusion step: 23/160 [=======                                           ] 14%0.07.340.753 I 
+diffusion step: 24/160 [=======                                           ] 15%0.07.453.511 I 
+diffusion step: 25/160 [=======                                           ] 15%0.07.565.378 I 
+diffusion step: 26/160 [========                                          ] 16%0.07.677.845 I 
+diffusion step: 27/160 [========                                          ] 16%0.07.790.237 I 
+diffusion step: 28/160 [========                                          ] 17%0.07.902.778 I 
+diffusion step: 29/160 [=========                                         ] 18%0.08.016.016 I 
+diffusion step: 30/160 [=========                                         ] 18%0.08.128.231 I 
+diffusion step: 31/160 [=========                                         ] 19%0.08.240.750 I 
+diffusion step: 32/160 [==========                                        ] 20%0.08.365.938 I 
+diffusion step: 33/160 [==========                                        ] 20%0.08.486.583 I 
+diffusion step: 34/160 [==========                                        ] 21%0.08.610.383 I 
+diffusion step: 35/160 [==========                                        ] 21%0.08.731.549 I 
+diffusion step: 36/160 [===========                                       ] 22%0.08.850.722 I 
+diffusion step: 37/160 [===========                                       ] 23%0.08.969.815 I 
+diffusion step: 38/160 [===========                                       ] 23%0.09.089.020 I 
+diffusion step: 39/160 [============                                      ] 24%0.09.207.654 I 
+diffusion step: 40/160 [============                                      ] 25%0.09.331.083 I 
+diffusion step: 41/160 [============                                      ] 25%0.09.458.029 I 
+diffusion step: 42/160 [=============                                     ] 26%0.09.591.705 I 
+diffusion step: 43/160 [=============                                     ] 26%0.09.720.686 I 
+diffusion step: 44/160 [=============                                     ] 27%0.09.839.546 I 
+diffusion step: 45/160 [==============                                    ] 28%0.09.956.799 I 
+diffusion step: 46/160 [==============                                    ] 28%0.10.089.032 I 
+diffusion step: 47/160 [==============                                    ] 29%0.10.205.998 I 
+diffusion step: 48/160 [===============                                   ] 30%0.10.323.189 I 
+diffusion step: 49/160 [===============                                   ] 30%0.10.452.561 I 
+diffusion step: 50/160 [===============                                   ] 31%0.10.573.388 I 
+diffusion step: 51/160 [===============                                   ] 31%0.10.691.698 I 
+diffusion step: 52/160 [================                                  ] 32%0.10.819.654 I 
+diffusion step: 53/160 [================                                  ] 33%0.10.944.211 I 
+diffusion step: 54/160 [================                                  ] 33%0.11.071.898 I 
+diffusion step: 55/160 [=================                                 ] 34%0.11.199.597 I 
+diffusion step: 56/160 [=================                                 ] 35%0.11.328.012 I 
+diffusion step: 57/160 [=================                                 ] 35%0.11.454.922 I 
+diffusion step: 58/160 [==================                                ] 36%0.11.579.917 I 
+diffusion step: 59/160 [==================                                ] 36%0.11.697.919 I 
+diffusion step: 60/160 [==================                                ] 37%0.11.819.442 I 
+diffusion step: 61/160 [===================                               ] 38%0.11.936.885 I 
+diffusion step: 62/160 [===================                               ] 38%0.12.056.743 I 
+diffusion step: 63/160 [===================                               ] 39%0.12.174.606 I 
+diffusion step: 64/160 [====================                              ] 40%0.12.301.550 I 
+diffusion step: 65/160 [====================                              ] 40%0.12.423.545 I 
+diffusion step: 66/160 [====================                              ] 41%0.12.550.650 I 
+diffusion step: 67/160 [====================                              ] 41%0.12.675.702 I 
+diffusion step: 68/160 [=====================                             ] 42%0.12.808.695 I 
+diffusion step: 69/160 [=====================                             ] 43%0.12.927.557 I 
+diffusion step: 70/160 [=====================                             ] 43%0.13.048.260 I 
+diffusion step: 71/160 [======================                            ] 44%0.13.168.670 I 
+diffusion step: 72/160 [======================                            ] 45%0.13.289.822 I 
+diffusion step: 73/160 [======================                            ] 45%0.13.410.208 I 
+diffusion step: 74/160 [=======================                           ] 46%0.13.544.807 I 
+diffusion step: 75/160 [=======================                           ] 46%0.13.665.677 I 
+diffusion step: 76/160 [=======================                           ] 47%0.13.785.294 I 
+diffusion step: 77/160 [========================                          ] 48%0.13.904.765 I 
+diffusion step: 78/160 [========================                          ] 48%0.14.025.276 I 
+diffusion step: 79/160 [========================                          ] 49%0.14.145.150 I 
+diffusion step: 80/160 [=========================                         ] 50%0.14.277.895 I 
+diffusion step: 81/160 [=========================                         ] 50%0.14.396.260 I 
+diffusion step: 82/160 [=========================                         ] 51%0.14.514.438 I 
+diffusion step: 83/160 [=========================                         ] 51%0.14.645.595 I 
+diffusion step: 84/160 [==========================                        ] 52%0.14.763.691 I 
+diffusion step: 85/160 [==========================                        ] 53%0.14.884.466 I 
+diffusion step: 86/160 [==========================                        ] 53%0.15.008.318 I 
+diffusion step: 87/160 [===========================                       ] 54%0.15.135.737 I 
+diffusion step: 88/160 [===========================                       ] 55%0.15.265.606 I 
+diffusion step: 89/160 [===========================                       ] 55%0.15.393.765 I 
+diffusion step: 90/160 [============================                      ] 56%0.15.517.382 I 
+diffusion step: 91/160 [============================                      ] 56%0.15.636.081 I 
+diffusion step: 92/160 [============================                      ] 57%0.15.755.288 I 
+diffusion step: 93/160 [=============================                     ] 58%0.15.872.564 I 
+diffusion step: 94/160 [=============================                     ] 58%0.15.989.421 I 
+diffusion step: 95/160 [=============================                     ] 59%0.16.107.447 I diffusion early stop: first EOS at token 98 (block 2)
+0.16.107.468 I 
+total time: 11551.59ms, time per step: 72.20ms, sampling time per step: 4.30ms
+[probe] wrote /data/local/tmp/llada/results/w8_20261224_diag_math_1s.json
+0.16.110.328 I 
+<think>
+Got it, let's see. The question is asking for 17 + 25. That's a simple addition problem. I just need to add the two numbers together. 17 plus 25 is 42. So the answer should be 42.</think>42
+SAMPLER_END n=10 run_rc=0 probe_pid=24515
+screen_after=  mWakefulness=Awake
+  mWakefulnessChanging=false
+mem_after=10234924
+--- clock files
+-rw-rw-rw- 1 shell shell  1153 2026-12-24 17:04 /data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_cpu.tsv
+-rw-rw-rw- 1 shell shell    23 2026-12-24 17:03 /data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_freq.tsv
+-rw-rw-rw- 1 shell shell   197 2026-12-24 17:04 /data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_mem.tsv
+-rw-rw-rw- 1 shell shell 28205 2026-12-24 17:04 /data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_thermal.tsv
+-rw-rw-rw- 1 shell shell  2399 2026-12-24 17:03 /data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_thermal_types.tsv
+-rw-rw-rw- 1 shell shell   389 2026-12-24 17:03 /data/local/tmp/llada/results/w8_20261224_diag_math_1s_probe_cmdline.txt
+-rw-rw-rw- 1 shell shell  6490 2026-12-24 17:03 /data/local/tmp/llada/results/w8_20261224_diag_math_1s_probe_env.txt
+device_sampling_rc=0
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s.json: 1 file pulled, 0 skipped. 8.0 MB/s (143829 bytes in 0.017s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s.log: 1 file pulled, 0 skipped. 2.5 MB/s (10568 bytes in 0.004s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s.metrics.txt: 1 file pulled, 0 skipped. 0.1 MB/s (265 bytes in 0.003s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_mem.tsv: 1 file pulled, 0 skipped. 0.1 MB/s (197 bytes in 0.004s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_thermal.tsv: 1 file pulled, 0 skipped. 7.0 MB/s (28205 bytes in 0.004s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_thermal_types.tsv: 1 file pulled, 0 skipped. 0.8 MB/s (2399 bytes in 0.003s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_freq.tsv: 1 file pulled, 0 skipped. 0.0 MB/s (23 bytes in 0.007s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_cpu.tsv: 1 file pulled, 0 skipped. 0.3 MB/s (1153 bytes in 0.004s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s_probe_env.txt: 1 file pulled, 0 skipped. 1.1 MB/s (6490 bytes in 0.006s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s_probe_cmdline.txt: 1 file pulled, 0 skipped. 0.1 MB/s (389 bytes in 0.007s)
+/data/local/tmp/llada/results/w8_20261224_diag_math_1s_clock_freq_ls.txt: 1 file pulled, 0 skipped. 0.0 MB/s (42 bytes in 0.006s)
+GATE_STATUS_RUN_AFTER_BEGIN tag=w8_20261224_diag_math_1s
+== NPU gate status 2026-12-24 17:04:11 ==
+lock:   HELD project=llada pid=1167 since=2026-12-24 17:03:21 age=1s src=heartbeat
+token:  llada pid=1167 at=2026-12-24 17:03:21
+mem:    MemAvailable=9 GB (10277336 kB)
+GATE_STATUS_RUN_AFTER_END tag=w8_20261224_diag_math_1s
+--- gate status after
+== NPU gate status 2026-12-24 17:04:15 ==
+lock:   HELD project=llada pid=1167 since=2026-12-24 17:03:21 age=2s src=heartbeat
+token:  llada pid=1167 at=2026-12-24 17:03:21
+mem:    MemAvailable=9 GB (10280320 kB)

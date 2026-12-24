@@ -1,0 +1,415 @@
+{
+  "accepted_sampling_run": "w8_20261224_diag_math_1s2",
+  "control_run": "w8_20261224_diag_math_nosample",
+  "all_runs_after_owner_authorized_memory_free": [
+    {
+      "tag": "w8_20261224_diag_math_1s2",
+      "n_forward": 96,
+      "n_output_tokens": 67,
+      "early_stopped": true,
+      "first_eos_position": 66,
+      "hash": "dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a",
+      "anchor_hash_ok": true,
+      "total_time_ms": 11710.63,
+      "time_per_step_model_denominator_160_ms": 73.19,
+      "sampling_time_per_step_denominator_160_ms": 4.71,
+      "sampling_total_ms": 753.6,
+      "forward_total_ms": 10957.029999999999,
+      "per_forward_aggregate_ms": 114.13572916666665,
+      "effective_bw_aggregate_gb_s_model_bytes": 37.62201848055541,
+      "effective_bw_aggregate_gb_s_tensor_bytes": 37.567187482009274,
+      "step_timestamp_count": 96,
+      "step_ids_contiguous_0_to_n_forward_minus_1": true,
+      "step_interval_count": 95,
+      "step_interval_raw_ms": {
+        "n": 95,
+        "min": 111.23399999999961,
+        "median": 119.9880000000011,
+        "max": 137.56599999999963,
+        "mean": 121.3877052631579
+      },
+      "step_interval_adj_sampling_ms": {
+        "n": 95,
+        "min": 103.38399999999962,
+        "median": 112.1380000000011,
+        "max": 129.71599999999964,
+        "mean": 113.5377052631579
+      },
+      "effective_bw_from_adj_min_gb_s": 41.53463313472119,
+      "effective_bw_from_adj_median_gb_s": 38.29225161854106,
+      "adj_extreme_low": [
+        103.38399999999962,
+        103.61399999999979,
+        103.79800000000064
+      ],
+      "adj_extreme_high": [
+        127.48600000000059,
+        128.82100000000153,
+        129.71599999999964
+      ]
+    },
+    {
+      "tag": "w8_20261224_diag_math_nosample",
+      "n_forward": 96,
+      "n_output_tokens": 67,
+      "early_stopped": true,
+      "first_eos_position": 66,
+      "hash": "dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a",
+      "anchor_hash_ok": true,
+      "total_time_ms": 11562.97,
+      "time_per_step_model_denominator_160_ms": 72.27,
+      "sampling_time_per_step_denominator_160_ms": 3.7,
+      "sampling_total_ms": 592.0,
+      "forward_total_ms": 10970.97,
+      "per_forward_aggregate_ms": 114.2809375,
+      "effective_bw_aggregate_gb_s_model_bytes": 37.57421496476611,
+      "effective_bw_aggregate_gb_s_tensor_bytes": 37.51945363591369,
+      "step_timestamp_count": 96,
+      "step_ids_contiguous_0_to_n_forward_minus_1": true,
+      "step_interval_count": 95,
+      "step_interval_raw_ms": {
+        "n": 95,
+        "min": 111.87199999999997,
+        "median": 119.7020000000002,
+        "max": 135.4930000000003,
+        "mean": 119.80662105263156
+      },
+      "step_interval_adj_sampling_ms": {
+        "n": 95,
+        "min": 105.7053333333333,
+        "median": 113.53533333333353,
+        "max": 129.32633333333365,
+        "mean": 113.63995438596488
+      },
+      "effective_bw_from_adj_min_gb_s": 40.622515218405894,
+      "effective_bw_from_adj_median_gb_s": 37.82097066992354,
+      "adj_extreme_low": [
+        105.7053333333333,
+        105.70733333333358,
+        106.03833333333277
+      ],
+      "adj_extreme_high": [
+        127.85333333333291,
+        128.14633333333214,
+        129.32633333333365
+      ]
+    },
+    {
+      "tag": "w8_20261224_diag_math",
+      "n_forward": 96,
+      "n_output_tokens": 67,
+      "early_stopped": true,
+      "first_eos_position": 66,
+      "hash": "dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a",
+      "anchor_hash_ok": true,
+      "total_time_ms": 11537.92,
+      "time_per_step_model_denominator_160_ms": 72.11,
+      "sampling_time_per_step_denominator_160_ms": 4.14,
+      "sampling_total_ms": 662.4,
+      "forward_total_ms": 10875.52,
+      "per_forward_aggregate_ms": 113.28666666666668,
+      "effective_bw_aggregate_gb_s_model_bytes": 37.90398851291708,
+      "effective_bw_aggregate_gb_s_tensor_bytes": 37.84874656623315,
+      "step_timestamp_count": 96,
+      "step_ids_contiguous_0_to_n_forward_minus_1": true,
+      "step_interval_count": 95,
+      "step_interval_raw_ms": {
+        "n": 95,
+        "min": 110.94500000000008,
+        "median": 118.89799999999973,
+        "max": 144.89299999999972,
+        "mean": 119.50313684210528
+      },
+      "step_interval_adj_sampling_ms": {
+        "n": 95,
+        "min": 104.04500000000007,
+        "median": 111.99799999999972,
+        "max": 137.9929999999997,
+        "mean": 112.60313684210527
+      },
+      "effective_bw_from_adj_min_gb_s": 41.27076276611079,
+      "effective_bw_from_adj_median_gb_s": 38.34011778781773,
+      "adj_extreme_low": [
+        104.04500000000007,
+        104.17700000000076,
+        104.2020000000007
+      ],
+      "adj_extreme_high": [
+        126.45900000000043,
+        128.43900000000187,
+        137.9929999999997
+      ]
+    },
+    {
+      "tag": "w8_20261224_diag_math_1s",
+      "n_forward": 96,
+      "n_output_tokens": 67,
+      "early_stopped": true,
+      "first_eos_position": 66,
+      "hash": "dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a",
+      "anchor_hash_ok": true,
+      "total_time_ms": 11551.59,
+      "time_per_step_model_denominator_160_ms": 72.2,
+      "sampling_time_per_step_denominator_160_ms": 4.3,
+      "sampling_total_ms": 688.0,
+      "forward_total_ms": 10863.59,
+      "per_forward_aggregate_ms": 113.16239583333333,
+      "effective_bw_aggregate_gb_s_model_bytes": 37.945613296525366,
+      "effective_bw_aggregate_gb_s_tensor_bytes": 37.89031068514184,
+      "step_timestamp_count": 96,
+      "step_ids_contiguous_0_to_n_forward_minus_1": true,
+      "step_interval_count": 95,
+      "step_interval_raw_ms": {
+        "n": 95,
+        "min": 110.90999999999963,
+        "median": 119.08299999999983,
+        "max": 134.5989999999997,
+        "mean": 119.70164210526316
+      },
+      "step_interval_adj_sampling_ms": {
+        "n": 95,
+        "min": 103.74333333333296,
+        "median": 111.91633333333316,
+        "max": 127.43233333333303,
+        "mean": 112.53497543859649
+      },
+      "effective_bw_from_adj_min_gb_s": 41.39077060694679,
+      "effective_bw_from_adj_median_gb_s": 38.36809502336573,
+      "adj_extreme_low": [
+        103.74333333333296,
+        103.77133333333332,
+        103.78033333333457
+      ],
+      "adj_extreme_high": [
+        125.82633333333236,
+        126.5093333333328,
+        127.43233333333303
+      ]
+    }
+  ],
+  "accepted_run_checks": {
+    "hash_anchor_dbb36f69": true,
+    "n_forward_96": true,
+    "n_output_tokens": 67,
+    "rc0": true,
+    "all_16_memory_timestamps": true
+  },
+  "sampling_cadence": {
+    "intended_sleep_s": 1.0,
+    "sample_count": 16,
+    "start_to_start_interval_s": {
+      "n": 15,
+      "min": 1.0599999999976717,
+      "median": 1.1699999999982538,
+      "max": 1.1999999999970896,
+      "mean": 1.1513333333336049
+    },
+    "start_to_start_intervals_s": [
+      1.1300000000046566,
+      1.1600000000034925,
+      1.1000000000058208,
+      1.0599999999976717,
+      1.0999999999912689,
+      1.1900000000023283,
+      1.1699999999982538,
+      1.1999999999970896,
+      1.1700000000128057,
+      1.1699999999982538,
+      1.1699999999982538,
+      1.0999999999912689,
+      1.180000000007567,
+      1.1900000000023283,
+      1.179999999993015
+    ],
+    "note": "sleep 1s plus 13 thermal reads and 2 cpufreq reads; measured start-to-start 1.06-1.20 s."
+  },
+  "mem_available_kb": {
+    "samples": [
+      11133652,
+      5969276,
+      5984776,
+      6008448,
+      6011592,
+      5739128,
+      5733156,
+      5849392,
+      5844576,
+      5849652,
+      5845692,
+      5849216,
+      5849584,
+      5846528,
+      5845824,
+      11021444
+    ],
+    "summary": {
+      "n": 16,
+      "min": 5733156,
+      "median": 5849488.0,
+      "max": 11133652,
+      "mean": 6523871
+    }
+  },
+  "cpu_freq_khz": {
+    "policy0": {
+      "n": 16,
+      "min": 787200,
+      "median": 1113600.0,
+      "max": 3628800,
+      "distinct": [
+        787200,
+        998400,
+        1228800,
+        1324800,
+        1440000,
+        1555200,
+        2745600,
+        3628800
+      ]
+    },
+    "policy6": {
+      "n": 16,
+      "min": 883200,
+      "median": 3004800.0,
+      "max": 4608000,
+      "distinct": [
+        883200,
+        1017600,
+        1747200,
+        2880000,
+        3129600,
+        3648000,
+        4608000
+      ]
+    }
+  },
+  "devfreq_clock": {
+    "rows": 0,
+    "ls_error": "ls: /sys/class/devfreq: Permission denied",
+    "available": false,
+    "note": "ls /sys/class/devfreq is Permission denied; no HTP/DDR clock sample exists."
+  },
+  "thermal_c": {
+    "cpullc-0-0": {
+      "n": 16,
+      "min": 36.9,
+      "median": 58.45,
+      "max": 63.8,
+      "mean": 54.449999999999996
+    },
+    "cpullc-1-0": {
+      "n": 16,
+      "min": 34.3,
+      "median": 70.25,
+      "max": 79.1,
+      "mean": 64.98125
+    },
+    "nsphvx-0": {
+      "n": 16,
+      "min": 33.2,
+      "median": 95.15,
+      "max": 101.1,
+      "mean": 76.20625
+    },
+    "nsphvx-1": {
+      "n": 16,
+      "min": 32.8,
+      "median": 98.65,
+      "max": 103.1,
+      "mean": 77.75625
+    },
+    "nsphvx-2": {
+      "n": 16,
+      "min": 32.8,
+      "median": 99.80000000000001,
+      "max": 104.2,
+      "mean": 78.6625
+    },
+    "nsphvx-3": {
+      "n": 16,
+      "min": 33.6,
+      "median": 94.94999999999999,
+      "max": 105.4,
+      "mean": 78.6125
+    },
+    "nsphmx-0": {
+      "n": 16,
+      "min": 32.4,
+      "median": 93.0,
+      "max": 99.6,
+      "mean": 76.175
+    },
+    "nsphmx-1": {
+      "n": 16,
+      "min": 33.2,
+      "median": 99.6,
+      "max": 103.8,
+      "mean": 79.28125
+    },
+    "nsphmx-2": {
+      "n": 16,
+      "min": 33.2,
+      "median": 93.6,
+      "max": 105.0,
+      "mean": 79.26875
+    },
+    "nsphmx-3": {
+      "n": 16,
+      "min": 33.2,
+      "median": 90.35,
+      "max": 97.7,
+      "mean": 75.63125
+    },
+    "ddr": {
+      "n": 16,
+      "min": 34.7,
+      "median": 62.5,
+      "max": 67.9,
+      "mean": 56.99375
+    },
+    "socd": {
+      "n": 16,
+      "min": 0.011,
+      "median": 0.011,
+      "max": 0.011,
+      "mean": 0.011
+    },
+    "battery": {
+      "n": 16,
+      "min": 29.0,
+      "median": 29.0,
+      "max": 29.0,
+      "mean": 29.0
+    }
+  },
+  "per_forward": {
+    "accepted_aggregate_ms": 114.13572916666665,
+    "accepted_aggregate_bw_gb_s_model": 37.62201848055541,
+    "accepted_aggregate_bw_gb_s_tensor": 37.567187482009274,
+    "accepted_step_adj_min_ms": 103.38399999999962,
+    "accepted_step_adj_median_ms": 112.1380000000011,
+    "accepted_step_adj_max_ms": 129.71599999999964,
+    "accepted_bw_from_adj_min": 41.53463313472119,
+    "accepted_bw_from_adj_median": 38.29225161854106,
+    "w7_off_full_canvas_per_forward_ms": {
+      "median": 137.30717538759689,
+      "mean": 137.0137116945252,
+      "min": 130.55356589147286,
+      "max": 148.95906976744183
+    },
+    "w7_off_per_run_min_ms": 130.55356589147286,
+    "w7_off_per_run_max_ms": 148.95906976744183,
+    "delta_aggregate_vs_w7_median_pct": -16.87562660547115,
+    "control_aggregate_ms": 114.2809375,
+    "sampled_minus_control_ms": -0.14520833333334338,
+    "sampled_minus_control_pct": -0.12706260248639412,
+    "same_measurement_formula": "(total_time_ms - sampling_time_per_step_ms*160) / n_forward",
+    "note": "W7 137.307 ms is the median of 16 W7 off runs (range 130.554-148.959). W8 full-canvas aggregate is 114.136 ms and is below the W7 minimum. The same-condition unsampled control is 114.281 ms, so the sampling loop does not explain the difference."
+  },
+  "diff_attribution": {
+    "observed": "W8 per-forward is 16.9% below the W7 median and below its minimum; W8 114.136 ms implies 37.62 GB/s using the 4,294,016,512-byte GGUF file. It does not reproduce the 137 ms / 31 GB/s figure.",
+    "htp_ddr_clocks": "not readable without root/SELinux permission; cannot test the DCVS-drop branch.",
+    "conclusion": "neither pre-defined branch can be claimed: HTP/DDR clock is unobserved, and 31 GB/s did not reproduce. Do not label DCVS or the access-pattern floor from this W8 run."
+  },
+  "all_gate_status_snapshots": "see gate_status_snapshot section in report; raw log lines retained in gate logs"
+}

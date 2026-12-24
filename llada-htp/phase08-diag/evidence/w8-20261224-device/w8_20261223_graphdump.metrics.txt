@@ -1,0 +1,15 @@
+tag=w8_20261223_graphdump
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math
+wall_ms=20520
+mem_before_kb=10218412
+mem_after_kb=11029452
+swapfree_before_kb=10925324
+swapfree_after_kb=10696084
+pswpout_before=27388203
+pswpout_after=27505915
+peak_swap_kb=20228
+peak_rss_kb=106628

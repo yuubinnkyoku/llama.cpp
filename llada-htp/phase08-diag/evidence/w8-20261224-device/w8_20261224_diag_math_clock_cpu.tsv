@@ -1,0 +1,13 @@
+uptime_s path cur_freq
+84233.78 /sys/devices/system/cpu/cpufreq/policy0 3628800
+84233.78 /sys/devices/system/cpu/cpufreq/policy6 4608000
+84236.14 /sys/devices/system/cpu/cpufreq/policy0 3628800
+84236.14 /sys/devices/system/cpu/cpufreq/policy6 883200
+84237.99 /sys/devices/system/cpu/cpufreq/policy0 998400
+84237.99 /sys/devices/system/cpu/cpufreq/policy6 3648000
+84241.22 /sys/devices/system/cpu/cpufreq/policy0 998400
+84241.22 /sys/devices/system/cpu/cpufreq/policy6 3129600
+84244.43 /sys/devices/system/cpu/cpufreq/policy0 787200
+84244.43 /sys/devices/system/cpu/cpufreq/policy6 883200
+84247.73 /sys/devices/system/cpu/cpufreq/policy0 787200
+84247.73 /sys/devices/system/cpu/cpufreq/policy6 883200

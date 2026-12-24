@@ -1,0 +1,110 @@
+{
+  "preset": {
+    "path": "llada-htp\\phase03-termination\\07-production-preset.md",
+    "bytes": 10481,
+    "lines": 158,
+    "preset_has_env_list": false,
+    "MM_SELECT_count": 0,
+    "GGML_HEXAGON_count": 0,
+    "LD_LIBRARY_PATH_line_numbers": [
+      98
+    ],
+    "observation": "07-production-preset.md has no MM_SELECT/env list. It contains only the LD_LIBRARY_PATH prefix in the W4.1 command example (line 98). This contradicts the W8 brief's premise."
+  },
+  "backend_docs": {
+    "path": "docs/backend/snapdragon/README.md",
+    "default_statement": "docs say default is W8A8 integer HMX (--hex-mm-select 3)",
+    "MM_SELECT_default_3_lines": [
+      310,
+      320,
+      433
+    ]
+  },
+  "source_defaults": {
+    "opt_mm_select": "3",
+    "opt_mm_fwht": "1",
+    "opt_fa_select": "3",
+    "opt_fa_split": "1",
+    "opt_opbatch": "2048",
+    "opt_oppoll": "0",
+    "opt_opfusion": "1",
+    "opt_oplower": "1",
+    "opt_rt_repack": "1",
+    "opt_verbose": "0",
+    "opt_nhvx": "0",
+    "opt_nhmx": "1",
+    "opt_vmvt": null,
+    "opt_power_mode": "HTP_POWER_MODE_BURST"
+  },
+  "source_default_MM_SELECT": {
+    "opt_mm_select": "3",
+    "value": 3,
+    "comment": "3 = W8A8 INT HMX -> FP16 HMX -> HVX -> CPU (default); 2 = FP16 HMX -> HVX -> CPU",
+    "note": "The W8 brief says default 2; the actual current source is 3."
+  },
+  "actual_w8_probe_env": {
+    "path": "D:\\llada-w0\\device\\w8-diag-20261223\\w8_20261224_diag_math_1s2_probe_env.txt",
+    "relevant_values": {
+      "MODEL_PATH": "/data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf",
+      "CTX": "192",
+      "LD_LIBRARY_PATH": "/data/local/tmp/llada/lib",
+      "LLADA_PROBE_OUT": "/data/local/tmp/llada/results/w8_20261224_diag_math_1s2.json"
+    },
+    "GGML_HEXAGON_keys": [],
+    "MM_SELECT_keys": [],
+    "all_env_names": [
+      "ANDROID_ART_ROOT",
+      "ANDROID_ASSETS",
+      "ANDROID_BOOTLOGO",
+      "ANDROID_DATA",
+      "ANDROID_I18N_ROOT",
+      "ANDROID_ROOT",
+      "ANDROID_SOCKET_adbd",
+      "ANDROID_STORAGE",
+      "ANDROID_TZDATA_ROOT",
+      "ASEC_MOUNTPOINT",
+      "BOOTCLASSPATH",
+      "CTX",
+      "DEX2OATBOOTCLASSPATH",
+      "DOWNLOAD_CACHE",
+      "EXTERNAL_STORAGE",
+      "HOME",
+      "HOSTNAME",
+      "LD_LIBRARY_PATH",
+      "LLADA_PROBE_OUT",
+      "LOGNAME",
+      "MEMTAG_OPTIONS",
+      "MODEL_PATH",
+      "PATH",
+      "SHELL",
+      "STANDALONE_SYSTEMSERVER_JARS",
+      "SYSTEMSERVERCLASSPATH",
+      "TERM",
+      "TMPDIR",
+      "USER",
+      "_"
+    ]
+  },
+  "w41_to_w7_script_env_hits": {},
+  "w6_box_runner_env": {
+    "LLADA_PROBE_OUT": "resultFile.absolutePath",
+    "LD_LIBRARY_PATH": "\"${ctx.applicationInfo.nativeLibraryDir}:/vendor/lib64:/system/lib64\"",
+    "ADSP_LIBRARY_PATH": "skelDir.absolutePath",
+    "GGML_HEXAGON_LIBHTP_DIR": "skelDir.absolutePath",
+    "LD_PRELOAD": "\"/vendor/lib64/libcdsprpc.so\""
+  },
+  "comparison": {
+    "w41_w51_w7_probe_runs": "The same phase01 run-probe-device.sh was used: it exports LD_LIBRARY_PATH and LLADA_PROBE_OUT. The callers set MODEL_PATH and CTX. No GGML_HEXAGON_* or MM_SELECT assignments appear in the W4.1-W7 scripts.",
+    "w6_box": "LladaRunner.kt sets LLADA_PROBE_OUT, LD_LIBRARY_PATH, ADSP_LIBRARY_PATH, GGML_HEXAGON_LIBHTP_DIR, and LD_PRELOAD; it does not set MM_SELECT or other tuning vars.",
+    "w8_actual": "The accepted run's /proc/<pid>/environ contains MODEL_PATH, CTX, LD_LIBRARY_PATH and LLADA_PROBE_OUT and no GGML_HEXAGON_* or MM_SELECT key. Thus MM_SELECT uses the compiled default 3 (W8A8 HMX), not 2."
+  },
+  "checks": {
+    "preset_has_MM_SELECT": false,
+    "preset_has_GGML_HEXAGON": false,
+    "actual_env_has_GGML_HEXAGON": false,
+    "actual_env_has_MM_SELECT": false,
+    "actual_env_has_LD_LIBRARY_PATH": true,
+    "actual_env_has_LLADA_PROBE_OUT": true,
+    "source_default_is_3": true
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "cases": {
+    "preflight": {
+      "log": "D:\\llada-w0\\logs\\w8_20261224_1655_preflight-enumerate-after-free.log",
+      "snapshots": [
+        {
+          "at": "2026-12-24 16:55:09",
+          "lock": "HELD project=llada pid=584 since=2026-12-24 16:55:06 age=1s src=heartbeat",
+          "token": "llada pid=584 at=2026-12-24 16:55:06",
+          "mem": "MemAvailable=9 GB (9658264 kB)"
+        },
+        {
+          "at": "2026-12-24 16:55:37",
+          "lock": "HELD project=llada pid=584 since=2026-12-24 16:55:06 age=1s src=heartbeat",
+          "token": "llada pid=584 at=2026-12-24 16:55:06",
+          "mem": "MemAvailable=9 GB (10385984 kB)"
+        }
+      ],
+      "snapshot_count": 2,
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    },
+    "graphdump": {
+      "log": "D:\\llada-w0\\logs\\w8_20261224_1657_graphdump.log",
+      "snapshots": [
+        {
+          "at": "2026-12-24 16:56:59",
+          "lock": "HELD project=llada pid=1353 since=2026-12-24 16:56:52 age=2s src=heartbeat",
+          "token": "llada pid=1353 at=2026-12-24 16:56:52",
+          "mem": "MemAvailable=9 GB (10206344 kB)"
+        },
+        {
+          "at": "2026-12-24 16:57:15",
+          "lock": "HELD project=llada pid=1353 since=2026-12-24 16:56:52 age=2s src=heartbeat",
+          "token": "llada pid=1353 at=2026-12-24 16:56:52",
+          "mem": "MemAvailable=9 GB (10219192 kB)"
+        },
+        {
+          "at": "2026-12-24 16:57:49",
+          "lock": "HELD project=llada pid=1353 since=2026-12-24 16:56:52 age=1s src=heartbeat",
+          "token": "llada pid=1353 at=2026-12-24 16:56:52",
+          "mem": "MemAvailable=10 GB (11029380 kB)"
+        },
+        {
+          "at": "2026-12-24 16:57:53",
+          "lock": "HELD project=llada pid=1353 since=2026-12-24 16:56:52 age=2s src=heartbeat",
+          "token": "llada pid=1353 at=2026-12-24 16:56:52",
+          "mem": "MemAvailable=10 GB (11033392 kB)"
+        }
+      ],
+      "snapshot_count": 4,
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    },
+    "sampling_accepted": {
+      "log": "D:\\llada-w0\\logs\\w8_20261224_1705_sampling-run-fast.log",
+      "snapshots": [
+        {
+          "at": "2026-12-24 17:05:27",
+          "lock": "HELD project=llada pid=1784 since=2026-12-24 17:05:21 age=1s src=heartbeat",
+          "token": "llada pid=1784 at=2026-12-24 17:05:21",
+          "mem": "MemAvailable=9 GB (10402292 kB)"
+        },
+        {
+          "at": "2026-12-24 17:05:38",
+          "lock": "HELD project=llada pid=1784 since=2026-12-24 17:05:21 age=0s src=heartbeat",
+          "token": "llada pid=1784 at=2026-12-24 17:05:21",
+          "mem": "MemAvailable=10 GB (11159176 kB)"
+        },
+        {
+          "at": "2026-12-24 17:06:03",
+          "lock": "HELD project=llada pid=1784 since=2026-12-24 17:05:21 age=1s src=heartbeat",
+          "token": "llada pid=1784 at=2026-12-24 17:05:21",
+          "mem": "MemAvailable=10 GB (11005736 kB)"
+        },
+        {
+          "at": "2026-12-24 17:06:05",
+          "lock": "HELD project=llada pid=1784 since=2026-12-24 17:05:21 age=1s src=heartbeat",
+          "token": "llada pid=1784 at=2026-12-24 17:05:21",
+          "mem": "MemAvailable=10 GB (11005504 kB)"
+        }
+      ],
+      "snapshot_count": 4,
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    },
+    "nosample_control": {
+      "log": "D:\\llada-w0\\logs\\w8_20261224_1707_unsampled-control.log",
+      "snapshots": [
+        {
+          "at": "2026-12-24 17:07:29",
+          "lock": "HELD project=llada pid=1000 since=2026-12-24 17:07:27 age=0s src=heartbeat",
+          "token": "llada pid=1000 at=2026-12-24 17:07:27",
+          "mem": "MemAvailable=10 GB (11066408 kB)"
+        },
+        {
+          "at": "2026-12-24 17:07:33",
+          "lock": "HELD project=llada pid=1000 since=2026-12-24 17:07:27 age=1s src=heartbeat",
+          "token": "llada pid=1000 at=2026-12-24 17:07:27",
+          "mem": "MemAvailable=10 GB (11058992 kB)"
+        },
+        {
+          "at": "2026-12-24 17:07:56",
+          "lock": "HELD project=llada pid=1000 since=2026-12-24 17:07:27 age=1s src=heartbeat",
+          "token": "llada pid=1000 at=2026-12-24 17:07:27",
+          "mem": "MemAvailable=10 GB (11014520 kB)"
+        },
+        {
+          "at": "2026-12-24 17:07:58",
+          "lock": "HELD project=llada pid=1000 since=2026-12-24 17:07:27 age=1s src=heartbeat",
+          "token": "llada pid=1000 at=2026-12-24 17:07:27",
+          "mem": "MemAvailable=10 GB (10986224 kB)"
+        }
+      ],
+      "snapshot_count": 4,
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    },
+    "restore": {
+      "log": "D:\\llada-w0\\logs\\w8_20261224_1708_restore-screen.log",
+      "snapshots": [
+        {
+          "at": "2026-12-24 17:08:32",
+          "lock": "HELD project=llada pid=437 since=2026-12-24 17:08:30 age=1s src=heartbeat",
+          "token": "llada pid=437 at=2026-12-24 17:08:30",
+          "mem": "MemAvailable=10 GB (11042400 kB)"
+        },
+        {
+          "at": "2026-12-24 17:08:54",
+          "lock": "HELD project=llada pid=437 since=2026-12-24 17:08:30 age=1s src=heartbeat",
+          "token": "llada pid=437 at=2026-12-24 17:08:30",
+          "mem": "MemAvailable=9 GB (10476136 kB)"
+        }
+      ],
+      "snapshot_count": 2,
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    },
+    "final_status": {
+      "log": "D:\\llada-w0\\logs\\w8_20261224_1709_gate-status-final.log",
+      "snapshots": [
+        {
+          "at": "2026-12-24 17:12:38",
+          "lock": "free",
+          "token": "(none)",
+          "mem": "MemAvailable=9 GB (10407536 kB)"
+        }
+      ],
+      "snapshot_count": 1,
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    }
+  },
+  "checks": {
+    "all_accepted_run_snapshots_held_llada": true,
+    "graphdump_snapshot_count": 4,
+    "sampling_accepted_snapshot_count": 4,
+    "control_snapshot_count": 4,
+    "preflight_snapshot_count": 2,
+    "restore_snapshot_count": 2,
+    "final_status_lock_free_token_none": true
+  }
+}

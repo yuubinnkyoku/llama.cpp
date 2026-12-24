@@ -1,0 +1,35 @@
+W8 gate wait history (2026-12-23 23:36 - 2026-12-24 17:12 JST)
+
+The device was initially at Tailscale 100.108.106.81:5555 but that port refused.
+adb devices listed the same NX741J at 100.108.106.81:43697. The 5555 -> 43697
+difference is reported as a deviation.
+
+First preflight gate (2026-12-23 23:36 -> 00:06) hit exit 76 after a 30-minute
+memory wait. Repeated gate with --project llada --min-mem 7 calls starting at
+00:07 also waited on memory. At about 00:39 the Tailscale peer went offline
+(last seen) and the retry loop received short exit-76 responses for about 12 h.
+The owner was asked to reconnect the device and replied at 13:09.
+
+After the owner reconnected, Tailscale was online but both adb endpoints
+(100.108.106.81:34209 and 192.168.55.12:34209) were offline. Disconnect/reconnect
+and reconnects did not recover it. At 15:22 adb listed the USB board serial
+324753221196 as 'device'; it was then used for every W8 operation.
+
+MemAvailable was 6.4 GB at 16:31 and did not reach 7 GB. The owner answered
+"自分で開けろ" (close them yourself). Under the held gate we ran
+'am kill-all' and 'pm trim-caches 999G' at 16:32; MemAvailable went from
+6,432,536 kB to 9,879,128 kB and then 9,940,740 kB. The screen was woken and
+all later formal measurements used --min-mem 7 and passed.
+
+Counts from local gate logs:
+  w8_*.log files: 738
+  files containing GATE_MEM_LOW: 718
+    offline for 60 s: 715
+    MemAvailable below 7 GB: 3
+  wait-loop files: 707 (703 offline, 2 memory low, 2 cancelled by us)
+  individual wait-loop logs are not copied to git; they remain under
+  D:\llada-w0\logs\w8_*waitloop*.log
+
+No GATE_TIMEOUT (exit 75) or GATE_LOST (exit 74) occurred. No --timeout wait
+argument was passed. Final gate status at 17:12:38: lock free, token (none),
+MemAvailable 10,407,536 kB.

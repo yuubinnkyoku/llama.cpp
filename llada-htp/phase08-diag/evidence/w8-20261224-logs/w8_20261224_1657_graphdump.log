@@ -1,0 +1,94 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 16:56:59 ==
+lock:   HELD project=llada pid=1353 since=2026-12-24 16:56:52 age=2s src=heartbeat
+token:  llada pid=1353 at=2026-12-24 16:56:52
+mem:    MemAvailable=9 GB (10206344 kB)
+GATE_STATUS_END
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+board_serial=324753221196
+probe_sha=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725
+model_sha=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+GATE_STATUS_RUN_BEGIN tag=w8_20261223_graphdump
+== NPU gate status 2026-12-24 16:57:15 ==
+lock:   HELD project=llada pid=1353 since=2026-12-24 16:56:52 age=2s src=heartbeat
+token:  llada pid=1353 at=2026-12-24 16:56:52
+mem:    MemAvailable=9 GB (10219192 kB)
+GATE_STATUS_RUN_END tag=w8_20261223_graphdump
+=== w8_20261223_graphdump GGML_SCHED_DEBUG=2 GGML_HEXAGON_VERBOSE=1 --verbose
+[run] tag=w8_20261223_graphdump ngl=33 steps=160 ub=160 prompt=math
+[run] LD_LIBRARY_PATH=/data/local/tmp/llada/lib
+--- metrics
+tag=w8_20261223_graphdump
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math
+wall_ms=20520
+mem_before_kb=10218412
+mem_after_kb=11029452
+swapfree_before_kb=10925324
+swapfree_after_kb=10696084
+pswpout_before=27388203
+pswpout_after=27505915
+peak_swap_kb=20228
+peak_rss_kb=106628
+--- header
+0.00.081.629 I llama_model_loader: loaded meta data with 37 key-value pairs and 290 tensors from /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf (version GGUF V3 (latest))
+0.00.081.668 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.081.671 I llama_model_loader: - kv   0:                       general.architecture str              = llada
+0.00.081.672 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.081.673 I llama_model_loader: - kv   2:                               general.name str              = iLLaDA 8B Instruct Hf
+0.00.081.674 I llama_model_loader: - kv   3:                           general.finetune str              = Instruct-hf
+0.00.081.674 I llama_model_loader: - kv   4:                           general.basename str              = iLLaDA
+0.00.081.675 I llama_model_loader: - kv   5:                         general.size_label str              = 8B
+0.00.081.676 I llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+0.00.081.679 I llama_model_loader: - kv   7:                               general.tags arr[str,1]       = ["text-generation"]
+0.00.081.681 I llama_model_loader: - kv   8:                          llada.block_count u32              = 32
+0.00.081.681 I llama_model_loader: - kv   9:                       llada.context_length u32              = 8192
+--- tail
+0.20.061.532 D ~llama_context:  HTP0-HOST compute buffer size is   5.0818 MiB, matches expectation of   5.0818 MiB
+0.20.061.534 D ggml-hex: HTP0 release ref on buffer: base 0x7814000000 size 100663296 fd 8
+0.20.062.188 D ggml-hex: HTP0 unmapped buffer: base 0x781a600000 size 109051904 fd 28
+0.20.062.192 D ggml-hex: HTP0 release ref on buffer: base 0x781a600000 size 109051904 fd 28
+0.20.062.579 D ggml-hex: HTP0 unmapped buffer: base 0x781a000000 size 6291456 fd 29
+0.20.062.583 D ggml-hex: HTP0 release ref on buffer: base 0x781a000000 size 6291456 fd 29
+0.20.063.132 D ggml-hex: HTP0 unmapped buffer: base 0x7823e00000 size 522190848 fd 27
+0.20.063.136 D ggml-hex: HTP0 release ref on buffer: base 0x7823e00000 size 522190848 fd 27
+0.20.064.140 D ggml-hex: HTP0 unmapped buffer: base 0x7917200000 size 1000341504 fd 22
+0.20.064.146 D ggml-hex: HTP0 release ref on buffer: base 0x7917200000 size 1000341504 fd 22
+0.20.065.927 D ggml-hex: HTP0 unmapped buffer: base 0x78dc200000 size 989855744 fd 23
+0.20.065.933 D ggml-hex: HTP0 release ref on buffer: base 0x78dc200000 size 989855744 fd 23
+0.20.067.680 D ggml-hex: HTP0 unmapped buffer: base 0x78a1200000 size 989855744 fd 24
+0.20.067.686 D ggml-hex: HTP0 release ref on buffer: base 0x78a1200000 size 989855744 fd 24
+0.20.069.329 D ggml-hex: HTP0 unmapped buffer: base 0x7867e00000 size 960495616 fd 25
+0.20.069.334 D ggml-hex: HTP0 release ref on buffer: base 0x7867e00000 size 960495616 fd 25
+0.20.070.804 D ggml-hex: HTP0 unmapped buffer: base 0x7843000000 size 618659840 fd 26
+0.20.070.809 D ggml-hex: HTP0 release ref on buffer: base 0x7843000000 size 618659840 fd 26
+run_rc=0
+/data/local/tmp/llada/results/w8_20261223_graphdump.json: 1 file pulled, 0 skipped. 10.3 MB/s (143829 bytes in 0.013s)
+/data/local/tmp/llada/results/w8_20261223_graphdump.log: 1 file pulled, 0 skipped. 28.9 MB/s (66322210 bytes in 2.190s)
+/data/local/tmp/llada/results/w8_20261223_graphdump.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (266 bytes in 0.032s)
+GATE_STATUS_RUN_AFTER_BEGIN tag=w8_20261223_graphdump
+== NPU gate status 2026-12-24 16:57:49 ==
+lock:   HELD project=llada pid=1353 since=2026-12-24 16:56:52 age=1s src=heartbeat
+token:  llada pid=1353 at=2026-12-24 16:56:52
+mem:    MemAvailable=10 GB (11029380 kB)
+GATE_STATUS_RUN_AFTER_END tag=w8_20261223_graphdump
+--- gate status after
+== NPU gate status 2026-12-24 16:57:53 ==
+lock:   HELD project=llada pid=1353 since=2026-12-24 16:56:52 age=2s src=heartbeat
+token:  llada pid=1353 at=2026-12-24 16:56:52
+mem:    MemAvailable=10 GB (11033392 kB)

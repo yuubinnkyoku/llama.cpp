@@ -1,0 +1,68 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 16:54:45 ==
+lock:   HELD project=llada pid=3333 since=2026-12-24 16:54:44 age=1s src=heartbeat
+token:  llada pid=3333 at=2026-12-24 16:54:44
+mem:    MemAvailable=6 GB (6430268 kB)
+GATE_STATUS_END
+serial=324753221196
+--- before
+MemAvailable:    6432536 kB
+ 3035 944676 system_server
+ 7314 497852 com.google.android.gms
+ 7974 439120 com.google.android.apps.maps
+ 4033 434540 com.android.systemui
+28281 375168 net.waterfox.android.release
+ 7496 361228 com.android.vending
+32598 360392 com.google.android.googlequicksearchbox:search
+ 7298 350288 com.google.android.gms
+ 3567 345360 com.google.android.apps.messaging
+16050 326972 jp.naver.line.android
+ 4645 311332 app.alextran.immich
+ 6929 307308 de.mm20.launcher2.nightly
+28553 279620 net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProc
+10082 270420 com.google.android.apps.photos
+12310 269976 com.google.android.apps.docs
+ 3759 265148 com.google.android.gms.unstable
+12968 264056 com.google.android.calendar
+ 4485 263208 com.zte.mifavor.launcher
+--- am kill-all (owner authorized: close the apps ourselves)
+am_kill_all_rc=0
+--- after am kill-all
+MemAvailable:    9879128 kB
+ 3035 956856 system_server
+ 7314 497868 com.google.android.gms
+ 4033 439788 com.android.systemui
+ 7496 361228 com.android.vending
+ 6929 307820 de.mm20.launcher2.nightly
+ 4485 263336 com.zte.mifavor.launcher
+ 8386 252376 com.android.vending:background
+ 6295 243904 com.kazumaproject.markdownhelperkeyboard.npu
+11344 234304 com.facebook.aura
+ 9572 194280 com.google.android.tts
+ 7094 184244 com.zte.powersavemode
+ 6306 180364 com.google.android.as
+ 4853 176532 com.google.android.ext.services
+31501 173304 com.google.android.googlequicksearchbox:interactor
+ 6291 161500 com.google.android.providers.media.module
+ 4394 158752 com.android.phone
+ 4342 157848 com.fingerprint.sensorservice
+ 2334 157444 com.sameerasw.essentials
+--- trim caches
+trim_caches_rc=0
+--- mem after trim
+MemAvailable:    9940740 kB
+--- gate status after
+== NPU gate status 2026-12-24 16:54:58 ==
+lock:   HELD project=llada pid=3333 since=2026-12-24 16:54:44 age=0s src=heartbeat
+token:  llada pid=3333 at=2026-12-24 16:54:44
+mem:    MemAvailable=9 GB (9941392 kB)

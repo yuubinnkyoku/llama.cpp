@@ -1,0 +1,40 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 13:13:22 ==
+lock:   HELD project=llada pid=1486 since=2026-12-24 13:13:19 age=1s src=heartbeat
+token:  (none)
+mem:    端末到達不能（adbを確認）
+GATE_STATUS_END
+adb_start_server_rc=0
+configured_serial=100.108.106.81:34209
+--- devices before connect
+List of devices attached
+100.108.106.81:34209   offline transport_id:6
+192.168.55.12:34209    offline transport_id:7
+
+--- adb connect
+already connected to 100.108.106.81:34209
+adb_connect_rc=0
+--- devices after connect
+List of devices attached
+100.108.106.81:34209   offline transport_id:6
+192.168.55.12:34209    offline transport_id:7
+
+get_state=error: device offline
+get_state_rc=0
+--- identity
+adb.exe: device offline
+--- gate status after
+== NPU gate status 2026-12-24 13:13:28 ==
+lock:   HELD project=llada pid=1486 since=2026-12-24 13:13:19 age=1s src=heartbeat
+token:  (none)
+mem:    端末到達不能（adbを確認）

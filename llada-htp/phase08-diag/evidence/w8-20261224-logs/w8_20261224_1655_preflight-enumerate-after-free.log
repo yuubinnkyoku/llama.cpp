@@ -1,0 +1,1076 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-24 16:55:09 ==
+lock:   HELD project=llada pid=584 since=2026-12-24 16:55:06 age=1s src=heartbeat
+token:  llada pid=584 at=2026-12-24 16:55:06
+mem:    MemAvailable=9 GB (9658264 kB)
+GATE_STATUS_END
+adb_start_server_rc=0
+serial_arg=324753221196
+List of devices attached
+324753221196           device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:6
+
+board_serial=324753221196
+device_model=NX741J
+--- before wake screen/mem/models
+  mWakefulness=Dozing
+  mWakefulnessChanging=false
+30000
+0
+MemAvailable:    9644076 kB
+total 4.0M
+-rw-r--r-- 1 shell shell 3.9G 2026-12-20 14:04 iLLaDA-8B-Instruct-IQ4_XS.gguf
+d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+original_screen_timeout=30000
+original_stay_on=0
+--- stored
+screen_off_timeout=30000
+stay_on_while_plugged_in=0
+--- after wake screen/mem
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+MemAvailable:   10339380 kB
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- selected environment (before adding per-run env)
+ANDROID_ART_ROOT=/apex/com.android.art
+ANDROID_ASSETS=/system/app
+ANDROID_BOOTLOGO=1
+ANDROID_DATA=/data
+ANDROID_I18N_ROOT=/apex/com.android.i18n
+ANDROID_ROOT=/system
+ANDROID_SOCKET_adbd=31
+ANDROID_STORAGE=/storage
+ANDROID_TZDATA_ROOT=/apex/com.android.tzdata
+ASEC_MOUNTPOINT=/mnt/asec
+BOOTCLASSPATH=/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/framework-graphics.jar:/system/framework/framework-location.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-ondeviceintelligence-platform.jar:/system/framework/tcmiface.jar:/system/framework/telephony-ext.jar:/system/framework/qcom.fmradio.jar:/system/framework/QPerformance.jar:/system/framework/UxPerformance.jar:/system/framework/WfdCommon.jar:/system/framework/miframework.jar:/system/framework/ifaa_aidl_framework_src_files.jar:/system/framework/nook-modem-framework.jar:/system/framework/com.st.android.nfc_extensions.jar:/system/framework/subsys-framework.jar:/system/framework/vendor-telephony-framework.jar:/system/framework/aimodel-framework.jar:/system/framework/ToolsManager-aidl.jar:/apex/com.android.i18n/javalib/core-icu4j.jar:/apex/com.android.adservices/javalib/framework-adservices.jar:/apex/com.android.adservices/javalib/framework-sdksandbox.jar:/apex/com.android.appsearch/javalib/framework-appsearch.jar:/apex/com.android.bt/javalib/framework-bluetooth.jar:/apex/com.android.configinfrastructure/javalib/framework-configinfrastructure.jar:/apex/com.android.conscrypt/javalib/conscrypt.jar:/apex/com.android.crashrecovery/javalib/framework-crashrecovery.jar:/apex/com.android.devicelock/javalib/framework-devicelock.jar:/apex/com.android.healthfitness/javalib/framework-healthfitness.jar:/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar:/apex/com.android.media/javalib/updatable-media.jar:/apex/com.android.mediaprovider/javalib/framework-mediaprovider.jar:/apex/com.android.mediaprovider/javalib/framework-pdf.jar:/apex/com.android.mediaprovider/javalib/framework-pdf-v.jar:/apex/com.android.mediaprovider/javalib/framework-photopicker.jar:/apex/com.android.nfcservices/javalib/framework-nfc.jar:/apex/com.android.ondevicepersonalization/javalib/framework-ondevicepersonalization.jar:/apex/com.android.os.statsd/javalib/framework-statsd.jar:/apex/com.android.permission/javalib/framework-permission.jar:/apex/com.android.permission/javalib/framework-permission-s.jar:/apex/com.android.profiling/javalib/framework-profiling.jar:/apex/com.android.scheduling/javalib/framework-scheduling.jar:/apex/com.android.sdkext/javalib/framework-sdkextensions.jar:/apex/com.android.tethering/javalib/framework-connectivity.jar:/apex/com.android.tethering/javalib/framework-connectivity-b.jar:/apex/com.android.tethering/javalib/framework-connectivity-t.jar:/apex/com.android.tethering/javalib/framework-tethering.jar:/apex/com.android.uwb/javalib/framework-ranging.jar:/apex/com.android.uwb/javalib/framework-uwb.jar:/apex/com.android.virt/javalib/framework-virtualization.jar:/apex/com.android.wifi/javalib/framework-wifi.jar
+DEX2OATBOOTCLASSPATH=/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/framework-graphics.jar:/system/framework/framework-location.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-ondeviceintelligence-platform.jar:/system/framework/tcmiface.jar:/system/framework/telephony-ext.jar:/system/framework/qcom.fmradio.jar:/system/framework/QPerformance.jar:/system/framework/UxPerformance.jar:/system/framework/WfdCommon.jar:/system/framework/miframework.jar:/system/framework/ifaa_aidl_framework_src_files.jar:/system/framework/nook-modem-framework.jar:/system/framework/com.st.android.nfc_extensions.jar:/system/framework/subsys-framework.jar:/system/framework/vendor-telephony-framework.jar:/system/framework/aimodel-framework.jar:/system/framework/ToolsManager-aidl.jar:/apex/com.android.i18n/javalib/core-icu4j.jar
+DOWNLOAD_CACHE=/data/cache
+EXTERNAL_STORAGE=/sdcard
+HOME=/
+HOSTNAME=PQ85A01
+LOGNAME=shell
+MEMTAG_OPTIONS=off
+PATH=/product/bin:/apex/com.android.runtime/bin:/apex/com.android.art/bin:/apex/com.android.virt/bin:/system_ext/bin:/system/bin:/system/xbin:/odm/bin:/vendor/bin:/vendor/xbin
+SHELL=/bin/sh
+STANDALONE_SYSTEMSERVER_JARS=/apex/com.android.bt/javalib/service-bluetooth.jar:/apex/com.android.devicelock/javalib/service-devicelock.jar:/apex/com.android.os.statsd/javalib/service-statsd.jar:/apex/com.android.profiling/javalib/service-profiling.jar:/apex/com.android.scheduling/javalib/service-scheduling.jar:/apex/com.android.tethering/javalib/service-connectivity.jar:/apex/com.android.uwb/javalib/service-uwb.jar:/apex/com.android.uwb/javalib/service-ranging.jar:/apex/com.android.wifi/javalib/service-wifi.jar
+SYSTEMSERVERCLASSPATH=/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/apex/com.android.adservices/javalib/service-adservices.jar:/apex/com.android.adservices/javalib/service-sdksandbox.jar:/apex/com.android.appsearch/javalib/service-appsearch.jar:/apex/com.android.art/javalib/service-art.jar:/apex/com.android.compos/javalib/service-compos.jar:/apex/com.android.configinfrastructure/javalib/service-configinfrastructure.jar:/apex/com.android.crashrecovery/javalib/service-crashrecovery.jar:/apex/com.android.healthfitness/javalib/service-healthfitness.jar:/apex/com.android.media/javalib/service-media-s.jar:/apex/com.android.ondevicepersonalization/javalib/service-ondevicepersonalization.jar:/apex/com.android.permission/javalib/service-permission.jar:/apex/com.android.rkpd/javalib/service-rkp.jar:/apex/com.android.virt/javalib/service-virtualization.jar
+TERM=xterm-256color
+TMPDIR=/data/local/tmp
+USER=shell
+_=/system/bin/env
+--- B1 rootless clock/frequency node enumeration
+id=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+kernel=Linux localhost 6.12.23-android16-5-gf1bdb13583da-ab13761046-4k #1 SMP PREEMPT Wed Jul  9 10:22:53 UTC 2025 aarch64 Toybox
+PATH /sys/class/devfreq
+drwxr-xr-x 2 root root 0 2026-12-24 16:55 /sys/class/devfreq
+READABLE /sys/class/devfreq no
+PATH /sys/class/thermal
+drwxr-xr-x 2 root root 0 2026-12-24 15:23 /sys/class/thermal
+READABLE /sys/class/thermal yes
+PATH /sys/class/hwmon
+drwxr-xr-x 2 root root 0 2026-12-24 16:55 /sys/class/hwmon
+READABLE /sys/class/hwmon yes
+PATH /sys/class/kgsl
+drwxr-xr-x 2 root root 0 2026-12-24 15:23 /sys/class/kgsl
+READABLE /sys/class/kgsl no
+PATH /sys/class/kgsl/kgsl-3d0
+lrwxrwxrwx 1 root root 0 2026-12-24 15:30 /sys/class/kgsl/kgsl-3d0 -> ../../devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0
+READABLE /sys/class/kgsl/kgsl-3d0 no
+PATH /sys/devices/platform/soc
+drwxr-xr-x 499 root root 0 1970-11-25 09:53 /sys/devices/platform/soc
+READABLE /sys/devices/platform/soc yes
+PATH /sys/devices/system/cpu/cpu0/cpufreq
+lrwxrwxrwx 1 root root 0 2026-12-24 15:23 /sys/devices/system/cpu/cpu0/cpufreq -> ../cpufreq/policy0
+READABLE /sys/devices/system/cpu/cpu0/cpufreq yes
+PATH /sys/kernel/debug
+dr-xr-xr-x 2 root root 0 2026-12-24 16:55 /sys/kernel/debug
+READABLE /sys/kernel/debug yes
+PATH /sys/kernel/debug/clk
+ls: /sys/kernel/debug/clk: No such file or directory
+READABLE /sys/kernel/debug/clk no
+PATH /sys/kernel/debug/clk/clk_summary
+ls: /sys/kernel/debug/clk/clk_summary: No such file or directory
+READABLE /sys/kernel/debug/clk/clk_summary no
+--- devfreq entries
+ls: /sys/class/devfreq: Permission denied
+--- thermal entries
+total 0
+drwxr-xr-x   2 root root 0 2026-12-24 15:23 .
+drwxr-xr-x 144 root root 0 1970-11-25 09:53 ..
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 cooling_device0 -> ../../devices/virtual/thermal/cooling_device0
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 cooling_device1 -> ../../devices/virtual/thermal/cooling_device1
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device10 -> ../../devices/virtual/thermal/cooling_device10
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device11 -> ../../devices/virtual/thermal/cooling_device11
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device12 -> ../../devices/virtual/thermal/cooling_device12
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device13 -> ../../devices/virtual/thermal/cooling_device13
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device14 -> ../../devices/virtual/thermal/cooling_device14
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device15 -> ../../devices/virtual/thermal/cooling_device15
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device16 -> ../../devices/virtual/thermal/cooling_device16
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device17 -> ../../devices/virtual/thermal/cooling_device17
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device18 -> ../../devices/virtual/thermal/cooling_device18
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device19 -> ../../devices/virtual/thermal/cooling_device19
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 cooling_device2 -> ../../devices/virtual/thermal/cooling_device2
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device20 -> ../../devices/virtual/thermal/cooling_device20
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device21 -> ../../devices/virtual/thermal/cooling_device21
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device22 -> ../../devices/virtual/thermal/cooling_device22
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device23 -> ../../devices/virtual/thermal/cooling_device23
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device24 -> ../../devices/virtual/thermal/cooling_device24
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device25 -> ../../devices/virtual/thermal/cooling_device25
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device26 -> ../../devices/virtual/thermal/cooling_device26
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device27 -> ../../devices/virtual/thermal/cooling_device27
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device28 -> ../../devices/virtual/thermal/cooling_device28
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device29 -> ../../devices/virtual/thermal/cooling_device29
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device3 -> ../../devices/virtual/thermal/cooling_device3
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device30 -> ../../devices/virtual/thermal/cooling_device30
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device31 -> ../../devices/virtual/thermal/cooling_device31
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device32 -> ../../devices/virtual/thermal/cooling_device32
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device33 -> ../../devices/virtual/thermal/cooling_device33
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device34 -> ../../devices/virtual/thermal/cooling_device34
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device35 -> ../../devices/virtual/thermal/cooling_device35
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device36 -> ../../devices/virtual/thermal/cooling_device36
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device37 -> ../../devices/virtual/thermal/cooling_device37
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 cooling_device38 -> ../../devices/virtual/thermal/cooling_device38
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device39 -> ../../devices/virtual/thermal/cooling_device39
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device4 -> ../../devices/virtual/thermal/cooling_device4
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device40 -> ../../devices/virtual/thermal/cooling_device40
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device41 -> ../../devices/virtual/thermal/cooling_device41
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device42 -> ../../devices/virtual/thermal/cooling_device42
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device43 -> ../../devices/virtual/thermal/cooling_device43
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device44 -> ../../devices/virtual/thermal/cooling_device44
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device45 -> ../../devices/virtual/thermal/cooling_device45
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device46 -> ../../devices/virtual/thermal/cooling_device46
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device47 -> ../../devices/virtual/thermal/cooling_device47
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device48 -> ../../devices/virtual/thermal/cooling_device48
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device49 -> ../../devices/virtual/thermal/cooling_device49
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device5 -> ../../devices/virtual/thermal/cooling_device5
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device50 -> ../../devices/virtual/thermal/cooling_device50
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device51 -> ../../devices/virtual/thermal/cooling_device51
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device52 -> ../../devices/virtual/thermal/cooling_device52
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device53 -> ../../devices/virtual/thermal/cooling_device53
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device54 -> ../../devices/virtual/thermal/cooling_device54
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device55 -> ../../devices/virtual/thermal/cooling_device55
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device56 -> ../../devices/virtual/thermal/cooling_device56
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device57 -> ../../devices/virtual/thermal/cooling_device57
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device58 -> ../../devices/virtual/thermal/cooling_device58
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device59 -> ../../devices/virtual/thermal/cooling_device59
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device6 -> ../../devices/virtual/thermal/cooling_device6
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device60 -> ../../devices/virtual/thermal/cooling_device60
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device61 -> ../../devices/virtual/thermal/cooling_device61
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device7 -> ../../devices/virtual/thermal/cooling_device7
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device8 -> ../../devices/virtual/thermal/cooling_device8
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 cooling_device9 -> ../../devices/virtual/thermal/cooling_device9
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone0 -> ../../devices/virtual/thermal/thermal_zone0
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone1 -> ../../devices/virtual/thermal/thermal_zone1
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone10 -> ../../devices/virtual/thermal/thermal_zone10
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone11 -> ../../devices/virtual/thermal/thermal_zone11
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone12 -> ../../devices/virtual/thermal/thermal_zone12
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone13 -> ../../devices/virtual/thermal/thermal_zone13
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone14 -> ../../devices/virtual/thermal/thermal_zone14
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone15 -> ../../devices/virtual/thermal/thermal_zone15
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone16 -> ../../devices/virtual/thermal/thermal_zone16
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone17 -> ../../devices/virtual/thermal/thermal_zone17
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone18 -> ../../devices/virtual/thermal/thermal_zone18
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone19 -> ../../devices/virtual/thermal/thermal_zone19
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone2 -> ../../devices/virtual/thermal/thermal_zone2
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone20 -> ../../devices/virtual/thermal/thermal_zone20
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone21 -> ../../devices/virtual/thermal/thermal_zone21
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone22 -> ../../devices/virtual/thermal/thermal_zone22
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone23 -> ../../devices/virtual/thermal/thermal_zone23
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone24 -> ../../devices/virtual/thermal/thermal_zone24
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone25 -> ../../devices/virtual/thermal/thermal_zone25
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone26 -> ../../devices/virtual/thermal/thermal_zone26
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone27 -> ../../devices/virtual/thermal/thermal_zone27
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone28 -> ../../devices/virtual/thermal/thermal_zone28
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone29 -> ../../devices/virtual/thermal/thermal_zone29
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone3 -> ../../devices/virtual/thermal/thermal_zone3
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone30 -> ../../devices/virtual/thermal/thermal_zone30
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone31 -> ../../devices/virtual/thermal/thermal_zone31
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone32 -> ../../devices/virtual/thermal/thermal_zone32
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone33 -> ../../devices/virtual/thermal/thermal_zone33
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone34 -> ../../devices/virtual/thermal/thermal_zone34
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone35 -> ../../devices/virtual/thermal/thermal_zone35
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone36 -> ../../devices/virtual/thermal/thermal_zone36
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone37 -> ../../devices/virtual/thermal/thermal_zone37
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone38 -> ../../devices/virtual/thermal/thermal_zone38
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone39 -> ../../devices/virtual/thermal/thermal_zone39
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone4 -> ../../devices/virtual/thermal/thermal_zone4
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone40 -> ../../devices/virtual/thermal/thermal_zone40
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone41 -> ../../devices/virtual/thermal/thermal_zone41
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone42 -> ../../devices/virtual/thermal/thermal_zone42
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone43 -> ../../devices/virtual/thermal/thermal_zone43
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone44 -> ../../devices/virtual/thermal/thermal_zone44
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone45 -> ../../devices/virtual/thermal/thermal_zone45
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone46 -> ../../devices/virtual/thermal/thermal_zone46
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone47 -> ../../devices/virtual/thermal/thermal_zone47
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone48 -> ../../devices/virtual/thermal/thermal_zone48
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone49 -> ../../devices/virtual/thermal/thermal_zone49
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone5 -> ../../devices/virtual/thermal/thermal_zone5
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone50 -> ../../devices/virtual/thermal/thermal_zone50
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone51 -> ../../devices/virtual/thermal/thermal_zone51
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone52 -> ../../devices/virtual/thermal/thermal_zone52
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone53 -> ../../devices/virtual/thermal/thermal_zone53
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone54 -> ../../devices/virtual/thermal/thermal_zone54
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone55 -> ../../devices/virtual/thermal/thermal_zone55
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone56 -> ../../devices/virtual/thermal/thermal_zone56
+lrwxrwxrwx   1 root root 0 2026-12-24 15:30 thermal_zone57 -> ../../devices/virtual/thermal/thermal_zone57
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 thermal_zone58 -> ../../devices/virtual/thermal/thermal_zone58
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone59 -> ../../devices/virtual/thermal/thermal_zone59
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone6 -> ../../devices/virtual/thermal/thermal_zone6
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone60 -> ../../devices/virtual/thermal/thermal_zone60
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone61 -> ../../devices/virtual/thermal/thermal_zone61
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone62 -> ../../devices/virtual/thermal/thermal_zone62
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone63 -> ../../devices/virtual/thermal/thermal_zone63
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone64 -> ../../devices/virtual/thermal/thermal_zone64
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone65 -> ../../devices/virtual/thermal/thermal_zone65
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone66 -> ../../devices/virtual/thermal/thermal_zone66
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone67 -> ../../devices/virtual/thermal/thermal_zone67
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone68 -> ../../devices/virtual/thermal/thermal_zone68
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 thermal_zone69 -> ../../devices/virtual/thermal/thermal_zone69
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone7 -> ../../devices/virtual/thermal/thermal_zone7
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone70 -> ../../devices/virtual/thermal/thermal_zone70
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 thermal_zone71 -> ../../devices/virtual/thermal/thermal_zone71
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone72 -> ../../devices/virtual/thermal/thermal_zone72
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone73 -> ../../devices/virtual/thermal/thermal_zone73
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone74 -> ../../devices/virtual/thermal/thermal_zone74
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone75 -> ../../devices/virtual/thermal/thermal_zone75
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone76 -> ../../devices/virtual/thermal/thermal_zone76
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone77 -> ../../devices/virtual/thermal/thermal_zone77
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone78 -> ../../devices/virtual/thermal/thermal_zone78
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone79 -> ../../devices/virtual/thermal/thermal_zone79
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone8 -> ../../devices/virtual/thermal/thermal_zone8
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone80 -> ../../devices/virtual/thermal/thermal_zone80
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone81 -> ../../devices/virtual/thermal/thermal_zone81
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone82 -> ../../devices/virtual/thermal/thermal_zone82
+lrwxrwxrwx   1 root root 0 2026-12-24 16:04 thermal_zone83 -> ../../devices/virtual/thermal/thermal_zone83
+lrwxrwxrwx   1 root root 0 2026-12-24 15:30 thermal_zone84 -> ../../devices/virtual/thermal/thermal_zone84
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone85 -> ../../devices/virtual/thermal/thermal_zone85
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone86 -> ../../devices/virtual/thermal/thermal_zone86
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone87 -> ../../devices/virtual/thermal/thermal_zone87
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone88 -> ../../devices/virtual/thermal/thermal_zone88
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone89 -> ../../devices/virtual/thermal/thermal_zone89
+lrwxrwxrwx   1 root root 0 1970-11-25 09:53 thermal_zone9 -> ../../devices/virtual/thermal/thermal_zone9
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone90 -> ../../devices/virtual/thermal/thermal_zone90
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone91 -> ../../devices/virtual/thermal/thermal_zone91
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone92 -> ../../devices/virtual/thermal/thermal_zone92
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone93 -> ../../devices/virtual/thermal/thermal_zone93
+lrwxrwxrwx   1 root root 0 2026-12-24 16:55 thermal_zone94 -> ../../devices/virtual/thermal/thermal_zone94
+ZONE /sys/class/thermal/thermal_zone0 type=cpullc-0-0 type_rc=0 temp=45300 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone1 type=cpullc-0-1 type_rc=0 temp=47300 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone10 type=cpu-0-2-1 type_rc=0 temp=50800 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone11 type=cpu-0-3-0 type_rc=0 temp=44200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone12 type=cpu-0-3-1 type_rc=0 temp=44200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone13 type=cpu-0-4-0 type_rc=0 temp=48400 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone14 type=cpu-0-4-1 type_rc=0 temp=48400 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone15 type=cpu-0-5-0 type_rc=0 temp=44900 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone16 type=cpu-0-5-1 type_rc=0 temp=44900 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone17 type=cpullc-1-0 type_rc=0 temp=62100 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone18 type=cpullc-1-1 type_rc=0 temp=56300 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone19 type=qmx-1-0 type_rc=0 temp=69100 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone2 type=qmx-0-0 type_rc=0 temp=45300 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone20 type=qmx-1-1 type_rc=0 temp=66400 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone21 type=qmx-1-2 type_rc=0 temp=71000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone22 type=qmx-1-3 type_rc=0 temp=67200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone23 type=qmx-1-4 type_rc=0 temp=71400 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone24 type=cpu-1-0-0 type_rc=0 temp=63600 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone25 type=cpu-1-0-1 type_rc=0 temp=59300 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone26 type=cpu-1-1-0 type_rc=0 temp=64700 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone27 type=cpu-1-1-1 type_rc=0 temp=76400 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone28 type=nsphvx-0 type_rc=0 temp=42800 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone29 type=nsphvx-1 type_rc=0 temp=41700 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone3 type=qmx-0-1 type_rc=0 temp=46500 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone30 type=nsphvx-2 type_rc=0 temp=41300 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone31 type=nsphvx-3 type_rc=0 temp=40900 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone32 type=nsphmx-0 type_rc=0 temp=41700 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone33 type=nsphmx-1 type_rc=0 temp=42800 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone34 type=nsphmx-2 type_rc=0 temp=44000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone35 type=nsphmx-3 type_rc=0 temp=45100 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone36 type=gpuss-0 type_rc=0 temp=42400 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone37 type=gpuss-1 type_rc=0 temp=42400 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone38 type=gpuss-2 type_rc=0 temp=43200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone39 type=gpuss-3 type_rc=0 temp=40500 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone4 type=qmx-0-2 type_rc=0 temp=48000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone40 type=gpuss-4 type_rc=0 temp=40900 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone41 type=gpuss-5 type_rc=0 temp=41300 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone42 type=gpuss-6 type_rc=0 temp=43200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone43 type=gpuss-7 type_rc=0 temp=44800 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone44 type=gpuss-8 type_rc=0 temp=43200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone45 type=gpuss-9 type_rc=0 temp=45100 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone46 type=gpuss-10 type_rc=0 temp=43200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone47 type=ddr type_rc=0 temp=47100 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone48 type=mdmss-0 type_rc=0 temp=43800 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone49 type=mdmss-1 type_rc=0 temp=40700 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone5 type=cpu-0-0-0 type_rc=0 temp=48800 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone50 type=mdmss-2 type_rc=0 temp=39900 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone51 type=mdmss-3 type_rc=0 temp=42600 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone52 type=camera-0 type_rc=0 temp=47700 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone53 type=camera-1 type_rc=0 temp=44200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone54 type=video type_rc=0 temp=49200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone55 type=xo-therm type_rc=0 temp=29846 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone56 type=pmh0104_tz type_rc=0 temp=37000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone57 type=skin-msm-therm type_rc=0 temp=29012 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone58 type=socd type_rc=0 temp=10 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone59 type=cpu-hw-trip-0 type_rc=0 temp=105000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone6 type=cpu-0-0-1 type_rc=0 temp=58100 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone60 type=pmh0101-bcl-lvl0 type_rc=0 temp=0 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone61 type=pmr735d_tz type_rc=0 temp=37000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone62 type=cam-flash-therm type_rc=0 temp=28697 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone63 type=cpu-hw-trip-1 type_rc=0 temp=105000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone64 type=pmh0101-bcl-lvl1 type_rc=0 temp=0 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone65 type=pm8010m_tz type_rc=0 temp=37000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone66 type=wlan-therm type_rc=0 temp=30442 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone67 type=pmh0101-bcl-lvl2 type_rc=0 temp=0 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone68 type=pa-therm1 type_rc=0 temp=29736 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone69 type=vbat type_rc=0 temp=8 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone7 type=cpu-0-1-0 type_rc=0 temp=44900 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone70 type=qtm-therm type_rc=0 temp=-40960 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone71 type=pmih010x-ibat-lvl0 type_rc=0 temp=4219 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone72 type=pa-therm2 type_rc=0 temp=31492 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone73 type=pmih010x-ibat-lvl1 type_rc=0 temp=54 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone74 type=batt-therm type_rc=0 temp=25399 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone75 type=pmih010x-bcl-lvl0 type_rc=0 temp=0 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone76 type=usb-therm type_rc=0 temp=26217 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone77 type=pmih010x-bcl-lvl1 type_rc=0 temp=0 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone78 type=batt2-therm type_rc=0 temp=36064 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone79 type=pmih010x-bcl-lvl2 type_rc=0 temp=0 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone8 type=cpu-0-1-1 type_rc=0 temp=42200 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone80 type=wls-therm type_rc=0 temp=33260 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone81 type=usb type_rc=0 temp=25000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone82 type=wireless type_rc=0 temp=32000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone83 type=battery type_rc=0 temp=27000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone84 type=alps-therm type_rc=0 temp=29691 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone85 type=pmh0110_f_tz type_rc=0 temp=34228 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone86 type=pmh0110_g_tz type_rc=0 temp=38040 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone87 type=pmh0110_i_tz type_rc=0 temp=37037 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone88 type=pmih010x_tz type_rc=0 temp=34729 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone89 type=pmih010x_lite_tz type_rc=0 temp=59712 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone9 type=cpu-0-2-0 type_rc=0 temp=41800 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone90 type=pmh0101_tz type_rc=0 temp=33994 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone91 type=pmh0110_d_tz type_rc=0 temp=35197 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone92 type=sdr0_pa type_rc=0 temp=-273000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone93 type=sdr0 type_rc=0 temp=-273000 temp_rc=0
+ZONE /sys/class/thermal/thermal_zone94 type=mmw_ific0 type_rc=0 temp=-273000 temp_rc=0
+COOLING /sys/class/thermal/cooling_device0 type=cpufreq-cpu0 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device1 type=cpufreq-cpu6 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device10 type=cpu-hotplug7 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device11 type=ddr-cdev type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device12 type=display-fps type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device13 type=cpu-cluster0 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device14 type=cpu-cluster1 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device15 type=pause-cpu0 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device16 type=pause-cpu1 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device17 type=thermal-pause-2 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device18 type=thermal-pause-1 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device19 type=pause-cpu3 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device2 type=ufs type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device20 type=pause-cpu4 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device21 type=pause-cpu5 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device22 type=pause-cpu6 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device23 type=pause-cpu2 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device24 type=thermal-pause-3C type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device25 type=thermal-pause-10 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device26 type=thermal-pause-4 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device27 type=thermal-pause-20 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device28 type=pause-cpu7 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device29 type=thermal-pause-8 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device3 type=cpu-hotplug0 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device30 type=thermal-pause-80 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device31 type=thermal-pause-C0 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device32 type=thermal-pause-40 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device33 type=kgsl type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device34 type=gpu type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device35 type=battery type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device36 type=panel0-backlight type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device37 type=cdsp_hw type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device38 type=cdsp type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device39 type=cdsp_sw_hvx type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device4 type=cpu-hotplug1 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device40 type=cdsp_sw_hmx type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device41 type=modem_lte_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device42 type=modem_lte_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device43 type=modem_nr_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device44 type=modem_nr_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device45 type=modem_nr_scg_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device46 type=modem_nr_scg_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device47 type=pa_lte_sdr0_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device48 type=pa_lte_sdr0_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device49 type=pa_nr_sdr0_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device5 type=cpu-hotplug2 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device50 type=pa_nr_sdr0_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device51 type=pa_nr_sdr0_scg_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device52 type=pa_nr_sdr0_scg_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device53 type=mmw0_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device54 type=mmw0_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device55 type=mmw1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device56 type=mmw1_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device57 type=mmw2_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device58 type=mmw2_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device59 type=mmw3_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device6 type=cpu-hotplug3 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device60 type=mmw3_sub1_dsc type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device61 type=modem_bcl type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device7 type=cpu-hotplug4 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device8 type=cpu-hotplug5 type_rc=0 cur_state=0 state_rc=0
+COOLING /sys/class/thermal/cooling_device9 type=cpu-hotplug6 type_rc=0 cur_state=0 state_rc=0
+--- cpu cpufreq
+CPUFREQ /sys/devices/system/cpu/cpufreq/policy0
+scaling_cur_freq: 1324800
+ cat_rc=0
+scaling_min_freq: 787200
+ cat_rc=0
+scaling_max_freq: 3628800
+ cat_rc=0
+scaling_available_frequencies: 384000 537600 691200 787200 883200 998400 1113600 1228800 1324800 1440000 1555200 1670400 1785600 1900800 1996800 2112000 2227200 2361600 2496000 2611200 2745600 2899200 3033600 3187200 3302400 3398400 3513600 3628800 
+ cat_rc=0
+CPUFREQ /sys/devices/system/cpu/cpufreq/policy6
+scaling_cur_freq: 4608000
+ cat_rc=0
+scaling_min_freq: 4608000
+ cat_rc=0
+scaling_max_freq: 4608000
+ cat_rc=0
+scaling_available_frequencies: 768000 883200 1017600 1132800 1267200 1382400 1497600 1632000 1747200 1862400 1977600 2112000 2227200 2438400 2668800 2880000 3129600 3398400 3648000 3763200 3859200 3974400 4070400 4185600 4262400 4339200 4396800 
+ cat_rc=0
+--- /sys/devices/platform/soc entry names
+0.qcom,rmtfs_sharedmem
+100000.clock-controller
+10001000.csr
+10002000.stm
+10003000.tpdm
+10004000.tpda
+1000f000.tpdm
+10010000.cti
+10041000.funnel
+10046000.replicator
+10048000.tmc
+1004e000.replicator
+1004f000.tmc
+10c3000.rng
+11000000.tpdm
+11003000.cti
+11004000.tpda
+11005000.funnel
+1100b000.cti
+1100c000.funnel
+1100d000.funnel
+1102c000.tpdm
+11030000.tn
+11035000.cti
+1106000.qcom,ipcc
+11100000.tn
+1114c000.funnel
+11180000.tpdm
+11183000.tpdm
+11184000.tpdm
+11185000.tpdm
+11186000.tpdm
+11188000.tpda
+11189000.funnel
+111a0000.cti
+111a1000.cti
+111a2000.cti
+111a3000.tpdm
+111a4000.tpdm
+111a5000.tpdm
+111a6000.tpdm
+111a7000.tpdm
+111a8000.tpdm
+111a9000.tpdm
+111aa000.tpdm
+111ab000.tpdm
+111ac000.tpdm
+111ad000.tpdm
+111ae000.tpdm
+111af000.tpdm
+111b0000.tpdm
+111b3000.tpdm
+111b8000.tn
+111c0000.tn
+111d0000.tpdm
+11300000.cti
+11301000.tgu
+11303000.tpdm
+11304000.funnel
+11305000.tmc
+11306000.replicator
+11308000.tpda
+11309000.tpdm
+1130a000.tpdm
+1130b000.tpdm
+1130c000.tpdm
+1130d000.tpdm
+1130e000.tgu
+1130f000.tgu
+11310000.tgu
+11311000.csr
+11314000.pmic-arb-debug
+11380000.tn
+11385000.cti
+113a0000.tn
+113a4000.tpdm
+113a5000.cti
+11422000.tpdm
+11466000.cti
+11500000.tn
+1150a000.cti
+1150b000.tpdm
+1150c000.cti
+1150d000.cti
+1150e000.tpdm
+11521000.tpdm
+11522000.tpdm
+11523000.tpdm
+11524000.tpdm
+11c3000.qcom,ipcc_compute_l0
+12080000.funnel
+120c0000.cti
+12180000.tpdm
+12181000.tpdm
+12183000.tpdm
+12185000.tpdm
+1218a000.cti
+1218b000.tpda
+14680000.qcom,msm-imem
+14680720.tz-log
+14680bf8.qcom,msm-vendor-imem
+1500000.interconnect
+15000000.apps-smmu
+15002000.apps_smmu_pmu
+15214c.syscon
+1600000.interconnect
+1680000.interconnect
+16c0000.interconnect
+16e0000.interconnect
+17000000.show_resume_irqs
+1760000.clock-controller
+17600000.qcom,wdt
+1780000.interconnect
+17810000.timer
+1781b000.qcom,gh-qtimer
+17c00000.syscon
+188101c.remoteproc-spss
+18830000.qcom,cpucp
+18870000.cpuss-sleep-stats
+18900000.rsc
+1900000.qcom,gpi-dma
+19980000.qcom,pdp0
+19c0000.qcom,qupv3_3_geni_se
+1a00000.qcom,gpi-dma
+1a980000.qcom,pdp1
+1ac0000.qcom,qupv3_4_geni_se
+1c00000.pcie
+1d01000.crm
+1d021000.funnel
+1d028000.tmc
+1d029000.tmc
+1d02a000.replicator
+1d02b000.funnel
+1d081000.funnel
+1d090000.replicator
+1d0a0000.replicator
+1d0b0000.replicator
+1d0c0000.replicator
+1d0d0000.replicator
+1d0e0000.replicator
+1d121000.funnel
+1d128000.tmc
+1d129000.tmc
+1d12a000.replicator
+1d12b000.funnel
+1d181000.funnel
+1d190000.replicator
+1d1a0000.replicator
+1d80000.ufsphy_mem
+1d838000.cpucp-sram
+1d83a000.qcom,cpu_mpam
+1d83a400.qcom,cache-allocation
+1d83a400.qcom,noc_bw_mpam
+1d84000.ufshc
+1de0000.qcedev
+1f40000.syscon
+1fc0000.syscon
+1fd5044.clock-controller
+2000000.qcom,vidc
+20f0000.clock-controller
+221c8000.qfprom
+2400000.qcom,cvp
+24f0000.clock-controller
+260c0000.interconnect
+3.goodix_fp
+3000000.remoteproc-adsp
+31091000.qcom,bwmon-ddr
+31095000.llcc-pmu
+310b3400.qcom,bwmon-llcc-gold
+310b7400.qcom,bwmon-llcc-prime
+310ba000.syscon
+31100000.interconnect
+31800000.cache-controller
+32300000.remoteproc-cdsp
+3d00000.qcom,kgsl-3d0
+3d37000.qcom,gmu
+3d64000.syscon
+3d68024.clock-controller
+3d90000.clock-controller
+3d99094.syscon
+3da0000.kgsl-smmu
+3da0000.qcom,kgsl-iommu
+3da2000.gfx_smmu_pmu
+3e00000.qcom,ipa
+4080000.remoteproc-mss
+6c04000.bamdma
+7400000.interconnect
+7420000.interconnect
+7f40000.interconnect
+800000.qcom,gpi-dma
+81210000.qcom,cpucp_log
+81f08000.pdp-sram
+81f4a000.qcom,pdp0_log
+81f8a000.qcom,pdp1_log
+8804000.sdhci
+88e0000.qcom,msm-eud
+88e3000.hsphy
+88e8000.ssphy
+8c0000.qcom,qupv3_2_geni_se
+900b000.qcom,cam-cpas
+900e000.qcom,icp0
+902e000.qcom,icp1
+904d000.qcom,jpegenc0
+904e000.qcom,jpegdma0
+9057000.qcom,ofe
+90d7000.qcom,ipe0
+9147000.qcom,rt-cdm0
+9148000.qcom,rt-cdm1
+9149000.qcom,rt-cdm2
+914a000.qcom,rt-cdm3
+914b000.qcom,rt-cdm4
+9151000.qcom,ife0
+9171000.qcom,ife1
+9191000.qcom,ife2
+9253000.qcom,csid0
+9263000.qcom,csid1
+9273000.qcom,csid2
+92d3000.qcom,csid-lite0
+92d3000.qcom,ife-lite0
+92e7000.qcom,csid-lite1
+92e7000.qcom,ife-lite1
+93fd000.qcom,tpg13
+93fe000.qcom,tpg14
+93ff000.qcom,tpg15
+941b000.qcom,cci0
+941c000.qcom,cci1
+941d000.qcom,cci2
+9523000.qcom,csiphy0
+9525000.qcom,csiphy1
+9527000.qcom,csiphy2
+9529000.qcom,csiphy3
+952b000.qcom,csiphy4
+952d000.qcom,csiphy5
+9545000.rsc
+9548000.crm
+954a600.syscon
+956d000.clock-controller
+9800000.qcom,mdss_mdp
+9ac0000.qcom,mdss_dsi_ctrl0
+9ac1000.qcom,mdss_dsi_phy0
+9ac3000.qcom,mdss_dsi_ctrl1
+9ac4000.qcom,mdss_dsi_phy1
+9ad2000.qcom,dp_display
+9ba2000.clock-controller
+9bc2000.qcom,sde_cesta
+9bc3000.crm
+9bcc800.syscon
+9c0000.qcom,qupv3_i2c_geni_se
+9cb1000.qcom,hfi-core
+a00000.qcom,gpi-dma
+a3380000.remoteproc-soccp
+a600000.ssusb
+ac0000.qcom,qupv3_1_geni_se
+b0000000.qcom,cnss-peach
+b220000.interrupt-controller
+b370000.pdc
+c221000.qcom,mpm2-sleep-counter
+c229000.tsens0
+c22a000.tsens1
+c22b000.tsens2
+c22c000.tsens3
+c22d000.tsens4
+c22e000.tsens5
+c22f000.tsens6
+c300000.power-controller
+c320000.sys-pm-vx
+c3f0000.ram
+c400000.arbiter
+consumer:platform:17810000.timer
+consumer:platform:1988000.spi
+consumer:platform:1994000.qcom,qup_uart
+consumer:platform:1a80000.spi
+consumer:platform:1a88000.i2c
+consumer:platform:98c000.i2c
+consumer:platform:990000.i2c
+consumer:platform:9ba2000.clock-controller:clock-controller@9ba4000
+consumer:platform:a600000.dwc3
+consumer:platform:a8c000.i2c
+consumer:platform:a90000.spi
+consumer:platform:a94000.i2c
+consumer:platform:a9c000.qcom,qup_uart
+driver
+driver_override
+f000000.pinctrl
+modalias
+of_node
+power
+soc:adsp-sleepmon
+soc:audio-qmi
+soc:audio_etm0
+soc:bcm_voter@0
+soc:bcm_voter@1
+soc:bcm_voter@10
+soc:bcm_voter@2
+soc:bcm_voter@3
+soc:bcm_voter@4
+soc:bcm_voter@5
+soc:bcm_voter@6
+soc:bcm_voter@7
+soc:bcm_voter@8
+soc:bcm_voter@9
+soc:bt_peach
+soc:bt_swr_mclk_clk
+soc:bt_swr_mclk_clk_2x
+soc:charger_policy_service
+soc:clock-controller@0
+soc:cluster-device0
+soc:cluster-device1
+soc:cluster-device2
+soc:cpu-pmu
+soc:display_gpio_regulator@1
+soc:display_gpio_regulator@2
+soc:dma_dev
+soc:dmesg-dump
+soc:dummy-eud
+soc:ete0
+soc:ete1
+soc:ete2
+soc:ete3
+soc:ete4
+soc:ete5
+soc:ete6
+soc:ete7
+soc:etr1_replicator
+soc:funnel-etm0
+soc:funnel-etm1
+soc:funnel-etm2
+soc:funnel-etm3
+soc:funnel-etm4
+soc:funnel-etm5
+soc:funnel-etm6
+soc:funnel-etm7
+soc:funnel@11344000
+soc:funnel@11353000
+soc:gemnoc
+soc:gh-rm-booster
+soc:gh-secure-vm-loader@0
+soc:gh-secure-vm-loader@1
+soc:gic-interrupt-router
+soc:gladiator
+soc:google,debug-kinfo
+soc:gpio_keys
+soc:gpio_keys_nubia
+soc:gunyah-cma-mem
+soc:hwlock
+soc:interconnect@0
+soc:interconnect@1
+soc:iommu_test_device
+soc:ipcc-self-ping-apss
+soc:ipclite
+soc:limits-stat
+soc:lpass-stm
+soc:mem_dump
+soc:microdump_modem
+soc:mini_dump_mode
+soc:modem0-qmi
+soc:modem2-etm0
+soc:modem2-qmi
+soc:modem_diag
+soc:modem_etm0
+soc:nubia_usb_switch_dp_gpio_ctrl
+soc:pmic-glink
+soc:pmic-glink-log
+soc:pmic-pon-log
+soc:psci
+soc:qcom,audio-pkt-core-platform
+soc:qcom,cam-cdm-intf
+soc:qcom,cam-icp0
+soc:qcom,cam-icp1
+soc:qcom,cam-isp
+soc:qcom,cam-jpeg
+soc:qcom,cam-req-mgr
+soc:qcom,cam-res-mgr
+soc:qcom,cam-sync
+soc:qcom,cam_smmu
+soc:qcom,camera-flash1
+soc:qcom,camera-flash2
+soc:qcom,camera-flash3
+soc:qcom,cnss-direct-link
+soc:qcom,cpu-hotplug
+soc:qcom,cpu-pause
+soc:qcom,cpu-vendor-hooks
+soc:qcom,cpucp-scmi
+soc:qcom,cpucp_fast
+soc:qcom,cpufreq-cdev
+soc:qcom,cpuss-telemetry
+soc:qcom,dcvs
+soc:qcom,ddr-cdev
+soc:qcom,devfreq-cdev
+soc:qcom,dma-heaps
+soc:qcom,dp_pll@88eb000
+soc:qcom,dsi-display-primary
+soc:qcom,dsi-display-secondary
+soc:qcom,dynamic-thermal-tripi@0
+soc:qcom,dynamic-thermal-tripi@1
+soc:qcom,fdcvs
+soc:qcom,glink
+soc:qcom,glinkpkt
+soc:qcom,gunyah-panic-notifier
+soc:qcom,hdcp
+soc:qcom,hw-fence
+soc:qcom,lcp-dare-dare-pool
+soc:qcom,lmh-stats@0
+soc:qcom,lmh-stats@6
+soc:qcom,logbuf-vendor-hooks
+soc:qcom,mem-buf
+soc:qcom,mem-buf-msgq
+soc:qcom,memlat
+soc:qcom,memshare
+soc:qcom,mmrm
+soc:qcom,mpam
+soc:qcom,msm-adsp-loader
+soc:qcom,msm-adsp-notify
+soc:qcom,msm-adsprpc-mem
+soc:qcom,msm-ext-disp
+soc:qcom,msm-stub-codec
+soc:qcom,msm_gsi
+soc:qcom,msm_hdcp
+soc:qcom,pdp-scmi
+soc:qcom,pmu
+soc:qcom,qlpmm
+soc:qcom,qmp-tme
+soc:qcom,qpace@0x31400000
+soc:qcom,qrtr-gunyah-oemvm
+soc:qcom,qrtr-gunyah-tuivm
+soc:qcom,qrtr-mhi-cnss
+soc:qcom,qsee_ipc_irq_bridge
+soc:qcom,rmnet-ipa
+soc:qcom,sdei
+soc:qcom,seccamtest
+soc:qcom,secure-buffer
+soc:qcom,slc_mpam
+soc:qcom,smmu_sde_sec_cb
+soc:qcom,smmu_sde_unsec_cb
+soc:qcom,smp2p-adsp
+soc:qcom,smp2p-cdsp
+soc:qcom,smp2p-dcp
+soc:qcom,smp2p-modem
+soc:qcom,smp2p-soccp
+soc:qcom,smp2p_interrupt_rdbg_2_in
+soc:qcom,smp2p_interrupt_rdbg_2_out
+soc:qcom,smp2p_interrupt_rdbg_5_in
+soc:qcom,smp2p_interrupt_rdbg_5_out
+soc:qcom,smp2p_sleepstate
+soc:qcom,smp2p_test_adsp
+soc:qcom,smp2p_test_cdsp
+soc:qcom,smp2p_test_dcp
+soc:qcom,smp2p_test_mpss
+soc:qcom,smp2p_test_soccp
+soc:qcom,spcom
+soc:qcom,sps
+soc:qcom,spss_utils
+soc:qcom,test-dbl-oemvm
+soc:qcom,test-dbl-tuivm
+soc:qcom,test-large-dmabuf-oemvm
+soc:qcom,test-large-dmabuf-tuivm
+soc:qcom,test-msgq-oemvm
+soc:qcom,test-msgq-tuivm
+soc:qcom,tmecom-qmp-client
+soc:qcom,userspace-cdev
+soc:qcom,wb-display@0
+soc:qcom,wb-display@1
+soc:qcom-mpam-msc
+soc:qcom_ramoops
+soc:qmi-tmd-devices
+soc:qmi-ts-sensors
+soc:qmx_uetm0
+soc:qmx_uetm1
+soc:qti,smmu-proxy
+soc:reboot_ext
+soc:reboot_ramdisk_ext
+soc:reboot_reason
+soc:regulator-ocp-notifer
+soc:rx_core_clk
+soc:rx_core_tx_clk
+soc:rx_mclk2_2x_clk
+soc:smem_mailbox
+soc:spf_core_platform
+soc:st54spi_gpio
+soc:timer
+soc:tlmm-vm-mem-access
+soc:tlmm-vm-test
+soc:tmc-modem
+soc:tpdm@11001000
+soc:tpdm@11002000
+soc:tpdm@11181000
+soc:tpdm@11182000
+soc:tpdm@11334000
+soc:tpdm@11350000
+soc:tpdm@11351000
+soc:turing-etm0
+soc:turing-qmi
+soc:tx_core_clk
+soc:uc_uetm0
+soc:uc_uetm1
+soc:uetm0
+soc:uetm1
+soc:uetm2
+soc:uetm3
+soc:uetm4
+soc:uetm5
+soc:uetm6
+soc:uetm7
+soc:usb_audio_qmi_dev
+soc:va_core_clk
+soc:va_mini_dump
+soc:vote_lpass_audio_hw
+soc:vote_lpass_core_hw
+soc:wsa2_core_clk
+soc:wsa2_core_tx_clk
+soc:wsa_core_clk
+soc:wsa_core_tx_clk
+soc:zte_misc_service
+soc:zte_tp
+subsystem
+uevent
+--- frequency-like readable nodes under soc (maxdepth 4)
+/sys/devices/platform/soc/32300000.remoteproc-cdsp/remoteproc/remoteproc4/name
+--- unreadable candidate files
+ABSENT /sys/kernel/debug/clk/clk_summary
+ABSENT /sys/kernel/debug/clk/hfpll_hmx_pm
+ABSENT /sys/kernel/debug/clk/hfpll_hmx_cm
+ABSENT /sys/kernel/debug/clk/hfpll_hmx_clk
+--- global path names matching hmx/dram/cdsp under /sys (maxdepth 4)
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@10
+/sys/class/devlink/platform:18900000.rsc:drv@2:rpmh-regulator-nsplvl--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@7
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@5
+/sys/class/devlink/platform:18900000.rsc:drv@2:rpmh-regulator-mxclvl--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@3
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@1
+/sys/class/devlink/platform:soc:qcom,smp2p-cdsp--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@11
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@8
+/sys/class/devlink/platform:soc:qcom,smp2p-cdsp--platform:soc:qcom,smp2p_test_cdsp
+/sys/class/devlink/platform:soc:interconnect@1--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/platform:soc:qcom,smp2p-cdsp--platform:soc:qcom,smp2p_interrupt_rdbg_5_in
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@6
+/sys/class/devlink/platform:260c0000.interconnect--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/regulator:regulator.7--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/platform:18900000.rsc:drv@2:rpmh-regulator-cxlvl--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/regulator:regulator.2--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@4
+/sys/class/devlink/platform:1106000.qcom,ipcc--platform:soc:qcom,smp2p-cdsp
+/sys/class/devlink/regulator:regulator.12--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@2
+/sys/class/devlink/platform:18900000.rsc:drv@2:clock-controller--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/platform:16e0000.interconnect--platform:32300000.remoteproc-cdsp
+/sys/class/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@9
+/sys/class/misc/fastrpc-cdsp
+/sys/class/misc/fastrpc-cdsp-secure
+/sys/class/mem_buf_vm/qcom,cp_cdsp
+/sys/class/glinkpkt/glink_pkt_data_cdsp
+/sys/class/glinkpkt/glink_pkt_ctrl_cdsp
+/sys/class/rdbg/rdbg_cdsp
+/sys/class/ramdump/remoteproc-cdsp-md
+/sys/devices/platform/soc/soc:qcom,smp2p_test_cdsp
+/sys/devices/platform/soc/soc:qcom,smp2p-cdsp
+/sys/devices/platform/soc/32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@10
+/sys/devices/virtual/devlink/platform:18900000.rsc:drv@2:rpmh-regulator-nsplvl--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@7
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@5
+/sys/devices/virtual/devlink/platform:18900000.rsc:drv@2:rpmh-regulator-mxclvl--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@3
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@1
+/sys/devices/virtual/devlink/platform:soc:qcom,smp2p-cdsp--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@11
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@8
+/sys/devices/virtual/devlink/platform:soc:qcom,smp2p-cdsp--platform:soc:qcom,smp2p_test_cdsp
+/sys/devices/virtual/devlink/platform:soc:interconnect@1--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:soc:qcom,smp2p-cdsp--platform:soc:qcom,smp2p_interrupt_rdbg_5_in
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@6
+/sys/devices/virtual/devlink/platform:260c0000.interconnect--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/regulator:regulator.7--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:18900000.rsc:drv@2:rpmh-regulator-cxlvl--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/regulator:regulator.2--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@4
+/sys/devices/virtual/devlink/platform:1106000.qcom,ipcc--platform:soc:qcom,smp2p-cdsp
+/sys/devices/virtual/devlink/regulator:regulator.12--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@2
+/sys/devices/virtual/devlink/platform:18900000.rsc:drv@2:clock-controller--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:16e0000.interconnect--platform:32300000.remoteproc-cdsp
+/sys/devices/virtual/devlink/platform:15000000.apps-smmu--platform:32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@9
+/sys/devices/virtual/misc/fastrpc-cdsp
+/sys/devices/virtual/misc/fastrpc-cdsp-secure
+/sys/devices/virtual/mem_buf_vm/qcom,cp_cdsp
+/sys/devices/virtual/rdbg/rdbg_cdsp
+/sys/devices/virtual/ramdump/remoteproc-cdsp-md
+/sys/bus/rpmsg/devices/32300000.remoteproc-cdsp:glink-edge.rpmsg_ctrl.0.0
+/sys/bus/rpmsg/devices/32300000.remoteproc-cdsp:glink-edge.cvp-glink-apps-dsp.-1.-1
+/sys/bus/rpmsg/devices/32300000.remoteproc-cdsp:glink-edge.mpam-glink-apps-dsp.-1.-1
+/sys/bus/rpmsg/devices/32300000.remoteproc-cdsp:glink-edge.fastrpcglink-apps-dsp.-1.-1
+/sys/bus/rpmsg/devices/32300000.remoteproc-cdsp:glink-edge.IPCRTR.-1.-1
+/sys/bus/rpmsg/devices/32300000.remoteproc-cdsp:glink-edge.cdsprmglink-apps-dsp.-1.-1
+/sys/bus/rpmsg/drivers/glink_pkt_glink_pkt_ctrl_cdsp
+/sys/bus/rpmsg/drivers/qcom,msm_cdsprm_rpmsg
+/sys/bus/rpmsg/drivers/glink_pkt_glink_pkt_data_cdsp
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@5
+/sys/bus/platform/devices/soc:qcom,smp2p_test_cdsp
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@3
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@1
+/sys/bus/platform/devices/soc:qcom,smp2p-cdsp
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@8
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@10
+/sys/bus/platform/devices/2400000.qcom,cvp:qcom,msm-cvp,mem_cdsp
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@6
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@4
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@2
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,msm_cdsprm_rpmsg:qcom,msm_cdsp_rm
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@9
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@11
+/sys/bus/platform/devices/32300000.remoteproc-cdsp
+/sys/bus/platform/devices/32300000.remoteproc-cdsp:glink-edge:qcom,fastrpc:compute-cb@7
+/sys/bus/platform/drivers/msm_cdsp_rm
+/sys/module/glink_pkt/drivers/rpmsg:glink_pkt_glink_pkt_data_cdsp
+/sys/module/glink_pkt/drivers/rpmsg:glink_pkt_glink_pkt_ctrl_cdsp
+/sys/module/cdsprm
+/sys/module/cdsprm/drivers/rpmsg:qcom,msm_cdsprm_rpmsg
+/sys/module/cdsprm/drivers/platform:msm_cdsp_rm
+ENUM_END
+enum_rc=0
+--- gate status after
+== NPU gate status 2026-12-24 16:55:37 ==
+lock:   HELD project=llada pid=584 since=2026-12-24 16:55:06 age=1s src=heartbeat
+token:  llada pid=584 at=2026-12-24 16:55:06
+mem:    MemAvailable=9 GB (10385984 kB)
