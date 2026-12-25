@@ -1,0 +1,263 @@
+{
+  "analysis": "W8.3 M=1 weight-streaming bandwidth preflight",
+  "status": "blocked_at_host_preflight_no_device_measurement",
+  "git_head": "de2bcd5f1a24af0666d81f8c0e2fb225516e6ef0",
+  "device_use": {
+    "adb_used": false,
+    "gate_used": false,
+    "screen_touched": false,
+    "formal_runs": []
+  },
+  "blocking_summary": "The stated M=1-2 canvas cannot be realized with the existing llada-token-probe flags. -n sets n_predict and is unused by diffusion-cli; max_length is params.n_ubatch. With -p A, the enabled chat template expands the input to n_input=9, so -ub2 and -ub4 both return n_forward=0. Empty prompt still gives n_input=8. Literal -ub160 with block1 and steps32 aborts on the steps%num_blocks assertion. No M<=4 config exists among tested paths.",
+  "host_preflight": {
+    "binary": "D:\\llada-w0\\build-w0-probe\\llada-token-probe.exe",
+    "binary_sha256": "a8c173ace633b76734ffc88d986d54aa29e3cb7ce13aa010c8220ecf166d0274",
+    "caveat": "Host build only. It reports no usable GPU and is used only to check CLI acceptance, token count and canvas; it is not a timing measurement.",
+    "results": {
+      "prompt_A_ub2_default_template": {
+        "n_input": 9,
+        "max_length": 2,
+        "block_length": 1,
+        "steps": 32,
+        "algorithm": 4,
+        "seed": 1234,
+        "temperature": 0,
+        "top_k": 0,
+        "top_p": 1,
+        "greedy": true,
+        "early_stop_enabled": false,
+        "n_forward": 0,
+        "n_generated": 0,
+        "n_output_tokens": -9,
+        "input_tokens": [
+          0,
+          4169,
+          326,
+          160,
+          2,
+          0,
+          712,
+          14300,
+          326
+        ],
+        "error": "Error: diffusion generation failed"
+      },
+      "prompt_A_ub2_with_override_kv": {
+        "n_input": 9,
+        "max_length": 2,
+        "block_length": 1,
+        "steps": 32,
+        "algorithm": 4,
+        "seed": 1234,
+        "temperature": 0,
+        "top_k": 0,
+        "top_p": 1,
+        "greedy": true,
+        "early_stop_enabled": false,
+        "n_forward": 0,
+        "n_generated": 0,
+        "n_output_tokens": -9,
+        "input_tokens": [
+          0,
+          4169,
+          326,
+          160,
+          2,
+          0,
+          712,
+          14300,
+          326
+        ],
+        "override": "tokenizer.chat_template=str:{{ messages[0]['content'] }}",
+        "error": "Error: diffusion generation failed; override did not take effect (diffusion-cli does not forward kv_overrides to model_params)"
+      },
+      "prompt_A_ub4_default_template": {
+        "n_input": 9,
+        "max_length": 4,
+        "block_length": 1,
+        "steps": 32,
+        "algorithm": 4,
+        "seed": 1234,
+        "temperature": 0,
+        "top_k": 0,
+        "top_p": 1,
+        "greedy": true,
+        "early_stop_enabled": false,
+        "n_forward": 0,
+        "n_generated": 0,
+        "n_output_tokens": -9,
+        "input_tokens": [
+          0,
+          4169,
+          326,
+          160,
+          2,
+          0,
+          712,
+          14300,
+          326
+        ],
+        "error": "Error: diffusion generation failed"
+      },
+      "empty_prompt_ub2_default_template": {
+        "n_input": 8,
+        "max_length": 2,
+        "block_length": 1,
+        "steps": 32,
+        "algorithm": 4,
+        "seed": 1234,
+        "temperature": 0,
+        "top_k": 0,
+        "top_p": 1,
+        "greedy": true,
+        "early_stop_enabled": false,
+        "n_forward": 0,
+        "n_generated": 0,
+        "n_output_tokens": -8,
+        "input_tokens": [
+          0,
+          4169,
+          326,
+          2,
+          0,
+          712,
+          14300,
+          326
+        ],
+        "error": "Error: diffusion generation failed"
+      }
+    },
+    "literal_ub160_block1_steps32": {
+      "exit_code": -1073740791,
+      "assert": "examples/diffusion/diffusion.cpp:235: GGML_ASSERT(params.steps % num_blocks == 0) failed",
+      "log": "w83_20261225-host-preflight/w83_20261225_host-preflight-ub160.log"
+    },
+    "invalid_flag_tests": {
+      "--no-conversation": {
+        "exit": 1,
+        "error": "invalid argument: --no-conversation",
+        "log": "w83_20261225-host-preflight/w83_host-preflight-nocnv.log"
+      },
+      "--in-prefix-bos": {
+        "exit": 1,
+        "error": "invalid argument: --in-prefix-bos",
+        "log": "w83-20261225-host-preflight/w83_host-flagtest-bos.log"
+      },
+      "--in-prefix (empty)": {
+        "exit": 1,
+        "error": "invalid argument: --in-prefix",
+        "log": "w83-20261225-host-preflight/w83_host-flagtest-prefix.log"
+      },
+      "--in-prefix=": {
+        "exit": 1,
+        "error": "invalid argument: --in-prefix=",
+        "log": "w83-20261225-host-preflight/w83_host-flagtest.log"
+      }
+    },
+    "prompt_tokenization": {
+      "prompt": "A",
+      "input_tokens": [
+        0,
+        4169,
+        326,
+        160,
+        2,
+        0,
+        712,
+        14300,
+        326
+      ],
+      "decoded": "<[BOS]>user\nA<[EOS]><[BOS]>assistant\n",
+      "empty_prompt_input_tokens": [
+        0,
+        4169,
+        326,
+        2,
+        0,
+        712,
+        14300,
+        326
+      ],
+      "min_observed_prompt_tokens": 8,
+      "note": "The prompt is wrapped by the model chat_template. iLLaDA tokenizer add_bos_token=false does not prevent the template from emitting <[BOS]> and assistant framing."
+    },
+    "no_working_config_under_M4": "Both n_input=9 (prompt A) and minimum observed n_input=8 (empty prompt) exceed the allowed M<=4 before any generated block. n_forward is 0 at -ub2/-ub4; -ub160 aborts. This satisfies the stop condition in the instruction. No device run was attempted."
+  },
+  "source_findings": [
+    {
+      "file": "common/arg.cpp",
+      "lines": "1649-1658",
+      "fact": "-n/--predict sets params.n_predict; diffusion-cli never reads n_predict."
+    },
+    {
+      "file": "common/arg.cpp",
+      "lines": "1666-1670",
+      "fact": "-ub/--ubatch sets params.n_ubatch."
+    },
+    {
+      "file": "examples/diffusion/diffusion-cli.cpp",
+      "lines": "283",
+      "fact": "diff_params.max_length = params.n_ubatch; therefore -n cannot reduce canvas."
+    },
+    {
+      "file": "examples/diffusion/diffusion.cpp",
+      "lines": "144-145",
+      "fact": "if params.max_length <= n_input, diffusion_generate returns immediately; n_forward becomes 0."
+    },
+    {
+      "file": "examples/diffusion/diffusion.cpp",
+      "lines": "233-235",
+      "fact": "block schedule requires max_length % block_length == 0 and steps % num_blocks == 0."
+    },
+    {
+      "file": "common/common.h",
+      "lines": "690",
+      "fact": "enable_chat_template defaults true."
+    },
+    {
+      "file": "examples/diffusion/diffusion-cli.cpp",
+      "lines": "75-99",
+      "fact": "format_input_text always applies the model chat template when enable_chat_template is true; tokenization is over the rendered conversation."
+    },
+    {
+      "file": "common/arg.cpp",
+      "lines": "1935-1955",
+      "fact": "Only --in-prefix-bos, --in-prefix, --in-suffix set enable_chat_template=false, and all three are registered for LLAMA_EXAMPLE_COMPLETION only. Host preflight confirmed these are invalid arguments for the diffusion probe."
+    }
+  ],
+  "not_measured": {
+    "m1_runs": 0,
+    "m160_anchor_runs": 0,
+    "verbose_kernel_class_runs": 0,
+    "reason": "Stopped before any device operation because the frozen minimal-canvas setup (M<=4) cannot be constructed with the permitted existing flags.",
+    "not_used_for_judgement": true,
+    "pre_frozen_thresholds_not_applied": true
+  },
+  "next_options_for_vibe": [
+    "Permit a larger canvas that is actually attainable: with empty prompt n_input=8, the minimum workable max_length is 9 (block_length=9, steps32 gives one block; may be acceptable but is above the stated M<=4). With prompt A (n_input=9), max_length>=10 is needed and steps/block divisibility must be checked. These were not measured.",
+    "Or authorize a code/flag change outside this W: for example make -n constrain diffusion max_length, or add a probe option to disable chat formatting. Not done here (code change forbidden)."
+  ],
+  "task_d_force_release_review": {
+    "status": "caller_not_identified",
+    "audit_log": "D:/npu-gate/audit.log",
+    "audit_line": 3421,
+    "audit_record": "[2026-12-20 23:12:36] FORCE_RELEASE pid=2550 victim_project=27b",
+    "date_note": "The instruction says 2026-12-21 23:12:36, but the actual audit line and snapshot timestamp are 2026-12-20 23:12:36 JST.",
+    "preceding_acquire": "[2026-12-20 23:06:22] ACQUIRE project=27b pid=968 ownerid=968.1797775581",
+    "next_acquire": "[2026-12-20 23:12:40] ACQUIRE project=llada pid=1024 ownerid=1024.1797775587",
+    "released_snapshot": {
+      "path": "D:/npu-gate/.lock.released.1797775956.2550",
+      "project": "27b",
+      "pid": 968,
+      "ownerid": "968.1797775581",
+      "since_unix": 1797775582,
+      "heartbeat_last_write_local": "2026-12-20 23:11:55"
+    },
+    "gate_code": "D:/npu-gate/gate.sh:276 cmd_release; line282 audit uses $$ (the gate.sh process PID), no caller identity is recorded.",
+    "mechanism": "The event is FORCE_RELEASE with a .lock.released.* snapshot, not AUTO-STEAL. This is the explicit gate.sh release --yes path, not automatic stale reclaim.",
+    "llada_w4_report": "llada-htp/phase04-speed/evidence/w4-incidents.md:19-23 says llada did not observe it and did not invoke gate release --yes; re-scan of phase04-speed .sh files finds 0 release --yes / gate.sh release calls.",
+    "other_checks": "Windows Security/PowerShell/Windows PowerShell event logs for 23:12:25-23:12:50 returned no events; accessible PSReadLine and bash histories were last modified 12/05 and 11/23 and contain no release command. No caller identity or parent command was found in accessible records.",
+    "conclusion": "A currently unidentified caller executed an explicit gate release --yes; the gate.sh process PID2550 performed it. Available records do not identify the person/process; no positive evidence links llada to the invocation."
+  },
+  "evidence_directory": "evidence/w83-20261225-host-preflight"
+}

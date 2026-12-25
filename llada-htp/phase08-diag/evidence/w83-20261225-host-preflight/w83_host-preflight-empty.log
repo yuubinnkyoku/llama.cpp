@@ -1,0 +1,15 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.609.292 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.01.430.912 I diffusion_params: - mask_token_id             llama_token      = 5
+0.01.430.928 I diffusion_params: - steps                     u32              = 32
+0.01.430.929 I diffusion_params: - max_length                u32              = 2
+0.01.430.931 I diffusion_params: - algorithm                 enum             = 4 (DIFFUSION_ALGORITHM_CONFIDENCE_BASED)
+0.01.430.932 I diffusion_params: - greedy                    bool             = true
+0.01.430.934 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.01.430.940 I diffusion_params: - temperature               f32              = 0.000
+0.01.430.941 I diffusion_params: - block_length              u32              = 1
+0.01.430.942 I diffusion_params: - cfg_scale                 f32              = 0.000
+[probe] wrote D:\llada-w0\logs\w83_host-preflight-empty.json
+0.01.432.270 I Error: diffusion generation failed
