@@ -7,6 +7,7 @@
 
 #include "dma-queue.h"
 #include "dma-pipeline.h"
+#include "dma-copy.h"
 #include "work-queue.h"
 #include "hvx-utils.h"
 #include "hex-utils.h"
@@ -239,6 +240,116 @@ static void set_rows_thread(const htp_thread_t * th, unsigned int nth, unsigned 
                     set_rows_next_task, set_rows_push_in, set_rows_pipe_compute, set_rows_push_out);
 }
 
+struct set_rows_rollback_context {
+    dma_addr_t       src0_data;
+    dma_addr_t       dst_data;
+    const int32_t *  src1_data;
+    uint32_t         nr;
+    uint32_t         ne00;
+    uint32_t         ne02;
+    uint32_t         nb01;
+    uint32_t         nb02;
+    uint32_t         nb1;
+    uint32_t         nb2;
+    uint32_t         tasks_per_hvx;
+};
+
+uint32_t htp_setrows_fastpath_hits = 0;
+uint32_t htp_setrows_reject_counts[8] = {};
+
+static void set_rows_rollback_thread(const htp_thread_t * th, unsigned int nth, unsigned int ith, void * data) {
+    (void) nth;
+    const struct set_rows_rollback_context * s = (const struct set_rows_rollback_context *) data;
+
+    const uint32_t ir0 = ith * s->tasks_per_hvx;
+    const uint32_t ir1 = MIN(ir0 + s->tasks_per_hvx, s->nr);
+
+    for (uint32_t i = ir0; i < ir1; ++i) {
+        const uint32_t slot = (uint32_t) s->src1_data[i];
+        const dma_addr_t src = s->src0_data + (dma_addr_t) i * s->nb01;
+        const dma_addr_t dst = s->dst_data  + (dma_addr_t) slot * s->nb1;
+
+        // One 2D DMA covers all channels for this contiguous ne00 slice.
+        dma_cpy_push_2d_chunked(th->dma_q, dst, src, s->nb2, s->nb02,
+                                (size_t) s->ne00 * sizeof(float), s->ne02);
+        dma_queue_flush(th->dma_q);
+    }
+}
+
+static bool set_rows_rollback_fastpath(
+        struct htp_ops_context * octx, uint32_t n_hvx, uint32_t nr, const int32_t * idx) {
+    const struct htp_tensor * src0 = octx->src[0];
+    const struct htp_tensor * src1 = octx->src[1];
+    const struct htp_tensor * dst  = octx->dst;
+
+    // mdev_group_init zeroes the count when no MDEV_GROUP op is queued.
+    // Only count > 1 means the row work is partitioned across devices.
+    if (octx->ctx->mdev.count > 1) {
+        htp_setrows_reject_counts[0]++;
+        return false;
+    }
+    if (src0->type != HTP_TYPE_F32 || dst->type != HTP_TYPE_F32 || src1->type != HTP_TYPE_I32) {
+        htp_setrows_reject_counts[1]++;
+        return false;
+    }
+    if (nr < 2 || nr > 64 || src0->ne[1] != nr || dst->ne[1] != nr || src1->ne[0] != nr) {
+        htp_setrows_reject_counts[2]++;
+        return false;
+    }
+    if (src1->ne[1] != 1 || src1->ne[2] != 1 || src1->ne[3] != 1) {
+        htp_setrows_reject_counts[3]++;
+        return false;
+    }
+    if (src0->ne[0] != dst->ne[0] || src0->ne[2] != dst->ne[2] || src0->ne[3] != 1 || dst->ne[3] != 1) {
+        htp_setrows_reject_counts[4]++;
+        return false;
+    }
+    if (src0->nb[0] != sizeof(float) || dst->nb[0] != sizeof(float) || src1->nb[0] != sizeof(int32_t)) {
+        htp_setrows_reject_counts[5]++;
+        return false;
+    }
+    const uint32_t row_size = src0->ne[0] * sizeof(float);
+    if (row_size == 0 || src0->nb[2] < row_size || dst->nb[2] < row_size) {
+        htp_setrows_reject_counts[6]++;
+        return false;
+    }
+
+    // A permutation writes every destination row exactly once, so the row order
+    // does not matter and the 2D copies are bit-identical to the generic path.
+    uint64_t seen = 0;
+    for (uint32_t i = 0; i < nr; ++i) {
+        const uint32_t slot = (uint32_t) idx[i];
+        if (slot >= nr || (seen & (1ull << slot)) != 0) {
+            htp_setrows_reject_counts[7]++;
+            return false;
+        }
+        seen |= 1ull << slot;
+    }
+    const uint64_t all = nr == 64 ? ~0ull : ((1ull << nr) - 1);
+    if (seen != all) {
+        htp_setrows_reject_counts[7]++;
+        return false;
+    }
+
+    struct set_rows_rollback_context s = {
+        .src0_data = src0->data,
+        .dst_data = dst->data,
+        .src1_data = idx,
+        .nr = nr,
+        .ne00 = src0->ne[0],
+        .ne02 = src0->ne[2],
+        .nb01 = src0->nb[1],
+        .nb02 = src0->nb[2],
+        .nb1 = dst->nb[1],
+        .nb2 = dst->nb[2],
+        .tasks_per_hvx = (nr + n_hvx - 1) / n_hvx,
+    };
+
+    work_queue_run(octx->ctx->hvx_queue, set_rows_rollback_thread, &s, n_hvx);
+    htp_setrows_fastpath_hits++;
+    return true;
+}
+
 int op_set_rows(struct htp_ops_context * octx) {
     const struct htp_set_rows_kernel_params * kparams = (const struct htp_set_rows_kernel_params *)octx->kernel_params;
     set_rows_preamble;
@@ -306,6 +417,13 @@ int op_set_rows(struct htp_ops_context * octx) {
         return HTP_STATUS_INTERNAL_ERR;
     }
     srctx.src1_data = src1_buf;
+
+    if (set_rows_rollback_fastpath(octx, n_hvx, tasks, (const int32_t *) src1_buf)) {
+        if (src1_buf != octx->ctx->ddr_spad_base) {
+            free(src1_buf);
+        }
+        return HTP_STATUS_OK;
+    }
 
     FARF(HIGH, "set-rows: (%ux%ux%ux%u) x (%ux%ux%ux%u) -> (%ux%ux%ux%u) : src0-vtcm-size %zu dst-vtcm-size %zu n-hvx %d\n",
          octx->src[0]->ne[0], octx->src[0]->ne[1], octx->src[0]->ne[2], octx->src[0]->ne[3],

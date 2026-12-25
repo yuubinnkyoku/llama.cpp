@@ -1884,6 +1884,19 @@ struct ggml_hexagon_opqueue {
 
             ggml_hexagon_dump_trace_events(shm_buf->sess->c_name(), rsp, trace_events, shm_buf->sess->n_threads, n_traces);
         }
+
+        const char * setrows_guard_log = getenv("GGML_HTP_SETROWS_GUARD_LOG");
+        if (setrows_guard_log && atoi(setrows_guard_log) != 0) {
+            GGML_LOG_INFO("c105 setrows_guard actual fastpath_hits=%u "
+                          "reject_mdev_count=%u reject_type=%u reject_nr_range=%u "
+                          "reject_src1_dims=%u reject_ne_mismatch=%u reject_nb0=%u "
+                          "reject_row_size=%u reject_permutation=%u\n",
+                          rsp.setrows_fastpath_hits,
+                          rsp.setrows_reject_counts[0], rsp.setrows_reject_counts[1],
+                          rsp.setrows_reject_counts[2], rsp.setrows_reject_counts[3],
+                          rsp.setrows_reject_counts[4], rsp.setrows_reject_counts[5],
+                          rsp.setrows_reject_counts[6], rsp.setrows_reject_counts[7]);
+        }
     }
 };
 
@@ -2711,6 +2724,134 @@ static void ggml_hexagon_graph_append_opnode(
     }
 }
 
+struct c105_setrows_guard_diag {
+    int fixed = 0;
+    int enabled = 0;
+    uint64_t hits = 0;
+    uint64_t rejects[8] = {};
+    bool first_logged[8] = {};
+    uint64_t perm_unreadable = 0;
+    uint64_t last_total = 0;
+};
+
+static c105_setrows_guard_diag c105_setrows_diag;
+
+static const char * c105_setrows_reason_names[8] = {
+    "mdev_count", "type", "nr_range", "src1_dims",
+    "ne_mismatch", "nb0", "row_size", "permutation",
+};
+
+static void c105_setrows_guard_probe(const ggml_hexagon_session * sess, const ggml_tensor * op) {
+    if (!c105_setrows_diag.fixed) {
+        c105_setrows_diag.fixed = 1;
+        const char * env = getenv("GGML_HTP_SETROWS_GUARD_LOG");
+        c105_setrows_diag.enabled = env && atoi(env) != 0;
+    }
+    if (!c105_setrows_diag.enabled || op->op != GGML_OP_SET_ROWS) {
+        return;
+    }
+
+    const ggml_tensor * src0 = op->src[0];
+    const ggml_tensor * src1 = op->src[1];
+    const ggml_tensor * dst  = op;
+    const uint32_t nr = (uint32_t) src0->ne[1];
+
+    int reason = -1;
+    if (sess->mdev.count > 1) {
+        reason = 0;
+    } else if (src0->type != GGML_TYPE_F32 || dst->type != GGML_TYPE_F32 || src1->type != GGML_TYPE_I32) {
+        reason = 1;
+    } else if (nr < 2 || nr > 64 || src0->ne[1] != nr || dst->ne[1] != nr || src1->ne[0] != nr) {
+        reason = 2;
+    } else if (src1->ne[1] != 1 || src1->ne[2] != 1 || src1->ne[3] != 1) {
+        reason = 3;
+    } else if (src0->ne[0] != dst->ne[0] || src0->ne[2] != dst->ne[2] || src0->ne[3] != 1 || dst->ne[3] != 1) {
+        reason = 4;
+    } else if (src0->nb[0] != sizeof(float) || dst->nb[0] != sizeof(float) || src1->nb[0] != sizeof(int32_t)) {
+        reason = 5;
+    } else {
+        const uint32_t row_size = (uint32_t) (src0->ne[0] * sizeof(float));
+        if (row_size == 0 || src0->nb[2] < row_size || dst->nb[2] < row_size) {
+            reason = 6;
+        } else if (!ggml_backend_buffer_is_host(src1->buffer)) {
+            c105_setrows_diag.perm_unreadable++;
+            reason = 7;
+        } else {
+            uint64_t seen = 0;
+            const int32_t * idx = (const int32_t *) src1->data;
+            for (uint32_t i = 0; i < nr; ++i) {
+                const uint32_t slot = (uint32_t) idx[i];
+                if (slot >= nr || (seen & (1ull << slot)) != 0) {
+                    reason = 7;
+                    break;
+                }
+                seen |= 1ull << slot;
+            }
+            if (reason < 0) {
+                const uint64_t all = nr == 64 ? ~0ull : ((1ull << nr) - 1);
+                if (seen != all) {
+                    reason = 7;
+                }
+            }
+        }
+    }
+
+    if (reason < 0) {
+        c105_setrows_diag.hits++;
+        return;
+    }
+
+    c105_setrows_diag.rejects[reason]++;
+    if (!c105_setrows_diag.first_logged[reason]) {
+        c105_setrows_diag.first_logged[reason] = true;
+        GGML_LOG_INFO("c105 setrows_guard first_reject reason=%s mdev=%u nr=%u "
+                      "src0(type=%u ne=%lld,%lld,%lld,%lld nb=%lld,%lld,%lld,%lld) "
+                      "src1(type=%u ne=%lld,%lld,%lld,%lld nb=%lld,%lld,%lld,%lld) "
+                      "dst(type=%u ne=%lld,%lld,%lld,%lld nb=%lld,%lld,%lld,%lld)\n",
+                      c105_setrows_reason_names[reason], (unsigned) sess->mdev.count, (unsigned) nr,
+                      (unsigned) src0->type, (long long) src0->ne[0], (long long) src0->ne[1],
+                      (long long) src0->ne[2], (long long) src0->ne[3],
+                      (long long) src0->nb[0], (long long) src0->nb[1],
+                      (long long) src0->nb[2], (long long) src0->nb[3],
+                      (unsigned) src1->type, (long long) src1->ne[0], (long long) src1->ne[1],
+                      (long long) src1->ne[2], (long long) src1->ne[3],
+                      (long long) src1->nb[0], (long long) src1->nb[1],
+                      (long long) src1->nb[2], (long long) src1->nb[3],
+                      (unsigned) dst->type, (long long) dst->ne[0], (long long) dst->ne[1],
+                      (long long) dst->ne[2], (long long) dst->ne[3],
+                      (long long) dst->nb[0], (long long) dst->nb[1],
+                      (long long) dst->nb[2], (long long) dst->nb[3]);
+    }
+}
+
+static void c105_setrows_guard_summary(void) {
+    if (!c105_setrows_diag.fixed || !c105_setrows_diag.enabled) {
+        return;
+    }
+    uint64_t total = c105_setrows_diag.hits + c105_setrows_diag.perm_unreadable;
+    for (uint64_t r : c105_setrows_diag.rejects) {
+        total += r;
+    }
+    if (total == c105_setrows_diag.last_total) {
+        return;
+    }
+    c105_setrows_diag.last_total = total;
+    GGML_LOG_INFO("c105 setrows_guard summary predicted_fastpath_hits=%llu "
+                  "reject_mdev_count=%llu reject_type=%llu reject_nr_range=%llu "
+                  "reject_src1_dims=%llu reject_ne_mismatch=%llu reject_nb0=%llu "
+                  "reject_row_size=%llu reject_permutation=%llu perm_unreadable=%llu\n",
+                  (unsigned long long) c105_setrows_diag.hits,
+                  (unsigned long long) c105_setrows_diag.rejects[0],
+                  (unsigned long long) c105_setrows_diag.rejects[1],
+                  (unsigned long long) c105_setrows_diag.rejects[2],
+                  (unsigned long long) c105_setrows_diag.rejects[3],
+                  (unsigned long long) c105_setrows_diag.rejects[4],
+                  (unsigned long long) c105_setrows_diag.rejects[5],
+                  (unsigned long long) c105_setrows_diag.rejects[6],
+                  (unsigned long long) c105_setrows_diag.rejects[7],
+                  (unsigned long long) c105_setrows_diag.perm_unreadable);
+}
+
 static ggml_status ggml_backend_hexagon_graph_compute(ggml_backend_t backend, ggml_cgraph * graph) {
     auto sess = static_cast<ggml_hexagon_session *>(backend->context);
     const int64_t htp_op_timing_t0 = opt_htp_op_timing ? ggml_time_us() : 0;
@@ -2756,6 +2897,13 @@ static ggml_status ggml_backend_hexagon_graph_compute(ggml_backend_t backend, gg
 
         sess->cached_uid = graph->uid;
     }
+
+    for (int i = 0; i < graph->n_nodes; ++i) {
+        if (graph->nodes[i]->op == GGML_OP_SET_ROWS) {
+            c105_setrows_guard_probe(sess, graph->nodes[i]);
+        }
+    }
+    c105_setrows_guard_summary();
 
     // Cache only the solved/fused/lowered opnodes, not serialized opbatches.
     // Serialized batch caching breaks down on multi-split graphs and complicates buffer lifetime.

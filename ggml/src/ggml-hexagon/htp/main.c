@@ -1445,6 +1445,12 @@ static void process_opbatch(struct htp_context * ctx, const struct htp_opbatch_r
     rsp.usecs        = batch_prof.usecs;
     rsp.cycles_start = batch_prof.cycles_start;
     rsp.cycles_stop  = batch_prof.cycles_stop;
+    extern uint32_t htp_setrows_fastpath_hits;
+    extern uint32_t htp_setrows_reject_counts[8];
+    rsp.setrows_fastpath_hits = htp_setrows_fastpath_hits;
+    for (int r = 0; r < 8; ++r) {
+        rsp.setrows_reject_counts[r] = htp_setrows_reject_counts[r];
+    }
 
     if (ctx->profiler == HTP_PROF_TRACE) {
         for (uint32_t t = 0; t < ctx->n_threads; t++) {
