@@ -854,7 +854,7 @@ static bool htp_kparams_solve_hmx_mm(
         m_for_solver          = (int) std::max(m_dev0, m_last);
         m_for_solver_padded   = hex_round_up(std::max(m_for_solver, 32), 32);
     }
-    const bool pipeline       = is_matmul_id ? false : htp_mm_hmx_pipeline(m_for_solver);
+    bool pipeline             = is_matmul_id ? false : htp_mm_hmx_pipeline(m_for_solver);
     const bool is_batched_val = is_matmul_id ? false : is_batched;
     const int  group_size     = (ne02 > 0 ? ne12 / ne02 : 1);
 
@@ -872,6 +872,11 @@ static bool htp_kparams_solve_hmx_mm(
     if (is_tiled && htp_is_hmx_w8a8_weight_type((int) wtype) && allow_w8a8 &&
         ne00_padded >= (int) min_k && (ne00_padded % min_k) == 0) {
         kernel_type = (is_batched && !is_matmul_id) ? HTP_MM_KERNEL_HMX_W8A8_BATCHED : HTP_MM_KERNEL_HMX_W8A8_2D;
+    }
+
+    // W8A8 always uses a 64-row HMX tile. Use its pipelined full-tile schedule for small M too.
+    if (!is_matmul_id && htp_mm_kernel_is_hmx_w8a8(kernel_type) && m_for_solver <= 64) {
+        pipeline = true;
     }
 
     // unscaled NVFP4/F8_E4M3 weights can overflow FP16 HMX accumulation
