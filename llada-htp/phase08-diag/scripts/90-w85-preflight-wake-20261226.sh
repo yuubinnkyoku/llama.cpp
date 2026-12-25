@@ -56,4 +56,3 @@ if ! printf '%s\n' "${awake}" | grep -q 'mWakefulness=Awake'; then
 fi
 echo "--- gate status after"
 bash /d/npu-gate/gate.sh status
-

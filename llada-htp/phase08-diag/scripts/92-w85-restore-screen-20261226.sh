@@ -46,4 +46,3 @@ echo "--- final device screen and binaries"
 "${ADB}" -s "${SERIAL}" shell 'dumpsys power | grep mWakefulness; settings get system screen_off_timeout; settings get global stay_on_while_plugged_in; sha256sum /data/local/tmp/llada/bin/llada-token-probe /data/local/tmp/llada/bin/run-probe-device.sh /data/local/tmp/llada/lib/libllama.so /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf'
 echo "--- gate status after"
 bash /d/npu-gate/gate.sh status
-

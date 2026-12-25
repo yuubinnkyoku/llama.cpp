@@ -50,7 +50,7 @@ W8.4採用ベース: 空prompt（n_input=8, prompt token8）、algorithm0、`--d
 
 - M192の初回(-b160)は step0 で `get_sub_batch: failed to add token 5 at index 160 (error -1, n = 192)` により失敗。ub192 > n_batch160 が原因。**`-b 192` へ上げるだけで c256 は正常動作**し、n_forward=32、early_stopped=false、hashなし。`-c224`等の代替は不要だった。**bはM192のみ192へ変更**し、W8.4のb160を維持した他の点と分けて明記する。
 - host各点は1回ずつ。n_forwardはdevice primary 3runでも32/32/32、M128/M192とも安定再現。M64はW8.4のn_forward32を再確認。
-- hostログ: `D:\llada-w0\logs\w85_host_preflight_m64.json` / `m128.json` / `m192.json` / `m192_b192.log`（失敗時の元ログは `m192.log`）。 
+- hostログ: `D:\llada-w0\logs\w85_host_preflight_m64.json` / `m128.json` / `m192.json` / `m192_b192.log`（失敗時の元ログは `m192.log`）。
 - M192のc256採用で、M128/M64のc192とcontextだけが増える。c256は正常にload・生成できた。
 
 ### 採用構成（primary）
