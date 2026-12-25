@@ -1,0 +1,28 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.353.153 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.928.594 I diffusion_params: - mask_token_id             llama_token      = 5
+0.00.928.604 I diffusion_params: - steps                     u32              = 32
+0.00.928.605 I diffusion_params: - max_length                u32              = 16
+0.00.928.606 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.00.928.608 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.00.928.612 I diffusion_params: - temperature               f32              = 0.000
+0.00.928.613 I diffusion_params: - block_length              u32              = 4
+0.00.928.614 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.00.929.123 I 
+diffusion step: 0/32 [                                                  ] 0%0.03.405.424 I 
+diffusion step: 1/32 [=                                                 ] 3%0.06.408.863 I 
+diffusion step: 2/32 [===                                               ] 6%0.08.250.962 I 
+diffusion step: 3/32 [====                                              ] 9%0.11.937.037 I 
+diffusion step: 4/32 [======                                            ] 12%0.17.564.553 I 
+diffusion step: 8/32 [============                                      ] 25%0.19.939.972 I 
+diffusion step: 9/32 [==============                                    ] 28%0.21.478.894 I 
+diffusion step: 10/32 [===============                                   ] 31%0.23.357.300 I 
+diffusion step: 11/32 [=================                                 ] 34%0.31.365.993 I 
+diffusion step: 16/32 [=========================                         ] 50%0.34.088.564 I 
+diffusion step: 24/32 [=====================================             ] 75%0.37.901.355 I 
+total time: 36972.23ms, time per step: 1155.38ms, sampling time per step: 0.56ms
+[probe] wrote D:\llada-w0\logs\w84_host_preflight_m16_alg0_block4.json
+0.37.902.545 I 
+<think>我提供的eling。

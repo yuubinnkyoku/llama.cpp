@@ -1,0 +1,199 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=8GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 01:06:53 ==
+lock:   HELD project=llada pid=1185 since=2026-12-26 01:06:51 age=1s src=heartbeat
+token:  llada pid=1185 at=2026-12-26 01:06:51
+mem:    MemAvailable=8 GB (9213140 kB)
+GATE_STATUS_END
+SESSION_START_HOST=2026-12-26T01:06:55+09:00
+serial_arg=100.108.106.81:5555
+RESULT_DIR=D:/llada-w0/device/w84-maxis-20261226
+List of devices attached
+324753221196           device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:8
+100.108.106.81:5555    device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:4
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:7
+
+board_serial=324753221196
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+probe_sha=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725
+iq4_sha=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 418G   36G  93% /data/user/0
+MemAvailable:    9216644 kB
+swapfree_kb=9693716
+--- prepare results and prompts
+      0 /data/local/tmp/llada/prompts/w84_empty.txt
+     83 /data/local/tmp/llada/prompts/math.txt
+     83 total
+9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191  /data/local/tmp/llada/prompts/math.txt
+--- session start battery
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +2d5h53m22s323ms
+  Max charging voltage: 5000000
+  Charge counter: 4966000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4304
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +2d7h6m19s887ms
+ The last voltage value sent via the battery changed broadcast: 4304
+  temperature: 310
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+---power_supply---
+Charging
+---temperature---
+320
+---capacity---
+90
+--- push W8.4 device scripts
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/71-w84-run-sampler-device.sh: 1 file pushed, 0 skipped. 6.1 MB/s (2448 bytes in 0.000s)
+sampler_push_rc=0
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/72-w84-run-probe-device.sh: 1 file pushed, 0 skipped. 10.2 MB/s (3112 bytes in 0.000s)
+probe_push_rc=0
+b2415c1eb9a6fc4a6a7b020b80248e158fba489b03c10faee44b143c45368b2e  /data/local/tmp/llada/bin/w84_run_sampler.sh
+8dc29176e67320c16ccdf1d809c8dcde33fc2299a442ed07b9654c22d03c1619  /data/local/tmp/llada/bin/w84_run_probe.sh
+local_w84_scripts
+b2415c1eb9a6fc4a6a7b020b80248e158fba489b03c10faee44b143c45368b2e *D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/71-w84-run-sampler-device.sh
+8dc29176e67320c16ccdf1d809c8dcde33fc2299a442ed07b9654c22d03c1619 *D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/72-w84-run-probe-device.sh
+GATE_STATUS_RUN_BEGIN tag=w84_20261226_m16_r1
+== NPU gate status 2026-12-26 01:07:03 ==
+lock:   HELD project=llada pid=1185 since=2026-12-26 01:06:51 age=0s src=heartbeat
+token:  llada pid=1185 at=2026-12-26 01:06:51
+mem:    MemAvailable=8 GB (9231368 kB)
+GATE_STATUS_RUN_END tag=w84_20261226_m16_r1
+=== w84_20261226_m16_r1 mode=min ub=16 block=8 steps=32 alg=0 skip=high-noise promptfile=/data/local/tmp/llada/prompts/w84_empty.txt verbose=0
+SAMPLER_START tag=w84_20261226_m16_r1 mode=min uptime_s=199823.78 model=/data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf ub=16 block=8 steps=32 alg=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt id=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+RUN_WRAPPER_PID=13144
+[w84run] tag=w84_20261226_m16_r1 ngl=33 steps=32 ub=16 block=8 algorithm=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+PROBE_PID=13158
+--- metrics
+tag=w84_20261226_m16_r1
+rc=0
+ngl=33
+steps=32
+ub=16
+block=8
+algorithm=0
+skip=high-noise
+prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+wall_ms=8190
+mem_before_kb=9223364
+mem_after_kb=10008108
+swapfree_before_kb=9693716
+swapfree_after_kb=9561116
+pswpout_before=79129154
+pswpout_after=79291819
+peak_swap_kb=54400
+peak_rss_kb=52256
+--- header
+0.00.141.971 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.05.366.170 I diffusion_params: - mask_token_id             llama_token      = 5
+0.05.366.179 I diffusion_params: - steps                     u32              = 32
+0.05.366.181 I diffusion_params: - max_length                u32              = 16
+0.05.366.181 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.05.366.182 I diffusion_params: - step_skip_mode            int              = 1
+0.05.366.182 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.05.366.183 I diffusion_params: - temperature               f32              = 0.000
+0.05.366.183 I diffusion_params: - block_length              u32              = 8
+0.05.366.184 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.05.366.780 I 
+diffusion step: 0/32 [                                                  ] 0%0.05.572.138 I 
+diffusion step: 1/32 [=                                                 ] 3%0.05.700.587 I 
+diffusion step: 2/32 [===                                               ] 6%0.05.829.429 I 
+diffusion step: 3/32 [====                                              ] 9%0.05.959.215 I 
+diffusion step: 4/32 [======                                            ] 12%0.06.089.889 I 
+diffusion step: 5/32 [=======                                           ] 15%0.06.217.191 I 
+diffusion step: 6/32 [=========                                         ] 18%0.06.354.075 I 
+diffusion step: 7/32 [==========                                        ] 21%0.06.484.307 I 
+diffusion step: 8/32 [============                                      ] 25%0.06.614.220 I 
+diffusion step: 9/32 [==============                                    ] 28%0.06.742.310 I 
+diffusion step: 10/32 [===============                                   ] 31%0.06.869.495 I 
+diffusion step: 11/32 [=================                                 ] 34%0.06.997.828 I 
+diffusion step: 12/32 [==================                                ] 37%0.07.126.463 I 
+diffusion step: 13/32 [====================                              ] 40%0.07.255.061 I 
+diffusion step: 14/32 [=====================                             ] 43%0.07.385.088 I 
+diffusion step: 16/32 [=========================                         ] 50%0.07.513.757 I 
+total time: 2146.97ms, time per step: 67.09ms, sampling time per step: 0.13ms
+--- tail
+0.00.141.971 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.05.366.170 I diffusion_params: - mask_token_id             llama_token      = 5
+0.05.366.179 I diffusion_params: - steps                     u32              = 32
+0.05.366.181 I diffusion_params: - max_length                u32              = 16
+0.05.366.181 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.05.366.182 I diffusion_params: - step_skip_mode            int              = 1
+0.05.366.182 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.05.366.183 I diffusion_params: - temperature               f32              = 0.000
+0.05.366.183 I diffusion_params: - block_length              u32              = 8
+0.05.366.184 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.05.366.780 I 
+diffusion step: 0/32 [                                                  ] 0%0.05.572.138 I 
+diffusion step: 1/32 [=                                                 ] 3%0.05.700.587 I 
+diffusion step: 2/32 [===                                               ] 6%0.05.829.429 I 
+diffusion step: 3/32 [====                                              ] 9%0.05.959.215 I 
+diffusion step: 4/32 [======                                            ] 12%0.06.089.889 I 
+diffusion step: 5/32 [=======                                           ] 15%0.06.217.191 I 
+diffusion step: 6/32 [=========                                         ] 18%0.06.354.075 I 
+diffusion step: 7/32 [==========                                        ] 21%0.06.484.307 I 
+diffusion step: 8/32 [============                                      ] 25%0.06.614.220 I 
+diffusion step: 9/32 [==============                                    ] 28%0.06.742.310 I 
+diffusion step: 10/32 [===============                                   ] 31%0.06.869.495 I 
+diffusion step: 11/32 [=================                                 ] 34%0.06.997.828 I 
+diffusion step: 12/32 [==================                                ] 37%0.07.126.463 I 
+diffusion step: 13/32 [====================                              ] 40%0.07.255.061 I 
+diffusion step: 14/32 [=====================                             ] 43%0.07.385.088 I 
+diffusion step: 16/32 [=========================                         ] 50%0.07.513.757 I 
+total time: 2146.97ms, time per step: 67.09ms, sampling time per step: 0.13ms
+[probe] wrote /data/local/tmp/llada/results/w84_20261226_m16_r1.json
+0.07.514.297 I 
+这个个的 question还没好朋友 yourself
+SAMPLER_END tag=w84_20261226_m16_r1 n=8 run_rc=0 probe_pid=13158
+sample_run_rc=0
+GATE_STATUS_RUN_AFTER_BEGIN tag=w84_20261226_m16_r1
+== NPU gate status 2026-12-26 01:07:16 ==
+lock:   HELD project=llada pid=1185 since=2026-12-26 01:06:51 age=1s src=heartbeat
+token:  llada pid=1185 at=2026-12-26 01:06:51
+mem:    MemAvailable=9 GB (9909980 kB)
+GATE_STATUS_RUN_AFTER_END tag=w84_20261226_m16_r1
+/data/local/tmp/llada/results/w84_20261226_m16_r1.json: 1 file pulled, 0 skipped. 0.1 MB/s (1617 bytes in 0.015s)
+/data/local/tmp/llada/results/w84_20261226_m16_r1.log: 1 file pulled, 0 skipped. 0.1 MB/s (2636 bytes in 0.035s)
+/data/local/tmp/llada/results/w84_20261226_m16_r1.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (337 bytes in 0.024s)
+/data/local/tmp/llada/results/w84_20261226_m16_r1_clock_mem.tsv: 1 file pulled, 0 skipped. 0.0 MB/s (170 bytes in 0.018s)
+/data/local/tmp/llada/results/w84_20261226_m16_r1_clock_thermal.tsv: 1 file pulled, 0 skipped. 0.2 MB/s (3215 bytes in 0.015s)
+/data/local/tmp/llada/results/w84_20261226_m16_r1_clock_thermal_types.tsv: 1 file pulled, 0 skipped. 0.1 MB/s (2399 bytes in 0.020s)
+/data/local/tmp/llada/results/w84_20261226_m16_r1_probe_env.txt: 1 file pulled, 0 skipped. 0.2 MB/s (6406 bytes in 0.028s)
+/data/local/tmp/llada/results/w84_20261226_m16_r1_probe_cmdline.txt: 1 file pulled, 0 skipped. 0.0 MB/s (299 bytes in 0.022s)
+Traceback (most recent call last):
+  File "D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase08-diag\scripts\18_w84_run_stats.py", line 107, in <module>
+    main()
+  File "D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase08-diag\scripts\18_w84_run_stats.py", line 93, in main
+    x = analyze(p, a.expect_hash)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase08-diag\scripts\18_w84_run_stats.py", line 48, in analyze
+    ts = [int(b) * 60 + int(c) + int(d) / 1000 + int(e) / 1e6 for a, b, c, d, e in mm]
+                                                                  ^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 5)
+stats_exit=1
+FATAL: stats or hash check failed tag=w84_20261226_m16_r1 rc=1

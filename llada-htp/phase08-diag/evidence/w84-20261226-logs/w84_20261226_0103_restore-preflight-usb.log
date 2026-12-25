@@ -1,0 +1,122 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=8GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 01:03:25 ==
+lock:   HELD project=llada pid=977 since=2026-12-26 01:03:23 age=2s src=heartbeat
+token:  llada pid=977 at=2026-12-26 01:03:23
+mem:    MemAvailable=8 GB (9155448 kB)
+GATE_STATUS_END
+board_serial=324753221196
+--- missing-state before restore
+drwxrwxrwx 7 shell shell 3452 2026-12-26 00:41 /data/local/tmp/llada
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 414G   40G  92% /data/user/0
+MemAvailable:    9152352 kB
+mkdir_rc=0
+SKIP llada-token-probe sha_ok=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725 /data/local/tmp/llada/bin/llada-token-probe
+SKIP run-probe-device.sh sha_ok=f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637 /data/local/tmp/llada/bin/run-probe-device.sh
+SKIP llama-diffusion-cli(not used by W8.4) sha_ok=6a4e5b83479a49de77a8f33bd05b165fd444eec55d8f2e18f9616c74ff9afc21 /data/local/tmp/llada/bin/llama-diffusion-cli
+SKIP libllama.so sha_ok=05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7 /data/local/tmp/llada/lib/libllama.so
+SKIP libllama-common.so sha_ok=5e90159c349741fd4cfa39728b9d7c674470c8f2ea0b6fb0c1a4b152df2b27ce /data/local/tmp/llada/lib/libllama-common.so
+SKIP libggml.so sha_ok=f80890b724b25b5d7185644611ecfbf2fc19be9f1f9245f81c7778ae9f115ae1 /data/local/tmp/llada/lib/libggml.so
+SKIP libggml-base.so sha_ok=bf76cbf50d604cb95ea933e16799aab90902755ed24d3c4b6ca45722a3f144a3 /data/local/tmp/llada/lib/libggml-base.so
+SKIP libggml-cpu.so sha_ok=84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26 /data/local/tmp/llada/lib/libggml-cpu.so
+SKIP libggml-hexagon.so sha_ok=e724b05827cda5cc664b6ce2ad1f129919411b52a577332f70b8a3a0aebd6de4 /data/local/tmp/llada/lib/libggml-hexagon.so
+SKIP libggml-htp-v81.so sha_ok=ad9abcfbb77117bbf595900efe740bbea5964eb67a97c46355c6f17d7edc4760 /data/local/tmp/llada/lib/libggml-htp-v81.so
+SKIP prompt:chat.txt sha_ok=e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9 /data/local/tmp/llada/prompts/chat.txt
+SKIP prompt:code.txt sha_ok=69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e /data/local/tmp/llada/prompts/code.txt
+SKIP prompt:code2.txt sha_ok=110b35d6caf6015cc996ce335dc8e5a7e6875852b4831d4d5838b5badd29317a /data/local/tmp/llada/prompts/code2.txt
+SKIP prompt:dialogue2.txt sha_ok=be3f369cfa998ba437d63b3f0d1ccc62a85fbc6d30cee942af97cf8d354d6863 /data/local/tmp/llada/prompts/dialogue2.txt
+SKIP prompt:explain1.txt sha_ok=8d793025ad2e8f92a69547456a550c2c4534f08a1143057e1fde14ad5a278db8 /data/local/tmp/llada/prompts/explain1.txt
+SKIP prompt:knowledge1.txt sha_ok=084f0e913421e12e366deec51dadca6054f924becb2b55ff6b7839f6e4efe06c /data/local/tmp/llada/prompts/knowledge1.txt
+SKIP prompt:math.txt sha_ok=9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191 /data/local/tmp/llada/prompts/math.txt
+SKIP prompt:math2.txt sha_ok=055e283d735d6d0a104389c29bed43a3873d63855bf28044c0ba64e9bfb7d2b3 /data/local/tmp/llada/prompts/math2.txt
+PUSH IQ4_XS model local=D:/llada-w0/out/w4_quants/iLLaDA-8B-Instruct-IQ4_XS-run1.gguf bytes=4294016512 -> /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf want=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+D:/llada-w0/out/w4_quants/iLLaDA-8B-Instruct-IQ4_XS-run1.gguf: 1 file pushed, 0 skipped. 30.7 MB/s (4294016512 bytes in 133.507s)
+push_rc=0 IQ4_XS model
+check IQ4_XS model remote=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346 want=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+chmod_rc=0
+--- restored state
+total 2968
+-rwxr-xr-x 1 shell shell 1620392 2026-12-23 00:48 llada-token-probe
+-rwxr-xr-x 1 shell shell 1411792 2026-12-23 00:48 llama-diffusion-cli
+-rwxr-xr-x 1 shell shell    2445 2026-12-20 00:14 run-probe-device.sh
+total 148944
+-rw-r--r-- 1 shell shell  8664080 2026-12-19 21:37 libggml-base.so
+-rw-r--r-- 1 shell shell  6146992 2026-12-19 21:38 libggml-cpu.so
+-rw-r--r-- 1 shell shell 10699336 2026-12-19 21:38 libggml-hexagon.so
+-rw-r--r-- 1 shell shell  2065512 2026-12-19 21:44 libggml-htp-v81.so
+-rw-r--r-- 1 shell shell   454072 2026-12-19 21:38 libggml.so
+-rw-r--r-- 1 shell shell 78765888 2026-12-23 00:48 libllama-common.so
+-rw-r--r-- 1 shell shell 45558576 2026-12-23 00:48 libllama.so
+total 32
+-rw-r--r-- 1 shell shell 106 2026-12-20 00:17 chat.txt
+-rw-r--r-- 1 shell shell 113 2026-12-20 00:17 code.txt
+-rw-r--r-- 1 shell shell 103 2026-12-20 00:17 code2.txt
+-rw-r--r-- 1 shell shell 103 2026-12-20 00:17 dialogue2.txt
+-rw-r--r-- 1 shell shell 114 2026-12-20 00:17 explain1.txt
+-rw-r--r-- 1 shell shell 113 2026-12-20 00:17 knowledge1.txt
+-rw-r--r-- 1 shell shell  83 2026-12-20 00:17 math.txt
+-rw-r--r-- 1 shell shell  87 2026-12-20 00:17 math2.txt
+total 4.0M
+-rw-r--r-- 1 shell shell 3.9G 2026-12-20 14:04 iLLaDA-8B-Instruct-IQ4_XS.gguf
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 418G   36G  93% /data/user/0
+MemAvailable:    9182268 kB
+d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+5e90159c349741fd4cfa39728b9d7c674470c8f2ea0b6fb0c1a4b152df2b27ce  /data/local/tmp/llada/lib/libllama-common.so
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+RESTORE_DONE
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 01:06:22 ==
+lock:   HELD project=llada pid=977 since=2026-12-26 01:03:23 age=1s src=heartbeat
+token:  llada pid=977 at=2026-12-26 01:03:23
+mem:    MemAvailable=8 GB (9179096 kB)
+GATE_STATUS_END
+serial_arg=324753221196
+List of devices attached
+324753221196           device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:8
+100.108.106.81:5555    device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:4
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:7
+
+board_serial=324753221196
+--- before preflight
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+0
+MemAvailable:    9187044 kB
+ 01:06:24 up 2 days,  7:29,  0 users,  load average: 5.32, 5.99, 6.52
+d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+original_screen_timeout=30000
+original_stay_on=0
+--- recorded W8.4 screen original
+screen_off_timeout=30000
+stay_on_while_plugged_in=0
+--- after wake
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+MemAvailable:    9243024 kB
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- gate status after
+== NPU gate status 2026-12-26 01:06:36 ==
+lock:   HELD project=llada pid=977 since=2026-12-26 01:03:23 age=1s src=heartbeat
+token:  llada pid=977 at=2026-12-26 01:03:23
+mem:    MemAvailable=8 GB (9231232 kB)

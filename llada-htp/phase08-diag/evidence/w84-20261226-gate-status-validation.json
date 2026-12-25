@@ -1,0 +1,383 @@
+{
+  "cases": {
+    "restore_and_preflight": {
+      "log": "D:\\llada-w0\\logs\\w84_20261226_0103_restore-preflight-usb.log",
+      "kind": "held",
+      "snapshot_count": 3,
+      "snapshots": [
+        {
+          "at": "2026-12-26 01:03:25",
+          "lock": "HELD project=llada pid=977 since=2026-12-26 01:03:23 age=2s src=heartbeat",
+          "token": "llada pid=977 at=2026-12-26 01:03:23",
+          "mem": "MemAvailable=8 GB (9155448 kB)"
+        },
+        {
+          "at": "2026-12-26 01:06:22",
+          "lock": "HELD project=llada pid=977 since=2026-12-26 01:03:23 age=1s src=heartbeat",
+          "token": "llada pid=977 at=2026-12-26 01:03:23",
+          "mem": "MemAvailable=8 GB (9179096 kB)"
+        },
+        {
+          "at": "2026-12-26 01:06:36",
+          "lock": "HELD project=llada pid=977 since=2026-12-26 01:03:23 age=1s src=heartbeat",
+          "token": "llada pid=977 at=2026-12-26 01:03:23",
+          "mem": "MemAvailable=8 GB (9231232 kB)"
+        }
+      ],
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    },
+    "speed_session_run3": {
+      "log": "D:\\llada-w0\\logs\\w84_20261226_0114_session-run3.log",
+      "kind": "held",
+      "snapshot_count": 34,
+      "snapshots": [
+        {
+          "at": "2026-12-26 01:09:12",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (9985476 kB)"
+        },
+        {
+          "at": "2026-12-26 01:09:22",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (9954488 kB)"
+        },
+        {
+          "at": "2026-12-26 01:09:33",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (9942040 kB)"
+        },
+        {
+          "at": "2026-12-26 01:09:44",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (9950412 kB)"
+        },
+        {
+          "at": "2026-12-26 01:09:58",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=0s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10001500 kB)"
+        },
+        {
+          "at": "2026-12-26 01:10:08",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10019868 kB)"
+        },
+        {
+          "at": "2026-12-26 01:10:20",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=0s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10141780 kB)"
+        },
+        {
+          "at": "2026-12-26 01:10:30",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10249072 kB)"
+        },
+        {
+          "at": "2026-12-26 01:10:52",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=0s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10151860 kB)"
+        },
+        {
+          "at": "2026-12-26 01:11:02",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10118728 kB)"
+        },
+        {
+          "at": "2026-12-26 01:11:16",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10102540 kB)"
+        },
+        {
+          "at": "2026-12-26 01:11:26",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10135416 kB)"
+        },
+        {
+          "at": "2026-12-26 01:11:42",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (9995908 kB)"
+        },
+        {
+          "at": "2026-12-26 01:11:53",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=0s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10021652 kB)"
+        },
+        {
+          "at": "2026-12-26 01:12:06",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10067464 kB)"
+        },
+        {
+          "at": "2026-12-26 01:12:16",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=2s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10071096 kB)"
+        },
+        {
+          "at": "2026-12-26 01:12:41",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=0s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10275604 kB)"
+        },
+        {
+          "at": "2026-12-26 01:12:51",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10311768 kB)"
+        },
+        {
+          "at": "2026-12-26 01:13:05",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10287544 kB)"
+        },
+        {
+          "at": "2026-12-26 01:13:15",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10299172 kB)"
+        },
+        {
+          "at": "2026-12-26 01:13:30",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=2s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10168000 kB)"
+        },
+        {
+          "at": "2026-12-26 01:13:41",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10130288 kB)"
+        },
+        {
+          "at": "2026-12-26 01:13:55",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10094840 kB)"
+        },
+        {
+          "at": "2026-12-26 01:14:05",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10096644 kB)"
+        },
+        {
+          "at": "2026-12-26 01:14:30",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10177984 kB)"
+        },
+        {
+          "at": "2026-12-26 01:14:41",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10178460 kB)"
+        },
+        {
+          "at": "2026-12-26 01:14:54",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=0s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10141516 kB)"
+        },
+        {
+          "at": "2026-12-26 01:15:04",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10064392 kB)"
+        },
+        {
+          "at": "2026-12-26 01:15:21",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10081244 kB)"
+        },
+        {
+          "at": "2026-12-26 01:15:32",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=2s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10088908 kB)"
+        },
+        {
+          "at": "2026-12-26 01:15:47",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10148440 kB)"
+        },
+        {
+          "at": "2026-12-26 01:15:58",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (10144384 kB)"
+        },
+        {
+          "at": "2026-12-26 01:16:24",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=1s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (9861204 kB)"
+        },
+        {
+          "at": "2026-12-26 01:16:37",
+          "lock": "HELD project=llada pid=1030 since=2026-12-26 01:09:10 age=0s src=heartbeat",
+          "token": "llada pid=1030 at=2026-12-26 01:09:10",
+          "mem": "MemAvailable=9 GB (9923936 kB)"
+        }
+      ],
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    },
+    "restore_screen_after_speed": {
+      "log": "D:\\llada-w0\\logs\\w84_20261226_0117_restore-screen.log",
+      "kind": "held",
+      "snapshot_count": 2,
+      "snapshots": [
+        {
+          "at": "2026-12-26 01:16:57",
+          "lock": "HELD project=llada pid=1121 since=2026-12-26 01:16:55 age=1s src=heartbeat",
+          "token": "llada pid=1121 at=2026-12-26 01:16:55",
+          "mem": "MemAvailable=9 GB (9959476 kB)"
+        },
+        {
+          "at": "2026-12-26 01:17:11",
+          "lock": "HELD project=llada pid=1121 since=2026-12-26 01:16:55 age=1s src=heartbeat",
+          "token": "llada pid=1121 at=2026-12-26 01:16:55",
+          "mem": "MemAvailable=8 GB (9348312 kB)"
+        }
+      ],
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    },
+    "verbose_session": {
+      "log": "D:\\llada-w0\\logs\\w84_20261226_0158_verbose-session-usb.log",
+      "kind": "held",
+      "snapshot_count": 14,
+      "snapshots": [
+        {
+          "at": "2026-12-26 01:57:09",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=1s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=8 GB (9103368 kB)"
+        },
+        {
+          "at": "2026-12-26 01:57:24",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=0s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=8 GB (9276896 kB)"
+        },
+        {
+          "at": "2026-12-26 01:57:26",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=1s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=8 GB (9263988 kB)"
+        },
+        {
+          "at": "2026-12-26 01:57:35",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=0s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=8 GB (9228024 kB)"
+        },
+        {
+          "at": "2026-12-26 01:57:49",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=0s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (9961696 kB)"
+        },
+        {
+          "at": "2026-12-26 01:57:59",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=1s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (10011664 kB)"
+        },
+        {
+          "at": "2026-12-26 01:58:13",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=0s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (9853252 kB)"
+        },
+        {
+          "at": "2026-12-26 01:58:23",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=1s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (9932836 kB)"
+        },
+        {
+          "at": "2026-12-26 01:58:37",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=0s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (9732680 kB)"
+        },
+        {
+          "at": "2026-12-26 01:58:47",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=1s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (9756332 kB)"
+        },
+        {
+          "at": "2026-12-26 01:59:10",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=1s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (9775520 kB)"
+        },
+        {
+          "at": "2026-12-26 01:59:22",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=1s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (9814060 kB)"
+        },
+        {
+          "at": "2026-12-26 01:59:24",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=0s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (9812152 kB)"
+        },
+        {
+          "at": "2026-12-26 01:59:43",
+          "lock": "HELD project=llada pid=514 since=2026-12-26 01:57:07 age=1s src=heartbeat",
+          "token": "llada pid=514 at=2026-12-26 01:57:07",
+          "mem": "MemAvailable=9 GB (9821048 kB)"
+        }
+      ],
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    },
+    "final_status": {
+      "log": "D:\\llada-w0\\logs\\w84_20261226_0200_gate-status-final.log",
+      "kind": "free",
+      "snapshot_count": 1,
+      "snapshots": [
+        {
+          "at": "2026-12-26 02:03:33",
+          "lock": "free",
+          "token": "(none)",
+          "mem": "MemAvailable=9 GB (9502824 kB)"
+        }
+      ],
+      "has_gate_lost_or_timeout": false,
+      "ok": true
+    }
+  },
+  "checks": {
+    "restore_and_preflight_ok": true,
+    "speed_session_run3_ok": true,
+    "restore_screen_after_speed_ok": true,
+    "verbose_session_ok": true,
+    "final_status_ok": true,
+    "all_checks_pass": true,
+    "total_snapshot_count": 54
+  },
+  "note": "Accepted logs only. speed_session_run3 includes 16 runs: the 12 speed runs and the first verbose attempt that lacked --verbose; the latter is excluded from speed and kernel evidence. The corrected verbose session is a separate gate-held session. restore_and_preflight and verbose_session contain their own chained preflight/restore gate statuses."
+}

@@ -1,0 +1,42 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.348.028 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.959.427 I diffusion_params: - mask_token_id             llama_token      = 5
+0.00.959.438 I diffusion_params: - steps                     u32              = 32
+0.00.959.439 I diffusion_params: - max_length                u32              = 16
+0.00.959.440 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.00.959.442 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.00.959.445 I diffusion_params: - temperature               f32              = 0.000
+0.00.959.446 I diffusion_params: - block_length              u32              = 1
+0.00.959.448 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.00.959.983 I 
+diffusion step: 0/32 [                                                  ] 0%0.04.687.797 I 
+diffusion step: 1/32 [=                                                 ] 3%0.06.150.113 I 
+diffusion step: 2/32 [===                                               ] 6%0.07.862.645 I 
+diffusion step: 3/32 [====                                              ] 9%0.09.458.782 I 
+diffusion step: 4/32 [======                                            ] 12%0.10.837.545 I 
+diffusion step: 5/32 [=======                                           ] 15%0.12.157.927 I 
+diffusion step: 6/32 [=========                                         ] 18%0.14.524.795 I 
+diffusion step: 7/32 [==========                                        ] 21%0.15.775.764 I 
+diffusion step: 8/32 [============                                      ] 25%0.18.407.396 I 
+diffusion step: 9/32 [==============                                    ] 28%0.20.360.308 I 
+diffusion step: 10/32 [===============                                   ] 31%0.22.354.291 I 
+diffusion step: 11/32 [=================                                 ] 34%0.23.802.527 I 
+diffusion step: 12/32 [==================                                ] 37%0.25.847.573 I 
+diffusion step: 13/32 [====================                              ] 40%0.27.234.409 I 
+diffusion step: 14/32 [=====================                             ] 43%0.28.399.544 I 
+diffusion step: 15/32 [=======================                           ] 46%0.30.984.400 I 
+diffusion step: 16/32 [=========================                         ] 50%0.32.046.602 I 
+diffusion step: 18/32 [============================                      ] 56%0.33.133.602 I 
+diffusion step: 20/32 [===============================                   ] 62%0.34.503.362 I 
+diffusion step: 22/32 [==================================                ] 68%0.36.212.393 I 
+diffusion step: 24/32 [=====================================             ] 75%0.38.039.541 I 
+diffusion step: 26/32 [========================================          ] 81%0.39.002.555 I 
+diffusion step: 28/32 [===========================================       ] 87%0.39.933.189 I 
+diffusion step: 30/32 [==============================================    ] 93%0.40.900.713 I 
+total time: 39940.72ms, time per step: 1248.15ms, sampling time per step: 0.53ms
+[probe] wrote D:\llada-w0\logs\w84_host_preflight_m16_alg0_block1.json
+0.40.902.117 I 
+<think>
+Got it, let

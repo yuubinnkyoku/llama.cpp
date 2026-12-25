@@ -1,0 +1,324 @@
+wrote D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase08-diag\evidence\w84-20261226-m-axis.json 69370
+{
+  "aggregates_by_m": {
+    "16": {
+      "n_runs": 3,
+      "per_forward_ms_values": [
+        132.19437499999998,
+        140.80624999999998,
+        140.664375
+      ],
+      "per_forward_ms_mean": 137.88833333333332,
+      "per_forward_ms_median": 140.664375,
+      "per_forward_ms_min": 132.19437499999998,
+      "per_forward_ms_max": 140.80624999999998,
+      "bandwidth_mean_of_run_repack_gb_s": 33.03432655996288,
+      "bandwidth_from_mean_per_forward_repack_gb_s": 33.00556235601272,
+      "bandwidth_from_mean_per_forward_tensor_gb_s": 31.09587470054271,
+      "bandwidth_from_mean_per_forward_model_gb_s": 31.141260527238224,
+      "n_forward_values": [
+        16
+      ],
+      "hashes": [
+        "77e1b2bc13e3c1db8b267bf0ec574fe409dbed2d691e47125ec42f63716d67e6"
+      ],
+      "hash_anchor_required": false,
+      "hash_anchor_ok": null,
+      "nsphmx_max_c_values": [
+        65.6,
+        64.1,
+        66.8
+      ],
+      "battery_zone_first_c_values": [
+        32.0,
+        33.0,
+        34.0
+      ],
+      "battery_zone_last_c_values": [
+        32.0,
+        33.0,
+        35.0
+      ],
+      "mem_min_kb_values": [
+        6046584,
+        10079640,
+        10278196
+      ]
+    },
+    "32": {
+      "n_runs": 3,
+      "per_forward_ms_values": [
+        134.89413793103446,
+        142.34724137931036,
+        143.48689655172413
+      ],
+      "per_forward_ms_mean": 140.24275862068964,
+      "per_forward_ms_median": 142.34724137931036,
+      "per_forward_ms_min": 134.89413793103446,
+      "per_forward_ms_max": 143.48689655172413,
+      "bandwidth_mean_of_run_repack_gb_s": 32.475872900220516,
+      "bandwidth_from_mean_per_forward_repack_gb_s": 32.451457948778476,
+      "bandwidth_from_mean_per_forward_tensor_gb_s": 30.573830536213073,
+      "bandwidth_from_mean_per_forward_model_gb_s": 30.618454415988044,
+      "n_forward_values": [
+        29
+      ],
+      "hashes": [
+        "2e9e6e0c2ad2cf0c35df4619daea6eee1b14ff4cba4e45401c3992619f9a71ad"
+      ],
+      "hash_anchor_required": false,
+      "hash_anchor_ok": null,
+      "nsphmx_max_c_values": [
+        68.7,
+        69.1,
+        69.9
+      ],
+      "battery_zone_first_c_values": [
+        32.0,
+        33.0,
+        35.0
+      ],
+      "battery_zone_last_c_values": [
+        32.0,
+        34.0,
+        35.0
+      ],
+      "mem_min_kb_values": [
+        9940980,
+        9958644,
+        10060216
+      ]
+    },
+    "64": {
+      "n_runs": 3,
+      "per_forward_ms_values": [
+        89.37875,
+        96.311875,
+        95.09
+      ],
+      "per_forward_ms_mean": 93.59354166666667,
+      "per_forward_ms_median": 95.09,
+      "per_forward_ms_min": 89.37875,
+      "per_forward_ms_max": 96.311875,
+      "bandwidth_mean_of_run_repack_gb_s": 48.677812089189906,
+      "bandwidth_from_mean_per_forward_repack_gb_s": 48.62602593038604,
+      "bandwidth_from_mean_per_forward_tensor_gb_s": 45.812544964596476,
+      "bandwidth_from_mean_per_forward_model_gb_s": 45.87941043296702,
+      "n_forward_values": [
+        32
+      ],
+      "hashes": [
+        "8aac57d9f2dfe4a17ec0d8b06f9b2b91080e2c71dfa1371ddbb76415c85b7351"
+      ],
+      "hash_anchor_required": false,
+      "hash_anchor_ok": null,
+      "nsphmx_max_c_values": [
+        86.1,
+        82.6,
+        83.4
+      ],
+      "battery_zone_first_c_values": [
+        32.0,
+        34.0,
+        35.0
+      ],
+      "battery_zone_last_c_values": [
+        32.0,
+        34.0,
+        35.0
+      ],
+      "mem_min_kb_values": [
+        10094356,
+        10006204,
+        10087992
+      ]
+    },
+    "160": {
+      "n_runs": 3,
+      "per_forward_ms_values": [
+        117.46656250000001,
+        118.18229166666667,
+        118.69218749999999
+      ],
+      "per_forward_ms_mean": 118.11368055555556,
+      "per_forward_ms_median": 118.18229166666667,
+      "per_forward_ms_min": 117.46656250000001,
+      "per_forward_ms_max": 118.69218749999999,
+      "bandwidth_mean_of_run_repack_gb_s": 38.53206907590377,
+      "bandwidth_from_mean_per_forward_repack_gb_s": 38.531370477947036,
+      "bandwidth_from_mean_per_forward_tensor_gb_s": 36.301961938974756,
+      "bandwidth_from_mean_per_forward_model_gb_s": 36.35494628397665,
+      "n_forward_values": [
+        96
+      ],
+      "hashes": [
+        "dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a"
+      ],
+      "hash_anchor_required": true,
+      "hash_anchor_ok": true,
+      "nsphmx_max_c_values": [
+        105.0,
+        105.0,
+        105.0
+      ],
+      "battery_zone_first_c_values": [
+        32.0,
+        34.0,
+        35.0
+      ],
+      "battery_zone_last_c_values": [
+        33.0,
+        34.0,
+        35.0
+      ],
+      "mem_min_kb_values": [
+        6625356,
+        8908964,
+        10075760
+      ]
+    }
+  },
+  "criteria": {
+    "primary": "M16 repack-byte bandwidth and M-axis scaling",
+    "m16_bandwidth_gb_s": 33.00556235601272,
+    "m16_ge_55": false,
+    "m16_le_45": true,
+    "bandwidth_by_m": {
+      "16": 33.00556235601272,
+      "32": 32.451457948778476,
+      "64": 48.62602593038604,
+      "160": 38.531370477947036
+    },
+    "m64_over_m16": 1.4732676088316277,
+    "m160_over_m16": 1.1674205111953702,
+    "m160_over_m64": 0.792402211381808,
+    "monotonic_decrease_from_m16": false,
+    "range_over_mean_pct": 42.39328978208285,
+    "result": "intermediate_or_nonmonotonic_do_not_confirm_A_or_B",
+    "reason": "M16=33.01 GB/s (<55, also <=45), but M64=48.63 is 1.47x higher and M160=38.53; M-dependence is not small/flat and not monotone. Therefore neither frozen branch (A: M16>=55 plus decrease; B: M16<=45 plus flat) is fully met. Report both contributions; no A/B confirmation."
+  }
+}
+kernel {
+  "16": {
+    "n_forward": 16,
+    "mul_mat_weight_refs": 3600,
+    "mul_mat_weight_refs_per_forward": 225.0,
+    "unique_weight_names": 225,
+    "all_225_weights_seen": true,
+    "per_forward_op_kernel_counts": {
+      "MUL_MAT_NX": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT+ADD": {
+        "hmx-w8a8": 63.0
+      },
+      "MUL_MAT_NX_SWIGLU": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT": {
+        "hmx-w8a8": 2.0
+      }
+    },
+    "total_mul_mat_ops_per_forward": 129.0,
+    "all_mul_mat_kernels_hmx": true,
+    "hvx_mul_mat_count": 0
+  },
+  "32": {
+    "n_forward": 29,
+    "mul_mat_weight_refs": 6525,
+    "mul_mat_weight_refs_per_forward": 225.0,
+    "unique_weight_names": 225,
+    "all_225_weights_seen": true,
+    "per_forward_op_kernel_counts": {
+      "MUL_MAT_NX": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT+ADD": {
+        "hmx-w8a8": 63.0
+      },
+      "MUL_MAT_NX_SWIGLU": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT": {
+        "hmx-w8a8": 2.0
+      }
+    },
+    "total_mul_mat_ops_per_forward": 129.0,
+    "all_mul_mat_kernels_hmx": true,
+    "hvx_mul_mat_count": 0
+  },
+  "64": {
+    "n_forward": 32,
+    "mul_mat_weight_refs": 7200,
+    "mul_mat_weight_refs_per_forward": 225.0,
+    "unique_weight_names": 225,
+    "all_225_weights_seen": true,
+    "per_forward_op_kernel_counts": {
+      "MUL_MAT_NX": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT+ADD": {
+        "hmx-w8a8": 63.0
+      },
+      "MUL_MAT_NX_SWIGLU": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT": {
+        "hmx-w8a8": 2.0
+      }
+    },
+    "total_mul_mat_ops_per_forward": 129.0,
+    "all_mul_mat_kernels_hmx": true,
+    "hvx_mul_mat_count": 0
+  },
+  "160": {
+    "n_forward": 96,
+    "mul_mat_weight_refs": 21600,
+    "mul_mat_weight_refs_per_forward": 225.0,
+    "unique_weight_names": 225,
+    "all_225_weights_seen": true,
+    "per_forward_op_kernel_counts": {
+      "MUL_MAT_NX": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT+ADD": {
+        "hmx-w8a8": 63.0
+      },
+      "MUL_MAT_NX_SWIGLU": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT": {
+        "hmx-w8a8": 2.0
+      }
+    },
+    "total_mul_mat_ops_per_forward": 129.0,
+    "all_mul_mat_kernels_hmx": true,
+    "hvx_mul_mat_count": 0
+  }
+}
+battery {
+  "start": {
+    "level": 90,
+    "temperature": 320,
+    "status": 2,
+    "AC powered": "true",
+    "USB powered": "false",
+    "Wireless powered": "false",
+    "Charging state": "0",
+    "power_supply_status": "Charging",
+    "sysfs_temperature_tenth_c": 320,
+    "sysfs_capacity": 90
+  },
+  "end": {
+    "level": 89,
+    "temperature": 360,
+    "status": 2,
+    "AC powered": "true",
+    "USB powered": "false",
+    "Wireless powered": "false",
+    "Charging state": "0",
+    "power_supply_status": "Charging",
+    "sysfs_temperature_tenth_c": 360,
+    "sysfs_capacity": 89
+  }
+}

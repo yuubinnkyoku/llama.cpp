@@ -1,0 +1,13 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.297.953 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.807.806 I diffusion_params: - mask_token_id             llama_token      = 5
+0.00.807.818 I diffusion_params: - steps                     u32              = 32
+0.00.807.819 I diffusion_params: - max_length                u32              = 64
+0.00.807.821 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.00.807.823 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.00.807.827 I diffusion_params: - temperature               f32              = 0.000
+0.00.807.828 I diffusion_params: - block_length              u32              = 1
+0.00.807.830 I diffusion_params: - cfg_scale                 f32              = 0.000
+D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\examples\diffusion\diffusion.cpp:235: GGML_ASSERT(params.steps % num_blocks == 0) failed

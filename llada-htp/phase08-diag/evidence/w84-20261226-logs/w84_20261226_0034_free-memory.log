@@ -1,0 +1,68 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 00:34:49 ==
+lock:   HELD project=llada pid=4935 since=2026-12-26 00:34:48 age=1s src=heartbeat
+token:  llada pid=4935 at=2026-12-26 00:34:48
+mem:    MemAvailable=7 GB (7357384 kB)
+GATE_STATUS_END
+serial=100.108.106.81:5555
+--- before
+MemAvailable:    7360720 kB
+17109 707928 com.twitter.android.piko
+ 3035 693988 system_server
+  621 580964 app.morphe.android.youtube
+20078 470360 dev.shiggy.cord
+12683 435688 net.waterfox.android.release
+11024 374676 com.google.android.gms
+ 4033 365408 com.android.systemui
+23169 283896 com.facebook.aura
+ 4485 270716 com.zte.mifavor.launcher
+12951 259256 net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProc
+24984 245696 com.android.vending
+ 9640 244096 de.mm20.launcher2.nightly
+ 5933 232504 org.thoughtcrime.securesms
+14405 224728 ai.mistral.chat
+12824 221376 net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProc
+19019 221104 com.google.android.gms
+ 6295 220536 com.kazumaproject.markdownhelperkeyboard.npu
+18243 208032 com.google.android.googlequicksearchbox:googleapp
+--- am kill-all (owner authorized: close the apps ourselves)
+am_kill_all_rc=0
+--- after am kill-all
+MemAvailable:    9067800 kB
+17109 745868 com.twitter.android.piko
+ 3035 711824 system_server
+  621 584420 app.morphe.android.youtube
+11024 374676 com.google.android.gms
+ 4033 365920 com.android.systemui
+26063 334000 net.waterfox.android.release
+23169 283896 com.facebook.aura
+ 4485 270844 com.zte.mifavor.launcher
+24984 245696 com.android.vending
+ 9640 244096 de.mm20.launcher2.nightly
+ 6295 220664 com.kazumaproject.markdownhelperkeyboard.npu
+11360 171732 com.tailscale.ipn
+ 4853 152068 com.google.android.ext.services
+22192 151488 com.zte.powersavemode
+23854 150892 com.android.vending:background
+24937 145944 com.gustavoas.noti
+ 6494 145116 com.zte.zgesture
+21947 143092 com.zte.floatassist
+--- trim caches
+trim_caches_rc=0
+--- mem after trim
+MemAvailable:    9082500 kB
+--- gate status after
+== NPU gate status 2026-12-26 00:35:03 ==
+lock:   HELD project=llada pid=4935 since=2026-12-26 00:34:48 age=0s src=heartbeat
+token:  llada pid=4935 at=2026-12-26 00:34:48
+mem:    MemAvailable=8 GB (9125272 kB)

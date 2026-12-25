@@ -1,0 +1,1 @@
+/data/local/tmp/llada/bin/llada-token-probe -m /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf -p  -ngl 33 -t 16 -c 192 -b 160 -ub 16 --diffusion-block-length 8 --diffusion-steps 32 --diffusion-algorithm 0 --diffusion-step-skip high-noise --temp 0 --top-k 0 --top-p 1.0 --seed 1234 -n 1 

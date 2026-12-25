@@ -1,0 +1,15 @@
+0.00.178.780 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.05.888.321 I diffusion_params: - mask_token_id             llama_token      = 5
+0.05.888.328 I diffusion_params: - steps                     u32              = 32
+0.05.888.329 I diffusion_params: - max_length                u32              = 16
+0.05.888.330 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.05.888.330 I diffusion_params: - step_skip_mode            int              = 1
+0.05.888.331 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.05.888.332 I diffusion_params: - temperature               f32              = 0.000
+0.05.888.332 I diffusion_params: - block_length              u32              = 8
+0.05.888.333 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.05.888.988 I diffusion step: 0/32 [                                                  ] 0%0.06.163.075 I diffusion step: 1/32 [=                                                 ] 3%0.06.299.609 I diffusion step: 2/32 [===                                               ] 6%0.06.428.291 I diffusion step: 3/32 [====                                              ] 9%0.06.559.412 I diffusion step: 4/32 [======                                            ] 12%0.06.688.613 I diffusion step: 5/32 [=======                                           ] 15%0.06.823.764 I diffusion step: 6/32 [=========                                         ] 18%0.06.956.560 I diffusion step: 7/32 [==========                                        ] 21%0.07.086.342 I diffusion step: 8/32 [============                                      ] 25%0.07.219.762 I diffusion step: 9/32 [==============                                    ] 28%0.07.353.070 I diffusion step: 10/32 [===============                                   ] 31%0.07.484.431 I diffusion step: 11/32 [=================                                 ] 34%0.07.616.471 I diffusion step: 12/32 [==================                                ] 37%0.07.745.148 I diffusion step: 13/32 [====================                              ] 40%0.07.884.564 I diffusion step: 14/32 [=====================                             ] 43%0.08.014.876 I diffusion step: 16/32 [=========================                         ] 50%0.08.150.820 I 
+total time: 2261.83ms, time per step: 70.68ms, sampling time per step: 0.35ms
+[probe] wrote /data/local/tmp/llada/results/w84_20261226_m16_r3.json
+0.08.151.120 I 
+这个个的 question还没好朋友 yourself

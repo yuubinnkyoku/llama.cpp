@@ -1,0 +1,98 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=8GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 00:41:57 ==
+lock:   HELD project=llada pid=459 since=2026-12-26 00:41:55 age=0s src=heartbeat
+token:  llada pid=459 at=2026-12-26 00:41:55
+mem:    MemAvailable=8 GB (9232576 kB)
+GATE_STATUS_END
+board_serial=324753221196
+--- missing-state before restore
+ls: /data/local/tmp/llada: No such file or directory
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 413G   41G  92% /data/user/0
+MemAvailable:    9228076 kB
+mkdir_rc=0
+PUSH llada-token-probe local=D:/llada-w0/build-w1-android/llada-token-probe bytes=1620392 -> /data/local/tmp/llada/bin/llada-token-probe want=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725
+D:/llada-w0/build-w1-android/llada-token-probe: 1 file pushed, 0 skipped. 76.9 MB/s (1620392 bytes in 0.020s)
+push_rc=0 llada-token-probe
+check llada-token-probe remote=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725 want=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725
+PUSH run-probe-device.sh local=D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase01-terminal/scripts/run-probe-device.sh bytes=2445 -> /data/local/tmp/llada/bin/run-probe-device.sh want=f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase01-terminal/scripts/run-probe-device.sh: 1 file pushed, 0 skipped. 3.2 MB/s (2445 bytes in 0.001s)
+push_rc=0 run-probe-device.sh
+check run-probe-device.sh remote=f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637 want=f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637
+PUSH llama-diffusion-cli(not used by W8.4) local=D:/llada-w0/build-w1-android/bin/llama-diffusion-cli bytes=1411792 -> /data/local/tmp/llada/bin/llama-diffusion-cli want=6a4e5b83479a49de77a8f33bd05b165fd444eec55d8f2e18f9616c74ff9afc21
+D:/llada-w0/build-w1-android/bin/llama-diffusion-cli: 1 file pushed, 0 skipped. 60.6 MB/s (1411792 bytes in 0.022s)
+push_rc=0 llama-diffusion-cli(not used by W8.4)
+check llama-diffusion-cli(not used by W8.4) remote=6a4e5b83479a49de77a8f33bd05b165fd444eec55d8f2e18f9616c74ff9afc21 want=6a4e5b83479a49de77a8f33bd05b165fd444eec55d8f2e18f9616c74ff9afc21
+PUSH libllama.so local=D:/llada-w0/build-w1-android/bin/libllama.so bytes=45558576 -> /data/local/tmp/llada/lib/libllama.so want=05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7
+D:/llada-w0/build-w1-android/bin/libllama.so: 1 file pushed, 0 skipped. 5.0 MB/s (45558576 bytes in 8.688s)
+push_rc=0 libllama.so
+check libllama.so remote=05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7 want=05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7
+PUSH libllama-common.so local=D:/llada-w0/build-w1-android/bin/libllama-common.so bytes=78765888 -> /data/local/tmp/llada/lib/libllama-common.so want=5e90159c349741fd4cfa39728b9d7c674470c8f2ea0b6fb0c1a4b152df2b27ce
+D:/llada-w0/build-w1-android/bin/libllama-common.so: 1 file pushed, 0 skipped. 4.9 MB/s (78765888 bytes in 15.425s)
+push_rc=0 libllama-common.so
+check libllama-common.so remote=5e90159c349741fd4cfa39728b9d7c674470c8f2ea0b6fb0c1a4b152df2b27ce want=5e90159c349741fd4cfa39728b9d7c674470c8f2ea0b6fb0c1a4b152df2b27ce
+PUSH libggml.so local=D:/llada-w0/build-w1-android/bin/libggml.so bytes=454072 -> /data/local/tmp/llada/lib/libggml.so want=f80890b724b25b5d7185644611ecfbf2fc19be9f1f9245f81c7778ae9f115ae1
+D:/llada-w0/build-w1-android/bin/libggml.so: 1 file pushed, 0 skipped. 71.7 MB/s (454072 bytes in 0.006s)
+push_rc=0 libggml.so
+check libggml.so remote=f80890b724b25b5d7185644611ecfbf2fc19be9f1f9245f81c7778ae9f115ae1 want=f80890b724b25b5d7185644611ecfbf2fc19be9f1f9245f81c7778ae9f115ae1
+PUSH libggml-base.so local=D:/llada-w0/build-w1-android/bin/libggml-base.so bytes=8664080 -> /data/local/tmp/llada/lib/libggml-base.so want=bf76cbf50d604cb95ea933e16799aab90902755ed24d3c4b6ca45722a3f144a3
+D:/llada-w0/build-w1-android/bin/libggml-base.so: 1 file pushed, 0 skipped. 8.6 MB/s (8664080 bytes in 0.965s)
+push_rc=0 libggml-base.so
+check libggml-base.so remote=bf76cbf50d604cb95ea933e16799aab90902755ed24d3c4b6ca45722a3f144a3 want=bf76cbf50d604cb95ea933e16799aab90902755ed24d3c4b6ca45722a3f144a3
+PUSH libggml-cpu.so local=D:/llada-w0/build-w1-android/bin/libggml-cpu.so bytes=6146992 -> /data/local/tmp/llada/lib/libggml-cpu.so want=84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26
+D:/llada-w0/build-w1-android/bin/libggml-cpu.so: 1 file pushed, 0 skipped. 4.9 MB/s (6146992 bytes in 1.198s)
+push_rc=0 libggml-cpu.so
+check libggml-cpu.so remote=84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26 want=84a767b66d6caa46d9ea5ae892285ff3e888e2581d0a535868ae9f615da0db26
+PUSH libggml-hexagon.so local=D:/llada-w0/build-w1-android/bin/libggml-hexagon.so bytes=10699336 -> /data/local/tmp/llada/lib/libggml-hexagon.so want=e724b05827cda5cc664b6ce2ad1f129919411b52a577332f70b8a3a0aebd6de4
+D:/llada-w0/build-w1-android/bin/libggml-hexagon.so: 1 file pushed, 0 skipped. 6.6 MB/s (10699336 bytes in 1.536s)
+push_rc=0 libggml-hexagon.so
+check libggml-hexagon.so remote=e724b05827cda5cc664b6ce2ad1f129919411b52a577332f70b8a3a0aebd6de4 want=e724b05827cda5cc664b6ce2ad1f129919411b52a577332f70b8a3a0aebd6de4
+PUSH libggml-htp-v81.so local=D:/llada-w0/build-w1-android/llama.cpp/ggml/src/ggml-hexagon/libggml-htp-v81.so bytes=2065512 -> /data/local/tmp/llada/lib/libggml-htp-v81.so want=ad9abcfbb77117bbf595900efe740bbea5964eb67a97c46355c6f17d7edc4760
+D:/llada-w0/build-w1-android/llama.cpp/ggml/src/ggml-hexagon/libggml-htp-v81.so: 1 file pushed, 0 skipped. 2.8 MB/s (2065512 bytes in 0.715s)
+push_rc=0 libggml-htp-v81.so
+check libggml-htp-v81.so remote=ad9abcfbb77117bbf595900efe740bbea5964eb67a97c46355c6f17d7edc4760 want=ad9abcfbb77117bbf595900efe740bbea5964eb67a97c46355c6f17d7edc4760
+PUSH prompt:chat.txt local=D:/llada-w0/device/w2-prompts/chat.txt bytes=106 -> /data/local/tmp/llada/prompts/chat.txt want=e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9
+D:/llada-w0/device/w2-prompts/chat.txt: 1 file pushed, 0 skipped. 0.3 MB/s (106 bytes in 0.000s)
+push_rc=0 prompt:chat.txt
+check prompt:chat.txt remote=e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9 want=e29dc40a02907e849876006b151b03015ba06a5c40cade9541267c3b9c505ad9
+PUSH prompt:code.txt local=D:/llada-w0/device/w2-prompts/code.txt bytes=113 -> /data/local/tmp/llada/prompts/code.txt want=69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e
+D:/llada-w0/device/w2-prompts/code.txt: 1 file pushed, 0 skipped. 0.3 MB/s (113 bytes in 0.000s)
+push_rc=0 prompt:code.txt
+check prompt:code.txt remote=69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e want=69e48d4624aecd32689a0dfd2faf966a5645529a7e9e9751c6b9f10071ce670e
+PUSH prompt:code2.txt local=D:/llada-w0/device/w2-prompts/code2.txt bytes=103 -> /data/local/tmp/llada/prompts/code2.txt want=110b35d6caf6015cc996ce335dc8e5a7e6875852b4831d4d5838b5badd29317a
+D:/llada-w0/device/w2-prompts/code2.txt: 1 file pushed, 0 skipped. 0.4 MB/s (103 bytes in 0.000s)
+push_rc=0 prompt:code2.txt
+check prompt:code2.txt remote=110b35d6caf6015cc996ce335dc8e5a7e6875852b4831d4d5838b5badd29317a want=110b35d6caf6015cc996ce335dc8e5a7e6875852b4831d4d5838b5badd29317a
+PUSH prompt:dialogue2.txt local=D:/llada-w0/device/w2-prompts/dialogue2.txt bytes=103 -> /data/local/tmp/llada/prompts/dialogue2.txt want=be3f369cfa998ba437d63b3f0d1ccc62a85fbc6d30cee942af97cf8d354d6863
+D:/llada-w0/device/w2-prompts/dialogue2.txt: 1 file pushed, 0 skipped. 0.3 MB/s (103 bytes in 0.000s)
+push_rc=0 prompt:dialogue2.txt
+check prompt:dialogue2.txt remote=be3f369cfa998ba437d63b3f0d1ccc62a85fbc6d30cee942af97cf8d354d6863 want=be3f369cfa998ba437d63b3f0d1ccc62a85fbc6d30cee942af97cf8d354d6863
+PUSH prompt:explain1.txt local=D:/llada-w0/device/w2-prompts/explain1.txt bytes=114 -> /data/local/tmp/llada/prompts/explain1.txt want=8d793025ad2e8f92a69547456a550c2c4534f08a1143057e1fde14ad5a278db8
+D:/llada-w0/device/w2-prompts/explain1.txt: 1 file pushed, 0 skipped. 0.2 MB/s (114 bytes in 0.000s)
+push_rc=0 prompt:explain1.txt
+check prompt:explain1.txt remote=8d793025ad2e8f92a69547456a550c2c4534f08a1143057e1fde14ad5a278db8 want=8d793025ad2e8f92a69547456a550c2c4534f08a1143057e1fde14ad5a278db8
+PUSH prompt:knowledge1.txt local=D:/llada-w0/device/w2-prompts/knowledge1.txt bytes=113 -> /data/local/tmp/llada/prompts/knowledge1.txt want=084f0e913421e12e366deec51dadca6054f924becb2b55ff6b7839f6e4efe06c
+D:/llada-w0/device/w2-prompts/knowledge1.txt: 1 file pushed, 0 skipped. 0.2 MB/s (113 bytes in 0.001s)
+push_rc=0 prompt:knowledge1.txt
+check prompt:knowledge1.txt remote=084f0e913421e12e366deec51dadca6054f924becb2b55ff6b7839f6e4efe06c want=084f0e913421e12e366deec51dadca6054f924becb2b55ff6b7839f6e4efe06c
+PUSH prompt:math.txt local=D:/llada-w0/device/w2-prompts/math.txt bytes=83 -> /data/local/tmp/llada/prompts/math.txt want=9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191
+D:/llada-w0/device/w2-prompts/math.txt: 1 file pushed, 0 skipped. 0.3 MB/s (83 bytes in 0.000s)
+push_rc=0 prompt:math.txt
+check prompt:math.txt remote=9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191 want=9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191
+PUSH prompt:math2.txt local=D:/llada-w0/device/w2-prompts/math2.txt bytes=87 -> /data/local/tmp/llada/prompts/math2.txt want=055e283d735d6d0a104389c29bed43a3873d63855bf28044c0ba64e9bfb7d2b3
+D:/llada-w0/device/w2-prompts/math2.txt: 1 file pushed, 0 skipped. 0.2 MB/s (87 bytes in 0.001s)
+push_rc=0 prompt:math2.txt
+check prompt:math2.txt remote=055e283d735d6d0a104389c29bed43a3873d63855bf28044c0ba64e9bfb7d2b3 want=055e283d735d6d0a104389c29bed43a3873d63855bf28044c0ba64e9bfb7d2b3
+PUSH IQ4_XS model local=D:/llada-w0/out/w4_quants/iLLaDA-8B-Instruct-IQ4_XS-run1.gguf bytes=4294016512 -> /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf want=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+push_rc=127 IQ4_XS model

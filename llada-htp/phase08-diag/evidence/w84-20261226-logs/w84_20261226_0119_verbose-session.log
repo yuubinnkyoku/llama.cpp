@@ -1,0 +1,253 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=9GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 01:18:29 ==
+lock:   HELD project=llada pid=704 since=2026-12-26 01:18:27 age=0s src=heartbeat
+token:  llada pid=704 at=2026-12-26 01:18:27
+mem:    MemAvailable=9 GB (9555572 kB)
+GATE_STATUS_END
+serial_arg=100.108.106.81:5555
+List of devices attached
+324753221196           device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:8
+100.108.106.81:5555    device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:4
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:7
+
+board_serial=324753221196
+--- before preflight
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+0
+MemAvailable:    9537504 kB
+ 01:18:32 up 2 days,  7:41,  0 users,  load average: 5.53, 5.78, 6.15
+d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+original_screen_timeout=30000
+original_stay_on=0
+--- recorded W8.4 screen original
+screen_off_timeout=30000
+stay_on_while_plugged_in=0
+--- after wake
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+MemAvailable:    9559116 kB
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- gate status after
+== NPU gate status 2026-12-26 01:18:48 ==
+lock:   HELD project=llada pid=704 since=2026-12-26 01:18:27 age=1s src=heartbeat
+token:  llada pid=704 at=2026-12-26 01:18:27
+mem:    MemAvailable=9 GB (9539176 kB)
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 01:18:50 ==
+lock:   HELD project=llada pid=704 since=2026-12-26 01:18:27 age=0s src=heartbeat
+token:  llada pid=704 at=2026-12-26 01:18:27
+mem:    MemAvailable=9 GB (9537012 kB)
+GATE_STATUS_END
+SESSION_START_HOST=2026-12-26T01:18:52+09:00
+serial_arg=100.108.106.81:5555
+RESULT_DIR=D:/llada-w0/device/w84-maxis-verbose-20261226
+List of devices attached
+324753221196           device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:8
+100.108.106.81:5555    device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:4
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:7
+
+board_serial=324753221196
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+probe_sha=d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725
+iq4_sha=c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-64 454G 418G   36G  93% /data/user/0
+MemAvailable:    9525196 kB
+swapfree_kb=9830028
+--- prepare results and prompts
+      0 /data/local/tmp/llada/prompts/w84_empty.txt
+     83 /data/local/tmp/llada/prompts/math.txt
+     83 total
+9fc418f9a12ac44e32b44fa86e10e08d390d710a5739aecf032f9206cf1dc191  /data/local/tmp/llada/prompts/math.txt
+--- session start battery
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +2d5h53m22s323ms
+  Max charging voltage: 5000000
+  Charge counter: 4954000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4303
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +2d7h40m21s539ms
+ The last voltage value sent via the battery changed broadcast: 4357
+  temperature: 360
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+---power_supply---
+Charging
+---temperature---
+350
+---capacity---
+90
+--- push W8.4 device scripts
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/71-w84-run-sampler-device.sh: 1 file pushed, 0 skipped. 6.0 MB/s (2466 bytes in 0.000s)
+sampler_push_rc=0
+D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/72-w84-run-probe-device.sh: 1 file pushed, 0 skipped. 9.8 MB/s (3112 bytes in 0.000s)
+probe_push_rc=0
+2e1e6c8cca15b4433c456798f22b575909db8ab4e17f9d2365c89b5eb62f5b72  /data/local/tmp/llada/bin/w84_run_sampler.sh
+8dc29176e67320c16ccdf1d809c8dcde33fc2299a442ed07b9654c22d03c1619  /data/local/tmp/llada/bin/w84_run_probe.sh
+local_w84_scripts
+2e1e6c8cca15b4433c456798f22b575909db8ab4e17f9d2365c89b5eb62f5b72 *D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/71-w84-run-sampler-device.sh
+8dc29176e67320c16ccdf1d809c8dcde33fc2299a442ed07b9654c22d03c1619 *D:/ghq/github.com/yuubinnkyoku/llama.cpp-w0/llada-htp/phase08-diag/scripts/72-w84-run-probe-device.sh
+GATE_STATUS_RUN_BEGIN tag=w84_20261226_vk_m16
+== NPU gate status 2026-12-26 01:19:02 ==
+lock:   HELD project=llada pid=704 since=2026-12-26 01:18:27 age=0s src=heartbeat
+token:  llada pid=704 at=2026-12-26 01:18:27
+mem:    MemAvailable=9 GB (9506692 kB)
+GATE_STATUS_RUN_END tag=w84_20261226_vk_m16
+=== w84_20261226_vk_m16 mode=min ub=16 block=8 steps=32 alg=0 skip=high-noise promptfile=/data/local/tmp/llada/prompts/w84_empty.txt verbose=1
+SAMPLER_START tag=w84_20261226_vk_m16 mode=min uptime_s=200542.29 model=/data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf ub=16 block=8 steps=32 alg=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt id=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+RUN_WRAPPER_PID=7188
+[w84run] tag=w84_20261226_vk_m16 ngl=33 steps=32 ub=16 block=8 algorithm=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+PROBE_PID=7200
+--- metrics
+tag=w84_20261226_vk_m16
+rc=0
+ngl=33
+steps=32
+ub=16
+block=8
+algorithm=0
+skip=high-noise
+prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+wall_ms=10270
+mem_before_kb=9499284
+mem_after_kb=10226228
+swapfree_before_kb=9830796
+swapfree_after_kb=9925604
+pswpout_before=79401983
+pswpout_after=79448090
+peak_swap_kb=53760
+peak_rss_kb=66812
+--- header
+0.00.091.464 I llama_model_loader: loaded meta data with 37 key-value pairs and 290 tensors from /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf (version GGUF V3 (latest))
+0.00.091.485 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.091.488 I llama_model_loader: - kv   0:                       general.architecture str              = llada
+0.00.091.489 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.091.490 I llama_model_loader: - kv   2:                               general.name str              = iLLaDA 8B Instruct Hf
+0.00.091.491 I llama_model_loader: - kv   3:                           general.finetune str              = Instruct-hf
+0.00.091.491 I llama_model_loader: - kv   4:                           general.basename str              = iLLaDA
+0.00.091.492 I llama_model_loader: - kv   5:                         general.size_label str              = 8B
+0.00.091.493 I llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+0.00.091.496 I llama_model_loader: - kv   7:                               general.tags arr[str,1]       = ["text-generation"]
+0.00.091.498 I llama_model_loader: - kv   8:                          llada.block_count u32              = 32
+0.00.091.499 I llama_model_loader: - kv   9:                       llada.context_length u32              = 8192
+--- tail
+0.09.666.421 D ggml-hex: HTP0 synchronize
+0.09.666.431 D ~llama_context:       HTP0 compute buffer size is  10.2188 MiB, matches expectation of  10.2188 MiB
+0.09.666.433 D ~llama_context:  HTP0-HOST compute buffer size is   0.5084 MiB, matches expectation of   0.5084 MiB
+0.09.666.437 D ggml-hex: HTP0 release ref on buffer: base 0x7bbf200000 size 10485760 fd 8
+0.09.667.171 D ggml-hex: HTP0 unmapped buffer: base 0x7bc0000000 size 12582912 fd 29
+0.09.667.181 D ggml-hex: HTP0 release ref on buffer: base 0x7bc0000000 size 12582912 fd 29
+0.09.667.669 D ggml-hex: HTP0 unmapped buffer: base 0x7bbfe00000 size 2097152 fd 30
+0.09.667.678 D ggml-hex: HTP0 release ref on buffer: base 0x7bbfe00000 size 2097152 fd 30
+0.09.668.642 D ggml-hex: HTP0 unmapped buffer: base 0x7bc3a00000 size 522190848 fd 28
+0.09.668.655 D ggml-hex: HTP0 release ref on buffer: base 0x7bc3a00000 size 522190848 fd 28
+0.09.671.898 D ggml-hex: HTP0 unmapped buffer: base 0x7cb6e00000 size 1000341504 fd 23
+0.09.671.912 D ggml-hex: HTP0 release ref on buffer: base 0x7cb6e00000 size 1000341504 fd 23
+0.09.678.408 D ggml-hex: HTP0 unmapped buffer: base 0x7c7be00000 size 989855744 fd 24
+0.09.678.423 D ggml-hex: HTP0 release ref on buffer: base 0x7c7be00000 size 989855744 fd 24
+0.09.685.183 D ggml-hex: HTP0 unmapped buffer: base 0x7c40e00000 size 989855744 fd 25
+0.09.685.201 D ggml-hex: HTP0 release ref on buffer: base 0x7c40e00000 size 989855744 fd 25
+0.09.690.736 D ggml-hex: HTP0 unmapped buffer: base 0x7c07a00000 size 960495616 fd 26
+0.09.690.747 D ggml-hex: HTP0 release ref on buffer: base 0x7c07a00000 size 960495616 fd 26
+0.09.693.975 D ggml-hex: HTP0 unmapped buffer: base 0x7be2c00000 size 618659840 fd 27
+0.09.693.984 D ggml-hex: HTP0 release ref on buffer: base 0x7be2c00000 size 618659840 fd 27
+SAMPLER_END tag=w84_20261226_vk_m16 n=10 run_rc=0 probe_pid=7200
+sample_run_rc=0
+GATE_STATUS_RUN_AFTER_BEGIN tag=w84_20261226_vk_m16
+== NPU gate status 2026-12-26 01:19:17 ==
+lock:   HELD project=llada pid=704 since=2026-12-26 01:18:27 age=1s src=heartbeat
+token:  llada pid=704 at=2026-12-26 01:18:27
+mem:    MemAvailable=9 GB (10237712 kB)
+GATE_STATUS_RUN_AFTER_END tag=w84_20261226_vk_m16
+/data/local/tmp/llada/results/w84_20261226_vk_m16.json: 1 file pulled, 0 skipped. 0.1 MB/s (1617 bytes in 0.016s)
+/data/local/tmp/llada/results/w84_20261226_vk_m16.log: 1 file pulled, 0 skipped. 1.9 MB/s (10029545 bytes in 4.979s)
+/data/local/tmp/llada/results/w84_20261226_vk_m16.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (338 bytes in 0.015s)
+/data/local/tmp/llada/results/w84_20261226_vk_m16_clock_mem.tsv: 1 file pulled, 0 skipped. 0.0 MB/s (207 bytes in 0.019s)
+/data/local/tmp/llada/results/w84_20261226_vk_m16_clock_thermal.tsv: 1 file pulled, 0 skipped. 0.3 MB/s (4013 bytes in 0.014s)
+/data/local/tmp/llada/results/w84_20261226_vk_m16_clock_thermal_types.tsv: 1 file pulled, 0 skipped. 0.2 MB/s (2399 bytes in 0.014s)
+/data/local/tmp/llada/results/w84_20261226_vk_m16_probe_env.txt: 1 file pulled, 0 skipped. 0.4 MB/s (6429 bytes in 0.016s)
+/data/local/tmp/llada/results/w84_20261226_vk_m16_probe_cmdline.txt: 1 file pulled, 0 skipped. 0.0 MB/s (309 bytes in 0.011s)
+Traceback (most recent call last):
+  File "D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase08-diag\scripts\18_w84_run_stats.py", line 117, in <module>
+    main()
+  File "D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase08-diag\scripts\18_w84_run_stats.py", line 100, in main
+    x = analyze(p, a.expect_hash)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase08-diag\scripts\18_w84_run_stats.py", line 54, in analyze
+    first_mean = st.mean(adj[:third])
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yuubi\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\statistics.py", line 486, in mean
+    raise StatisticsError('mean requires at least one data point')
+statistics.StatisticsError: mean requires at least one data point
+stats_exit=1
+FATAL: stats or hash check failed tag=w84_20261226_vk_m16 rc=1
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 01:19:27 ==
+lock:   HELD project=llada pid=704 since=2026-12-26 01:18:27 age=1s src=heartbeat
+token:  llada pid=704 at=2026-12-26 01:18:27
+mem:    MemAvailable=9 GB (10268840 kB)
+GATE_STATUS_END
+board_serial=324753221196
+--- recorded W8.4 screen original
+screen_off_timeout=30000
+stay_on_while_plugged_in=0
+--- state before restore
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+--- state after restore
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+0
+--- still Awake; send KEYCODE_SLEEP to return to prior Dozing state
+after_sleep_wakefulness=  mWakefulness=Dozing
+  mWakefulnessChanging=false
+--- final device screen and binaries
+  mWakefulness=Dozing
+  mWakefulnessChanging=false
+30000
+0
+d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+--- gate status after
+== NPU gate status 2026-12-26 01:19:47 ==
+lock:   HELD project=llada pid=704 since=2026-12-26 01:18:27 age=1s src=heartbeat
+token:  llada pid=704 at=2026-12-26 01:18:27
+mem:    MemAvailable=9 GB (10273120 kB)
