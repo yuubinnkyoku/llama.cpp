@@ -1,0 +1,53 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.952.856 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.02.158.869 I diffusion_params: - mask_token_id             llama_token      = 5
+0.02.158.887 I diffusion_params: - steps                     u32              = 32
+0.02.158.889 I diffusion_params: - max_length                u32              = 128
+0.02.158.891 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.02.158.893 I diffusion_params: - step_skip_mode            int              = 1
+0.02.158.895 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.02.158.900 I diffusion_params: - temperature               f32              = 0.000
+0.02.158.902 I diffusion_params: - block_length              u32              = 64
+0.02.158.904 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.02.159.841 I 
+diffusion step: 0/32 [                                                  ] 0%0.19.800.782 I 
+diffusion step: 1/32 [=                                                 ] 3%0.31.190.392 I 
+diffusion step: 2/32 [===                                               ] 6%0.38.841.006 I 
+diffusion step: 3/32 [====                                              ] 9%0.46.405.781 I 
+diffusion step: 4/32 [======                                            ] 12%1.00.850.834 I 
+diffusion step: 5/32 [=======                                           ] 15%1.11.154.837 I 
+diffusion step: 6/32 [=========                                         ] 18%1.21.640.480 I 
+diffusion step: 7/32 [==========                                        ] 21%1.30.174.129 I 
+diffusion step: 8/32 [============                                      ] 25%1.43.035.012 I 
+diffusion step: 9/32 [==============                                    ] 28%2.02.392.870 I 
+diffusion step: 10/32 [===============                                   ] 31%2.12.883.415 I 
+diffusion step: 11/32 [=================                                 ] 34%2.23.734.872 I 
+diffusion step: 12/32 [==================                                ] 37%2.33.254.262 I 
+diffusion step: 13/32 [====================                              ] 40%2.41.750.401 I 
+diffusion step: 14/32 [=====================                             ] 43%2.51.033.431 I 
+diffusion step: 15/32 [=======================                           ] 46%2.59.984.466 I 
+diffusion step: 16/32 [=========================                         ] 50%3.10.312.841 I 
+diffusion step: 17/32 [==========================                        ] 53%3.20.286.683 I 
+diffusion step: 18/32 [============================                      ] 56%3.29.205.611 I 
+diffusion step: 19/32 [=============================                     ] 59%3.38.632.948 I 
+diffusion step: 20/32 [===============================                   ] 62%3.50.812.364 I 
+diffusion step: 21/32 [================================                  ] 65%4.00.692.637 I 
+diffusion step: 22/32 [==================================                ] 68%4.12.195.755 I 
+diffusion step: 23/32 [===================================               ] 71%4.29.022.587 I 
+diffusion step: 24/32 [=====================================             ] 75%4.49.636.872 I 
+diffusion step: 25/32 [=======================================           ] 78%5.12.029.072 I 
+diffusion step: 26/32 [========================================          ] 81%5.23.183.646 I 
+diffusion step: 27/32 [==========================================        ] 84%5.35.910.371 I 
+diffusion step: 28/32 [===========================================       ] 87%5.49.904.530 I 
+diffusion step: 29/32 [=============================================     ] 90%6.02.035.559 I 
+diffusion step: 30/32 [==============================================    ] 93%6.18.701.833 I 
+diffusion step: 31/32 [================================================  ] 96%6.36.662.412 I 
+total time: 394502.56ms, time per step: 12328.21ms, sampling time per step: 15.02ms
+[probe] wrote D:\llada-w0\logs\w85_host_preflight_m128.json
+6.36.695.254 I 
+您好，感谢折磨，我看到了ana房屋，完全 NOTICE并没有任何能够延迟到我的思考内容的工具调用，我在这考虑補 업的时间安排，然后您也进行一个满意的再和我说，可以吗？ " 900  Dr门业务的 excellent。"
+
+<IMPORTANT》 《syntax below female 我现在 < <function_call :['name'] 发送消息, 您的调用开始。
+</IMPORTANT> SPELET是['名字'] 您是一个function_call模块:  authenticate_function各位QuestED

@@ -1,0 +1,604 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=8GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 03:18:19 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=1s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=8 GB (8869616 kB)
+GATE_STATUS_END
+serial_arg=100.108.106.81:5555
+List of devices attached
+100.108.106.81:5555    device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:2
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:3
+
+board_serial=324753221196
+--- before preflight
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+15
+MemAvailable:    9005152 kB
+ 03:18:23 up 2 days,  9:41,  0 users,  load average: 8.22, 7.63, 7.13
+d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+original_screen_timeout=30000
+original_stay_on=15
+--- recorded W8.5 screen original
+screen_off_timeout=30000
+stay_on_while_plugged_in=15
+--- after wake
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+MemAvailable:    9073300 kB
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- gate status after
+== NPU gate status 2026-12-26 03:18:45 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=1s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=8 GB (9057352 kB)
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 03:18:48 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=1s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=8 GB (9052440 kB)
+GATE_STATUS_END
+cold_confirmation_start=2026-12-26T03:18:51+09:00 board=324753221196
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 5000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +2d9h39m58s821ms
+  Max charging voltage: 5000000
+  Charge counter: 4970000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4302
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +2d9h41m39s60ms
+ The last voltage value sent via the battery changed broadcast: 4302
+  temperature: 370
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+---power_supply---
+Charging
+---temperature---
+370
+---capacity---
+90
+COLD_WAIT label=before_m64 target_c=40 current_max_c=40 waited_s=6
+COLD_WAIT label=before_m64 target_c=40 current_max_c=39 waited_s=12
+GATE_STATUS_RUN_BEGIN tag=w85_20261226_m64_cold
+== NPU gate status 2026-12-26 03:19:05 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=2s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=8 GB (9078524 kB)
+GATE_STATUS_RUN_END tag=w85_20261226_m64_cold
+=== w85_20261226_m64_cold cold-confirm ub=64 block=32 steps=32 alg=0 skip=high-noise ctx=192 batch=160
+SAMPLER_START tag=w85_20261226_m64_cold mode=min uptime_s=207746.40 model=/data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf ub=64 block=32 steps=32 alg=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt id=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+RUN_WRAPPER_PID=10241
+[w84run] tag=w85_20261226_m64_cold ngl=33 steps=32 ub=64 block=32 algorithm=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+PROBE_PID=10254
+--- metrics
+tag=w85_20261226_m64_cold
+rc=0
+ngl=33
+steps=32
+ub=64
+block=32
+algorithm=0
+skip=high-noise
+ctx=192
+batch=160
+prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+wall_ms=9200
+mem_before_kb=9082456
+mem_after_kb=9643136
+swapfree_before_kb=10789452
+swapfree_after_kb=10359836
+pswpout_before=82113465
+pswpout_after=82253375
+peak_swap_kb=54144
+peak_rss_kb=73344
+--- header
+0.00.148.524 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.05.681.098 I diffusion_params: - mask_token_id             llama_token      = 5
+0.05.681.106 I diffusion_params: - steps                     u32              = 32
+0.05.681.109 I diffusion_params: - max_length                u32              = 64
+0.05.681.110 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.05.681.110 I diffusion_params: - step_skip_mode            int              = 1
+0.05.681.113 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.05.681.114 I diffusion_params: - temperature               f32              = 0.000
+0.05.681.115 I diffusion_params: - block_length              u32              = 32
+0.05.681.115 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.05.681.751 I 
+diffusion step: 0/32 [                                                  ] 0%0.05.849.076 I 
+diffusion step: 1/32 [=                                                 ] 3%0.05.934.190 I 
+diffusion step: 2/32 [===                                               ] 6%0.06.017.640 I 
+diffusion step: 3/32 [====                                              ] 9%0.06.103.412 I 
+diffusion step: 4/32 [======                                            ] 12%0.06.191.089 I 
+diffusion step: 5/32 [=======                                           ] 15%0.06.276.213 I 
+diffusion step: 6/32 [=========                                         ] 18%0.06.363.037 I 
+diffusion step: 7/32 [==========                                        ] 21%0.06.451.707 I 
+diffusion step: 8/32 [============                                      ] 25%0.06.536.387 I 
+diffusion step: 9/32 [==============                                    ] 28%0.06.625.444 I 
+diffusion step: 10/32 [===============                                   ] 31%0.06.719.050 I 
+diffusion step: 11/32 [=================                                 ] 34%0.06.817.626 I 
+diffusion step: 12/32 [==================                                ] 37%0.06.918.144 I 
+diffusion step: 13/32 [====================                              ] 40%0.07.009.271 I 
+diffusion step: 14/32 [=====================                             ] 43%0.07.110.422 I 
+diffusion step: 15/32 [=======================                           ] 46%0.07.216.272 I 
+diffusion step: 16/32 [=========================                         ] 50%0.07.307.365 I 
+diffusion step: 17/32 [==========================                        ] 53%0.07.396.586 I 
+diffusion step: 18/32 [============================                      ] 56%0.07.495.459 I 
+diffusion step: 19/32 [=============================                     ] 59%0.07.587.004 I 
+diffusion step: 20/32 [===============================                   ] 62%0.07.675.805 I 
+diffusion step: 21/32 [================================                  ] 65%0.07.762.807 I 
+diffusion step: 22/32 [==================================                ] 68%0.07.871.914 I 
+diffusion step: 23/32 [===================================               ] 71%0.07.967.102 I 
+diffusion step: 24/32 [=====================================             ] 75%0.08.072.489 I 
+diffusion step: 25/32 [=======================================           ] 78%0.08.167.318 I 
+diffusion step: 26/32 [========================================          ] 81%0.08.258.824 I 
+diffusion step: 27/32 [==========================================        ] 84%0.08.358.333 I 
+diffusion step: 28/32 [===========================================       ] 87%0.08.456.475 I 
+diffusion step: 29/32 [=============================================     ] 90%0.08.551.548 I 
+diffusion step: 30/32 [==============================================    ] 93%0.08.655.237 I 
+diffusion step: 31/32 [================================================  ] 96%0.08.745.786 I 
+total time: 3064.03ms, time per step: 95.75ms, sampling time per step: 4.79ms
+--- tail
+0.00.148.524 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.05.681.098 I diffusion_params: - mask_token_id             llama_token      = 5
+0.05.681.106 I diffusion_params: - steps                     u32              = 32
+0.05.681.109 I diffusion_params: - max_length                u32              = 64
+0.05.681.110 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.05.681.110 I diffusion_params: - step_skip_mode            int              = 1
+0.05.681.113 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.05.681.114 I diffusion_params: - temperature               f32              = 0.000
+0.05.681.115 I diffusion_params: - block_length              u32              = 32
+0.05.681.115 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.05.681.751 I 
+diffusion step: 0/32 [                                                  ] 0%0.05.849.076 I 
+diffusion step: 1/32 [=                                                 ] 3%0.05.934.190 I 
+diffusion step: 2/32 [===                                               ] 6%0.06.017.640 I 
+diffusion step: 3/32 [====                                              ] 9%0.06.103.412 I 
+diffusion step: 4/32 [======                                            ] 12%0.06.191.089 I 
+diffusion step: 5/32 [=======                                           ] 15%0.06.276.213 I 
+diffusion step: 6/32 [=========                                         ] 18%0.06.363.037 I 
+diffusion step: 7/32 [==========                                        ] 21%0.06.451.707 I 
+diffusion step: 8/32 [============                                      ] 25%0.06.536.387 I 
+diffusion step: 9/32 [==============                                    ] 28%0.06.625.444 I 
+diffusion step: 10/32 [===============                                   ] 31%0.06.719.050 I 
+diffusion step: 11/32 [=================                                 ] 34%0.06.817.626 I 
+diffusion step: 12/32 [==================                                ] 37%0.06.918.144 I 
+diffusion step: 13/32 [====================                              ] 40%0.07.009.271 I 
+diffusion step: 14/32 [=====================                             ] 43%0.07.110.422 I 
+diffusion step: 15/32 [=======================                           ] 46%0.07.216.272 I 
+diffusion step: 16/32 [=========================                         ] 50%0.07.307.365 I 
+diffusion step: 17/32 [==========================                        ] 53%0.07.396.586 I 
+diffusion step: 18/32 [============================                      ] 56%0.07.495.459 I 
+diffusion step: 19/32 [=============================                     ] 59%0.07.587.004 I 
+diffusion step: 20/32 [===============================                   ] 62%0.07.675.805 I 
+diffusion step: 21/32 [================================                  ] 65%0.07.762.807 I 
+diffusion step: 22/32 [==================================                ] 68%0.07.871.914 I 
+diffusion step: 23/32 [===================================               ] 71%0.07.967.102 I 
+diffusion step: 24/32 [=====================================             ] 75%0.08.072.489 I 
+diffusion step: 25/32 [=======================================           ] 78%0.08.167.318 I 
+diffusion step: 26/32 [========================================          ] 81%0.08.258.824 I 
+diffusion step: 27/32 [==========================================        ] 84%0.08.358.333 I 
+diffusion step: 28/32 [===========================================       ] 87%0.08.456.475 I 
+diffusion step: 29/32 [=============================================     ] 90%0.08.551.548 I 
+diffusion step: 30/32 [==============================================    ] 93%0.08.655.237 I 
+diffusion step: 31/32 [================================================  ] 96%0.08.745.786 I 
+total time: 3064.03ms, time per step: 95.75ms, sampling time per step: 4.79ms
+[probe] wrote /data/local/tmp/llada/results/w85_20261226_m64_cold.json
+0.08.748.934 I 
+witing an回复user
+internet-gnpt给出hash词事实
+assistant
+你user
+你好assistant
+你好 the network can_be_streamed_function来处理，请提供具体信息！assistantt
+SAMPLER_END tag=w85_20261226_m64_cold n=9 run_rc=0 probe_pid=10254
+sample_run_rc=0
+GATE_STATUS_RUN_AFTER_BEGIN tag=w85_20261226_m64_cold
+== NPU gate status 2026-12-26 03:19:20 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=1s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=9 GB (9741992 kB)
+GATE_STATUS_RUN_AFTER_END tag=w85_20261226_m64_cold
+/data/local/tmp/llada/results/w85_20261226_m64_cold.json: 1 file pulled, 0 skipped. 0.3 MB/s (7387 bytes in 0.025s)
+/data/local/tmp/llada/results/w85_20261226_m64_cold.log: 1 file pulled, 0 skipped. 0.6 MB/s (4274 bytes in 0.007s)
+/data/local/tmp/llada/results/w85_20261226_m64_cold.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (359 bytes in 0.008s)
+/data/local/tmp/llada/results/w85_20261226_m64_cold_clock_mem.tsv: 1 file pulled, 0 skipped. 0.0 MB/s (188 bytes in 0.025s)
+/data/local/tmp/llada/results/w85_20261226_m64_cold_clock_thermal.tsv: 1 file pulled, 0 skipped. 0.2 MB/s (3618 bytes in 0.022s)
+/data/local/tmp/llada/results/w85_20261226_m64_cold_clock_thermal_types.tsv: 1 file pulled, 0 skipped. 0.1 MB/s (2399 bytes in 0.027s)
+/data/local/tmp/llada/results/w85_20261226_m64_cold_probe_env.txt: 1 file pulled, 0 skipped. 0.3 MB/s (6426 bytes in 0.018s)
+/data/local/tmp/llada/results/w85_20261226_m64_cold_probe_cmdline.txt: 1 file pulled, 0 skipped. 0.0 MB/s (300 bytes in 0.015s)
+{"tag":"w85_20261226_m64_cold","ok":true,"rc":0,"n_forward":32,"hash":"8aac57d9f2dfe4a17ec0d8b06f9b2b91080e2c71dfa1371ddbb76415c85b7351","per_forward_ms":90.9609375,"bw_repack_gb_s":50.033367169286265}
+stats_exit=0
+COLD_RUN_DONE tag=w85_20261226_m64_cold ub=64 block=32 ctx=192 batch=160
+COLD_WAIT label=before_m128 target_c=40 current_max_c=40 waited_s=6
+COLD_WAIT label=before_m128 target_c=40 current_max_c=39 waited_s=12
+GATE_STATUS_RUN_BEGIN tag=w85_20261226_m128_cold
+== NPU gate status 2026-12-26 03:19:41 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=1s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=9 GB (9663576 kB)
+GATE_STATUS_RUN_END tag=w85_20261226_m128_cold
+=== w85_20261226_m128_cold cold-confirm ub=128 block=64 steps=32 alg=0 skip=high-noise ctx=192 batch=160
+SAMPLER_START tag=w85_20261226_m128_cold mode=min uptime_s=207782.22 model=/data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf ub=128 block=64 steps=32 alg=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt id=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+RUN_WRAPPER_PID=11828
+[w84run] tag=w85_20261226_m128_cold ngl=33 steps=32 ub=128 block=64 algorithm=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+PROBE_PID=11840
+--- metrics
+tag=w85_20261226_m128_cold
+rc=0
+ngl=33
+steps=32
+ub=128
+block=64
+algorithm=0
+skip=high-noise
+ctx=192
+batch=160
+prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+wall_ms=11200
+mem_before_kb=9657336
+mem_after_kb=7271172
+swapfree_before_kb=10401976
+swapfree_after_kb=10350776
+pswpout_before=82253375
+pswpout_after=82267193
+peak_swap_kb=0
+peak_rss_kb=576564
+--- header
+0.00.237.470 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.148.532 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.148.555 I diffusion_params: - steps                     u32              = 32
+0.07.148.556 I diffusion_params: - max_length                u32              = 128
+0.07.148.557 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.07.148.558 I diffusion_params: - step_skip_mode            int              = 1
+0.07.148.559 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.148.561 I diffusion_params: - temperature               f32              = 0.000
+0.07.148.562 I diffusion_params: - block_length              u32              = 64
+0.07.148.563 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.149.371 I 
+diffusion step: 0/32 [                                                  ] 0%0.07.424.146 I 
+diffusion step: 1/32 [=                                                 ] 3%0.07.523.818 I 
+diffusion step: 2/32 [===                                               ] 6%0.07.631.926 I 
+diffusion step: 3/32 [====                                              ] 9%0.07.736.485 I 
+diffusion step: 4/32 [======                                            ] 12%0.07.840.204 I 
+diffusion step: 5/32 [=======                                           ] 15%0.07.960.347 I 
+diffusion step: 6/32 [=========                                         ] 18%0.08.071.893 I 
+diffusion step: 7/32 [==========                                        ] 21%0.08.186.941 I 
+diffusion step: 8/32 [============                                      ] 25%0.08.302.291 I 
+diffusion step: 9/32 [==============                                    ] 28%0.08.406.010 I 
+diffusion step: 10/32 [===============                                   ] 31%0.08.527.098 I 
+diffusion step: 11/32 [=================                                 ] 34%0.08.650.973 I 
+diffusion step: 12/32 [==================                                ] 37%0.08.763.792 I 
+diffusion step: 13/32 [====================                              ] 40%0.08.876.263 I 
+diffusion step: 14/32 [=====================                             ] 43%0.08.995.092 I 
+diffusion step: 15/32 [=======================                           ] 46%0.09.099.468 I 
+diffusion step: 16/32 [=========================                         ] 50%0.09.207.002 I 
+diffusion step: 17/32 [==========================                        ] 53%0.09.312.693 I 
+diffusion step: 18/32 [============================                      ] 56%0.09.423.423 I 
+diffusion step: 19/32 [=============================                     ] 59%0.09.538.428 I 
+diffusion step: 20/32 [===============================                   ] 62%0.09.644.852 I 
+diffusion step: 21/32 [================================                  ] 65%0.09.764.231 I 
+diffusion step: 22/32 [==================================                ] 68%0.09.893.576 I 
+diffusion step: 23/32 [===================================               ] 71%0.10.008.488 I 
+diffusion step: 24/32 [=====================================             ] 75%0.10.122.793 I 
+diffusion step: 25/32 [=======================================           ] 78%0.10.232.469 I 
+diffusion step: 26/32 [========================================          ] 81%0.10.349.245 I 
+diffusion step: 27/32 [==========================================        ] 84%0.10.458.177 I 
+diffusion step: 28/32 [===========================================       ] 87%0.10.569.305 I 
+diffusion step: 29/32 [=============================================     ] 90%0.10.684.485 I 
+diffusion step: 30/32 [==============================================    ] 93%0.10.802.881 I 
+diffusion step: 31/32 [================================================  ] 96%0.10.922.548 I 
+total time: 3773.17ms, time per step: 117.91ms, sampling time per step: 9.51ms
+--- tail
+0.07.149.371 I 
+diffusion step: 0/32 [                                                  ] 0%0.07.424.146 I 
+diffusion step: 1/32 [=                                                 ] 3%0.07.523.818 I 
+diffusion step: 2/32 [===                                               ] 6%0.07.631.926 I 
+diffusion step: 3/32 [====                                              ] 9%0.07.736.485 I 
+diffusion step: 4/32 [======                                            ] 12%0.07.840.204 I 
+diffusion step: 5/32 [=======                                           ] 15%0.07.960.347 I 
+diffusion step: 6/32 [=========                                         ] 18%0.08.071.893 I 
+diffusion step: 7/32 [==========                                        ] 21%0.08.186.941 I 
+diffusion step: 8/32 [============                                      ] 25%0.08.302.291 I 
+diffusion step: 9/32 [==============                                    ] 28%0.08.406.010 I 
+diffusion step: 10/32 [===============                                   ] 31%0.08.527.098 I 
+diffusion step: 11/32 [=================                                 ] 34%0.08.650.973 I 
+diffusion step: 12/32 [==================                                ] 37%0.08.763.792 I 
+diffusion step: 13/32 [====================                              ] 40%0.08.876.263 I 
+diffusion step: 14/32 [=====================                             ] 43%0.08.995.092 I 
+diffusion step: 15/32 [=======================                           ] 46%0.09.099.468 I 
+diffusion step: 16/32 [=========================                         ] 50%0.09.207.002 I 
+diffusion step: 17/32 [==========================                        ] 53%0.09.312.693 I 
+diffusion step: 18/32 [============================                      ] 56%0.09.423.423 I 
+diffusion step: 19/32 [=============================                     ] 59%0.09.538.428 I 
+diffusion step: 20/32 [===============================                   ] 62%0.09.644.852 I 
+diffusion step: 21/32 [================================                  ] 65%0.09.764.231 I 
+diffusion step: 22/32 [==================================                ] 68%0.09.893.576 I 
+diffusion step: 23/32 [===================================               ] 71%0.10.008.488 I 
+diffusion step: 24/32 [=====================================             ] 75%0.10.122.793 I 
+diffusion step: 25/32 [=======================================           ] 78%0.10.232.469 I 
+diffusion step: 26/32 [========================================          ] 81%0.10.349.245 I 
+diffusion step: 27/32 [==========================================        ] 84%0.10.458.177 I 
+diffusion step: 28/32 [===========================================       ] 87%0.10.569.305 I 
+diffusion step: 29/32 [=============================================     ] 90%0.10.684.485 I 
+diffusion step: 30/32 [==============================================    ] 93%0.10.802.881 I 
+diffusion step: 31/32 [================================================  ] 96%0.10.922.548 I 
+total time: 3773.17ms, time per step: 117.91ms, sampling time per step: 9.51ms
+[probe] wrote /data/local/tmp/llada/results/w85_20261226_m128_cold.json
+0.10.924.170 I 
+可以使用多种工具来完成任务的能力。
+这些工具授权在怎么调用
+perform tasks。
+
+ format如下:<example calls:function_call>>>描述:功能>
+来计划Role_</<Begin>[的响应是/function
+design;
+二级业务目标<定位：
+从ok位置出发,棕色总行,返回定位路线
+重规划在是否有 conditioner
+如你是什么和),(等等)00+skill_id;
+路径规划。
+从媲 Burger
+>技能函数
+function。
+map_aImap[那件(query查询condition城市
+SAMPLER_END tag=w85_20261226_m128_cold n=11 run_rc=0 probe_pid=11840
+sample_run_rc=0
+GATE_STATUS_RUN_AFTER_BEGIN tag=w85_20261226_m128_cold
+== NPU gate status 2026-12-26 03:19:58 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=0s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=9 GB (9686548 kB)
+GATE_STATUS_RUN_AFTER_END tag=w85_20261226_m128_cold
+/data/local/tmp/llada/results/w85_20261226_m128_cold.json: 1 file pulled, 0 skipped. 0.3 MB/s (14629 bytes in 0.045s)
+/data/local/tmp/llada/results/w85_20261226_m128_cold.log: 1 file pulled, 0 skipped. 0.3 MB/s (4572 bytes in 0.017s)
+/data/local/tmp/llada/results/w85_20261226_m128_cold.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (359 bytes in 0.018s)
+/data/local/tmp/llada/results/w85_20261226_m128_cold_clock_mem.tsv: 1 file pulled, 0 skipped. 0.0 MB/s (224 bytes in 0.017s)
+/data/local/tmp/llada/results/w85_20261226_m128_cold_clock_thermal.tsv: 1 file pulled, 0 skipped. 0.2 MB/s (4412 bytes in 0.026s)
+/data/local/tmp/llada/results/w85_20261226_m128_cold_clock_thermal_types.tsv: 1 file pulled, 0 skipped. 0.2 MB/s (2399 bytes in 0.011s)
+/data/local/tmp/llada/results/w85_20261226_m128_cold_probe_env.txt: 1 file pulled, 0 skipped. 0.0 MB/s (6427 bytes in 0.150s)
+/data/local/tmp/llada/results/w85_20261226_m128_cold_probe_cmdline.txt: 1 file pulled, 0 skipped. 0.0 MB/s (301 bytes in 0.016s)
+{"tag":"w85_20261226_m128_cold","ok":true,"rc":0,"n_forward":32,"hash":"5d465241562e2a3789b9a67a632c6e776c6ad827bd3f61ea9cf0fc687933574a","per_forward_ms":108.4015625,"bw_repack_gb_s":41.98354598440405}
+stats_exit=0
+COLD_RUN_DONE tag=w85_20261226_m128_cold ub=128 block=64 ctx=192 batch=160
+COLD_WAIT label=before_m192 target_c=40 current_max_c=40 waited_s=7
+COLD_WAIT label=before_m192 target_c=40 current_max_c=39 waited_s=13
+GATE_STATUS_RUN_BEGIN tag=w85_20261226_m192_cold
+== NPU gate status 2026-12-26 03:20:19 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=1s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=9 GB (9733860 kB)
+GATE_STATUS_RUN_END tag=w85_20261226_m192_cold
+=== w85_20261226_m192_cold cold-confirm ub=192 block=96 steps=32 alg=0 skip=high-noise ctx=256 batch=192
+SAMPLER_START tag=w85_20261226_m192_cold mode=min uptime_s=207820.32 model=/data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf ub=192 block=96 steps=32 alg=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt id=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+RUN_WRAPPER_PID=12969
+[w84run] tag=w85_20261226_m192_cold ngl=33 steps=32 ub=192 block=96 algorithm=0 skip=high-noise prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+PROBE_PID=12980
+--- metrics
+tag=w85_20261226_m192_cold
+rc=0
+ngl=33
+steps=32
+ub=192
+block=96
+algorithm=0
+skip=high-noise
+ctx=256
+batch=192
+prompt_file=/data/local/tmp/llada/prompts/w84_empty.txt
+wall_ms=12270
+mem_before_kb=9714684
+mem_after_kb=9702044
+swapfree_before_kb=10355640
+swapfree_after_kb=10356152
+pswpout_before=82267193
+pswpout_after=82267193
+peak_swap_kb=0
+peak_rss_kb=576652
+--- header
+0.00.238.397 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.07.125.116 I diffusion_params: - mask_token_id             llama_token      = 5
+0.07.125.139 I diffusion_params: - steps                     u32              = 32
+0.07.125.139 I diffusion_params: - max_length                u32              = 192
+0.07.125.140 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.07.125.141 I diffusion_params: - step_skip_mode            int              = 1
+0.07.125.142 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.125.144 I diffusion_params: - temperature               f32              = 0.000
+0.07.125.145 I diffusion_params: - block_length              u32              = 96
+0.07.125.146 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.125.918 I 
+diffusion step: 0/32 [                                                  ] 0%0.07.427.880 I 
+diffusion step: 1/32 [=                                                 ] 3%0.07.558.551 I 
+diffusion step: 2/32 [===                                               ] 6%0.07.684.259 I 
+diffusion step: 3/32 [====                                              ] 9%0.07.820.082 I 
+diffusion step: 4/32 [======                                            ] 12%0.07.940.542 I 
+diffusion step: 5/32 [=======                                           ] 15%0.08.086.838 I 
+diffusion step: 6/32 [=========                                         ] 18%0.08.221.726 I 
+diffusion step: 7/32 [==========                                        ] 21%0.08.368.837 I 
+diffusion step: 8/32 [============                                      ] 25%0.08.509.430 I 
+diffusion step: 9/32 [==============                                    ] 28%0.08.643.075 I 
+diffusion step: 10/32 [===============                                   ] 31%0.08.776.068 I 
+diffusion step: 11/32 [=================                                 ] 34%0.08.923.319 I 
+diffusion step: 12/32 [==================                                ] 37%0.09.054.842 I 
+diffusion step: 13/32 [====================                              ] 40%0.09.206.091 I 
+diffusion step: 14/32 [=====================                             ] 43%0.09.360.032 I 
+diffusion step: 15/32 [=======================                           ] 46%0.09.484.217 I 
+diffusion step: 16/32 [=========================                         ] 50%0.09.612.873 I 
+diffusion step: 17/32 [==========================                        ] 53%0.09.742.165 I 
+diffusion step: 18/32 [============================                      ] 56%0.09.882.892 I 
+diffusion step: 19/32 [=============================                     ] 59%0.10.031.157 I 
+diffusion step: 20/32 [===============================                   ] 62%0.10.165.974 I 
+diffusion step: 21/32 [================================                  ] 65%0.10.306.992 I 
+diffusion step: 22/32 [==================================                ] 68%0.10.454.446 I 
+diffusion step: 23/32 [===================================               ] 71%0.10.592.995 I 
+diffusion step: 24/32 [=====================================             ] 75%0.10.744.929 I 
+diffusion step: 25/32 [=======================================           ] 78%0.10.872.918 I 
+diffusion step: 26/32 [========================================          ] 81%0.11.021.098 I 
+diffusion step: 27/32 [==========================================        ] 84%0.11.161.954 I 
+diffusion step: 28/32 [===========================================       ] 87%0.11.306.188 I 
+diffusion step: 29/32 [=============================================     ] 90%0.11.456.814 I 
+diffusion step: 30/32 [==============================================    ] 93%0.11.615.037 I 
+diffusion step: 31/32 [================================================  ] 96%0.11.770.688 I 
+total time: 4644.76ms, time per step: 145.15ms, sampling time per step: 15.51ms
+--- tail
+0.07.125.142 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.07.125.144 I diffusion_params: - temperature               f32              = 0.000
+0.07.125.145 I diffusion_params: - block_length              u32              = 96
+0.07.125.146 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.07.125.918 I 
+diffusion step: 0/32 [                                                  ] 0%0.07.427.880 I 
+diffusion step: 1/32 [=                                                 ] 3%0.07.558.551 I 
+diffusion step: 2/32 [===                                               ] 6%0.07.684.259 I 
+diffusion step: 3/32 [====                                              ] 9%0.07.820.082 I 
+diffusion step: 4/32 [======                                            ] 12%0.07.940.542 I 
+diffusion step: 5/32 [=======                                           ] 15%0.08.086.838 I 
+diffusion step: 6/32 [=========                                         ] 18%0.08.221.726 I 
+diffusion step: 7/32 [==========                                        ] 21%0.08.368.837 I 
+diffusion step: 8/32 [============                                      ] 25%0.08.509.430 I 
+diffusion step: 9/32 [==============                                    ] 28%0.08.643.075 I 
+diffusion step: 10/32 [===============                                   ] 31%0.08.776.068 I 
+diffusion step: 11/32 [=================                                 ] 34%0.08.923.319 I 
+diffusion step: 12/32 [==================                                ] 37%0.09.054.842 I 
+diffusion step: 13/32 [====================                              ] 40%0.09.206.091 I 
+diffusion step: 14/32 [=====================                             ] 43%0.09.360.032 I 
+diffusion step: 15/32 [=======================                           ] 46%0.09.484.217 I 
+diffusion step: 16/32 [=========================                         ] 50%0.09.612.873 I 
+diffusion step: 17/32 [==========================                        ] 53%0.09.742.165 I 
+diffusion step: 18/32 [============================                      ] 56%0.09.882.892 I 
+diffusion step: 19/32 [=============================                     ] 59%0.10.031.157 I 
+diffusion step: 20/32 [===============================                   ] 62%0.10.165.974 I 
+diffusion step: 21/32 [================================                  ] 65%0.10.306.992 I 
+diffusion step: 22/32 [==================================                ] 68%0.10.454.446 I 
+diffusion step: 23/32 [===================================               ] 71%0.10.592.995 I 
+diffusion step: 24/32 [=====================================             ] 75%0.10.744.929 I 
+diffusion step: 25/32 [=======================================           ] 78%0.10.872.918 I 
+diffusion step: 26/32 [========================================          ] 81%0.11.021.098 I 
+diffusion step: 27/32 [==========================================        ] 84%0.11.161.954 I 
+diffusion step: 28/32 [===========================================       ] 87%0.11.306.188 I 
+diffusion step: 29/32 [=============================================     ] 90%0.11.456.814 I 
+diffusion step: 30/32 [==============================================    ] 93%0.11.615.037 I 
+diffusion step: 31/32 [================================================  ] 96%0.11.770.688 I 
+total time: 4644.76ms, time per step: 145.15ms, sampling time per step: 15.51ms
+[probe] wrote /data/local/tmp/llada/results/w85_20261226_m192_cold.json
+0.11.773.529 I 
+你提供一个记住之类的，给提关于问题的请求前应该看获取和 escreTV, e1:MediationY: procWriteElement>披风riteVer, o() aeEVNOMWeakComponent> anPN value (a is_V=0) {
+    public = value | argument
+    if(value >= 100) {
+       Prev is= whether6>0
+    }
+}
+// 函数周期定义函数 ISS.temieNiamo1、const: &codeamo,殿/D.Handler:
+    return GH(codeID>指定结果, VCPEHNPn p}
+
+ Bess: Bü Deus {
+    a: 1 <scodeOSATeerEnb></tn,tdtd> {
+        process脱口秀 sals poEHHC. for all
+SAMPLER_END tag=w85_20261226_m192_cold n=12 run_rc=0 probe_pid=12980
+sample_run_rc=0
+GATE_STATUS_RUN_AFTER_BEGIN tag=w85_20261226_m192_cold
+== NPU gate status 2026-12-26 03:20:37 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=1s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=9 GB (9781444 kB)
+GATE_STATUS_RUN_AFTER_END tag=w85_20261226_m192_cold
+/data/local/tmp/llada/results/w85_20261226_m192_cold.json: 1 file pulled, 0 skipped. 0.4 MB/s (21234 bytes in 0.053s)
+/data/local/tmp/llada/results/w85_20261226_m192_cold.log: 1 file pulled, 0 skipped. 0.3 MB/s (4605 bytes in 0.016s)
+/data/local/tmp/llada/results/w85_20261226_m192_cold.metrics.txt: 1 file pulled, 0 skipped. 0.0 MB/s (359 bytes in 0.032s)
+/data/local/tmp/llada/results/w85_20261226_m192_cold_clock_mem.tsv: 1 file pulled, 0 skipped. 0.0 MB/s (242 bytes in 0.039s)
+/data/local/tmp/llada/results/w85_20261226_m192_cold_clock_thermal.tsv: 1 file pulled, 0 skipped. 0.5 MB/s (4819 bytes in 0.009s)
+/data/local/tmp/llada/results/w85_20261226_m192_cold_clock_thermal_types.tsv: 1 file pulled, 0 skipped. 0.3 MB/s (2399 bytes in 0.009s)
+/data/local/tmp/llada/results/w85_20261226_m192_cold_probe_env.txt: 1 file pulled, 0 skipped. 0.4 MB/s (6427 bytes in 0.014s)
+/data/local/tmp/llada/results/w85_20261226_m192_cold_probe_cmdline.txt: 1 file pulled, 0 skipped. 0.0 MB/s (301 bytes in 0.036s)
+{"tag":"w85_20261226_m192_cold","ok":true,"rc":0,"n_forward":32,"hash":"d8b3c8dc541e33598b3e90f34e75b269cf0eaed403e5d0e886dad28720eaec3e","per_forward_ms":129.63875000000002,"bw_repack_gb_s":35.105876784526224}
+stats_exit=0
+COLD_RUN_DONE tag=w85_20261226_m192_cold ub=192 block=96 ctx=256 batch=192
+cold_confirmation_end=2026-12-26T03:20:44+09:00
+Current Battery Service state:
+  AC powered: false
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 0
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +2d9h42m31s987ms
+  Max charging voltage: 0
+  Charge counter: 4970000
+  status: 3
+  health: 2
+  present: true
+  level: 89
+  scale: 100
+  voltage: 4276
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +2d9h42m50s488ms
+ The last voltage value sent via the battery changed broadcast: 4276
+  temperature: 370
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+---power_supply---
+Discharging
+---temperature---
+370
+---capacity---
+89
+=== final gate status
+== NPU gate status 2026-12-26 03:20:45 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=2s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=9 GB (9801516 kB)
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 03:20:48 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=1s src=heartbeat
+token:  llada pid=181 at=2026-12-26 03:18:17
+mem:    MemAvailable=9 GB (9804188 kB)
+GATE_STATUS_END
+board_serial=324753221196
+--- recorded W8.5 screen original
+screen_off_timeout=30000
+stay_on_while_plugged_in=15
+--- state before restore
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+--- state after restore
+  mWakefulness=Dozing
+  mWakefulnessChanging=false
+30000
+15
+--- final device screen and binaries
+  mWakefulness=Dozing
+  mWakefulnessChanging=false
+30000
+15
+--- gate status after
+== NPU gate status 2026-12-26 03:21:21 ==
+lock:   HELD project=llada pid=181 since=2026-12-26 03:18:17 age=2s src=heartbeat
+token:  (none)
+mem:    端末到達不能（adbを確認）

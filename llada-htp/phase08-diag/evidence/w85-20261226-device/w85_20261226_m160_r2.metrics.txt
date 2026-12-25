@@ -1,0 +1,15 @@
+tag=w85_20261226_m160_r2
+rc=0
+ngl=33
+steps=160
+ub=160
+prompt=math
+wall_ms=24490
+mem_before_kb=8339180
+mem_after_kb=9808936
+swapfree_before_kb=10376592
+swapfree_after_kb=9800668
+pswpout_before=81554912
+pswpout_after=81878572
+peak_swap_kb=54144
+peak_rss_kb=524628

@@ -1,0 +1,380 @@
+wrote D:\ghq\github.com\yuubinnkyoku\llama.cpp-w0\llada-htp\phase08-diag\evidence\w85-20261226-m-granularity.json 75662
+{
+  "aggregates": {
+    "64": {
+      "n_runs": 3,
+      "per_forward_ms_values": [
+        93.9271875,
+        95.93124999999999,
+        96.145625
+      ],
+      "per_forward_ms_mean": 95.3346875,
+      "per_forward_ms_median": 95.93124999999999,
+      "per_forward_ms_min": 93.9271875,
+      "per_forward_ms_max": 96.145625,
+      "bandwidth_mean_of_run_repack_gb_s": 47.74322543194083,
+      "bandwidth_from_mean_per_forward_repack_gb_s": 47.73794411399313,
+      "bandwidth_from_mean_per_forward_tensor_gb_s": 44.97584718049241,
+      "bandwidth_from_mean_per_forward_model_gb_s": 45.04149145084259,
+      "n_forward_values": [
+        32
+      ],
+      "n_input_values": [
+        8
+      ],
+      "hashes": [
+        "8aac57d9f2dfe4a17ec0d8b06f9b2b91080e2c71dfa1371ddbb76415c85b7351"
+      ],
+      "hash_anchor_required": false,
+      "hash_anchor_ok": null,
+      "nsphmx_max_c_values": [
+        91.9,
+        90.7,
+        91.9
+      ],
+      "nsphmx_first_mean_c_values": [
+        42.325,
+        44.925,
+        48.1
+      ],
+      "battery_zone_first_c_values": [
+        37.0,
+        39.0,
+        41.0
+      ],
+      "battery_zone_last_c_values": [
+        37.0,
+        39.0,
+        41.0
+      ],
+      "mem_min_kb_values": [
+        4747980,
+        4291524,
+        4167952
+      ],
+      "peak_swap_kb_values": [
+        54400,
+        16000,
+        0
+      ],
+      "pswpout_delta_pages_values": [
+        145078,
+        95479,
+        0
+      ]
+    },
+    "128": {
+      "n_runs": 3,
+      "per_forward_ms_values": [
+        110.9559375,
+        112.21,
+        115.1284375
+      ],
+      "per_forward_ms_mean": 112.76479166666667,
+      "per_forward_ms_median": 112.21,
+      "per_forward_ms_min": 110.9559375,
+      "per_forward_ms_max": 115.1284375,
+      "bandwidth_mean_of_run_repack_gb_s": 40.368703427286135,
+      "bandwidth_from_mean_per_forward_repack_gb_s": 40.35906879031021,
+      "bandwidth_from_mean_per_forward_tensor_gb_s": 38.02391041234428,
+      "bandwidth_from_mean_per_forward_model_gb_s": 38.079408018534146,
+      "n_forward_values": [
+        32
+      ],
+      "n_input_values": [
+        8
+      ],
+      "hashes": [
+        "5d465241562e2a3789b9a67a632c6e776c6ad827bd3f61ea9cf0fc687933574a"
+      ],
+      "hash_anchor_required": false,
+      "hash_anchor_ok": null,
+      "nsphmx_max_c_values": [
+        103.8,
+        101.5,
+        104.2
+      ],
+      "nsphmx_first_mean_c_values": [
+        43.0,
+        44.2,
+        47.2
+      ],
+      "battery_zone_first_c_values": [
+        37.0,
+        39.0,
+        41.0
+      ],
+      "battery_zone_last_c_values": [
+        37.0,
+        39.0,
+        41.0
+      ],
+      "mem_min_kb_values": [
+        4319484,
+        4711968,
+        4173216
+      ],
+      "peak_swap_kb_values": [
+        0,
+        0,
+        0
+      ],
+      "pswpout_delta_pages_values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "192": {
+      "n_runs": 3,
+      "per_forward_ms_values": [
+        131.3,
+        146.5825,
+        132.830625
+      ],
+      "per_forward_ms_mean": 136.90437500000002,
+      "per_forward_ms_median": 132.830625,
+      "per_forward_ms_min": 131.3,
+      "per_forward_ms_max": 146.5825,
+      "bandwidth_mean_of_run_repack_gb_s": 33.32397401383637,
+      "bandwidth_from_mean_per_forward_repack_gb_s": 33.242779743160135,
+      "bandwidth_from_mean_per_forward_tensor_gb_s": 31.319366791601798,
+      "bandwidth_from_mean_per_forward_model_gb_s": 31.365078815048822,
+      "n_forward_values": [
+        32
+      ],
+      "n_input_values": [
+        8
+      ],
+      "hashes": [
+        "d8b3c8dc541e33598b3e90f34e75b269cf0eaed403e5d0e886dad28720eaec3e"
+      ],
+      "hash_anchor_required": false,
+      "hash_anchor_ok": null,
+      "nsphmx_max_c_values": [
+        104.6,
+        104.6,
+        103.8
+      ],
+      "nsphmx_first_mean_c_values": [
+        42.699999999999996,
+        49.375,
+        46.8
+      ],
+      "battery_zone_first_c_values": [
+        37.0,
+        39.0,
+        41.0
+      ],
+      "battery_zone_last_c_values": [
+        38.0,
+        39.0,
+        41.0
+      ],
+      "mem_min_kb_values": [
+        4442856,
+        4436340,
+        4004308
+      ],
+      "peak_swap_kb_values": [
+        0,
+        54656,
+        54656
+      ],
+      "pswpout_delta_pages_values": [
+        0,
+        188745,
+        112723
+      ]
+    },
+    "160": {
+      "n_runs": 2,
+      "per_forward_ms_values": [
+        122.06364583333334,
+        126.46489583333334
+      ],
+      "per_forward_ms_mean": 124.26427083333334,
+      "per_forward_ms_median": 124.26427083333334,
+      "per_forward_ms_min": 122.06364583333334,
+      "per_forward_ms_max": 126.46489583333334,
+      "bandwidth_mean_of_run_repack_gb_s": 36.63570950609563,
+      "bandwidth_from_mean_per_forward_repack_gb_s": 36.62421992645043,
+      "bandwidth_from_mean_per_forward_tensor_gb_s": 34.50515829888754,
+      "bandwidth_from_mean_per_forward_model_gb_s": 34.55552012822135,
+      "n_forward_values": [
+        96
+      ],
+      "n_input_values": [
+        32
+      ],
+      "hashes": [
+        "dbb36f69729a100d5b423803a6d5b21fb5b2ba29887f937962f42604153e2c1a"
+      ],
+      "hash_anchor_required": true,
+      "hash_anchor_ok": true,
+      "nsphmx_max_c_values": [
+        105.0,
+        104.2
+      ],
+      "nsphmx_first_mean_c_values": [
+        42.2,
+        49.5
+      ],
+      "battery_zone_first_c_values": [
+        38.0,
+        40.0
+      ],
+      "battery_zone_last_c_values": [
+        38.0,
+        40.0
+      ],
+      "mem_min_kb_values": [
+        4255156,
+        3379716
+      ],
+      "peak_swap_kb_values": [
+        0,
+        54144
+      ],
+      "pswpout_delta_pages_values": [
+        0,
+        323660
+      ]
+    }
+  },
+  "criteria": {
+    "primary_metric": "same-session M64 mean per-forward repack-byte bandwidth; M64/128/192 3 runs, M160 2 anchor runs",
+    "m64_gb_s": 47.73794411399313,
+    "m128_gb_s": 40.35906879031021,
+    "m192_gb_s": 33.242779743160135,
+    "m128_over_m64": 0.8454295537725095,
+    "m192_over_m64": 0.6963596853643281,
+    "m128_ge_m64_x_0_9": false,
+    "m192_ge_m64_x_0_9": false,
+    "m128_lt_m64_x_0_8": false,
+    "m192_lt_m64_x_0_8": true,
+    "padding_hypothesis_confirmed": false,
+    "padding_hypothesis_rejected": true,
+    "result": "padding_hypothesis_rejected_DMA_or_prefetch_hiding_is_main_lead",
+    "reason": "M192/M64 = 0.696 (<0.8), so the pre-frozen rejection branch is met even though M128/M64 = 0.845 is in the 0.8-0.9 intermediate band. M128 is an intermediate point; M192 is not M64-class.",
+    "m128_range_interpretation": "0.8-0.9x: both contributions; do not call M64-class",
+    "m192_over_m128": 0.8236755886484025,
+    "m160_over_m64_same_session": 0.7671930705477322,
+    "m160_over_m128_same_session": 0.9074594886402215,
+    "predicted_m160_over_m128_if_padding_only": 0.8333333333333334,
+    "w84_m160_over_m64": 0.792402211381808,
+    "cold_m128_over_m64": 0.8391109445493463,
+    "cold_m192_over_m64": 0.7016492946746246,
+    "cold_padding_hypothesis_confirmed": false,
+    "cold_padding_hypothesis_rejected": true,
+    "cold_confirm_result_same_branch": true,
+    "m192_excluding_r2_mean_ms": 132.0653125,
+    "m192_excluding_r2_bw_gb_s": 34.46084288029834,
+    "m192_excluding_r2_ratio": 0.7218753031762221,
+    "m128_median_ratio_note": "median pfs: 95.93124999999999 / 112.21 / 132.830625"
+  },
+  "memory": {
+    "primary_min_kb_overall": 3379716,
+    "primary_min_gb_overall": 3.2231483459472656,
+    "primary_runs_below_7gb_count": 11,
+    "primary_runs": 11,
+    "cold_min_kb_overall": 4185472,
+    "cold_min_gb_overall": 3.9915771484375,
+    "cold_runs_below_7gb_count": 3,
+    "note": "MemAvailable drops below 7GB when the 4.29GB model is resident; this also happened on every W8.4 speed run (W8.4 minima 4.28-4.84GB). No OOM or allocation failure was observed. Gate acquisition itself was --min-mem7. Report the lower bounds; whether this counts as the instruction's 'frequent below 7GB' stop condition is left to Vibe."
+  },
+  "battery_main": {
+    "start": {
+      "level": 90,
+      "temperature": 370,
+      "status": 2,
+      "ac_powered": true,
+      "power_supply_status": "Charging",
+      "sysfs_temperature_tenth_c": 370,
+      "sysfs_capacity": 90
+    },
+    "end": {
+      "level": 90,
+      "temperature": 420,
+      "status": 2,
+      "ac_powered": true,
+      "power_supply_status": "Charging",
+      "sysfs_temperature_tenth_c": 420,
+      "sysfs_capacity": 90
+    }
+  },
+  "battery_cold": {
+    "start": {
+      "level": 90,
+      "temperature": 370,
+      "status": 2,
+      "ac_powered": true,
+      "power_supply_status": "Charging",
+      "sysfs_temperature_tenth_c": 370,
+      "sysfs_capacity": 90
+    },
+    "end": {
+      "level": 89,
+      "temperature": 370,
+      "status": 3,
+      "ac_powered": false,
+      "power_supply_status": "Discharging",
+      "sysfs_temperature_tenth_c": 370,
+      "sysfs_capacity": 89
+    }
+  }
+}
+kernel {
+  "128": {
+    "n_forward": 32,
+    "execute_op_lines": 11456,
+    "execute_op_lines_per_forward": 358.0,
+    "mul_mat_weight_refs": 7200,
+    "mul_mat_weight_refs_per_forward": 225.0,
+    "unique_weight_names": 225,
+    "all_225_weights_seen": true,
+    "per_forward_op_kernel_counts": {
+      "MUL_MAT_NX": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT+ADD": {
+        "hmx-w8a8": 63.0
+      },
+      "MUL_MAT_NX_SWIGLU": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT": {
+        "hmx-w8a8": 2.0
+      }
+    },
+    "total_mul_mat_ops_per_forward": 129.0,
+    "all_mul_mat_kernels_hmx": true,
+    "hvx_mul_mat_count": 0
+  },
+  "192": {
+    "n_forward": 32,
+    "execute_op_lines": 11456,
+    "execute_op_lines_per_forward": 358.0,
+    "mul_mat_weight_refs": 7200,
+    "mul_mat_weight_refs_per_forward": 225.0,
+    "unique_weight_names": 225,
+    "all_225_weights_seen": true,
+    "per_forward_op_kernel_counts": {
+      "MUL_MAT_NX": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT+ADD": {
+        "hmx-w8a8": 63.0
+      },
+      "MUL_MAT_NX_SWIGLU": {
+        "hmx-w8a8+norm": 32.0
+      },
+      "MUL_MAT": {
+        "hmx-w8a8": 2.0
+      }
+    },
+    "total_mul_mat_ops_per_forward": 129.0,
+    "all_mul_mat_kernels_hmx": true,
+    "hvx_mul_mat_count": 0
+  }
+}

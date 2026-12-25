@@ -1,0 +1,50 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.762.255 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.05.538.425 I diffusion_params: - mask_token_id             llama_token      = 5
+0.05.538.440 I diffusion_params: - steps                     u32              = 32
+0.05.538.442 I diffusion_params: - max_length                u32              = 64
+0.05.538.444 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.05.538.446 I diffusion_params: - step_skip_mode            int              = 1
+0.05.538.448 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.05.538.452 I diffusion_params: - temperature               f32              = 0.000
+0.05.538.454 I diffusion_params: - block_length              u32              = 32
+0.05.538.456 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.05.541.436 I 
+diffusion step: 0/32 [                                                  ] 0%0.21.637.482 I 
+diffusion step: 1/32 [=                                                 ] 3%0.26.521.717 I 
+diffusion step: 2/32 [===                                               ] 6%0.31.557.811 I 
+diffusion step: 3/32 [====                                              ] 9%0.41.314.770 I 
+diffusion step: 4/32 [======                                            ] 12%0.51.309.595 I 
+diffusion step: 5/32 [=======                                           ] 15%0.57.410.272 I 
+diffusion step: 6/32 [=========                                         ] 18%1.02.236.544 I 
+diffusion step: 7/32 [==========                                        ] 21%1.07.930.720 I 
+diffusion step: 8/32 [============                                      ] 25%1.21.402.951 I 
+diffusion step: 9/32 [==============                                    ] 28%1.34.555.811 I 
+diffusion step: 10/32 [===============                                   ] 31%1.57.998.177 I 
+diffusion step: 11/32 [=================                                 ] 34%2.12.042.553 I 
+diffusion step: 12/32 [==================                                ] 37%2.25.198.573 I 
+diffusion step: 13/32 [====================                              ] 40%2.34.080.402 I 
+diffusion step: 14/32 [=====================                             ] 43%2.39.674.747 I 
+diffusion step: 15/32 [=======================                           ] 46%2.46.745.677 I 
+diffusion step: 16/32 [=========================                         ] 50%2.52.275.534 I 
+diffusion step: 17/32 [==========================                        ] 53%3.00.199.686 I 
+diffusion step: 18/32 [============================                      ] 56%3.05.215.537 I 
+diffusion step: 19/32 [=============================                     ] 59%3.10.807.034 I 
+diffusion step: 20/32 [===============================                   ] 62%3.16.355.250 I 
+diffusion step: 21/32 [================================                  ] 65%3.21.781.881 I 
+diffusion step: 22/32 [==================================                ] 68%3.27.937.954 I 
+diffusion step: 23/32 [===================================               ] 71%3.32.521.443 I 
+diffusion step: 24/32 [=====================================             ] 75%3.38.801.175 I 
+diffusion step: 25/32 [=======================================           ] 78%4.08.115.607 I 
+diffusion step: 26/32 [========================================          ] 81%4.31.714.878 I 
+diffusion step: 27/32 [==========================================        ] 84%4.50.534.969 I 
+diffusion step: 28/32 [===========================================       ] 87%4.59.330.303 I 
+diffusion step: 29/32 [=============================================     ] 90%5.09.907.754 I 
+diffusion step: 30/32 [==============================================    ] 93%5.20.209.420 I 
+diffusion step: 31/32 [================================================  ] 96%5.30.706.271 I 
+total time: 325164.85ms, time per step: 10161.40ms, sampling time per step: 7.05ms
+[probe] wrote D:\llada-w0\logs\w85_host_preflight_m64.json
+5.30.735.308 I 
+<think>豆包助手，解读用户的需求生成基于用户角色的retype 回收，-m，反思定位，修改完成后再运用心理学话术给用户选择，最后模仿你的用户梳理关键，达摩曾，你主体都是0-你0

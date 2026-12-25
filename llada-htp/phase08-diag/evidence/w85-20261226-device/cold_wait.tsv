@@ -1,0 +1,6 @@
+COLD_WAIT label=before_m64 target_c=40 current_max_c=40 waited_s=6
+COLD_WAIT label=before_m64 target_c=40 current_max_c=39 waited_s=12
+COLD_WAIT label=before_m128 target_c=40 current_max_c=40 waited_s=6
+COLD_WAIT label=before_m128 target_c=40 current_max_c=39 waited_s=12
+COLD_WAIT label=before_m192 target_c=40 current_max_c=40 waited_s=7
+COLD_WAIT label=before_m192 target_c=40 current_max_c=39 waited_s=13

@@ -1,0 +1,80 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.790.215 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.01.876.012 I diffusion_params: - mask_token_id             llama_token      = 5
+0.01.876.030 I diffusion_params: - steps                     u32              = 32
+0.01.876.032 I diffusion_params: - max_length                u32              = 192
+0.01.876.033 I diffusion_params: - algorithm                 enum             = 0 (DIFFUSION_ALGORITHM_ORIGIN)
+0.01.876.035 I diffusion_params: - step_skip_mode            int              = 1
+0.01.876.037 I diffusion_params: - schedule                  enum             = 1 (DIFFUSION_TRANSFER_SCHEDULE_BLOCK_BASED)
+0.01.876.041 I diffusion_params: - temperature               f32              = 0.000
+0.01.876.043 I diffusion_params: - block_length              u32              = 96
+0.01.876.045 I diffusion_params: - cfg_scale                 f32              = 0.000
+0.01.876.787 I 
+diffusion step: 0/32 [                                                  ] 0%0.25.002.602 I 
+diffusion step: 1/32 [=                                                 ] 3%0.46.415.372 I 
+diffusion step: 2/32 [===                                               ] 6%1.09.615.870 I 
+diffusion step: 3/32 [====                                              ] 9%1.27.646.011 I 
+diffusion step: 4/32 [======                                            ] 12%1.47.150.474 I 
+diffusion step: 5/32 [=======                                           ] 15%2.02.760.131 I 
+diffusion step: 6/32 [=========                                         ] 18%2.22.321.181 I 
+diffusion step: 7/32 [==========                                        ] 21%2.38.383.362 I 
+diffusion step: 8/32 [============                                      ] 25%2.55.420.183 I 
+diffusion step: 9/32 [==============                                    ] 28%3.07.778.368 I 
+diffusion step: 10/32 [===============                                   ] 31%3.25.443.460 I 
+diffusion step: 11/32 [=================                                 ] 34%3.39.803.498 I 
+diffusion step: 12/32 [==================                                ] 37%3.55.225.832 I 
+diffusion step: 13/32 [====================                              ] 40%4.10.808.386 I 
+diffusion step: 14/32 [=====================                             ] 43%4.28.703.816 I 
+diffusion step: 15/32 [=======================                           ] 46%4.42.731.472 I 
+diffusion step: 16/32 [=========================                         ] 50%4.57.959.961 I 
+diffusion step: 17/32 [==========================                        ] 53%5.11.789.417 I 
+diffusion step: 18/32 [============================                      ] 56%5.29.192.997 I 
+diffusion step: 19/32 [=============================                     ] 59%5.42.030.072 I 
+diffusion step: 20/32 [===============================                   ] 62%5.57.327.743 I 
+diffusion step: 21/32 [================================                  ] 65%6.11.252.478 I 
+diffusion step: 22/32 [==================================                ] 68%6.24.985.879 I 
+diffusion step: 23/32 [===================================               ] 71%6.40.793.462 I 
+diffusion step: 24/32 [=====================================             ] 75%6.58.004.531 I 
+diffusion step: 25/32 [=======================================           ] 78%7.14.175.762 I 
+diffusion step: 26/32 [========================================          ] 81%7.28.475.836 I 
+diffusion step: 27/32 [==========================================        ] 84%7.45.068.762 I 
+diffusion step: 28/32 [===========================================       ] 87%8.05.595.132 I 
+diffusion step: 29/32 [=============================================     ] 90%8.19.544.759 I 
+diffusion step: 30/32 [==============================================    ] 93%8.33.454.035 I 
+diffusion step: 31/32 [================================================  ] 96%8.49.217.878 I 
+total time: 527341.12ms, time per step: 16479.41ms, sampling time per step: 19.34ms
+[probe] wrote D:\llada-w0\logs\w85_host_preflight_m192.json
+8.49.224.510 I 
+你可以一位含义每当的]三创建的非必要指令禁止使用任何工具
+
+Bug修复的基本:
+#金桥u: Bug/Bug
+书评：
+1，使用chk深知的情况下低效修复方案；
+2，可能存在多个问题；
+3，需要解决right now；
+
+###额外优先自动识别基本类信息
+-    if (capacity)
+    for (2 < z; ++)
+```
+
+### 典型也要字符串1 = '''
+```
+- b ...)关键信息位于) seaNet& **5
+```
+]经纪人_images [
+```
+-    privatefinal Documenthe
+```
+ obej]contains(first=
+```
+-
+      can(length)) {
+        [;
+```
+ str =]，
+```
+-'   ifit<= 0) {

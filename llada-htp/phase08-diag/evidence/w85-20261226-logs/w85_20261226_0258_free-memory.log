@@ -1,0 +1,68 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 02:58:56 ==
+lock:   HELD project=llada pid=1470 since=2026-12-26 02:58:54 age=1s src=heartbeat
+token:  llada pid=1470 at=2026-12-26 02:58:54
+mem:    MemAvailable=6 GB (6581848 kB)
+GATE_STATUS_END
+serial=100.108.106.81:5555
+--- before
+MemAvailable:    6609140 kB
+17109 782292 com.twitter.android.piko
+24536 733256 com.google.android.apps.maps
+ 3035 727300 system_server
+28418 533196 com.google.android.googlequicksearchbox:googleapp
+26063 448860 net.waterfox.android.release
+11024 430564 com.google.android.gms
+14385 420628 dev.shiggy.cord
+ 4033 387288 com.android.systemui
+11528 360800 com.facebook.aura
+28600 344668 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:28
+24984 320652 com.android.vending
+  621 319988 app.morphe.android.youtube
+ 8763 300604 org.thoughtcrime.securesms
+ 6295 277496 com.kazumaproject.markdownhelperkeyboard.npu
+18261 277060 net.waterfox.android.release:gpu_disable_art_image_
+18428 269212 net.waterfox.android.release:zygoteTab_disable_art_image_:org.mozilla.gecko.process.GeckoChildProc
+17991 262080 com.google.android.gms
+23490 251884 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:17
+--- am kill-all (owner authorized: close the apps ourselves)
+am_kill_all_rc=0
+--- after am kill-all
+MemAvailable:    9063676 kB
+17109 794080 com.twitter.android.piko
+ 3035 751500 system_server
+11024 430684 com.google.android.gms
+27952 391064 cn.nubia.gamelauncher
+11528 360800 com.facebook.aura
+ 4033 342372 com.android.systemui
+24984 320652 com.android.vending
+  621 320116 app.morphe.android.youtube
+ 6295 277496 com.kazumaproject.markdownhelperkeyboard.npu
+23490 251884 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:17
+ 4485 251344 com.zte.mifavor.launcher
+ 9640 236576 de.mm20.launcher2.nightly
+11360 178488 com.tailscale.ipn
+23854 178000 com.android.vending:background
+21947 166640 com.zte.floatassist
+ 6306 159444 com.google.android.as
+22192 154544 com.zte.powersavemode
+ 4853 148624 com.google.android.ext.services
+--- trim caches
+trim_caches_rc=0
+--- mem after trim
+MemAvailable:    9120364 kB
+--- gate status after
+== NPU gate status 2026-12-26 02:59:08 ==
+lock:   HELD project=llada pid=1470 since=2026-12-26 02:58:54 age=0s src=heartbeat
+token:  llada pid=1470 at=2026-12-26 02:58:54
+mem:    MemAvailable=8 GB (9160996 kB)

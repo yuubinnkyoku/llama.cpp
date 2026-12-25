@@ -1,0 +1,13 @@
+COOLDOWN tag=w85_20261226_m64_r1 previous_peak_c=91 target_c=71 current_max_c=42 waited_s=6
+COOLDOWN tag=w85_20261226_m128_r1 previous_peak_c=103 target_c=83 current_max_c=43 waited_s=6
+COOLDOWN tag=w85_20261226_m192_r1 previous_peak_c=104 target_c=84 current_max_c=43 waited_s=6
+COOLDOWN tag=w85_20261226_m160_r1 previous_peak_c=105 target_c=85 current_max_c=46 waited_s=6
+COOLDOWN tag=w85_20261226_m64_r2 previous_peak_c=90 target_c=70 current_max_c=44 waited_s=6
+COOLDOWN tag=w85_20261226_m128_r2 previous_peak_c=101 target_c=81 current_max_c=45 waited_s=6
+COOLDOWN tag=w85_20261226_m192_r2 previous_peak_c=104 target_c=84 current_max_c=54 waited_s=6
+COOLDOWN tag=w85_20261226_m160_r2 previous_peak_c=104 target_c=84 current_max_c=49 waited_s=6
+COOLDOWN tag=w85_20261226_m64_r3 previous_peak_c=91 target_c=71 current_max_c=47 waited_s=7
+COOLDOWN tag=w85_20261226_m128_r3 previous_peak_c=104 target_c=84 current_max_c=48 waited_s=7
+COOLDOWN tag=w85_20261226_m192_r3 previous_peak_c=103 target_c=83 current_max_c=47 waited_s=6
+COOLDOWN tag=w85_20261226_vk_m128 previous_peak_c=100 target_c=80 current_max_c=46 waited_s=6
+COOLDOWN tag=w85_20261226_vk_m192 previous_peak_c=104 target_c=84 current_max_c=45 waited_s=6

@@ -1,0 +1,172 @@
+mkdir: cannot create directory '/dev/shm': Read-only file system
+
+Creating /dev/shm directory failed.
+POSIX semaphores and POSIX shared memory will not work
+
+mkdir: cannot create directory '/dev/mqueue': Read-only file system
+
+Creating /dev/mqueue directory failed.
+POSIX message queues will not work
+
+[gate] MemAvailable=8GB >= 7GB OK
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 03:12:03 ==
+lock:   HELD project=llada pid=680 since=2026-12-26 03:12:00 age=0s src=heartbeat
+token:  llada pid=680 at=2026-12-26 03:12:00
+mem:    MemAvailable=8 GB (8620884 kB)
+GATE_STATUS_END
+serial_arg=100.108.106.81:5555
+List of devices attached
+100.108.106.81:5555    device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:2
+192.168.55.12:5555     device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:3
+
+board_serial=324753221196
+--- before preflight
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+15
+MemAvailable:    8541572 kB
+ 03:12:07 up 2 days,  9:35,  0 users,  load average: 5.66, 6.50, 6.63
+d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+original_screen_timeout=30000
+original_stay_on=15
+--- recorded W8.5 screen original
+screen_off_timeout=30000
+stay_on_while_plugged_in=15
+--- after wake
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+MemAvailable:    8544644 kB
+wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- gate status after
+== NPU gate status 2026-12-26 03:12:29 ==
+lock:   HELD project=llada pid=680 since=2026-12-26 03:12:00 age=1s src=heartbeat
+token:  llada pid=680 at=2026-12-26 03:12:00
+mem:    MemAvailable=8 GB (8407056 kB)
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 03:12:32 ==
+lock:   HELD project=llada pid=680 since=2026-12-26 03:12:00 age=1s src=heartbeat
+token:  llada pid=680 at=2026-12-26 03:12:00
+mem:    MemAvailable=8 GB (8405724 kB)
+GATE_STATUS_END
+cold_confirmation_start=2026-12-26T03:12:35+09:00 board=324753221196
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 5000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +2d9h35m26s244ms
+  Max charging voltage: 5000000
+  Charge counter: 4964000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4301
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +2d9h35m25s528ms
+ The last voltage value sent via the battery changed broadcast: 4301
+  temperature: 400
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+---power_supply---
+Charging
+---temperature---
+400
+---capacity---
+90
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=6
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=12
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=18
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=25
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=31
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=38
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=44
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=50
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=56
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=63
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=69
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=75
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=82
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=89
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=95
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=101
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=108
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=114
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=120
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=127
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=133
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=139
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=146
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=152
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=158
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=164
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=171
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=184
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=191
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=197
+COLD_WAIT label=before_m64 target_c=38 current_max_c=39 waited_s=204
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=210
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=216
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=222
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=229
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=235
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=241
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=248
+COLD_WAIT label=before_m64 target_c=38 current_max_c=43 waited_s=254
+COLD_WAIT label=before_m64 target_c=38 current_max_c=47 waited_s=260
+COLD_WAIT label=before_m64 target_c=38 current_max_c=42 waited_s=267
+COLD_WAIT label=before_m64 target_c=38 current_max_c=41 waited_s=273
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=280
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=286
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=292
+COLD_WAIT label=before_m64 target_c=38 current_max_c=39 waited_s=298
+COLD_WAIT label=before_m64 target_c=38 current_max_c=40 waited_s=305
+FATAL: cold wait timeout label=before_m64
+GATE_STATUS_BEGIN
+== NPU gate status 2026-12-26 03:17:42 ==
+lock:   HELD project=llada pid=680 since=2026-12-26 03:12:00 age=1s src=heartbeat
+token:  llada pid=680 at=2026-12-26 03:12:00
+mem:    MemAvailable=8 GB (8942764 kB)
+GATE_STATUS_END
+board_serial=324753221196
+--- recorded W8.5 screen original
+screen_off_timeout=30000
+stay_on_while_plugged_in=15
+--- state before restore
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+14400000
+15
+--- state after restore
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+15
+--- still Awake; send KEYCODE_SLEEP to return to prior Dozing state
+after_sleep_wakefulness=  mWakefulness=Awake
+  mWakefulnessChanging=false
+--- final device screen and binaries
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+30000
+15
+d33e2bb8dafdfec497bd5dfe2327772580f85621a93b1bb3ff5699ddaf2a1725  /data/local/tmp/llada/bin/llada-token-probe
+f08f2f1b709ebb5e4116523588b2e94f5687bd73c22e37bc81cd8ab2adc7f637  /data/local/tmp/llada/bin/run-probe-device.sh
+05acfd414f869d23bbc020359258afe983f5724abe50340cb52739a1ba1a0cf7  /data/local/tmp/llada/lib/libllama.so
+c219c4e302a153b72ddf1be98a3e72bd907b3147320ba9ab40a90370c1c09346  /data/local/tmp/llada/models/iLLaDA-8B-Instruct-IQ4_XS.gguf
+--- gate status after
+== NPU gate status 2026-12-26 03:17:58 ==
+lock:   HELD project=llada pid=680 since=2026-12-26 03:12:00 age=1s src=heartbeat
+token:  llada pid=680 at=2026-12-26 03:12:00
+mem:    MemAvailable=8 GB (8725168 kB)
