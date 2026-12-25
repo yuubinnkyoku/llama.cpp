@@ -1,0 +1,33 @@
+{
+  "n_input": 8,
+  "n_generated": 9,
+  "max_length": 9,
+  "steps": 32,
+  "block_length": 9,
+  "algorithm": 4,
+  "seed": 1234,
+  "temperature": 0,
+  "top_k": 0,
+  "top_p": 1,
+  "shift_logits": false,
+  "greedy": true,
+  "early_stop_enabled": false,
+  "early_stopped": false,
+  "early_stop_block": -1,
+  "first_eos_position": -1,
+  "first_eos_block": -1,
+  "n_output_tokens": 1,
+  "n_forward": 2,
+  "input_tokens": [0,4169,326,2,0,712,14300,326],
+  "output_tokens": [0,4169,326,2,0,712,14300,326,155],
+  "step_tokens": [
+    [0,4169,326,2,0,712,14300,326,5],
+    [0,4169,326,2,0,712,14300,326,155]
+  ],
+  "greedy_selections": [
+    {"step": 0, "total_steps": 32, "n_tokens": 1, "positions": [8], "tokens": [155], "confidences": [0.8359375], "top1_logits": [15.2943392], "top2_logits": [11.6094332]}
+  ],
+  "greedy_candidates": [
+    {"step": 0, "total_steps": 32, "n_tokens": 1, "positions": [8], "tokens": [155], "confidences": [0.8359375], "top1_logits": [15.2943392], "top2_logits": [11.6094332]}
+  ]
+}

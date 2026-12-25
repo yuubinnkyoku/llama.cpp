@@ -125,6 +125,33 @@
           326
         ],
         "error": "Error: diffusion generation failed"
+      },
+      "prompt_empty_ub9_block9_steps32_relaxed_smoke": {
+        "n_input": 8,
+        "max_length": 9,
+        "block_length": 9,
+        "steps": 32,
+        "algorithm": 4,
+        "seed": 1234,
+        "temperature": 0,
+        "top_k": 0,
+        "top_p": 1,
+        "greedy": true,
+        "early_stop_enabled": false,
+        "n_forward": 2,
+        "n_generated": 9,
+        "n_output_tokens": 1,
+        "input_tokens": [
+          0,
+          4169,
+          326,
+          2,
+          0,
+          712,
+          14300,
+          326
+        ],
+        "note": "Relaxed canvas above M<=4; generation completed, but n_forward was 2, not the 32 assumed for per-forward averaging."
       }
     },
     "literal_ub160_block1_steps32": {
@@ -234,7 +261,7 @@
     "pre_frozen_thresholds_not_applied": true
   },
   "next_options_for_vibe": [
-    "Permit a larger canvas that is actually attainable: with empty prompt n_input=8, the minimum workable max_length is 9 (block_length=9, steps32 gives one block; may be acceptable but is above the stated M<=4). With prompt A (n_input=9), max_length>=10 is needed and steps/block divisibility must be checked. These were not measured.",
+    "A larger canvas can be constructed, but the host smoke (empty prompt n_input=8, -ub9, --diffusion-block-length 9, --diffusion-steps 32, -n1) produced n_forward=2, not 32. It is outside the M<=4 instruction and would also require a separately agreed per-forward denominator. Not used as a measurement.",
     "Or authorize a code/flag change outside this W: for example make -n constrain diffusion max_length, or add a probe option to disable chat formatting. Not done here (code change forbidden)."
   ],
   "task_d_force_release_review": {

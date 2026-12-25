@@ -29,6 +29,7 @@ Host preflight (`-p A`, `-ub 2`, `-ub 4`, block1, steps32, n1) では `n_input=9
 | 最小prompt候補 | 空 | 8 | 2 | 1 | 32 | 0 | 同じく failed |
 | 指示書どおり `-ub160` | A | 9 | 160 | 1 | 32 | n/a | `diffusion.cpp:235: GGML_ASSERT(params.steps % num_blocks == 0) failed` (exit -1073740791) |
 | `--override-kv tokenizer.chat_template=...` を追加 | A | 9 | 2 | 1 | 32 | 0 | template override は効かず同じ n_input9 |
+| 参考: M<=4を外した最小緩和 | 空 | 8 | 9 | 9 | 32 | **2** | 生成は完了したが32 forwardではなく2 forward（採用しない） |
 
 Prompt A の input token は `[0, 4169, 326, 160, 2, 0, 712, 14300, 326]`。Tokenizer で decode すると `<[BOS]>user\nA<[EOS]><[BOS]>assistant\n`。空promptは `[0, 4169, 326, 2, 0, 712, 14300, 326]`（8 tokens）。
 
@@ -67,7 +68,7 @@ Prompt A の input token は `[0, 4169, 326, 160, 2, 0, 712, 14300, 326]`。Toke
 
 ## 4. 進めるために必要な判断（Vibeへ）
 
-1. **M<=4以外の緩和を明示する**。実際に最低成立するのは、空prompt n_input=8で max_length=9（block_length=9, steps=32で num_blocks=1）等。ただしこれは指示書の M<=4 条件を外す。prompt Aならn_input9なので max_length>=10。未測定であり、ここで勝手に実行しない。
+1. **M<=4以外の緩和を明示する**。Hostで試した空prompt n_input=8, `-ub 9 --diffusion-block-length 9 --diffusion-steps 32` は生成完了したが **n_forward=2** で、指示書が想定する32 forwardにはならなかった（step callbackが早期に終了する）。これは指示書の M<=4 条件を外し、さらにper-forward平均分母の設計もやり直す必要がある。**実機では未測定**。prompt Aならn_input9なので max_length>=10が必要（未試行）。
 2. **既存フラグで template を無効化する方法を追加指示する**。現状、上記3つの completion専用フラグ以外に既存のtemplate無効化経路がない。
 3. あるいは別指示として、`-n`をcanvasに反映する等のprobe/CLI改修を認める（本Wではコード変更禁止のため未実施）。
 
