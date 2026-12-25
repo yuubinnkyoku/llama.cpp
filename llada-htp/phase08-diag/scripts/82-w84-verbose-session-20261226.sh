@@ -138,4 +138,3 @@ echo "--- final device memory/disk"
 "${ADB}" -s "${SERIAL}" shell 'grep MemAvailable /proc/meminfo; df -h /data/local/tmp /tmp'
 echo "=== final gate status"
 bash /d/npu-gate/gate.sh status
-

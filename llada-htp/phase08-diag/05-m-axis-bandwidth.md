@@ -151,7 +151,7 @@ per-forward = `(total_time_ms - sampling_total_ms) / n_forward`、sampling_total
 4. **stats script bugで2回のsession abort**: 初回は6-tuple regexのunpack bug（`ValueError`）、次のrepair後はverboseログの最終step行がdebug出力と連結して `I` ではなく `D` で終わる場合にtimestampを1本落とす問題。step_tokens配列長=n_forwardを主検証にし、progress logのtimestampは補助に変更。**破棄したrun1/run2は正式データに不使用**。3度目のrun3を採用。
 5. **最初のverbose 4runは`--verbose`なし**。`GGML_HEXAGON_VERBOSE=1` だけでは execute-op行が0件（DEBUG log threshold）。速度集計から除外し、別gateで `--verbose`付き4run（vk_m16/32/64/160）を再取得。元4runのログとstatsは破棄扱い。
 6. **M16の採用は `--diffusion-step-skip high-noise` 追加**。指示書の素の探索(algorithm0-4, block8, steps32)は9/10/10/10/10でN<16。その後の既存flag探索でM16 block1 n24やlow-noise n17も見つかったが、M32/64と共通化できる high-noise (16/29/32) を採用した。コード変更はなし。
-7. **AC給電**: USB接続でcharging状態のまま測定。W8.1はDischarging。電池温度32->36C、level90->89%。結果はこの給電条件での値。 
+7. **AC給電**: USB接続でcharging状態のまま測定。W8.1はDischarging。電池温度32->36C、level90->89%。結果はこの給電条件での値。
 8. **1回だけ `adb devices -l` をgate外で実行した**。00:32にgate statusが端末到達不能に見えた原因を調べるための読み取り専用診断で、状態変更なし（正しくはNPU_ADB_SERIAL未設定の環境変数ミス）。その後の全デバイス操作はgate内。ルール違反なので自己申告する。
 9. W8.4の開始HEADは指示書の `41c2b2911` ではなく、その後のW8.3追加証拠commitを含む `70fc1ca9c`。ソースは同一、追加はphase08-diagの文書/evidenceのみ。ソース、probe、ggml/hexagon、Box、07-production-presetは不改変。
 10. M=1-2はW8.3で構造的に取得不能と確定済み。本WのM軸代替で測ったのはM16-160であり、M1実測ではない。
