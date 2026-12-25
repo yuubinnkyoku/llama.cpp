@@ -1,0 +1,29 @@
+{
+  "n_input": 9,
+  "n_generated": 0,
+  "max_length": 2,
+  "steps": 32,
+  "block_length": 1,
+  "algorithm": 4,
+  "seed": 1234,
+  "temperature": 0,
+  "top_k": 0,
+  "top_p": 1,
+  "shift_logits": false,
+  "greedy": true,
+  "early_stop_enabled": false,
+  "early_stopped": false,
+  "early_stop_block": -1,
+  "first_eos_position": -1,
+  "first_eos_block": -1,
+  "n_output_tokens": -9,
+  "n_forward": 0,
+  "input_tokens": [0,4169,326,160,2,0,712,14300,326],
+  "output_tokens": [],
+  "step_tokens": [
+  ],
+  "greedy_selections": [
+  ],
+  "greedy_candidates": [
+  ]
+}

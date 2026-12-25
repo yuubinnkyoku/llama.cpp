@@ -208,7 +208,32 @@
       "min_observed_prompt_tokens": 8,
       "note": "The prompt is wrapped by the model chat_template. iLLaDA tokenizer add_bos_token=false does not prevent the template from emitting <[BOS]> and assistant framing."
     },
-    "no_working_config_under_M4": "Both n_input=9 (prompt A) and minimum observed n_input=8 (empty prompt) exceed the allowed M<=4 before any generated block. n_forward is 0 at -ub2/-ub4; -ub160 aborts. This satisfies the stop condition in the instruction. No device run was attempted."
+    "no_working_config_under_M4": "Both n_input=9 (prompt A) and minimum observed n_input=8 (empty prompt) exceed the allowed M<=4 before any generated block. n_forward is 0 at -ub2/-ub4; -ub160 aborts. This satisfies the stop condition in the instruction. No device run was attempted.",
+    "additional_flag_tests": {
+      "--chat-template": {
+        "exit": 1,
+        "error": "invalid argument: --chat-template",
+        "log": "w83-20261225-host-preflight/w83_host-flagtest2-0.log"
+      },
+      "--chat-template-kwargs": {
+        "exit": 1,
+        "error": "invalid argument: --chat-template-kwargs",
+        "log": "w83-20261225-host-preflight/w83_host-flagtest2-1.log"
+      },
+      "--jinja": {
+        "exit": 1,
+        "error": "invalid argument: --jinja",
+        "log": "w83-20261225-host-preflight/w83_host-flagtest2-2.log"
+      },
+      "LLAMA_ARG_CHAT_TEMPLATE env": {
+        "exit": 0,
+        "n_input": 9,
+        "n_forward": 0,
+        "max_length": 2,
+        "json": "w83-20261225-host-preflight/w83_host-env-template.json",
+        "note": "Setting the env override did not change n_input; format_input_text calls common_chat_templates_init(model, \"\") and ignores params.chat_template."
+      }
+    }
   },
   "source_findings": [
     {

@@ -38,6 +38,12 @@ Prompt A の input token は `[0, 4169, 326, 160, 2, 0, 712, 14300, 326]`。Toke
 - `--no-conversation` -> `error: invalid argument: --no-conversation`
 - `--in-prefix-bos` -> `error: invalid argument: --in-prefix-bos`
 - `--in-prefix` / `--in-prefix=` -> `error: invalid argument: --in-prefix` / `--in-prefix=`
+- `--chat-template` -> `error: invalid argument: --chat-template`
+- `--chat-template-kwargs` -> `error: invalid argument: --chat-template-kwargs`
+- `--jinja` -> `error: invalid argument: --jinja`
+- 環境変数 `LLAMA_ARG_CHAT_TEMPLATE` に単純templateを設定した場合も host の n_input は9のまま（`format_input_text` が `common_chat_templates_init(model, "")` を呼び、CLIの値を使わない）。
+
+host の追加ログも [evidence/w83-20261225-host-preflight/](evidence/w83-20261225-host-preflight/) に保存済み。
 
 ## 2. 該当コード（読み取りのみ）
 
