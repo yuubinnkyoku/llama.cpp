@@ -48,6 +48,14 @@
 
 constexpr int HTTP_POLLING_SECONDS = 1;
 
+static bool c108_host_timing_enabled() {
+    static const bool enabled = []() {
+        const char * env = getenv("GGML_HTP_HOST_TIMING");
+        return env != nullptr && atoi(env) != 0;
+    }();
+    return enabled;
+}
+
 static common_speculative_output_limits server_output_limits(const common_params & params) {
     if (!params.mmproj.path.empty()) {
         const auto mcaps = mtmd_get_cap_from_file(params.mmproj.path.c_str());
@@ -5101,12 +5109,34 @@ private:
         // yield to the queue, so we can still handle metrics tasks while decoding
         // note: the sync is done here too, so that the wait is also covered by the yield
         int ret = 0;
+        bool c108_spec_verify = false;
+        if (spec) {
+            for (const auto & slot : slots) {
+                if (!slot.spec_draft.empty()) {
+                    c108_spec_verify = true;
+                    break;
+                }
+            }
+        }
+        int64_t c108_process_us = 0;
+        int64_t c108_final_sync_us = 0;
         queue_tasks.yield_to_queue([&]() {
+            const int64_t c108_t0 = ggml_time_us();
             ret = llama_process(ctx_tgt, LLAMA_PROCESS_TYPE_DECODE, batch.view.get());
+            const int64_t c108_t1 = ggml_time_us();
             if (ret == 0 && has_output) {
                 llama_synchronize(ctx_tgt);
             }
+            const int64_t c108_t2 = ggml_time_us();
+            c108_process_us = c108_t1 - c108_t0;
+            c108_final_sync_us = c108_t2 - c108_t1;
         });
+        if (c108_host_timing_enabled()) {
+            SRV_INF("C108_HST DECODE process_us=%" PRId64 " sync_us=%" PRId64
+                    " tokens=%zu off=%d spec_verify=%d has_output=%d\n",
+                    c108_process_us, c108_final_sync_us, batch.view.size(), off,
+                    (int) c108_spec_verify, (int) has_output);
+        }
 
         if (ret != 0) {
             // a failing batch is retried in halves, so with a single token the one at `off` is the one that cannot
@@ -5364,6 +5394,7 @@ private:
                 // drafters that fill no distribution fall back here
                 const bool use_rejection = slot.use_spec_rejection() && !slot.spec_draft_q.empty();
 
+                const int64_t c108_sampler_t0 = ggml_time_us();
                 std::vector<llama_token> accepted;
                 if (!synth_probs.empty()) {
                     // synthetic acceptance replaces verification entirely, so it comes first
@@ -5379,6 +5410,10 @@ private:
                 }
 
                 GGML_ASSERT(accepted.size() >= 1);
+                if (c108_host_timing_enabled()) {
+                    SRV_INF("C108_HST SAMPLE us=%" PRId64 " draft=%zu accepted=%zu\n",
+                            ggml_time_us() - c108_sampler_t0, slot.spec_draft.size(), accepted.size() - 1);
+                }
 
                 const uint32_t n_rollback = slot.spec_draft.size() + 1 - accepted.size();
 

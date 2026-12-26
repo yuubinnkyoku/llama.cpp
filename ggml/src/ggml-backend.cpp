@@ -2377,6 +2377,13 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
     GGML_ASSERT(sched);
     struct ggml_backend_sched_split * splits = sched->splits;
 
+    const char * c108_timing_env = getenv("GGML_HTP_HOST_TIMING");
+    const bool c108_timing = c108_timing_env != nullptr && atoi(c108_timing_env) != 0;
+    const int64_t c108_t0 = c108_timing ? ggml_time_us() : 0;
+    int64_t c108_cpu_us = 0;
+    int64_t c108_wait_us = 0;
+    int c108_n_cpu = 0;
+
     int prev_backend_id = -1;
 
     for (int split_id = 0; split_id < sched->n_splits; split_id++) {
@@ -2386,12 +2393,16 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
 
         // ensure the previous split's async work has completed before we start
         // this split, the allocator may have reused buffer regions across splits
+        const int64_t c108_wait_t0 = c108_timing ? ggml_time_us() : 0;
         if (split->n_inputs == 0 && prev_backend_id >= 0 && prev_backend_id != split_backend_id) {
             if (sched->events[prev_backend_id][sched->cur_copy] != NULL) {
                 ggml_backend_event_synchronize(sched->events[prev_backend_id][sched->cur_copy]);
             } else {
                 ggml_backend_synchronize(sched->backends[prev_backend_id]);
             }
+        }
+        if (c108_timing) {
+            c108_wait_us += ggml_time_us() - c108_wait_t0;
         }
 
         // copy the input tensors to the split backend
@@ -2404,8 +2415,12 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
             }
         }
         // the host data of async copies can be overwritten by later splits or by the user after this function returns
+        const int64_t c108_read_t0 = c108_timing ? ggml_time_us() : 0;
         if (host_read_pending) {
             ggml_backend_synchronize(split_backend);
+        }
+        if (c108_timing) {
+            c108_wait_us += ggml_time_us() - c108_read_t0;
         }
         // after the copies above, which may read host memory reused by the copies of the next split
         // before the weights, whose copy callback may queue large uploads
@@ -2418,7 +2433,13 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
         }
 
         if (!sched->callback_eval) {
+            const int64_t c108_split_t0 = c108_timing ? ggml_time_us() : 0;
             enum ggml_status ec = ggml_backend_graph_compute_async(split_backend, &split->graph);
+            if (c108_timing &&
+                    ggml_backend_dev_type(ggml_backend_get_device(split_backend)) == GGML_BACKEND_DEVICE_TYPE_CPU) {
+                c108_cpu_us += ggml_time_us() - c108_split_t0;
+                c108_n_cpu++;
+            }
             if (ec != GGML_STATUS_SUCCESS) {
                 return ec;
             }
@@ -2462,6 +2483,13 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
         }
 
         prev_backend_id = split_backend_id;
+    }
+
+    if (c108_timing) {
+        const int64_t c108_total_us = ggml_time_us() - c108_t0;
+        GGML_LOG_INFO("C108_HST SCHED n_splits=%d n_cpu=%d total_us=%lld cpu_us=%lld wait_us=%lld rest_us=%lld\n",
+                sched->n_splits, c108_n_cpu, (long long) c108_total_us, (long long) c108_cpu_us,
+                (long long) c108_wait_us, (long long) (c108_total_us - c108_cpu_us - c108_wait_us));
     }
 
     return GGML_STATUS_SUCCESS;
