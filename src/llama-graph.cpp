@@ -19,6 +19,7 @@
 
 #include <cassert>
 #include <cmath>
+#include <cstdlib>
 #include <algorithm>
 #include <array>
 #include <cstring>
@@ -579,6 +580,15 @@ void llm_graph_input_rs::set_input(const llama_ubatch * ubatch) {
         // assuming copy destinations ALWAYS happen ONLY on the cells between head and head+n
         for (uint32_t i = 0; i < n_rs; ++i) {
             data[i] = mctx->s_copy(i);
+        }
+    }
+
+    if (c109_s_slot_rev) {
+        GGML_ASSERT(ggml_backend_buffer_is_host(c109_s_slot_rev->buffer));
+        int32_t * data = (int32_t *) c109_s_slot_rev->data;
+
+        for (int64_t i = 0; i < c109_s_slot_rev->ne[0]; ++i) {
+            data[i] = (int32_t) (c109_s_slot_rev->ne[0] - 1 - i);
         }
     }
 
@@ -4454,12 +4464,27 @@ void llm_graph_context::build_conv_state_store(
     const int64_t K  = (int64_t) cparams.n_rs_seq + 1;
     const int64_t Kw = std::min(n, K);
 
-    // each conv layer builds its own slot order {K-1, ..., 0}, on the device of the layer, and takes its tail
-    // {Kw-1, ..., 0}; the size K never depends on the ubatch, so the reserved graph covers them all
-    ggml_tensor * s_slot_rev = ggml_arange(ctx0, 0.0f, (float) K, 1.0f);
-    s_slot_rev = ggml_scale_bias(ctx0, s_slot_rev, -1.0f, (float) (K - 1));
-    s_slot_rev = ggml_cast(ctx0, s_slot_rev, GGML_TYPE_I32);
-    cb(s_slot_rev, "s_slot_rev", -1);
+    // c109 diagnostic: hoist slot order to a shared host input for the first
+    // C109_HOIST_N calls in each graph. Default 0 keeps the production path.
+    const char * c109_hoist_env = getenv("C109_HOIST_N");
+    const int c109_hoist_n = c109_hoist_env ? atoi(c109_hoist_env) : 0;
+    const int c109_slot_idx = inp->c109_slot_build_index++;
+    ggml_tensor * s_slot_rev = nullptr;
+    if (c109_slot_idx < c109_hoist_n) {
+        if (inp->c109_s_slot_rev == nullptr) {
+            inp->c109_s_slot_rev = ggml_new_tensor_1d(ctx0, GGML_TYPE_I32, K);
+            ggml_set_input(inp->c109_s_slot_rev);
+            cb(inp->c109_s_slot_rev, "s_slot_rev", -1);
+        }
+        s_slot_rev = inp->c109_s_slot_rev;
+    } else {
+        // each conv layer builds its own slot order {K-1, ..., 0}, on the device of the layer, and takes its tail
+        // {Kw-1, ..., 0}; the size K never depends on the ubatch, so the reserved graph covers them all
+        s_slot_rev = ggml_arange(ctx0, 0.0f, (float) K, 1.0f);
+        s_slot_rev = ggml_scale_bias(ctx0, s_slot_rev, -1.0f, (float) (K - 1));
+        s_slot_rev = ggml_cast(ctx0, s_slot_rev, GGML_TYPE_I32);
+        cb(s_slot_rev, "s_slot_rev", -1);
+    }
 
     ggml_tensor * slot_order = ggml_view_1d(ctx0, s_slot_rev, Kw, ggml_row_size(GGML_TYPE_I32, K - Kw));
 

@@ -373,6 +373,10 @@ public:
 
     // rows to gather, shared by all layers; empty when rs_in_place
     ggml_tensor * s_copy_rows; // I32 [n_rs] or [0]
+
+    // c109 diagnostic only: shared host slot order and per-graph build counter
+    ggml_tensor * c109_s_slot_rev = nullptr; // I32 [K]
+    int c109_slot_build_index = 0;
 };
 
 class llm_graph_input_cross_embd : public llm_graph_input_i {

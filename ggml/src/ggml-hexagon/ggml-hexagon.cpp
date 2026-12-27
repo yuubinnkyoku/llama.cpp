@@ -3136,7 +3136,16 @@ static void ggml_backend_hexagon_graph_optimize(ggml_backend_t backend, ggml_cgr
         nodes.push_back(std::move(node));
     }
 
-    const auto order = ggml_hexagon_graph_optimize_reorder(nodes);
+    std::vector<int> order;
+    const char * c109_no_reorder_env = getenv("GGML_HEXAGON_DISABLE_REORDER");
+    if (c109_no_reorder_env && atoi(c109_no_reorder_env) != 0) {
+        order.resize(n);
+        for (int i = 0; i < n; i++) {
+            order[i] = i;
+        }
+    } else {
+        order = ggml_hexagon_graph_optimize_reorder(nodes);
+    }
 
     // unfuse
     {
