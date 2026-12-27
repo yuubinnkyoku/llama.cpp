@@ -1,0 +1,106 @@
+{
+  "c107_reference": {
+    "cycle_ms": 44.234397031539885,
+    "D_ms": 13.601380952380953,
+    "C16": 1.736729627468143,
+    "tps_at_5p4": 122.07694378991326,
+    "shortfall_ms": 17.234397031539885
+  },
+  "A1_band": {
+    "required_ms": [
+      23.22,
+      25.67
+    ],
+    "off_ms": 29.88987012987013,
+    "on_ms": 30.96545454545455,
+    "off_sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+    "on_sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+    "sha_ok": true,
+    "accept_ok": true,
+    "pass": false,
+    "c107_binary_same_env_ms": 30.9712987012987
+  },
+  "A2": "not run - A1 band gate failed",
+  "B1_same_binary": {
+    "same_binary": "/data/local/tmp/c107/bin (A2 commit ae3d704cb)",
+    "orig_C1": {
+      "eval_ms_per_token": 30.9712987012987,
+      "eval_tps": 31.87,
+      "mean_acc": 1.8095238095238095,
+      "D_ms": 14.22802380952381,
+      "cycle_ms": 56.04330241187384,
+      "verify_wall_ms": 41.81527860235003,
+      "accepted": [
+        34,
+        630
+      ],
+      "drafts": [
+        19,
+        42
+      ],
+      "calls": [
+        1,
+        42,
+        42
+      ],
+      "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "C16_c103T": 2.3707046358697923,
+      "tps_at_5p4": 96.35406493918367,
+      "verify_wall_per_output_token": 23.108443438140803,
+      "tokens_per_verify": 15.0
+    },
+    "q4_C1": {
+      "eval_ms_per_token": 27.059479166666666,
+      "eval_tps": 36.57,
+      "mean_acc": 1.9387755102040818,
+      "D_ms": 12.699387755102041,
+      "cycle_ms": 52.462255527210885,
+      "verify_wall_ms": 39.76286777210885,
+      "accepted": [
+        46,
+        735
+      ],
+      "drafts": [
+        26,
+        49
+      ],
+      "calls": [
+        1,
+        49,
+        49
+      ],
+      "sha": "323d96f25dbf96652608bcbf4025c2a3060e9dc28bcaf314cfd8032fb6d12160",
+      "C16_c103T": 2.254343821531258,
+      "tps_at_5p4": 102.93114441484798,
+      "verify_wall_per_output_token": 20.50926864035088,
+      "tokens_per_verify": 15.0
+    },
+    "delta": {
+      "eval_ms_per_token": -3.911819534632034,
+      "eval_tps": 4.699999999999999,
+      "cycle_ms": -3.5810468846629533,
+      "D_ms": -1.528636054421769,
+      "verify_wall_ms": -2.052410830241179,
+      "verify_calls": [
+        42,
+        49
+      ],
+      "verify_wall_per_output_token": -2.5991747977899244,
+      "C16_c103T": -0.11636081433853418,
+      "tps_at_5p4": 6.577079475664306,
+      "tokens_per_verify": 0.0
+    },
+    "C2": {
+      "orig_ref_c107_a2_target_op_sum": 22.65,
+      "q4_target_op_sum": 21.386,
+      "orig_q6K_output_ms_per_verify": 3.754,
+      "q4_output_q4_0_ms_per_verify": 2.185,
+      "output_saving_ms_per_verify": 1.569,
+      "q4_verify_calls": 49,
+      "q4_setrows_rollback_ms_per_verify": 2.442
+    },
+    "finding": "With the same c107 A2 binary, q4 is faster than orig by 12.6% C1 eval and by 3.91ms/pass, not a reversal. The c107 B1 \"q4 33.22 vs orig24.45\" compared q4 on the old c105 baseline binary with orig on the c107 A2 binary. This was not a same-binary comparison.",
+    "note": "Environment is the slow state (A1 band failed). Absolute values are not for adoption; same-session relative comparison is valid."
+  },
+  "A1_band_pass": false
+}

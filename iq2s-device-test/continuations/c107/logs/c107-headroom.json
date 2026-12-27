@@ -1,0 +1,85 @@
+{
+  "A2": {
+    "C1_eval_ms_per_token": 24.445324675324674,
+    "C1_tps": 40.38,
+    "cycle_ms": 44.234397031539885,
+    "D_ms": 13.601380952380953,
+    "C16": 1.736729627468143,
+    "tps_at_5p4": 122.07694378991326,
+    "acceptance": {
+      "acc_tokens": 34,
+      "gen_tokens": 630,
+      "mean": 1.8095238095238095
+    },
+    "C2": {
+      "target_op_sum_ms_per_verify": 22.65,
+      "opbatch_ms_per_verify": 23.304,
+      "C16_op_sum_vs_A0T": 1.284,
+      "MUL_MAT_NX_SWIGLU|q4_0": {
+        "avg_us": 263.7,
+        "ms_per_verify": 6.328,
+        "count": 1008,
+        "share_pct": 27.94
+      },
+      "MUL_MAT|q4_0": {
+        "avg_us": 99.4,
+        "ms_per_verify": 4.87,
+        "count": 2058,
+        "share_pct": 21.5
+      },
+      "MUL_MAT|q6_K": {
+        "avg_us": 3754.0,
+        "ms_per_verify": 3.754,
+        "count": 42,
+        "share_pct": 16.57
+      },
+      "MUL_MAT+RMS_NORM+MUL|q4_0": {
+        "avg_us": 118.3,
+        "ms_per_verify": 1.537,
+        "count": 546,
+        "share_pct": 6.79
+      },
+      "SET_ROWS|f32": {
+        "avg_us": 136.6,
+        "ms_per_verify": 2.458,
+        "count": 756,
+        "share_pct": 10.85
+      }
+    },
+    "vs_c105": {
+      "target_op_sum_delta_ms": -9.214,
+      "target_op_sum_delta_pct": -28.92,
+      "cycle_delta_ms": -8.854,
+      "C16_delta": -0.365,
+      "tps5p4_delta": 20.36
+    }
+  },
+  "B1_q4_clean": {
+    "C0_T_ms": 16.11852272727273,
+    "C1_eval_ms_per_token": 33.21666666666667,
+    "C1_tps": 29.79,
+    "cycle_ms": 64.39965986394559,
+    "D_ms": 15.274510204081633,
+    "C16": 2.7851355755379728,
+    "tps_at_5p4": 83.85137454775925,
+    "C1_sha_matches": true,
+    "C0_sha_matches": true,
+    "acceptance_matches": true,
+    "band_pass": false,
+    "band_ms": [
+      18.5,
+      22.6
+    ],
+    "status": "STOPPED_BAND_FAIL_NO_REROLL",
+    "C2": "not run because band failed"
+  },
+  "headroom_A2": {
+    "budget_ms": 27,
+    "cycle_ms": 44.234397031539885,
+    "shortfall_ms": 17.234397031539885,
+    "required_C16_to_budget": 0.7596306745319311,
+    "C16_to_1_cycle_ms": 31.23971428571429,
+    "C16_to_1_tps": 172.8568946121695,
+    "C16_to_1_short_ms": 4.239714285714289
+  }
+}

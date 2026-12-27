@@ -1,0 +1,156 @@
+{
+  "phase": "c108",
+  "A0": {
+    "cpu_splits": 13,
+    "arange_nodes": [
+      23,
+      65,
+      152,
+      239,
+      326,
+      413,
+      500,
+      587,
+      674,
+      761,
+      848,
+      935,
+      1022
+    ],
+    "arange_layers": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "shape": "K=cparams.n_rs_seq+1=16; ggml_arange(0,K,1) F32 [K], then scale_bias(-1,K-1), cast I32, CPY to s_slot_rev, view tail",
+    "deps": "ARANGE has no inputs. Each CPU split feeds SCALE -> CPY -> s_slot_rev -> view slot_order -> SET_ROWS of cache_r_l0,l1,l3,...l23 in the immediately following HTP split. It is not a host readback.",
+    "generation": "src/llama-graph.cpp:4421-4479 build_conv_state_store; called by src/models/lfm-base.cpp:54 build_lfm_shortconv for the 13 recurrent conv layers.",
+    "constancy": "K and the values K-1..0 are context-constant; no dependency on ubatch values. The same vector is rebuilt by every conv layer and repeated on every verify step.",
+    "hexagon_support": "No GGML_OP_ARANGE reference in ggml-hexagon; it is a CPU split.",
+    "approach_candidates": {
+      "a_htp_arange": "Would eliminate CPU splits but also merge the 13 artificial CPU boundaries into one HTP span; correctness not yet proven because of unresolved c104 result. Not implemented.",
+      "b_input_hoist": "c104 host-static input hoist removed all13 ARANGE CPU nodes, but SHA changed (06f5.../9856..., acceptance changed). Not retried; same method forbidden without root cause.",
+      "c_source_change": "Not chosen."
+    },
+    "c104_reanalysis": "Both host-static input hoist and shared in-graph CPU ARANGE changed SHA; OPLOWER=0+OPFUSION=0 still failed. Common factor is removal of all13 CPU boundaries / one large HTP split, not just the new value source. This suggests a split-barrier-sensitive dependency or scheduler/async interaction; the exact cause was never isolated. In particular the old host input was a shared I32 graph input consumed through a view with an offset; its HTP copy was not independently verified in c104. Since root cause remains unresolved, c108 did not implement hoist/ARANGE."
+  },
+  "A1": {
+    "band": {
+      "required_ms": [
+        23.22,
+        25.67
+      ],
+      "off_ms": 29.88987012987013,
+      "on_ms": 30.96545454545455,
+      "off_sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "on_sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "sha_ok": true,
+      "accept_ok": true,
+      "pass": false,
+      "c107_binary_same_env_ms": 30.9712987012987
+    },
+    "state_check": "c107 binary in the same device state measured 30.9713 ms/token, matching c108 ON; not instrumentation overhead",
+    "host_timing_out_of_band_only": {
+      "verify_iterations": 42,
+      "verify_wall_ms": 41.644,
+      "decode_process_ms": 39.742,
+      "final_llama_sync_ms": 0.086,
+      "sampler_ms": 1.849,
+      "sched_total_ms": 34.722,
+      "sched_cpu_ms": 14.136,
+      "sched_wait_ms": 19.099,
+      "sched_rest_ms": 1.487,
+      "host_graph_dispatch_ms": 6.506,
+      "sync_wait_ms_including_final": 19.184,
+      "valid_7p98_decomposition": false,
+      "note": "A1 band failed, so these values are diagnostic only; they cover the full inflated verify wall, not a valid 7.98 decomposition."
+    }
+  },
+  "A2": {
+    "status": "not run; A1 band failed",
+    "result": "no SHA-changing change made"
+  },
+  "B1": {
+    "same_binary": "/data/local/tmp/c107/bin (A2 commit ae3d704cb)",
+    "orig_C1": {
+      "eval_ms_per_token": 30.9712987012987,
+      "eval_tps": 31.87,
+      "mean_acc": 1.8095238095238095,
+      "D_ms": 14.22802380952381,
+      "cycle_ms": 56.04330241187384,
+      "verify_wall_ms": 41.81527860235003,
+      "accepted": [
+        34,
+        630
+      ],
+      "drafts": [
+        19,
+        42
+      ],
+      "calls": [
+        1,
+        42,
+        42
+      ],
+      "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03"
+    },
+    "q4_C1": {
+      "eval_ms_per_token": 27.059479166666666,
+      "eval_tps": 36.57,
+      "mean_acc": 1.9387755102040818,
+      "D_ms": 12.699387755102041,
+      "cycle_ms": 52.462255527210885,
+      "verify_wall_ms": 39.76286777210885,
+      "accepted": [
+        46,
+        735
+      ],
+      "drafts": [
+        26,
+        49
+      ],
+      "calls": [
+        1,
+        49,
+        49
+      ],
+      "sha": "323d96f25dbf96652608bcbf4025c2a3060e9dc28bcaf314cfd8032fb6d12160"
+    },
+    "delta": {
+      "eval_ms_per_token": -3.911819534632034,
+      "eval_tps": 4.699999999999999,
+      "cycle_ms": -3.5810468846629533,
+      "D_ms": -1.528636054421769,
+      "verify_wall_ms": -2.052410830241179,
+      "verify_calls": [
+        42,
+        49
+      ],
+      "verify_wall_per_output_token": [
+        23.108443438140803,
+        20.50926864035088
+      ]
+    },
+    "C2": {
+      "orig_ref_c107_a2_target_op_sum": 22.65,
+      "q4_target_op_sum": 21.386,
+      "orig_q6K_output_ms_per_verify": 3.754,
+      "q4_output_q4_0_ms_per_verify": 2.185,
+      "output_saving_ms_per_verify": 1.569,
+      "q4_verify_calls": 49,
+      "q4_setrows_rollback_ms_per_verify": 2.442
+    },
+    "finding": "With the same c107 A2 binary, q4 is faster than orig by 12.6% C1 eval and by 3.91ms/pass, not a reversal. The c107 B1 \"q4 33.22 vs orig24.45\" compared q4 on the old c105 baseline binary with orig on the c107 A2 binary. This was not a same-binary comparison.",
+    "note": "Environment is the slow state (A1 band failed). Absolute values are not for adoption; same-session relative comparison is valid."
+  }
+}
