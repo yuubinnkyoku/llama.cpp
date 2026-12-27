@@ -3139,12 +3139,27 @@ static void ggml_backend_hexagon_graph_optimize(ggml_backend_t backend, ggml_cgr
     std::vector<int> order;
     const char * c109_no_reorder_env = getenv("GGML_HEXAGON_DISABLE_REORDER");
     if (c109_no_reorder_env && atoi(c109_no_reorder_env) != 0) {
-        order.resize(n);
-        for (int i = 0; i < n; i++) {
+        order.resize(nodes.size());
+        for (int i = 0; i < (int) nodes.size(); i++) {
             order[i] = i;
         }
     } else {
         order = ggml_hexagon_graph_optimize_reorder(nodes);
+    }
+
+    const char * c109_reorder_log_env = getenv("C109_REORDER_LOG");
+    if (c109_reorder_log_env && atoi(c109_reorder_log_env) != 0) {
+        int changed = 0;
+        uint64_t hash = 1469598103934665603ULL;
+        for (int i = 0; i < (int) nodes.size(); i++) {
+            if (order[i] != i) {
+                changed++;
+            }
+            hash ^= (uint64_t) order[i] + 1ULL;
+            hash *= 1099511628211ULL;
+        }
+        GGML_LOG_INFO("C109_REORDER n_nodes=%d changed=%d hash=%llu\n",
+                (int) nodes.size(), changed, (unsigned long long) hash);
     }
 
     // unfuse

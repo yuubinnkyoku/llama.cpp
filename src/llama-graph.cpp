@@ -583,6 +583,10 @@ void llm_graph_input_rs::set_input(const llama_ubatch * ubatch) {
         }
     }
 
+    set_input_rep(mctx, ubatch);
+}
+
+void llm_graph_input_rs::set_input_rep(const llama_memory_recurrent_context * mctx, const llama_ubatch * ubatch) {
     if (c109_s_slot_rev) {
         GGML_ASSERT(ggml_backend_buffer_is_host(c109_s_slot_rev->buffer));
         int32_t * data = (int32_t *) c109_s_slot_rev->data;
@@ -592,10 +596,6 @@ void llm_graph_input_rs::set_input(const llama_ubatch * ubatch) {
         }
     }
 
-    set_input_rep(mctx, ubatch);
-}
-
-void llm_graph_input_rs::set_input_rep(const llama_memory_recurrent_context * mctx, const llama_ubatch * ubatch) {
     if (!has_rep) {
         return;
     }
@@ -4477,6 +4477,13 @@ void llm_graph_context::build_conv_state_store(
             cb(inp->c109_s_slot_rev, "s_slot_rev", -1);
         }
         s_slot_rev = inp->c109_s_slot_rev;
+        const char * c109_dummy_env = getenv("C109_HOIST_DUMMY");
+        if (c109_dummy_env && atoi(c109_dummy_env) != 0) {
+            ggml_tensor * dummy = ggml_arange(ctx0, 0.0f, (float) K, 1.0f);
+            dummy = ggml_scale_bias(ctx0, dummy, -1.0f, (float) (K - 1));
+            dummy = ggml_cast(ctx0, dummy, GGML_TYPE_I32);
+            ggml_build_forward_expand(gf, dummy);
+        }
     } else {
         // each conv layer builds its own slot order {K-1, ..., 0}, on the device of the layer, and takes its tail
         // {Kw-1, ..., 0}; the size K never depends on the ubatch, so the reserved graph covers them all
@@ -4486,7 +4493,10 @@ void llm_graph_context::build_conv_state_store(
         cb(s_slot_rev, "s_slot_rev", -1);
     }
 
-    ggml_tensor * slot_order = ggml_view_1d(ctx0, s_slot_rev, Kw, ggml_row_size(GGML_TYPE_I32, K - Kw));
+    const char * c109_noview_env = getenv("C109_HOIST_NOVIEW");
+    ggml_tensor * slot_order = c109_noview_env && atoi(c109_noview_env) != 0 && Kw == K
+        ? s_slot_rev
+        : ggml_view_1d(ctx0, s_slot_rev, Kw, ggml_row_size(GGML_TYPE_I32, K - Kw));
 
     // window w starts at column n - (Kw - 1) + w (ascending time) and is rollback slot Kw - 1 - w,
     // consecutive windows start one element apart, so they overlap
