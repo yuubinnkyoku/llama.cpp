@@ -217,5 +217,5 @@ NPU_ADB_SERIAL=324753221196 bash /d/npu-gate/gate.sh with --project c111 -- <pyt
 
 - 生ログ: logs/c111-a1-{warm0,warm1,clean}/run/、logs/c111-a1-time-*/run/、logs/c111-a1-ac-*/run/、logs/c111-b0-*/run/。
 - 集計: logs/a1.json、logs/a1-time.json、logs/a1-ac.json、logs/b0.json、logs/b1-analysis.json、lfm3-c111-result.json。
-- gate 出力: logs/gate-a1.log、logs/gate-a1-time.log、logs/gate-a1-ac.log、logs/gate-deploy.log、logs/gate-b0.log、logs/status-final.log。
+- gate 出力: logs/gate-a1.log、logs/gate-a1-time.log、logs/gate-a1-ac.log、logs/gate-deploy.log、logs/gate-b0.log、logs/status-final.log。（gate-a1.log は実行時 console 出力の写し。cleanup で一度消えたため transcript から復元した。）
 - ビルド manifest: logs/deploy.json。c111 build = c111-device（llama-cli + libggml-htp-v81.so + .so 群の 11 ファイル）。
