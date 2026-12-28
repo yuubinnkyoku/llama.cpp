@@ -1,0 +1,95 @@
+{
+  "tag": "c111-b0-en_capital",
+  "rc": 0,
+  "wall_s": 22.0,
+  "pull_rc": 0,
+  "draft": true,
+  "extra": "--spec-type draft-dflash2 --spec-draft-n-max 15",
+  "profile": false,
+  "extra_env": "BIN=/data/local/tmp/c111/bin GGML_C111_RECORD_PATH=/data/local/tmp/c111/b0/en_capital.jsonl",
+  "local": "D:\\ghq\\github.com\\yuubinnkyoku\\llama.cpp-c111\\iq2s-device-test\\continuations\\c111\\logs\\c111-b0-en_capital",
+  "response_sha256": "ce08cf83d47924ca0e5efead3c6e3a2ada1fbde0e7456632b0e2022ce9e34671",
+  "response_chars": 269,
+  "matches_c103_c0": false,
+  "matches_c103_c2": false,
+  "response_head": "[Start thinking]\n\nThe user asks: \"What is the capital of Australia? Answer with the city name only.\"\n\nWe need to provide just the city name, i.e., \"Canberra\". The capital of Australia is Canberra.\n\nThus answer: \"Canberra\". Ensure no extra text.\n[End thinking]\n\nCanberra",
+  "response_tail": "[Start thinking]\n\nThe user asks: \"What is the capital of Australia? Answer with the city name only.\"\n\nWe need to provide just the city name, i.e., \"Canberra\". The capital of Australia is Canberra.\n\nThus answer: \"Canberra\". Ensure no extra text.\n[End thinking]\n\nCanberra",
+  "prompt_eval_ms": 531.32,
+  "prompt_eval_tokens": 24,
+  "prompt_eval_tps": 45.17,
+  "eval_ms": 6226.22,
+  "eval_tokens": 60,
+  "eval_tps": 9.48,
+  "slot_accepted": 32,
+  "slot_generated": 405,
+  "slot_mean_len": 2.19,
+  "common_mean_len": 2.19,
+  "common_acc_drafts": 14,
+  "common_gen_drafts": 27,
+  "common_gen_tokens": 405,
+  "common_acc_tokens": 32,
+  "eval_ms_per_token": 103.77033333333334,
+  "spec_impl_lines": [
+    "0.05.232.996 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+  ],
+  "spec_stats": {
+    "calls_b_g_a": [
+      1,
+      27,
+      27
+    ],
+    "gen_drafts": 27,
+    "acc_drafts": 14,
+    "gen_tokens": 405,
+    "acc_tokens": 32,
+    "mean_acc_len_printed": 2.19,
+    "mean_acc_len_unrounded": 2.185185185185185,
+    "acc_rate_pos": [
+      0.519,
+      0.259,
+      0.148,
+      0.148,
+      0.074,
+      0.037
+    ],
+    "dur_b_g_a_ms": [
+      0.005,
+      681.864,
+      0.014
+    ],
+    "D_g_ms_per_call": 25.254222222222225,
+    "raw_line": "0.12.281.662 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     27     27, #gen drafts =     27, #acc drafts =    14, #gen tokens =    405, #acc tokens =    32, #mean acc len = 2.19, #acc rate/pos = (0.519, 0.259, 0.148, 0.148, 0.074, 0.037), dur(b,g,a) = 0.005, 681.864, 0.014 ms"
+  },
+  "sampler_echo_lists": [
+    [
+      "penalties",
+      "dry",
+      "top_n_sigma",
+      "top_k",
+      "typ_p",
+      "top_p",
+      "min_p",
+      "xtc",
+      "temperature"
+    ]
+  ],
+  "graph_lines": [
+    "graph: nodes = 1050, splits = 27",
+    "graph: nodes = 1065, splits = 27"
+  ],
+  "graph_nodes_counts": [],
+  "graph_count": 0,
+  "sync_count": 0,
+  "profile_op_lines": 0,
+  "opbatch_lines": 0,
+  "profile_any": false,
+  "sched_split_markers": 0,
+  "sched_node_lines": 0,
+  "sched_cpu_nodes": 0,
+  "sched_cpu_types": [],
+  "guarded": 0,
+  "killed": 0,
+  "peak_rss_kb": 313668,
+  "err_bytes": 582826,
+  "run_txt_tail": "C111C start tag c111-b0-en_capital model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c111/b0/en_capital.txt prompt_sha a679d62f6da86971eb571b19d23d81bc13fa8d4b64359ba83756822e1c3a5ac8 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 2067.92 cap0 883200 tz0 36100 tzmax 37400 mem_avail 8564560 swapfree 9929116 pswpout 1389377\nC111C end tag c111-b0-en_capital rc 0 wall_s 14 killed 0 guarded 0 peak_rss_kb 313668 cap0 883200 cap0min 883200 cap0maxsample 883200 tz0 36900 tzmax 38200 tzmaxmaxsample 50200 mem_avail 8533216 swapfree 9929192 pswpout 1389377 swap_delta_pages 0\n"
+}

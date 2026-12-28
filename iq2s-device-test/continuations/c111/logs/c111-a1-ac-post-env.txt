@@ -1,0 +1,59 @@
+Tue Dec 29 04:14:18 JST 2026
+ 04:14:18 up 33 min,  0 users,  load average: 7.52, 6.09, 5.17
+1984.91 13587.37
+7.52 6.09 5.17 2/7465 30816
+MemTotal:       15600624 kB
+MemAvailable:    8452400 kB
+SwapTotal:      12582908 kB
+SwapFree:       10150648 kB
+pswpout 1335204
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +5m36s365ms
+  Max charging voltage: 5000000
+  Charge counter: 4962000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4361
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +33m1s100ms
+ The last voltage value sent via the battery changed broadcast: 4361
+  temperature: 320
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+ 3152 761888 system_server
+14885 627100 com.twitter.android.piko
+ 4714 553416 com.google.android.gms
+22243 456816 com.google.android.googlequicksearchbox:search
+ 4079 412544 com.android.systemui
+12586 407728 com.google.android.apps.photos
+ 5948 359436 com.google.android.gms
+ 7165 358176 de.mm20.launcher2.nightly
+11202 356024 com.google.android.calendar
+ 4518 310460 com.zte.mifavor.launcher
+23445 273512 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:14
+ 9306 263184 com.google.android.gms.unstable
+11415 257528 com.google.android.googlequicksearchbox:googleapp
+ 9449 257388 com.google.android.gms.unstable
+ 7139 250364 com.android.vending
+ 8092 249776 com.kazumaproject.markdownhelperkeyboard.npu
+12224 248380 app.alextran.immich
+21402 233536 com.google.android.apps.messaging
+22155 220616 com.google.android.apps.maps
+ 6622 215736 com.google.android.googlequicksearchbox:interactor
+13810 210476 com.facebook.aura
+ 7142 210160 com.android.vending:background
+16380 207064 com.google.android.gms:snet
+19793 203684 com.sameerasw.overcast
+24884 188112 com.google.android.photopicker
+cap0 883200
+tz0 40700
+42400

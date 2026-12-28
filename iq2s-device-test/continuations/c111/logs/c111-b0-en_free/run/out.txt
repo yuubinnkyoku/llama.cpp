@@ -1,0 +1,45 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13547-f47ac4510
+model      : /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf
+ftype      : Q4_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Write a short paragraph of about 50 words describing a quiet morning in Tokyo.
+
+[Start thinking]
+
+We need to write a short paragraph of about 50 words describing a quiet morning in Tokyo. The user wants exactly or approximately 50 words? "about 50 words" so we should aim for around that count. Let's craft a vivid but concise description.
+
+Let me draft:
+
+"Morning light filters through the narrow alleys of Shibuya, where silence breaks only with distant train rumbles and the soft murmur of commuters. A lone coffee cup steams on a tiny table, while cherry blossoms peek from hidden windows, painting the air with pale pink."
+
+Now count words.
+
+Let's count: 
+M
+
+[ Prompt: 175.3 t/s | Generation: 28.7 t/s ]
+
+
+Exiting...

@@ -1,0 +1,95 @@
+{
+  "tag": "c111-b0-en_free",
+  "rc": 0,
+  "wall_s": 10.2,
+  "pull_rc": 0,
+  "draft": true,
+  "extra": "--spec-type draft-dflash2 --spec-draft-n-max 15",
+  "profile": false,
+  "extra_env": "BIN=/data/local/tmp/c111/bin GGML_C111_RECORD_PATH=/data/local/tmp/c111/b0/en_free.jsonl",
+  "local": "D:\\ghq\\github.com\\yuubinnkyoku\\llama.cpp-c111\\iq2s-device-test\\continuations\\c111\\logs\\c111-b0-en_free",
+  "response_sha256": "941bebeda2e8d01a94de95ee4147caf469a7094bbc73e52fbb4431e7d19d45f7",
+  "response_chars": 582,
+  "matches_c103_c0": false,
+  "matches_c103_c2": false,
+  "response_head": "[Start thinking]\n\nWe need to write a short paragraph of about 50 words describing a quiet morning in Tokyo. The user wants exactly or approximately 50 words? \"about 50 words\" so we should aim for around that count. Let's craft a vivid but concise description.\n\nLet me draft:\n\n\"Morning light filters through the narrow alleys of Shibuya, where silence breaks only with distant train rumbles and the soft murmur of commuters. A lone coffee cup steams on a tiny table, while cherry blossoms peek from hidden windows, painting the air with pale pink.\"\n\nNow count words.\n\nLet's count: \nM",
+  "response_tail": "a quiet morning in Tokyo. The user wants exactly or approximately 50 words? \"about 50 words\" so we should aim for around that count. Let's craft a vivid but concise description.\n\nLet me draft:\n\n\"Morning light filters through the narrow alleys of Shibuya, where silence breaks only with distant train rumbles and the soft murmur of commuters. A lone coffee cup steams on a tiny table, while cherry blossoms peek from hidden windows, painting the air with pale pink.\"\n\nNow count words.\n\nLet's count: \nM",
+  "prompt_eval_ms": 154.03,
+  "prompt_eval_tokens": 27,
+  "prompt_eval_tps": 175.28,
+  "eval_ms": 4417.78,
+  "eval_tokens": 128,
+  "eval_tps": 28.75,
+  "slot_accepted": 55,
+  "slot_generated": 1038,
+  "slot_mean_len": 1.76,
+  "common_mean_len": 1.76,
+  "common_acc_drafts": 30,
+  "common_gen_drafts": 72,
+  "common_gen_tokens": 1038,
+  "common_acc_tokens": 55,
+  "eval_ms_per_token": 34.51390625,
+  "spec_impl_lines": [
+    "0.01.773.585 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+  ],
+  "spec_stats": {
+    "calls_b_g_a": [
+      1,
+      72,
+      72
+    ],
+    "gen_drafts": 72,
+    "acc_drafts": 30,
+    "gen_tokens": 1038,
+    "acc_tokens": 55,
+    "mean_acc_len_printed": 1.76,
+    "mean_acc_len_unrounded": 1.7638888888888888,
+    "acc_rate_pos": [
+      0.417,
+      0.181,
+      0.069,
+      0.056,
+      0.028,
+      0.014
+    ],
+    "dur_b_g_a_ms": [
+      0.002,
+      992.768,
+      0.015
+    ],
+    "D_g_ms_per_call": 13.788444444444444,
+    "raw_line": "0.06.410.488 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     72     72, #gen drafts =     72, #acc drafts =    30, #gen tokens =   1038, #acc tokens =    55, #mean acc len = 1.76, #acc rate/pos = (0.417, 0.181, 0.069, 0.056, 0.028, 0.014), dur(b,g,a) = 0.002, 992.768, 0.015 ms"
+  },
+  "sampler_echo_lists": [
+    [
+      "penalties",
+      "dry",
+      "top_n_sigma",
+      "top_k",
+      "typ_p",
+      "top_p",
+      "min_p",
+      "xtc",
+      "temperature"
+    ]
+  ],
+  "graph_lines": [
+    "graph: nodes = 1050, splits = 27",
+    "graph: nodes = 1065, splits = 27"
+  ],
+  "graph_nodes_counts": [],
+  "graph_count": 0,
+  "sync_count": 0,
+  "profile_op_lines": 0,
+  "opbatch_lines": 0,
+  "profile_any": false,
+  "sched_split_markers": 0,
+  "sched_node_lines": 0,
+  "sched_cpu_nodes": 0,
+  "sched_cpu_types": [],
+  "guarded": 0,
+  "killed": 0,
+  "peak_rss_kb": 312124,
+  "err_bytes": 730550,
+  "run_txt_tail": "C111C start tag c111-b0-en_free model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c111/b0/en_free.txt prompt_sha e855906468747bb91b026c26346512ed8c4f5344158324553b62b5de921433f2 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 2118.13 cap0 883200 tz0 34900 tzmax 36400 mem_avail 8532708 swapfree 9929192 pswpout 1389377\nC111C end tag c111-b0-en_free rc 0 wall_s 8 killed 0 guarded 0 peak_rss_kb 312124 cap0 3628800 cap0min 3398400 cap0maxsample 3628800 tz0 73800 tzmax 76400 tzmaxmaxsample 104300 mem_avail 8806264 swapfree 10116308 pswpout 1391698 swap_delta_pages 2321\n"
+}

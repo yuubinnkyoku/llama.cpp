@@ -1,0 +1,12 @@
+Tue Dec 29 04:03:52 JST 2026
+ 04:03:52 up 22 min,  0 users,  load average: 4.59, 5.31, 4.48
+4.59 5.31 4.48 3/7201 15086
+MemAvailable:    8914728 kB
+Tasks: 929 total,   2 running, 927 sleeping,   0 stopped,   0 zombie
+  Mem:    15234M total,    14888M used,      346M free,        1M buffers
+ Swap:    12287M total,     1919M used,    10368M free,     8478M cached
+800%cpu  18%user   0%nice  31%sys 751%idle   0%iow   0%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+15088 shell        20   0  10G 5.8M 4.4M R 38.4   0.0   0:00.15 top -b -n 1
+ 7165 u0_a878      20   0  15G 255M 138M R 15.3   1.6   1:12.57 de.mm20.launcher2.nightly
+ 1856 system       20   0  11G  56M  44M S  2.5   0.3   0:13.96 surfaceflinger

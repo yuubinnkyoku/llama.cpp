@@ -1,0 +1,26 @@
+Tue Dec 29 03:51:33 JST 2026
+ 03:51:33 up 10 min,  0 users,  load average: 5.78, 5.55, 3.09
+5.78 5.55 3.09 4/7843 14588
+MemAvailable:    8737380 kB
+Tasks: 1010 total,   1 running, 1009 sleeping,   0 stopped,   0 zombie
+  Mem:    15234M total,    15106M used,      128M free,        1M buffers
+ Swap:    12287M total,     1994M used,    10293M free,     8539M cached
+800%cpu  11%user 107%nice  33%sys 637%idle   0%iow  11%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+12586 u0_a410      20   0  17G 394M 210M S  137   2.5   5:16.72 com.google.android.apps.photos
+ 6560 u0_a453      20   0  15G 228M  95M S 18.5   1.4   0:59.99 com.google.android.providers.media.module
+14590 shell        20   0  10G 5.7M 4.2M R  7.4   0.0   0:00.02 top -b -n 1
+ 3152 system       18  -2  23G 717M 432M S  3.7   4.7   1:31.46 system_server
+14591 shell        20   0  10G 5.1M 4.5M S  0.0   0.0   0:00.00 head -22
+14584 shell        20   0  10G 3.4M 2.8M S  0.0   0.0   0:00.00 sh -c date; uptime; cat /proc/loadavg; grep MemAvailable /proc/meminfo; top -b -n 1 | head -22
+14137 u0_a410      20   0  16G 210M 136M S  0.0   1.3   0:00.53 com.google.android.apps.photos:mediametadataservice
+13810 u0_a1109     20   0  16G 155M 112M S  0.0   1.0   0:00.42 com.facebook.aura
+13655 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/4:1]
+13447 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/5:10H-kverityd]
+13439 u0_a312      20   0  14G 111M  62M S  0.0   0.7   0:00.02 com.android.carrierdefaultapp
+13360 u0_a298      20   0  15G 132M  85M S  0.0   0.8   0:00.18 com.android.camera
+13274 u0_a392      20   0  14G 113M  65M S  0.0   0.7   0:00.02 com.google.android.webview:webview_service
+13265 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/R-workq]
+13252 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/3:11H]
+13251 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/3:10H]
+13152 u0_i9000     20   0 313G 136M  83M S  0.0   0.8   0:00.04 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:11

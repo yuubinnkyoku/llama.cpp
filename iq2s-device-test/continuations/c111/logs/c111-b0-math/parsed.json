@@ -1,0 +1,98 @@
+{
+  "tag": "c111-b0-math",
+  "rc": 0,
+  "wall_s": 26.9,
+  "pull_rc": 0,
+  "draft": true,
+  "extra": "--spec-type draft-dflash2 --spec-draft-n-max 15",
+  "profile": false,
+  "extra_env": "BIN=/data/local/tmp/c111/bin GGML_C111_RECORD_PATH=/data/local/tmp/c111/b0/math.jsonl",
+  "local": "D:\\ghq\\github.com\\yuubinnkyoku\\llama.cpp-c111\\iq2s-device-test\\continuations\\c111\\logs\\c111-b0-math",
+  "response_sha256": "a01837bb095f79fa19185146528e7e60497f5b2c88149a1de2f52949797d197c",
+  "response_chars": 280,
+  "matches_c103_c0": false,
+  "matches_c103_c2": false,
+  "response_head": "[Start thinking]\n\nWe need to compute 17 * 23. That's straightforward multiplication: 17 * 20 = 340, plus 17 * 3 = 51, total 391. Alternatively, 10*23=230, 7*23=161, sum=391. So answer is 391.\n\nThe instruction: \"Answer with the number only.\" So just output 391.\n[End thinking]\n\n391",
+  "response_tail": "[Start thinking]\n\nWe need to compute 17 * 23. That's straightforward multiplication: 17 * 20 = 340, plus 17 * 3 = 51, total 391. Alternatively, 10*23=230, 7*23=161, sum=391. So answer is 391.\n\nThe instruction: \"Answer with the number only.\" So just output 391.\n[End thinking]\n\n391",
+  "prompt_eval_ms": 632.64,
+  "prompt_eval_tokens": 22,
+  "prompt_eval_tps": 34.77,
+  "eval_ms": 5543.72,
+  "eval_tokens": 83,
+  "eval_tps": 14.79,
+  "slot_accepted": 58,
+  "slot_generated": 360,
+  "slot_mean_len": 3.42,
+  "common_mean_len": 3.42,
+  "common_acc_drafts": 19,
+  "common_gen_drafts": 24,
+  "common_gen_tokens": 360,
+  "common_acc_tokens": 58,
+  "eval_ms_per_token": 66.79180722891567,
+  "spec_impl_lines": [
+    "0.08.748.827 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+  ],
+  "spec_stats": {
+    "calls_b_g_a": [
+      1,
+      24,
+      24
+    ],
+    "gen_drafts": 24,
+    "acc_drafts": 19,
+    "gen_tokens": 360,
+    "acc_tokens": 58,
+    "mean_acc_len_printed": 3.42,
+    "mean_acc_len_unrounded": 3.4166666666666665,
+    "acc_rate_pos": [
+      0.792,
+      0.542,
+      0.292,
+      0.208,
+      0.208,
+      0.167,
+      0.083,
+      0.083,
+      0.042
+    ],
+    "dur_b_g_a_ms": [
+      0.002,
+      792.191,
+      0.02
+    ],
+    "D_g_ms_per_call": 33.007958333333335,
+    "raw_line": "0.15.192.785 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     24     24, #gen drafts =     24, #acc drafts =    19, #gen tokens =    360, #acc tokens =    58, #mean acc len = 3.42, #acc rate/pos = (0.792, 0.542, 0.292, 0.208, 0.208, 0.167, 0.083, 0.083, 0.042), dur(b,g,a) = 0.002, 792.191, 0.020 ms"
+  },
+  "sampler_echo_lists": [
+    [
+      "penalties",
+      "dry",
+      "top_n_sigma",
+      "top_k",
+      "typ_p",
+      "top_p",
+      "min_p",
+      "xtc",
+      "temperature"
+    ]
+  ],
+  "graph_lines": [
+    "graph: nodes = 1050, splits = 27",
+    "graph: nodes = 1065, splits = 27"
+  ],
+  "graph_nodes_counts": [],
+  "graph_count": 0,
+  "sync_count": 0,
+  "profile_op_lines": 0,
+  "opbatch_lines": 0,
+  "profile_any": false,
+  "sched_split_markers": 0,
+  "sched_node_lines": 0,
+  "sched_cpu_nodes": 0,
+  "sched_cpu_types": [],
+  "guarded": 0,
+  "killed": 0,
+  "peak_rss_kb": 310484,
+  "err_bytes": 597946,
+  "run_txt_tail": "C111C start tag c111-b0-math model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c111/b0/math.txt prompt_sha f6e370505645e9127281903a672b6a46aa9bcfcbd547cc617ee816cbf235bd85 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 2090.64 cap0 883200 tz0 35700 tzmax 37000 mem_avail 8561272 swapfree 9929192 pswpout 1389377\nC111C end tag c111-b0-math rc 0 wall_s 18 killed 0 guarded 0 peak_rss_kb 310484 cap0 883200 cap0min 883200 cap0maxsample 883200 tz0 36100 tzmax 37800 tzmaxmaxsample 47100 mem_avail 8522452 swapfree 9929192 pswpout 1389377 swap_delta_pages 0\n"
+}

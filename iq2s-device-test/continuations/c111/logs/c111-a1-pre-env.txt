@@ -1,0 +1,59 @@
+Tue Dec 29 04:07:07 JST 2026
+ 04:07:07 up 25 min,  0 users,  load average: 4.73, 5.17, 4.60
+1553.84 10667.64
+4.72 5.17 4.60 1/7957 16435
+MemTotal:       15600624 kB
+MemAvailable:    8581632 kB
+SwapTotal:      12582908 kB
+SwapFree:       10505456 kB
+pswpout 727314
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +5m36s365ms
+  Max charging voltage: 5000000
+  Charge counter: 4976000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4302
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +20m34s63ms
+ The last voltage value sent via the battery changed broadcast: 4302
+  temperature: 310
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+ 3152 764772 system_server
+ 4714 584188 com.google.android.gms
+ 4079 438592 com.android.systemui
+12586 391876 com.google.android.apps.photos
+ 5948 383596 com.google.android.gms
+12224 350708 app.alextran.immich
+11415 348228 com.google.android.googlequicksearchbox:googleapp
+12352 317968 net.waterfox.android.release
+ 9911 300376 com.google.android.apps.messaging
+ 7282 296604 com.google.android.googlequicksearchbox:search
+ 4518 291956 com.zte.mifavor.launcher
+ 9306 281584 com.google.android.gms.unstable
+10589 281236 com.google.android.apps.maps
+ 9449 278320 com.google.android.gms.unstable
+ 7139 277468 com.android.vending
+12427 262400 org.thoughtcrime.securesms
+ 7165 253712 de.mm20.launcher2.nightly
+10526 250752 com.google.android.apps.docs
+16380 248292 com.google.android.gms:snet
+ 7855 247096 com.google.android.contacts
+15565 246176 mega.privacy.android.app
+12861 237244 dev.shiggy.cord
+ 5900 236532 com.google.android.dialer
+ 6560 233556 com.google.android.providers.media.module
+15488 229904 com.dropbox.android
+cap0 3628800
+tz0 32600
+33200

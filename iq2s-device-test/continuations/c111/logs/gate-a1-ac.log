@@ -1,0 +1,18 @@
+List of devices attached
+
+324753221196           device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:13
+
+
+
+
+[04:13:40] RUN c111-a1-ac-warm0 BIN=/data/local/tmp/c109/diag1/bin CTX=2048 NP=128 MAX_SEC=3600 SW_LIMIT_PAGES=2097152 DRAFT=/data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf EXTRA_ARGS='--spec-type draft-dflash2 --spec-draft-n-max 15' sh /data/local/tmp/c111/cli.sh c111-a1-ac-warm0 /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf /data/local/tmp/c102/prompt-jp_capital.txt
+[04:13:47] RESULT c111-a1-ac-warm0 rc=0 guard=0 eval_tps=42.59 ms/tok=23.17727272727273 sha=ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03 graphs=0 splits=0
+[04:13:47] SPEC calls=[1, 42, 42] gen=42 acc=19 mean=1.8095238095238095 dur=[0.001, 508.29, 0.003] Dg=12.102142857142857
+[04:13:47] RUN c111-a1-ac-warm1 BIN=/data/local/tmp/c109/diag1/bin CTX=2048 NP=128 MAX_SEC=3600 SW_LIMIT_PAGES=2097152 DRAFT=/data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf EXTRA_ARGS='--spec-type draft-dflash2 --spec-draft-n-max 15' sh /data/local/tmp/c111/cli.sh c111-a1-ac-warm1 /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf /data/local/tmp/c102/prompt-jp_capital.txt
+[04:13:59] RESULT c111-a1-ac-warm1 rc=0 guard=0 eval_tps=13.66 ms/tok=72.25584415584416 sha=ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03 graphs=0 splits=0
+[04:13:59] SPEC calls=[1, 42, 42] gen=42 acc=19 mean=1.8095238095238095 dur=[0.001, 661.432, 0.015] Dg=15.748380952380952
+[04:13:59] RUN c111-a1-ac-clean BIN=/data/local/tmp/c109/diag1/bin CTX=2048 NP=128 MAX_SEC=3600 SW_LIMIT_PAGES=2097152 DRAFT=/data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf EXTRA_ARGS='--spec-type draft-dflash2 --spec-draft-n-max 15' sh /data/local/tmp/c111/cli.sh c111-a1-ac-clean /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf /data/local/tmp/c102/prompt-jp_capital.txt
+[04:14:19] RESULT c111-a1-ac-clean rc=0 guard=0 eval_tps=10.68 ms/tok=92.38350649350649 sha=ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03 graphs=0 splits=0
+[04:14:19] SPEC calls=[1, 42, 42] gen=42 acc=19 mean=1.8095238095238095 dur=[0.002, 745.511, 0.016] Dg=17.750261904761903
+BAND_FAIL 92.38350649350649
+C111_A1_DONE status=BAND_FAIL

@@ -1,0 +1,66 @@
+== c111 env probe 2026-12-29 03:48:56     ==
+List of devices attached
+324753221196           device product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:13
+192.168.55.12:5555     offline product:PQ85A01-UN model:NX741J device:PQ85A01 transport_id:12
+
+324753221196
+NX741J
+Tue Dec 29 03:48:55 JST 2026
+ 03:48:55 up 7 min,  0 users,  load average: 6.73, 5.50, 2.62
+462.04 3249.77
+6.73 5.50 2.62 2/7992 13978
+MemTotal:       15600624 kB
+MemAvailable:    7571552 kB
+SwapTotal:      12582908 kB
+SwapFree:       12017396 kB
+pswpout 265302
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +5m36s365ms
+  Max charging voltage: 5000000
+  Charge counter: 4979000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4304
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +6m21s507ms
+ The last voltage value sent via the battery changed broadcast: 4300
+  temperature: 340
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+ 3152 758352 system_server
+ 4714 689288 com.google.android.gms
+ 4079 485352 com.android.systemui
+ 5948 421848 com.google.android.gms
+11339 375008 com.google.android.gm
+12224 356780 app.alextran.immich
+11415 354448 com.google.android.googlequicksearchbox:googleapp
+12740 348000 com.openai.chatgpt
+ 9242 327860 org.mozilla.fenix
+12352 322832 net.waterfox.android.release
+ 7165 321676 de.mm20.launcher2.nightly
+ 4518 308632 com.zte.mifavor.launcher
+ 7282 303524 com.google.android.googlequicksearchbox:search
+10589 299156 com.google.android.apps.maps
+ 7139 287268 com.android.vending
+12586 283320 com.google.android.apps.photos
+ 9306 282836 com.google.android.gms.unstable
+ 9449 282564 com.google.android.gms.unstable
+10757 279852 com.google.android.apps.tachyon
+ 8450 274892 app.morphe.android.youtube
+12014 273080 com.google.android.videos
+ 9911 272792 com.google.android.apps.messaging
+ 7327 265544 com.google.android.youtube
+ 5900 265296 com.google.android.dialer
+12427 262476 org.thoughtcrime.securesms
+cap0 3187200
+tz0 49900
+53900

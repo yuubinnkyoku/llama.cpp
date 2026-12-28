@@ -1,0 +1,41 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13544-ae3d704cb
+model      : /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf
+ftype      : Q4_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 日本の首都はどこですか？都市名だけを日本語で答えてください。
+
+[Start thinking]
+
+The user asks: "日本の首都はどこですか？都市名だけを日本語で答えてください。" They want the answer in Japanese, only the city name. The capital of Japan is Tokyo (東京). So answer: "東京". Ensure it's just the city name in Japanese. Probably no extra punctuation or explanation.
+
+Thus final answer: 東京.
+[End thinking]
+
+東京
+
+[ Prompt: 111.7 t/s | Generation: 25.8 t/s ]
+
+
+Exiting...

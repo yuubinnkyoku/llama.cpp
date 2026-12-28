@@ -1,0 +1,90 @@
+C111C start tag c111-b0-en_free model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c111/b0/en_free.txt prompt_sha e855906468747bb91b026c26346512ed8c4f5344158324553b62b5de921433f2 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 2118.13 cap0 883200 tz0 34900 tzmax 36400 mem_avail 8532708 swapfree 9929192 pswpout 1389377
+C111C end tag c111-b0-en_free rc 0 wall_s 8 killed 0 guarded 0 peak_rss_kb 312124 cap0 3628800 cap0min 3398400 cap0maxsample 3628800 tz0 73800 tzmax 76400 tzmaxmaxsample 104300 mem_avail 8806264 swapfree 10116308 pswpout 1391698 swap_delta_pages 2321
+--- stdout ---
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13547-f47ac4510
+model      : /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf
+ftype      : Q4_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Write a short paragraph of about 50 words describing a quiet morning in Tokyo.
+
+[Start thinking]
+
+We need to write a short paragraph of about 50 words describing a quiet morning in Tokyo. The user wants exactly or approximately 50 words? "about 50 words" so we should aim for around that count. Let's craft a vivid but concise description.
+
+Let me draft:
+
+"Morning light filters through the narrow alleys of Shibuya, where silence breaks only with distant train rumbles and the soft murmur of commuters. A lone coffee cup steams on a tiny table, while cherry blossoms peek from hidden windows, painting the air with pale pink."
+
+Now count words.
+
+Let's count: 
+M
+
+[ Prompt: 175.3 t/s | Generation: 28.7 t/s ]
+
+
+Exiting...
+--- perf/acceptance ---
+0.06.410.467 I slot print_timing: id  0 | task 0 | prompt eval time =     154.03 ms /    27 tokens (    5.71 ms per token,   175.28 tokens per second)
+0.06.410.468 I slot print_timing: id  0 | task 0 |        eval time =    4417.78 ms /   128 tokens (   34.79 ms per token,    28.75 tokens per second)
+0.06.410.468 I slot print_timing: id  0 | task 0 |       total time =    4571.82 ms /   155 tokens
+0.06.410.474 I slot print_timing: id  0 | task 0 | draft acceptance = 0.05299 (   55 accepted /  1038 generated), mean len =  1.76
+0.06.410.474 I slot print_timing: id  0 | task 0 |      acc per pos = (0.417, 0.181, 0.069, 0.056, 0.028, 0.014, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000)
+0.06.410.488 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     72     72, #gen drafts =     72, #acc drafts =    30, #gen tokens =   1038, #acc tokens =    55, #mean acc len = 1.76, #acc rate/pos = (0.417, 0.181, 0.069, 0.056, 0.028, 0.014), dur(b,g,a) = 0.002, 992.768, 0.015 ms
+--- graph ---
+graph: nodes = 1050, splits = 27|graph: nodes = 1065, splits = 27|
+--- HTP0 buffers ---
+0.00.368.588 I sched_reserve:       HTP0 compute buffer size =    61.05 MiB
+0.00.368.592 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.01.376.887 I sched_reserve:       HTP0 compute buffer size =    61.05 MiB
+0.01.376.893 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.01.772.612 I sched_reserve:       HTP0 compute buffer size =   271.51 MiB
+0.01.772.617 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.01.775.585 I sched_reserve:       HTP0 compute buffer size =   271.51 MiB
+0.01.775.588 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.01.843.067 I sched_reserve:       HTP0 compute buffer size =   271.51 MiB
+0.01.843.073 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.06.414.077 D ~llama_context:       HTP0 compute buffer size is 271.5078 MiB, matches expectation of 271.5078 MiB
+0.06.414.081 D ~llama_context:  HTP0-HOST compute buffer size is  10.7795 MiB, shared with the parent or child contexts, expectation  10.7756 MiB
+0.06.443.262 D ~llama_context:       HTP0 compute buffer size is 271.5078 MiB, matches expectation of 271.5078 MiB
+0.06.443.270 D ~llama_context:  HTP0-HOST compute buffer size is  10.7795 MiB, matches expectation of  10.7795 MiB
+--- errors ---
+0
+
+
+0.06.412.831 D srv    operator(): http: stream ended
+0.06.412.847 D res  remove_waiti: remove task 0 from waiting list. current waiting = 1 (before remove)
+0.06.412.851 D srv          stop: all tasks already finished, no need to cancel
+0.06.412.945 D que    start_loop: processing new tasks
+0.06.412.948 D que  process_new_: terminate
+0.06.413.015 I srv    operator(): operator(): cleaning up before exit...
+0.06.413.698 I common_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+0.06.413.702 I common_memory_breakdown_print: |   - HTP0 (Hexagon)     |     0 =    0 + (1319 =  1006 +      41 +     271) +       -1319 |
+0.06.413.702 I common_memory_breakdown_print: |   - Host               |                  215 =   205 +       0 +      10                |
+0.06.414.077 D ~llama_context:       HTP0 compute buffer size is 271.5078 MiB, matches expectation of 271.5078 MiB
+0.06.414.081 D ~llama_context:  HTP0-HOST compute buffer size is  10.7795 MiB, shared with the parent or child contexts, expectation  10.7756 MiB
+0.06.443.262 D ~llama_context:       HTP0 compute buffer size is 271.5078 MiB, matches expectation of 271.5078 MiB
+0.06.443.270 D ~llama_context:  HTP0-HOST compute buffer size is  10.7795 MiB, matches expectation of  10.7795 MiB
+C111C_DONE tag c111-b0-en_free rc 0

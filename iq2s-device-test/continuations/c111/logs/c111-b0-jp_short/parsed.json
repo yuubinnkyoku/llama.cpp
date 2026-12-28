@@ -1,0 +1,96 @@
+{
+  "tag": "c111-b0-jp_short",
+  "rc": 0,
+  "wall_s": 9.0,
+  "pull_rc": 0,
+  "draft": true,
+  "extra": "--spec-type draft-dflash2 --spec-draft-n-max 15",
+  "profile": false,
+  "extra_env": "BIN=/data/local/tmp/c111/bin GGML_C111_RECORD_PATH=/data/local/tmp/c111/b0/jp_short.jsonl",
+  "local": "D:\\ghq\\github.com\\yuubinnkyoku\\llama.cpp-c111\\iq2s-device-test\\continuations\\c111\\logs\\c111-b0-jp_short",
+  "response_sha256": "f91266be9a94ba483c245a2343251051a007f0bb0ab62bb835e30ce4a8aeb4f3",
+  "response_chars": 358,
+  "matches_c103_c0": false,
+  "matches_c103_c2": false,
+  "response_head": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？一言で答えてください。\" Means \"What is the capital of Japan? Answer in one word.\" So answer: \"東京\". That's it. Should be just one word. Possibly include punctuation? The instruction: \"一言で答えてください\" means \"please answer in one sentence/one phrase\"? Usually they want a single word. So I'll respond with \"東京\".\n[End thinking]\n\n東京",
+  "response_tail": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？一言で答えてください。\" Means \"What is the capital of Japan? Answer in one word.\" So answer: \"東京\". That's it. Should be just one word. Possibly include punctuation? The instruction: \"一言で答えてください\" means \"please answer in one sentence/one phrase\"? Usually they want a single word. So I'll respond with \"東京\".\n[End thinking]\n\n東京",
+  "prompt_eval_ms": 152.71,
+  "prompt_eval_tokens": 25,
+  "prompt_eval_tps": 163.71,
+  "eval_ms": 3025.98,
+  "eval_tokens": 97,
+  "eval_tps": 31.73,
+  "slot_accepted": 45,
+  "slot_generated": 765,
+  "slot_mean_len": 1.88,
+  "common_mean_len": 1.88,
+  "common_acc_drafts": 25,
+  "common_gen_drafts": 51,
+  "common_gen_tokens": 765,
+  "common_acc_tokens": 45,
+  "eval_ms_per_token": 31.195670103092784,
+  "spec_impl_lines": [
+    "0.01.926.781 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+  ],
+  "spec_stats": {
+    "calls_b_g_a": [
+      1,
+      51,
+      51
+    ],
+    "gen_drafts": 51,
+    "acc_drafts": 25,
+    "gen_tokens": 765,
+    "acc_tokens": 45,
+    "mean_acc_len_printed": 1.88,
+    "mean_acc_len_unrounded": 1.8823529411764706,
+    "acc_rate_pos": [
+      0.49,
+      0.216,
+      0.098,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "dur_b_g_a_ms": [
+      0.0,
+      729.96,
+      0.011
+    ],
+    "D_g_ms_per_call": 14.31294117647059,
+    "raw_line": "0.05.202.999 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     51     51, #gen drafts =     51, #acc drafts =    25, #gen tokens =    765, #acc tokens =    45, #mean acc len = 1.88, #acc rate/pos = (0.490, 0.216, 0.098, 0.020, 0.020, 0.020, 0.020), dur(b,g,a) = 0.000, 729.960, 0.011 ms"
+  },
+  "sampler_echo_lists": [
+    [
+      "penalties",
+      "dry",
+      "top_n_sigma",
+      "top_k",
+      "typ_p",
+      "top_p",
+      "min_p",
+      "xtc",
+      "temperature"
+    ]
+  ],
+  "graph_lines": [
+    "graph: nodes = 1050, splits = 27",
+    "graph: nodes = 1065, splits = 27"
+  ],
+  "graph_nodes_counts": [],
+  "graph_count": 0,
+  "sync_count": 0,
+  "profile_op_lines": 0,
+  "opbatch_lines": 0,
+  "profile_any": false,
+  "sched_split_markers": 0,
+  "sched_node_lines": 0,
+  "sched_cpu_nodes": 0,
+  "sched_cpu_types": [],
+  "guarded": 0,
+  "killed": 0,
+  "peak_rss_kb": 312180,
+  "err_bytes": 660694,
+  "run_txt_tail": "C111C start tag c111-b0-jp_short model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c111/b0/jp_short.txt prompt_sha cf29c0fc65f099532dd073510cd07158fb7d52bc092a8c9bee42a58e45840bf6 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 2127.78 cap0 3628800 tz0 59200 tzmax 59700 mem_avail 8850740 swapfree 10118356 pswpout 1391698\nC111C end tag c111-b0-jp_short rc 0 wall_s 7 killed 0 guarded 0 peak_rss_kb 312180 cap0 3187200 cap0min 3033600 cap0maxsample 3398400 tz0 74200 tzmax 76100 tzmaxmaxsample 106200 mem_avail 8686264 swapfree 9902660 pswpout 1446152 swap_delta_pages 54454\n"
+}

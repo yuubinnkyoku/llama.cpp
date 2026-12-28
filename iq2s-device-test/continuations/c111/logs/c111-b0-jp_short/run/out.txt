@@ -1,0 +1,39 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13547-f47ac4510
+model      : /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf
+ftype      : Q4_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 日本の首都はどこですか？一言で答えてください。
+
+[Start thinking]
+
+The user asks: "日本の首都はどこですか？一言で答えてください。" Means "What is the capital of Japan? Answer in one word." So answer: "東京". That's it. Should be just one word. Possibly include punctuation? The instruction: "一言で答えてください" means "please answer in one sentence/one phrase"? Usually they want a single word. So I'll respond with "東京".
+[End thinking]
+
+東京
+
+[ Prompt: 163.7 t/s | Generation: 31.7 t/s ]
+
+
+Exiting...

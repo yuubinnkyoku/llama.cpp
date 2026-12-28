@@ -1,0 +1,84 @@
+{
+  "time": "2026-12-29 04:15:01",
+  "bin": "/data/local/tmp/c111/bin",
+  "files": [
+    {
+      "name": "libggml-base.so",
+      "size": 8711616,
+      "local_sha": "fda7cca8872a32915a3a90671a75232de0ff0e1c588792398d6236bcce2eb425",
+      "device_sha": "fda7cca8872a32915a3a90671a75232de0ff0e1c588792398d6236bcce2eb425",
+      "match": true
+    },
+    {
+      "name": "libggml-cpu.so",
+      "size": 6196768,
+      "local_sha": "61fa840c39ffbb53a4703d0f3c75d4b91d83eae6d94e55e2ccf7eb74b120020c",
+      "device_sha": "61fa840c39ffbb53a4703d0f3c75d4b91d83eae6d94e55e2ccf7eb74b120020c",
+      "match": true
+    },
+    {
+      "name": "libggml-hexagon.so",
+      "size": 10718880,
+      "local_sha": "f5eae26a2496bf180cd7fe35e4c549322b6becc22221d2489a026f8e6ede472f",
+      "device_sha": "f5eae26a2496bf180cd7fe35e4c549322b6becc22221d2489a026f8e6ede472f",
+      "match": true
+    },
+    {
+      "name": "libggml.so",
+      "size": 454176,
+      "local_sha": "aefaedf0b99ecc8a35fe609305ac2d367b74dfe6deeca2d11355403452da08eb",
+      "device_sha": "aefaedf0b99ecc8a35fe609305ac2d367b74dfe6deeca2d11355403452da08eb",
+      "match": true
+    },
+    {
+      "name": "libllama-cli-impl.so",
+      "size": 2887528,
+      "local_sha": "91ad594679f199a1dfe51f027adf18adaac53417060cd6f10a0480d4ed90254d",
+      "device_sha": "91ad594679f199a1dfe51f027adf18adaac53417060cd6f10a0480d4ed90254d",
+      "match": true
+    },
+    {
+      "name": "libllama-common.so",
+      "size": 78284792,
+      "local_sha": "c19c628f9760f9cf6ca3f8edae92d05726bcc1020964e395ff0bd192feefced6",
+      "device_sha": "c19c628f9760f9cf6ca3f8edae92d05726bcc1020964e395ff0bd192feefced6",
+      "match": true
+    },
+    {
+      "name": "libllama-server-impl.so",
+      "size": 60196008,
+      "local_sha": "f22a97d389c86509276c82fcf192e23824c6996eebbd6f7b2f974b2f297a969c",
+      "device_sha": "f22a97d389c86509276c82fcf192e23824c6996eebbd6f7b2f974b2f297a969c",
+      "match": true
+    },
+    {
+      "name": "libllama.so",
+      "size": 47293192,
+      "local_sha": "0f3f1f4e0a26619ca02118c61f6b6854996711cf5c06b869e1f6d7be7cf2e510",
+      "device_sha": "0f3f1f4e0a26619ca02118c61f6b6854996711cf5c06b869e1f6d7be7cf2e510",
+      "match": true
+    },
+    {
+      "name": "libmtmd.so",
+      "size": 24940712,
+      "local_sha": "21f1b6f8b171509727eed84c161daec61ac574bf83561fa3ed0dfe7618a44d7b",
+      "device_sha": "21f1b6f8b171509727eed84c161daec61ac574bf83561fa3ed0dfe7618a44d7b",
+      "match": true
+    },
+    {
+      "name": "llama-cli",
+      "size": 7440,
+      "local_sha": "c4e404addbb43edc1fa2ad29a3df4531a7b9abcc5af6a25ce44f327013b7e6c6",
+      "device_sha": "c4e404addbb43edc1fa2ad29a3df4531a7b9abcc5af6a25ce44f327013b7e6c6",
+      "match": true
+    },
+    {
+      "name": "libggml-htp-v81.so",
+      "size": 2097576,
+      "local_sha": "20ab8bc0a9d9f7c5d85f6c0f95fd7082f4c8fe06af81f06fcf0f96c0dd9f048d",
+      "device_sha": "20ab8bc0a9d9f7c5d85f6c0f95fd7082f4c8fe06af81f06fcf0f96c0dd9f048d",
+      "match": true
+    }
+  ],
+  "all_match": true
+}

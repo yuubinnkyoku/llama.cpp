@@ -1,0 +1,960 @@
+{
+  "branch": "codex/c111-q6-acceptance",
+  "base": "f47ac4510aafc54a8756f5b9ce721495ad8d1c45",
+  "date": "2026-12-29",
+  "project": "c111",
+  "device": "NX741J",
+  "serial": "324753221196",
+  "endpoint": "adb -s 324753221196 (USB, ro.serialno=324753221196; 192.168.55.12:5555 was offline after reboot)",
+  "band": {
+    "low": 23.22,
+    "high": 25.67,
+    "ref": "c107 C1 24.4453 +-5%"
+  },
+  "SW_LIMIT_PAGES": 2097152,
+  "status": "A1_BAND_FAIL_A_STOPPED_B_DONE",
+  "A1": {
+    "verdict": "NOT_ESTABLISHED",
+    "windows": [
+      {
+        "name": "initial",
+        "label": "initial (no intervention)",
+        "started": "2026-12-29 04:07:07",
+        "status": "BAND_FAIL",
+        "clean_ms_per_token": 22.104805194805195,
+        "cycle_ms": 39.99917130488559,
+        "D_g_ms": 11.949428571428571,
+        "C16": 1.5902717225809517,
+        "band_ok": false,
+        "band_side": "below",
+        "pre_env": {
+          "loadavg": [
+            4.73,
+            5.17,
+            4.6
+          ],
+          "uptime_s": 1553.84,
+          "uptime_idle_s": 10667.64,
+          "mem_available_kb": 8581632,
+          "swap_free_kb": 10505456,
+          "pswpout": 727314,
+          "ac_powered": true,
+          "battery_level": 90,
+          "battery_temp_dc": 310,
+          "cap0_khz": 3628800,
+          "tz0_mc": 32600,
+          "tzmax_mc": 33200,
+          "top_rss": [
+            {
+              "pid": 3152,
+              "rss_kb": 764772,
+              "name": "system_server"
+            },
+            {
+              "pid": 4714,
+              "rss_kb": 584188,
+              "name": "com.google.android.gms"
+            },
+            {
+              "pid": 4079,
+              "rss_kb": 438592,
+              "name": "com.android.systemui"
+            },
+            {
+              "pid": 12586,
+              "rss_kb": 391876,
+              "name": "com.google.android.apps.photos"
+            },
+            {
+              "pid": 5948,
+              "rss_kb": 383596,
+              "name": "com.google.android.gms"
+            },
+            {
+              "pid": 12224,
+              "rss_kb": 350708,
+              "name": "app.alextran.immich"
+            },
+            {
+              "pid": 11415,
+              "rss_kb": 348228,
+              "name": "com.google.android.googlequicksearchbox:googleapp"
+            },
+            {
+              "pid": 12352,
+              "rss_kb": 317968,
+              "name": "net.waterfox.android.release"
+            },
+            {
+              "pid": 9911,
+              "rss_kb": 300376,
+              "name": "com.google.android.apps.messaging"
+            },
+            {
+              "pid": 7282,
+              "rss_kb": 296604,
+              "name": "com.google.android.googlequicksearchbox:search"
+            },
+            {
+              "pid": 4518,
+              "rss_kb": 291956,
+              "name": "com.zte.mifavor.launcher"
+            },
+            {
+              "pid": 9306,
+              "rss_kb": 281584,
+              "name": "com.google.android.gms.unstable"
+            }
+          ]
+        },
+        "stages": [
+          {
+            "tag": "c111-a1-warm0",
+            "eval_ms_per_token": 21.634415584415585,
+            "eval_tps": 45.62,
+            "D_g_ms": 11.917857142857143,
+            "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+            "guarded": 0,
+            "killed": 0,
+            "rc": 0,
+            "run_start": {
+              "cap0": 3628800,
+              "tz0": 36100,
+              "tzmax": 37000,
+              "mem_avail": 9139880,
+              "swapfree": 10013908,
+              "pswpout": 904101
+            },
+            "run_end": {
+              "rc": 0,
+              "wall_s": 5,
+              "killed": 0,
+              "guarded": 0,
+              "peak_rss_kb": 313768,
+              "cap0": 3628800,
+              "cap0min": 3628800,
+              "cap0maxsample": 3628800,
+              "tz0": 53800,
+              "tzmax": 56700,
+              "tzmaxmaxsample": 87200,
+              "mem_avail": 9656652,
+              "swapfree": 9426220,
+              "pswpout": 1059585,
+              "swap_delta_pages": 155484
+            }
+          },
+          {
+            "tag": "c111-a1-warm1",
+            "eval_ms_per_token": 22.486233766233767,
+            "eval_tps": 43.89,
+            "D_g_ms": 11.901166666666667,
+            "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+            "guarded": 0,
+            "killed": 0,
+            "rc": 0,
+            "run_start": {
+              "cap0": 3628800,
+              "tz0": 46500,
+              "tzmax": 48400,
+              "mem_avail": 9624352,
+              "swapfree": 9462040,
+              "pswpout": 1059585
+            },
+            "run_end": {
+              "rc": 0,
+              "wall_s": 4,
+              "killed": 0,
+              "guarded": 0,
+              "peak_rss_kb": 313896,
+              "cap0": 3628800,
+              "cap0min": 3628800,
+              "cap0maxsample": 3628800,
+              "tz0": 53800,
+              "tzmax": 56300,
+              "tzmaxmaxsample": 95400,
+              "mem_avail": 9921544,
+              "swapfree": 9252564,
+              "pswpout": 1119497,
+              "swap_delta_pages": 59912
+            }
+          },
+          {
+            "tag": "c111-a1-clean",
+            "eval_ms_per_token": 22.104805194805195,
+            "eval_tps": 44.65,
+            "D_g_ms": 11.949428571428571,
+            "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+            "guarded": 0,
+            "killed": 0,
+            "rc": 0,
+            "run_start": {
+              "cap0": 3628800,
+              "tz0": 51500,
+              "tzmax": 62000,
+              "mem_avail": 9906176,
+              "swapfree": 9285280,
+              "pswpout": 1119497
+            },
+            "run_end": {
+              "rc": 0,
+              "wall_s": 5,
+              "killed": 0,
+              "guarded": 0,
+              "peak_rss_kb": 313848,
+              "cap0": 3628800,
+              "cap0min": 3628800,
+              "cap0maxsample": 3628800,
+              "tz0": 54200,
+              "tzmax": 56000,
+              "tzmaxmaxsample": 102400,
+              "mem_avail": 10018600,
+              "swapfree": 9217352,
+              "pswpout": 1142298,
+              "swap_delta_pages": 22801
+            }
+          }
+        ]
+      },
+      {
+        "name": "time",
+        "label": "time-of-day intervention 1",
+        "started": "2026-12-29 04:12:33",
+        "status": "BAND_FAIL",
+        "clean_ms_per_token": 26.244935064935063,
+        "cycle_ms": 47.49083487940631,
+        "D_g_ms": 13.804142857142857,
+        "C16": 1.909856866045362,
+        "band_ok": false,
+        "band_side": "above",
+        "pre_env": {
+          "loadavg": [
+            5.46,
+            5.34,
+            4.85
+          ],
+          "uptime_s": 1881.04,
+          "uptime_idle_s": 13028.74,
+          "mem_available_kb": 8851008,
+          "swap_free_kb": 10012904,
+          "pswpout": 1249949,
+          "ac_powered": true,
+          "battery_level": 90,
+          "battery_temp_dc": 300,
+          "cap0_khz": 3628800,
+          "tz0_mc": 39600,
+          "tzmax_mc": 39600,
+          "top_rss": [
+            {
+              "pid": 3152,
+              "rss_kb": 808512,
+              "name": "system_server"
+            },
+            {
+              "pid": 14885,
+              "rss_kb": 664360,
+              "name": "com.twitter.android.piko"
+            },
+            {
+              "pid": 4714,
+              "rss_kb": 550368,
+              "name": "com.google.android.gms"
+            },
+            {
+              "pid": 4079,
+              "rss_kb": 458256,
+              "name": "com.android.systemui"
+            },
+            {
+              "pid": 11202,
+              "rss_kb": 372480,
+              "name": "com.google.android.calendar"
+            },
+            {
+              "pid": 5948,
+              "rss_kb": 343984,
+              "name": "com.google.android.gms"
+            },
+            {
+              "pid": 7165,
+              "rss_kb": 333676,
+              "name": "de.mm20.launcher2.nightly"
+            },
+            {
+              "pid": 22252,
+              "rss_kb": 329148,
+              "name": "com.google.android.youtube"
+            },
+            {
+              "pid": 22243,
+              "rss_kb": 311040,
+              "name": "com.google.android.googlequicksearchbox:search"
+            },
+            {
+              "pid": 23445,
+              "rss_kb": 280740,
+              "name": "com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:14"
+            },
+            {
+              "pid": 4518,
+              "rss_kb": 279388,
+              "name": "com.zte.mifavor.launcher"
+            },
+            {
+              "pid": 21402,
+              "rss_kb": 277420,
+              "name": "com.google.android.apps.messaging"
+            }
+          ]
+        },
+        "stages": [
+          {
+            "tag": "c111-a1-time-warm0",
+            "eval_ms_per_token": 38.31922077922078,
+            "eval_tps": 25.76,
+            "D_g_ms": 13.124595238095237,
+            "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+            "guarded": 0,
+            "killed": 0,
+            "rc": 0,
+            "run_start": {
+              "cap0": 3628800,
+              "tz0": 41500,
+              "tzmax": 65500,
+              "mem_avail": 8758064,
+              "swapfree": 10031716,
+              "pswpout": 1249949
+            },
+            "run_end": {
+              "rc": 0,
+              "wall_s": 7,
+              "killed": 0,
+              "guarded": 0,
+              "peak_rss_kb": 312056,
+              "cap0": 3033600,
+              "cap0min": 3513600,
+              "cap0maxsample": 3628800,
+              "tz0": 75700,
+              "tzmax": 78700,
+              "tzmaxmaxsample": 105800,
+              "mem_avail": 8355828,
+              "swapfree": 10056172,
+              "pswpout": 1266939,
+              "swap_delta_pages": 16990
+            }
+          },
+          {
+            "tag": "c111-a1-time-warm1",
+            "eval_ms_per_token": 41.503376623376624,
+            "eval_tps": 23.78,
+            "D_g_ms": 13.576833333333333,
+            "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+            "guarded": 0,
+            "killed": 0,
+            "rc": 0,
+            "run_start": {
+              "cap0": 3628800,
+              "tz0": 74200,
+              "tzmax": 84900,
+              "mem_avail": 8293940,
+              "swapfree": 10056692,
+              "pswpout": 1266939
+            },
+            "run_end": {
+              "rc": 0,
+              "wall_s": 7,
+              "killed": 0,
+              "guarded": 0,
+              "peak_rss_kb": 312328,
+              "cap0": 3628800,
+              "cap0min": 3033600,
+              "cap0maxsample": 3628800,
+              "tz0": 83800,
+              "tzmax": 90700,
+              "tzmaxmaxsample": 87600,
+              "mem_avail": 8489624,
+              "swapfree": 10140188,
+              "pswpout": 1266939,
+              "swap_delta_pages": 0
+            }
+          },
+          {
+            "tag": "c111-a1-time-clean",
+            "eval_ms_per_token": 26.244935064935063,
+            "eval_tps": 37.61,
+            "D_g_ms": 13.804142857142857,
+            "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+            "guarded": 0,
+            "killed": 0,
+            "rc": 0,
+            "run_start": {
+              "cap0": 3628800,
+              "tz0": 61900,
+              "tzmax": 64200,
+              "mem_avail": 8494512,
+              "swapfree": 10140700,
+              "pswpout": 1266939
+            },
+            "run_end": {
+              "rc": 0,
+              "wall_s": 5,
+              "killed": 0,
+              "guarded": 0,
+              "peak_rss_kb": 312176,
+              "cap0": 2112000,
+              "cap0min": 2112000,
+              "cap0maxsample": 3628800,
+              "tz0": 56500,
+              "tzmax": 58300,
+              "tzmaxmaxsample": 84100,
+              "mem_avail": 8437132,
+              "swapfree": 10140708,
+              "pswpout": 1266939,
+              "swap_delta_pages": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "ac",
+        "label": "AC-power-maintained intervention 1",
+        "started": "2026-12-29 04:13:37",
+        "status": "BAND_FAIL",
+        "clean_ms_per_token": 92.38350649350649,
+        "cycle_ms": 167.17015460729746,
+        "D_g_ms": 17.750261904761903,
+        "C16": 8.471315848201957,
+        "band_ok": false,
+        "band_side": "above",
+        "pre_env": {
+          "loadavg": [
+            6.49,
+            5.74,
+            5.02
+          ],
+          "uptime_s": 1943.24,
+          "uptime_idle_s": 13374.69,
+          "mem_available_kb": 8469764,
+          "swap_free_kb": 10251020,
+          "pswpout": 1266939,
+          "ac_powered": true,
+          "battery_level": 89,
+          "battery_temp_dc": 320,
+          "cap0_khz": 2112000,
+          "tz0_mc": 48400,
+          "tzmax_mc": 48800,
+          "top_rss": [
+            {
+              "pid": 3152,
+              "rss_kb": 801796,
+              "name": "system_server"
+            },
+            {
+              "pid": 14885,
+              "rss_kb": 766132,
+              "name": "com.twitter.android.piko"
+            },
+            {
+              "pid": 4714,
+              "rss_kb": 530440,
+              "name": "com.google.android.gms"
+            },
+            {
+              "pid": 22243,
+              "rss_kb": 468416,
+              "name": "com.google.android.googlequicksearchbox:search"
+            },
+            {
+              "pid": 4079,
+              "rss_kb": 427468,
+              "name": "com.android.systemui"
+            },
+            {
+              "pid": 12586,
+              "rss_kb": 407476,
+              "name": "com.google.android.apps.photos"
+            },
+            {
+              "pid": 11202,
+              "rss_kb": 368416,
+              "name": "com.google.android.calendar"
+            },
+            {
+              "pid": 7165,
+              "rss_kb": 364380,
+              "name": "de.mm20.launcher2.nightly"
+            },
+            {
+              "pid": 5948,
+              "rss_kb": 355920,
+              "name": "com.google.android.gms"
+            },
+            {
+              "pid": 23445,
+              "rss_kb": 280168,
+              "name": "com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:14"
+            },
+            {
+              "pid": 8092,
+              "rss_kb": 268020,
+              "name": "com.kazumaproject.markdownhelperkeyboard.npu"
+            },
+            {
+              "pid": 4518,
+              "rss_kb": 264476,
+              "name": "com.zte.mifavor.launcher"
+            }
+          ]
+        },
+        "stages": [
+          {
+            "tag": "c111-a1-ac-warm0",
+            "eval_ms_per_token": 23.17727272727273,
+            "eval_tps": 42.59,
+            "D_g_ms": 12.102142857142857,
+            "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+            "guarded": 0,
+            "killed": 0,
+            "rc": 0,
+            "run_start": {
+              "cap0": 3187200,
+              "tz0": 44900,
+              "tzmax": 46500,
+              "mem_avail": 8453256,
+              "swapfree": 10252044,
+              "pswpout": 1266939
+            },
+            "run_end": {
+              "rc": 0,
+              "wall_s": 5,
+              "killed": 0,
+              "guarded": 0,
+              "peak_rss_kb": 313984,
+              "cap0": 3033600,
+              "cap0min": 3187200,
+              "cap0maxsample": 3628800,
+              "tz0": 57600,
+              "tzmax": 59800,
+              "tzmaxmaxsample": 95000,
+              "mem_avail": 8652864,
+              "swapfree": 10252044,
+              "pswpout": 1266939,
+              "swap_delta_pages": 0
+            }
+          },
+          {
+            "tag": "c111-a1-ac-warm1",
+            "eval_ms_per_token": 72.25584415584416,
+            "eval_tps": 13.66,
+            "D_g_ms": 15.748380952380952,
+            "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+            "guarded": 0,
+            "killed": 0,
+            "rc": 0,
+            "run_start": {
+              "cap0": 3628800,
+              "tz0": 59900,
+              "tzmax": 61100,
+              "mem_avail": 8559404,
+              "swapfree": 10252044,
+              "pswpout": 1266939
+            },
+            "run_end": {
+              "rc": 0,
+              "wall_s": 8,
+              "killed": 0,
+              "guarded": 0,
+              "peak_rss_kb": 313824,
+              "cap0": 883200,
+              "cap0min": 883200,
+              "cap0maxsample": 3513600,
+              "tz0": 48800,
+              "tzmax": 50200,
+              "tzmaxmaxsample": 83000,
+              "mem_avail": 8400484,
+              "swapfree": 10147596,
+              "pswpout": 1335204,
+              "swap_delta_pages": 68265
+            }
+          },
+          {
+            "tag": "c111-a1-ac-clean",
+            "eval_ms_per_token": 92.38350649350649,
+            "eval_tps": 10.68,
+            "D_g_ms": 17.750261904761903,
+            "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+            "guarded": 0,
+            "killed": 0,
+            "rc": 0,
+            "run_start": {
+              "cap0": 883200,
+              "tz0": 44600,
+              "tzmax": 45900,
+              "mem_avail": 8382720,
+              "swapfree": 10147596,
+              "pswpout": 1335204
+            },
+            "run_end": {
+              "rc": 0,
+              "wall_s": 17,
+              "killed": 0,
+              "guarded": 0,
+              "peak_rss_kb": 313836,
+              "cap0": 883200,
+              "cap0min": 883200,
+              "cap0maxsample": 883200,
+              "tz0": 41900,
+              "tzmax": 44000,
+              "tzmaxmaxsample": 57100,
+              "mem_avail": 8450344,
+              "swapfree": 10150648,
+              "pswpout": 1335204,
+              "swap_delta_pages": 0
+            }
+          }
+        ]
+      }
+    ],
+    "interventions": [
+      {
+        "type": "time",
+        "count": 1,
+        "detail": "waited 5 min after the initial window (04:07:34 -> 04:12:39 JST), then warm0+warm1+clean"
+      },
+      {
+        "type": "AC_power_maintained",
+        "count": 1,
+        "detail": "AC powered true confirmed before/after; no power source change; warm0+warm1+clean"
+      }
+    ],
+    "reboot_effect": {
+      "c110_initial": {
+        "uptime_s": 462027.18,
+        "loadavg_1": 6.87,
+        "tz0_mc": 51500,
+        "tzmax_mc": 52900,
+        "C1_ms_per_token": 32.43961,
+        "D_g_ms": 17.19162
+      },
+      "c111_initial": {
+        "uptime_s": 1553.84,
+        "loadavg_1": 4.72,
+        "tz0_mc": 32600,
+        "tzmax_mc": 33200,
+        "C1_ms_per_token": 22.104805194805195,
+        "D_g_ms": 11.949428571428571
+      },
+      "note": "reboot reset uptime to 25.9 min and cooled the device; C1 became faster than the frozen band (below 23.22)"
+    }
+  },
+  "A2": {
+    "status": "NOT_EXECUTED",
+    "reason": "A1 clean window was not established (all 3 windows outside the frozen band); A lane stopped per instruction",
+    "targets_attempted": []
+  },
+  "A3": {
+    "status": "NOT_EXECUTED",
+    "reason": "no A2 measurement; the reference sensitivity below is not a c111 measurement",
+    "reference_sensitivity": {
+      "basis": "c107 frozen reference cycle 44.2344 ms (not a c111 measurement)",
+      "T_c103": 17.638333333333335,
+      "c107_C16": 1.7367,
+      "c107_D_ms": 13.6014,
+      "c107_verify_wall_ms": 30.633000000000003,
+      "rows": [
+        {
+          "name": "measured_chain_jp_capital",
+          "mean": 1.8095238095238095,
+          "cycle_budget_ms": 9.047619047619047,
+          "tps_at_c107_cycle": 40.90761510326374,
+          "excess_ms": 35.18678095238096
+        },
+        {
+          "name": "B1_oracle_weighted_5prompts",
+          "mean": 2.435185185185185,
+          "cycle_budget_ms": 12.175925925925926,
+          "tps_at_c107_cycle": 55.05184167040098,
+          "excess_ms": 32.05847407407408
+        },
+        {
+          "name": "galaxy_sampling",
+          "mean": 5.37,
+          "cycle_budget_ms": 26.85,
+          "tps_at_c107_cycle": 121.39873039986979,
+          "excess_ms": 17.3844
+        },
+        {
+          "name": "galaxy_greedy",
+          "mean": 6.46,
+          "cycle_budget_ms": 32.3,
+          "tps_at_c107_cycle": 146.04018591865153,
+          "excess_ms": 11.934400000000004
+        }
+      ],
+      "d_lane_gap": {
+        "oracle_budget_ms": 12.175925925925926,
+        "verify_wall_c107_ms": 30.633000000000003,
+        "d_with_c107_verify": -18.45707407407408,
+        "verify_at_69gbs_est_ms": 20.97704149068323,
+        "note": "even with D=0 and the c110 69GB/s op-sum estimate (20.977 ms), cycle > 12.18 ms budget for oracle mean; D alone (13.60 ms) exceeds the whole budget"
+      }
+    }
+  },
+  "B2": {
+    "go_condition": "correctness + measured cycle <= 5 ms * measured mean",
+    "verdict": "NO-GO with current measurements",
+    "oracle_cycle_budget_ms": 12.175925925925926,
+    "c107_cycle_ms": 44.2344,
+    "oracle_excess_ms": 32.05847407407408,
+    "tree34_cycle_budget_ms": 11.481481481481481,
+    "tree34_excess_ms": 32.75291851851852,
+    "galaxy_greedy_budget_ms": 32.3,
+    "galaxy_greedy_excess_ms": 11.934400000000004,
+    "verify_wall_c107_ms": 30.633000000000003,
+    "note": "c107 reference cycle is not a c111 measurement; c111 A2 was not executed"
+  },
+  "B": {
+    "B0": {
+      "status": "DONE",
+      "prompts": {
+        "jp_capital": {
+          "tag": "c111-b0-jp_capital",
+          "response_sha256": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+          "eval_ms_per_token": 117.50766233766234,
+          "common_acc_tokens": 34,
+          "common_gen_tokens": 630,
+          "common_acc_drafts": 19,
+          "common_gen_drafts": 42,
+          "common_mean_len": 1.81,
+          "record_lines": 84
+        },
+        "en_capital": {
+          "tag": "c111-b0-en_capital",
+          "response_sha256": "ce08cf83d47924ca0e5efead3c6e3a2ada1fbde0e7456632b0e2022ce9e34671",
+          "eval_ms_per_token": 103.77033333333334,
+          "common_acc_tokens": 32,
+          "common_gen_tokens": 405,
+          "common_acc_drafts": 14,
+          "common_gen_drafts": 27,
+          "common_mean_len": 2.19,
+          "record_lines": 54
+        },
+        "math": {
+          "tag": "c111-b0-math",
+          "response_sha256": "a01837bb095f79fa19185146528e7e60497f5b2c88149a1de2f52949797d197c",
+          "eval_ms_per_token": 66.79180722891567,
+          "common_acc_tokens": 58,
+          "common_gen_tokens": 360,
+          "common_acc_drafts": 19,
+          "common_gen_drafts": 24,
+          "common_mean_len": 3.42,
+          "record_lines": 48
+        },
+        "en_free": {
+          "tag": "c111-b0-en_free",
+          "response_sha256": "941bebeda2e8d01a94de95ee4147caf469a7094bbc73e52fbb4431e7d19d45f7",
+          "eval_ms_per_token": 34.51390625,
+          "common_acc_tokens": 55,
+          "common_gen_tokens": 1038,
+          "common_acc_drafts": 30,
+          "common_gen_drafts": 72,
+          "common_mean_len": 1.76,
+          "record_lines": 144
+        },
+        "jp_short": {
+          "tag": "c111-b0-jp_short",
+          "response_sha256": "f91266be9a94ba483c245a2343251051a007f0bb0ab62bb835e30ce4a8aeb4f3",
+          "eval_ms_per_token": 31.195670103092784,
+          "common_acc_tokens": 45,
+          "common_gen_tokens": 765,
+          "common_acc_drafts": 25,
+          "common_gen_drafts": 51,
+          "common_mean_len": 1.88,
+          "record_lines": 102
+        }
+      },
+      "record": "logs/c111-b0-<prompt>/record.jsonl",
+      "diagnostic_build": "c111 build, GGML_C111_RECORD_PATH env set; q6 cap env unset (baseline)"
+    },
+    "B1": {
+      "cycles": 216,
+      "generated_tokens": 440,
+      "chain_acc_sum": 224,
+      "oracle_acc_sum": 310,
+      "chain_mean": 2.037037037037037,
+      "oracle_mean": 2.435185185185185,
+      "trees": {
+        "16": {
+          "acc_sum": 268,
+          "mean": 2.2407407407407405
+        },
+        "32": {
+          "acc_sum": 280,
+          "mean": 2.2962962962962963
+        },
+        "34": {
+          "acc_sum": 280,
+          "mean": 2.2962962962962963
+        },
+        "35": {
+          "acc_sum": 280,
+          "mean": 2.2962962962962963
+        },
+        "64": {
+          "acc_sum": 295,
+          "mean": 2.3657407407407405
+        }
+      },
+      "per_prompt": {
+        "jp_capital": {
+          "cycles": 42,
+          "chain_mean": 1.8095238095238095,
+          "oracle_mean": 2.238095238095238,
+          "tree16_mean": 2.0,
+          "tree34_mean": 2.119047619047619,
+          "tree64_mean": 2.2142857142857144
+        },
+        "en_capital": {
+          "cycles": 27,
+          "chain_mean": 2.185185185185185,
+          "oracle_mean": 2.2962962962962963,
+          "tree16_mean": 2.2222222222222223,
+          "tree34_mean": 2.2592592592592595,
+          "tree64_mean": 2.2592592592592595
+        },
+        "math": {
+          "cycles": 24,
+          "chain_mean": 3.4166666666666665,
+          "oracle_mean": 3.75,
+          "tree16_mean": 3.4583333333333335,
+          "tree34_mean": 3.5,
+          "tree64_mean": 3.5833333333333335
+        },
+        "en_free": {
+          "cycles": 72,
+          "chain_mean": 1.7638888888888888,
+          "oracle_mean": 2.166666666666667,
+          "tree16_mean": 1.9583333333333335,
+          "tree34_mean": 2.0,
+          "tree64_mean": 2.083333333333333
+        },
+        "jp_short": {
+          "cycles": 51,
+          "chain_mean": 1.8823529411764706,
+          "oracle_mean": 2.431372549019608,
+          "tree16_mean": 2.2745098039215685,
+          "tree34_mean": 2.313725490196078,
+          "tree64_mean": 2.372549019607843
+        }
+      },
+      "survival": {
+        "chain": [
+          107,
+          53,
+          24,
+          15,
+          11,
+          8,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle": [
+          126,
+          73,
+          38,
+          24,
+          22,
+          12,
+          8,
+          5,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tree16": [
+          121,
+          68,
+          30,
+          20,
+          14,
+          8,
+          4,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tree34": [
+          122,
+          69,
+          33,
+          22,
+          17,
+          9,
+          5,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tree64": [
+          124,
+          72,
+          34,
+          23,
+          20,
+          11,
+          6,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "censored_depth_counts": {
+        "1": 0,
+        "2": 4,
+        "3": 8,
+        "4": 9,
+        "5": 12,
+        "6": 14,
+        "7": 18,
+        "8": 21,
+        "9": 23,
+        "10": 26,
+        "11": 28,
+        "12": 31,
+        "13": 33,
+        "14": 35,
+        "15": 39
+      },
+      "jp_capital_censored_excluded_mean": {
+        "chain": 1.823175198784955,
+        "tree34": 2.1440565532028946,
+        "oracle": 2.2716206557669976
+      }
+    }
+  }
+}

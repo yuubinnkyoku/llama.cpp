@@ -1,0 +1,895 @@
+                                                           DFlash: Block Diffusion for Flash Speculative Decoding
+
+
+                                                                               Jian Chen 1 Yesheng Liang 1 Zhijian Liu 1
+                                                                                        https://dflash.z-lab.ai
+
+
+                                                                 Abstract                                   remains dominated by a sequential, token-by-token genera-
+                                                                                                            tion process, where each output depends on the full preced-
+                                              Autoregressive large language models (LLMs)
+arXiv:2602.06036v2 [cs.CL] 28 May 2026
+
+
+
+
+                                                                                                            ing context. This inherent seriality creates a major perfor-
+                                              deliver strong performance but require inher-                 mance bottleneck: inference is slow, memory-bound, and
+                                              ently sequential decoding, leading to high infer-             fails to fully utilize modern GPUs. With the recent emer-
+                                              ence latency and poor GPU utilization. Specu-                 gence of long Chain-of-Thought (CoT) reasoning models
+                                              lative decoding mitigates this bottleneck by us-              (OpenAI et al., 2024; Guo et al., 2025), this bottleneck has
+                                              ing a fast draft model whose outputs are verified             become increasingly critical, as prolonged inference times
+                                              in parallel by the target LLM. However, exist-                now dominate the generation process.
+                                              ing methods still rely on autoregressive drafting,
+                                              which remains sequential and constrains practi-               Speculative decoding (Leviathan et al., 2023; Li et al.,
+                                              cal speedups. Diffusion LLMs offer a promising                2025c; 2024; 2025b; Cai et al., 2024) has emerged as a
+                                              alternative by enabling parallel generation, but              primary solution to this bottleneck. This paradigm employs
+                                              current diffusion models typically underperform               a lightweight draft model to speculate a sequence of future
+                                              compared with autoregressive models. In this pa-              tokens, which are then verified in parallel by the large target
+                                              per, we introduce DFlash, a speculative decoding              model. While this approach achieves lossless acceleration
+                                              framework that employs a lightweight block dif-               and has been widely integrated into production frameworks,
+                                              fusion model for parallel drafting. We show that              state-of-the-art methods like EAGLE-3 (Li et al., 2025b)
+                                              speculative decoding provides a natural and effec-            still rely on autoregressive drafting. This serial drafting
+                                              tive setting for diffusion models. By generating              process is not only inherently inefficient but also susceptible
+                                              draft tokens in a single forward pass, DFlash en-             to error accumulation, which effectively caps achievable
+                                              ables efficient drafting, and by conditioning the             speedups at approximately 2−3×.
+                                              draft model on context features extracted from the            Recently, Diffusion LLMs (dLLMs) (Nie et al., 2025) offer
+                                              target model, it achieves high-quality drafts with            a promising alternative to autoregressive LLMs by enabling
+                                              higher acceptance rates. Experiments show that                parallel text generation and bidirectional context modeling.
+                                              DFlash achieves over 6× lossless acceleration                 Block diffusion models (Arriola et al., 2025; Cheng et al.,
+                                              across a range of models and tasks, delivering up             2025; Wu et al., 2025) can denoise a block of masked to-
+                                              to 2.5× higher speedup than the state-of-the-art              kens simultaneously. However, current open-source dLLMs
+                                              speculative decoding method EAGLE-3.                          typically underperform their autoregressive counterparts in
+                                              Links: Code (GitHub) | Models (Hugging Face)                  terms of generation quality. Furthermore, maintaining ac-
+                                                                                                            ceptable output quality often necessitates a high number of
+                                                                                                            denoising steps, which significantly diminishes their raw
+                                         1. Introduction                                                    inference speed (Qian et al., 2026).
+
+                                         Large language models (LLMs) have enabled a wide                   This landscape reveals a critical trade-off: autoregressive
+                                         range of powerful applications, including conversational           models deliver superior performance but suffer from sequen-
+                                         agents (Yang et al., 2025; Guo et al., 2025) and automated         tial latency, while diffusion models allow for fast, parallel
+                                         programming tools. Despite their success, LLM inference            generation but often at the cost of accuracy. A natural re-
+                                                                                                            search question follows: Can we combine the strengths
+                                            1
+                                              UC San Diego. Correspondence to: Zhijian Liu <zhijian@        of both paradigms while mitigating their respective weak-
+                                         ucsd.edu>.                                                         nesses? A compelling solution lies in leveraging diffusion
+                                                                                                            models for high-speed, parallel drafting, while relying on
+                                         Proceedings of the 43 rd International Conference on Machine
+                                         Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026       high-quality autoregressive models for verification to ensure
+                                         by the author(s).                                                  the final output remains lossless.
+
+                                                                                                        1
+                                                      DFlash : Block Diffusion for Flash Speculative Decoding
+
+                                                             6.08                                                                                                            Baseline
+                     6                                                            5.62                                                                5.51                   EAGLE-3
+                                       5.15                                                              5.14                                                                DFlash
+                     5                                                                                                        4.65
+       Speedup (×)
+
+
+
+                     4
+
+                     3                                                                                                                                                       2.75
+                                2.23                                                              2.17
+                                                      2.05                 2.05                                        1.93                                           1.90
+                     2                                                                                                                         1.81
+
+                         1.00                  1.00                 1.00                   1.00                 1.00                    1.00                   1.00
+                     1
+
+                     0
+                            8K                   h50
+                                                      0                E25                     val              MBP
+                                                                                                                       P                   nch                  Ben
+                                                                                                                                                                      ch
+                         GSM                  Mat                   AIM                     anE                                         eBe                  MT-
+                                                                                         Hum                                         Cod
+                                                                                                                               Live
+
+Figure 1. Speedup comparison between DFlash, EAGLE-3 against Autoregressive Decoding on Qwen3-8B (Yang et al., 2025) with the
+Transformers backend. Overall, DFlash achieves more than 2.5× higher speedup than EAGLE-3.
+
+
+However, utilizing diffusion for drafting is non-trivial, and                                        on Qwen3-8B (Yang et al., 2025), and is nearly 2.5× faster
+existing methods are either impractical or offer limited                                             than the state-of-the-art EAGLE-3 across most benchmarks.
+speedups. Methods such as DiffuSpec (Li et al., 2025a)                                               We believe DFlash represents a significant step forward
+and SpecDiff-2 (Sandler et al., 2025) utilize massive (e.g.,                                         in accelerating LLM inference and democratizing high-
+7B parameter) draft models. This significant memory foot-                                            performance AI.
+print is often prohibitively expensive for real-world serving.
+Furthermore, while these large drafters offer relatively high
+quality draft tokens and acceptance lengths, the high drafting                                       Conflict of Interest Disclosure. The authors declare no
+latency limits their practical speedups to a modest 3−4×. In                                         financial conflicts of interest related to this work. Research
+contrast, PARD (An et al., 2025) trains small autoregressive                                         support and compute resources are acknowledged in the
+models to mimic diffusion-style parallel generation, and                                             Acknowledgements section.
+then perform speculative decoding for target LLMs. How-
+ever, the resulting small models lack the modeling capacity                                          2. Related Work
+of the target LLMs, leading to limited acceptance lengths
+and a speedup ceiling of approximately 3×.                                                           2.1. Speculative Decoding
+
+Is there truly “no free lunch”? Can we build a diffusion                                             Speculative decoding accelerates LLM inference by mitigat-
+drafter that is both lightweight and highly accurate?                                                ing the sequential bottleneck of autoregressive generation.
+                                                                                                     Early methods (Leviathan et al., 2023) employ a smaller
+In this paper, we introduce DFlash, a speculative decoding                                           draft model to propose token sequences that are verified in
+framework that uses a lightweight block diffusion model                                              parallel by a larger target model. Medusa (Cai et al., 2024)
+to achieve both fast and high-quality drafting. Our key                                              eliminates the external draft model by augmenting the base
+insight is simple: the target knows best. As observed by                                             LLM with multiple prediction heads and using tree atten-
+Samragh et al. (2025), large autoregressive LLMs’ hidden                                             tion for parallel verification. The EAGLE series (Li et al.,
+features implicitly contain information about multiple future                                        2025c; 2024; 2025b) further improves speculative decoding
+tokens. DFlash utilizes these hidden features as context,                                            by exploiting feature-level context from the frozen target
+conditioning the draft model to predict future blocks of                                             model. EAGLE-1 predicts future hidden-state distributions
+tokens in parallel. In effect, the draft model becomes a                                             to boost acceptance rates, EAGLE-2 introduces adaptive
+diffusion adapter that efficiently leverages the deep context                                        drafting trees, and EAGLE-3 refines training objectives to
+features modeled by the large target model. Instead of                                               scale speedups.
+requiring a tiny draft model to reason from scratch, DFlash
+fuses the reasoning capabilities of the target model with the                                        Despite these advances, most existing methods rely on au-
+parallel generation speed of a small diffusion drafter.                                              toregressive drafting, which remains inherently sequential,
+                                                                                                     limiting their speedups.
+We evaluate DFlash across a wide range of models and
+benchmarks, and demonstrate its practical benefits under re-                                         2.2. Diffusion Language Models
+alistic serving setups using SGLang (Zheng et al., 2024). As
+shown in Figure 1, DFlash achieves up to a 6.1× speedup                                              Diffusion large language models (dLLMs) offer an alter-
+                                                                                                     native to autoregressive generation by predicting masked
+
+                                                                                               2
+                                   DFlash : Block Diffusion for Flash Speculative Decoding
+
+tokens in parallel. LLaDA (Nie et al., 2025) was the first             latency is
+to scale dLLMs to billions of parameters, achieving per-                                          Tdraft + Tverify
+                                                                                                 L=                ,              (1)
+formance comparable to LLaMA-3.1-8B (Grattafiori et al.,                                                 τ
+2024). However, fully parallel diffusion models suffer from           where Tdraft is the time spent generating draft tokens, Tverify
+fixed-length generation and lack efficient KV cache support.          is the cost of verification, and τ ∈ [1, γ + 1] is the expected
+Block diffusion models (Arriola et al., 2025) address these           number of accepted tokens per cycle, including the bonus
+issues by denoising sequences block-by-block, blending                token produced by the target model. Let Ltarget denote the au-
+parallelism with autoregressive structure. Building on this           toregressive per-token latency of Mt ; the resulting speedup
+idea, Fast-dLLM v2 (Wu et al., 2025) and SDAR (Cheng                  is η = Ltarget /L.
+et al., 2025) adapt pre-trained autoregressive LLMs into
+                                                                      This expression makes the trade-off explicit: speedup im-
+block-diffusion variants, enabling parallel generation while
+                                                                      proves either by increasing the expected acceptance length
+preserving generation quality on specific tasks. Neverthe-
+                                                                      τ or by reducing the drafting overhead Tdraft .
+less, existing dLLMs generally underperform state-of-the-
+art autoregressive models and often require many denoising
+steps, which limits their practical inference speed.                   3.2. Autoregressive vs. Diffusion Drafting
+                                                                      Autoregressive drafters generate tokens sequentially, in-
+2.3. Diffusion-based Speculative Decoding                             curring a drafting cost
+Recent work explores using diffusion models as drafters                                            Tdraft = γ · tstep ,               (2)
+within speculative decoding. TiDAR (Liu et al., 2025)
+jointly trains diffusion and autoregressive objectives, en-           where tstep is the latency of a single forward pass. Drafting
+abling parallel “thinking” via diffusion and sequential “talk-        costs therefore grow linearly with the speculation budget γ.
+ing” via autoregressive decoding, though final generation
+                                                                      To keep latency manageable, autoregressive drafters are
+quality is not yet lossless.
+                                                                      constrained to very shallow architectures (e.g., a single
+Other approaches repurpose autoregressive models for                  transformer layer in EAGLE-3). This severely limits the
+diffusion-style drafting. Samragh et al. (2025) observe that          draft quality: while increasing γ increases drafting cost,
+autoregressive LLMs implicitly encode future-token infor-             acceptance length τ quickly saturates due to limited model
+mation and train a LoRA adapter to enable parallel drafting,          capacity. In practice, this imbalance restricts achievable
+while retaining the base model for verification.                      speedups.
+DiffuSpec (Li et al., 2025a) and SpecDiff-2 (Sandler et al.,           Diffusion drafters generate all γ tokens in parallel within a
+2025) employ large pre-trained dLLMs as speculative                    single forward pass, yielding
+drafters, with inference-time search or train–test alignment
+to improve acceptance. However, these approaches rely on                                            Tdraft = tparallel ,              (3)
+massive drafters (e.g., 7B parameters), incurring substantial         where tparallel denotes the latency of block generation. Mod-
+memory and latency overhead. While they achieve long                  ern GPUs execute such parallel operations far more effi-
+acceptance lengths, the high drafting cost often offsets the          ciently than multiple sequential passes, making tparallel ≪
+practical speedups in real-world serving scenarios.                   γ · tstep for models of comparable size. For moderate block
+                                                                      sizes, Tdraft is therefore largely insensitive to γ.
+3. Preliminaries
+This section formalizes the speedup mechanism of specula-                                    EAGLE-3                DFlash (3)
+                                                                                    20
+                                                                     Latency (ms)
+
+
+
+
+tive decoding and clarifies the efficiency trade-offs between                                DFlash (1)             DFlash (5)
+autoregressive and diffusion-based drafting. Our analysis
+highlights why diffusion drafters are uniquely positioned to                        10
+achieve both low drafting latency and high acceptance rates.
+
+3.1. Speculative Decoding Speedup                                                   0
+                                                                                         4                   8                   16
+Speculative decoding accelerates inference of a target model                                       Number of Draft Tokens
+Mt using a smaller draft model Md . In each decoding                  Figure 3. Draft cost of 1, 3, 5-layer DFlash and 1-layer EAGLE-3.
+cycle, the draft model proposes γ tokens, which are verified
+in parallel by the target model.
+                                                                      This parallelism fundamentally changes the design space.
+Following Sadhukhan et al. (2025), the average per-token
+                                                                      Because drafting cost no longer scales with the number
+
+                                                                 3
+                                                DFlash : Block Diffusion for Flash Speculative Decoding
+
+         “Diffusion is good”
+
+                                                       KV Cache
+                                                                                            Draft Layer 1
+            Target Model
+
+
+
+
+                                                                  Bidirectional Attention
+                        Target Embedding
+
+
+
+
+                                                                                                                                                  Target LM Head
+                                                                                                                     Draft Layer 2
+           for                                                                                                                                                         for
+         <mask>
+                                                                                                                                       ···                         speculative
+
+
+
+
+                                                                                            MLP
+         <mask>                                                                                                                                                     decoding
+         <mask>                                                                                                                                                      <eos>
+
+
+
+
+                                           Fused Target Context Feature                        Target Decode Token                   Mask Token
+
+
+Figure 2. DFlash Inference Design. Hidden context features extracted from the target model are fused and injected into each draft layer’s
+Key-Value cache to enable conditional speculation.
+
+
+of generated tokens, diffusion drafters can afford deeper,                                        token predictions, as also observed by Samragh et al. (2025).
+more expressive architectures without sacrificing latency.
+                                                                                                  In DFlash, given an input prompt, the target model first
+This increased capacity substantially improves draft quality
+                                                                                                  performs a standard prefill pass to generate the first token.
+and acceptance length. Empirically, a five-layer DFlash
+                                                                                                  During this pass, we extract hidden representations from a
+draft model generating 16 tokens achieves both lower la-
+                                                                                                  fixed set of layers uniformly sampled from shallow to deep.
+tency (Figure 3) and higher acceptance length than EAGLE-
+                                                                                                  These hidden states are concatenated and passed through a
+3 generating 8 tokens, placing DFlash on a more favorable
+                                                                                                  lightweight projection layer to fuse cross-layer information
+Pareto frontier between draft quality and drafting cost.
+                                                                                                  into a compact target context feature, which is then used to
+                                                                                                  condition the draft model.
+4. Method
+                                                                                                  Conditioning via KV injection enables acceptance scal-
+4.1. Inference                                                                                    ing. Existing methods such as EAGLE-3 also leverage
+                                                                                                  hidden features from the target model, but they fuse these
+The system design of DFlash is illustrated in Figure 2. In
+                                                                                                  features with the draft model’s token embeddings and feed
+this section, we explain the key design choices that allow
+                                                                                                  them only as inputs to the draft model. As the draft model
+DFlash to achieve high draft acceptance length using a very
+                                                                                                  depth increases, the information from target model becomes
+small and efficient draft model.
+                                                                                                  more and more diluted, resulting in diminishing gains in
+Context features from the target model. Prior work like                                           acceptance length when adding more draft layers.
+An et al. (2025) naively applied a small diffusion model as
+                                                                                                  DFlash adopts a fundamentally different strategy. We treat
+a speculative drafter, which leads to poor acceptance length
+                                                                                                  the fused target context feature as persistent contextual
+and limited speedups. To validate this, we train a five-layer
+                                                                                                  information and directly inject it into the Key and Value
+block diffusion draft model without any conditioning from
+                                                                                                  projections of every draft model layer. The projected fea-
+the target model and evaluate it on several math benchmarks.
+                                                                                                  tures are stored in the draft model’s KV cache and reused
+As the results shown in the Table 10, the resulting speedups
+                                                                                                  across drafting iterations. We provide more details about
+are modest, typically around 2–3×. This limitation stems
+                                                                                                  the KV injection mechanism in Section A.3. This design
+from the lack of rich contextual guidance: without access to
+                                                                                                  provides strong and consistent conditioning throughout the
+the internal representations of the target model, the diffusion
+                                                                                                  draft model, enabling acceptance length to scale effectively
+drafter must effectively predict future tokens from scratch.
+                                                                                                  with the number of draft layers. We analyze this behavior in
+In contrast, the hidden representations of large autore-                                          more detail in Section 5.5.2.
+gressive target models encode substantially more infor-
+                                                                                                  Parallel diffusion drafting.     Another key contributor
+mation than token-level logits. These features cap-
+                                                                                                  to DFlash’s speed is its low drafting latency. Autoregres-
+ture long-range dependencies and task-specific semantics,
+                                                                                                  sive draft models must perform multiple sequential forward
+and—crucially—implicitly encode information about future
+
+                                                                                              4
+                                                        DFlash : Block Diffusion for Flash Speculative Decoding
+
+  From Target Model                                         Mask Blocks                             Random sampling of masked blocks. In standard block
+                                                                                                    diffusion training, the response is uniformly divided into
+                                                                                                    blocks and random positions within each block are masked,
+                                                                                                    with the model trained to denoise the masked tokens.
+                                                                                                    DFlash instead tailors block construction to the specula-
+                                                                                                    tive decoding setting. We randomly sample anchor tokens
+                                   ···                                                              from the response, use each anchor as the first position of a
+                                                                                                    block, and mask the remaining positions. The draft model is
+                                                                                                    trained to predict the next block size − 1 tokens in parallel.
+                                                                                                    This directly matches inference-time behavior, where the
+                                                                                                    draft model always conditions on a clean token produced by
+                                                                                                    the target model (i.e., the bonus token from the previous ver-
+ p1   p2   p3     p4    r1   r2          r1   <m> <m> <m>   r2   <m> <m> <m> r3   <m> <m> <m>       ification step). Randomizing anchor positions also exposes
+                                                                          Invisible Token
+                                                                                                    the draft model to more diverse target context features, im-
+                Target Context Feature   Mask Token     Clean Token
+                                                                                                    proving data efficiency and coverage. As shown in Table 13,
+Figure 4. DFlash training attention. The target model provides                                      this strategy substantially improves both acceptance length
+context features (blue) that condition the draft model. The input                                   and speedup.
+consists of clean prompt tokens p and clean response tokens r.
+Within each masked block, a subset of clean response tokens (yel-                                   During training, all blocks are concatenated into a single
+low) is randomly sampled as anchors, while mask tokens m (green)                                    sequence and processed jointly using a sparse attention mask
+mark positions for parallel prediction. Invisible tokens (white) de-                                as shown in Figure 4. Tokens attend bidirectionally within
+note the attention mask, which enforces causal consistency and                                      the same block and to the corresponding injected target
+prevents inter-block information leakage during training.
+                                                                                                    context features, while attention across different blocks is
+                                                                                                    disallowed. This design enables multiple draft blocks to
+                                                                                                    be trained efficiently within a single forward and backward
+passes to generate draft tokens or trees, which limits paral-                                       pass using Flex Attention (Dong et al., 2024).
+lelism and leads to inefficient GPU utilization. In contrast,
+DFlash predicts the next token block using a block-level                                            Efficient long-context training. Training speculative draft
+diffusion process. All masked positions within a block are                                          models on long contexts is challenging for methods such
+decoded in parallel in a single forward pass. Compared to                                           as EAGLE-3 due to their costly training-time test. DFlash
+autoregressive drafting, this block-wise parallel generation                                        achieves efficient long-context training by fixing the number
+substantially reduces drafting latency and achieves signifi-                                        of masked blocks per sequence and randomly sampling
+cantly higher hardware utilization, even when using deeper                                          anchor positions for each sequence at every epoch. This
+draft models.                                                                                       strategy provides effective data augmentation while keeping
+                                                                                                    training cost bounded.
+Overall, DFlash combines diffusion-based parallel drafting
+with tightly coupled conditioning from the target model,                                            Loss weighting for faster convergence. In speculative
+enabling high-quality drafting with substantially reduced                                           decoding, not all tokens are equal. Errors at early positions
+drafting latency.                                                                                   within a draft block invalidate all subsequent tokens. This
+                                                                                                    makes early predictions disproportionately important for
+4.2. Training                                                                                       acceptance length. We reflect this asymmetry by weighting
+                                                                                                    the cross-entropy loss to emphasize earlier token positions
+DFlash draft models are trained to align block-level diffu-                                         during training.
+sion predictions with the outputs of a frozen autoregressive
+target model. Rather than directly adopting standard block                                          Specifically, for a token at position k within a block, we
+diffusion training (Arriola et al., 2025), we introduce several                                     apply an exponentially decaying weight
+key modifications that improve training efficiency, scala-                                                                       
+                                                                                                                                    k−1
+                                                                                                                                           
+bility, and alignment with the inference-time speculative                                                              wk = exp −            ,              (4)
+                                                                                                                                       γ
+decoding behavior.
+                                                                                                    where γ controls the decay rate. This weighting prioritizes
+KV injection. Following the inference pipeline, given a
+                                                                                                    early positions, accelerating convergence and yielding a
+sequence consisting of a prompt and its response, we first
+                                                                                                    higher acceptance length than uniform weighting (Figure 5).
+pass the entire clean sequence through the target model to
+extract and fuse the hidden features for all tokens. The                                            Shared embedding and LM head. To improve train-
+hidden features are then injected into the draft model as Key                                       ing efficiency, the draft model shares the token embedding
+and Value projections, as illustrated in Figure 4.                                                  layer and language modeling head with the target model
+
+                                                                                                5
+                                       DFlash : Block Diffusion for Flash Speculative Decoding
+
+Table 1. Decoding speedup over baseline and average acceptance length (τ ) on Qwen3 models with thinking mode disabled and a
+maximum of 2048 generated tokens. Parenthesized values indicate the draft tree size for EAGLE-3 and the diffusion block size for DFlash.
+
+                                          M ATH                                     C ODE                        C HAT
+  Model    Method
+                            GSM8K       MATH-500      AIME25       HumanEval       MBPP            LCB         MT-Bench          Avg.
+     Temperature = 0     Speedup   τ   Speedup   τ   Speedup   τ   Speedup   τ   Speedup    τ   Speedup   τ   Speedup    τ   Speedup    τ
+       EAGLE-3 (16)       1.99× 3.30 1.83× 3.08 1.79× 3.05         1.84× 3.05 1.78× 2.95 1.73× 2.91           1.74× 3.02     1.81× 3.05
+ Q3-4B EAGLE-3 (60)       2.27× 3.77 2.10× 3.52 2.13× 3.51         2.12× 3.47 2.02× 3.38 1.90× 3.22           2.04× 3.49     2.08× 3.48
+       DFlash (16)        5.15× 6.53 6.09× 7.84 5.68× 7.27         5.21× 6.64 4.78× 6.09 5.41× 7.09           2.85× 4.35     4.91× 6.54
+       EAGLE-3 (16)       1.94× 3.23 1.81× 3.02 1.79× 3.00         1.89× 3.17 1.69× 2.82 1.57× 2.65           1.63× 2.83     1.76× 2.96
+ Q3-8B EAGLE-3 (60)       2.23× 3.71 2.05× 3.49 2.05× 3.44         2.17× 3.65 1.93× 3.25 1.81× 3.03           1.90× 3.26     2.02× 3.40
+       DFlash (16)        5.15× 6.54 6.08× 7.87 5.62× 7.08         5.14× 6.50 4.65× 5.95 5.51× 7.27           2.75× 4.24     4.86× 6.49
+     Temperature = 1     Speedup   τ   Speedup   τ   Speedup   τ   Speedup   τ   Speedup    τ   Speedup   τ   Speedup    τ   Speedup    τ
+       EAGLE-3 (16)       1.89× 3.22 1.75× 2.99 1.64× 2.79         1.74× 3.01 1.69× 2.89 1.63× 2.77           1.70× 2.95     1.72× 2.95
+ Q3-4B EAGLE-3 (60)       2.12× 3.68 1.97× 3.44 1.83× 3.20         1.94× 3.39 1.92× 3.33 1.82× 3.14           1.91× 3.36     1.93× 3.36
+       DFlash (16)        4.71× 6.00 5.09× 6.67 3.73× 4.92         4.74× 6.04 4.42× 5.66 4.90× 6.50           2.67× 4.07     4.24× 5.69
+       EAGLE-3 (16)       1.87× 3.12 1.73× 2.91 1.63× 2.74         1.75× 3.05 1.64× 2.74 1.56× 2.57           1.58× 2.70     1.68× 2.83
+ Q3-8B EAGLE-3 (60)       2.07× 3.59 1.94× 3.38 1.84× 3.18         2.05× 3.54 1.85× 3.16 1.72× 2.92           1.70× 3.05     1.88× 3.26
+       DFlash (16)        4.67× 5.98 4.84× 6.40 3.57× 4.73         4.32× 5.52 4.04× 5.21 4.93× 6.69           2.47× 3.80     4.03× 5.48
+
+
+
+and keeps them frozen during training. Only the draft Trans-           More training details are presented in Section A.1.
+former layers are updated. This design reduces the number
+                                                                       Baselines. We compare DFlash with the vanilla autore-
+of trainable parameters and encourages the draft model to
+                                                                       gressive decoding (baseline) and state-of-the-art speculative
+function as a lightweight diffusion adapter tightly aligned
+                                                                       decoding method EAGLE-3 (Li et al., 2025b). We did not
+with the target model’s representation space.
+                                                                       include comparisons with other dLLM-based speculative
+                                                                       decoding methods (Liu et al., 2025; Samragh et al., 2025;
+5. Experiments                                                         Li et al., 2025a; Sandler et al., 2025) due to lack of open-
+                                                                       source implementation. For comparisons with EAGLE-3
+Models and Evaluations. We conduct experiments on
+                                                                       on Qwen3 models (Section 5.1), we use the checkpoints
+LLaMA-3.1 Instruct (8B) and Qwen3 (4B, 8B, Coder-30B-
+                                                                       released by AngelSlim (Tencent, 2025); for LLaMA-3.1-
+A3B-Instruct) pre-trained models. We evaluate tasks in
+                                                                       Instruct (Section 5.5.1), we use the official checkpoint re-
+three categories: Math: GSM8K (Cobbe et al., 2021),
+                                                                       leased by EAGLE-3 team.
+MATH (Lightman et al., 2023), and AIME25 (MAA, 2025);
+Code: HumanEval (Chen, 2021), MBPP (Austin et al.,
+2021), and LiveCodeBench (Jain et al., 2024); Chat: MT-                5.1. Instruct Models
+Bench (Zheng et al., 2023) and Alpaca (Taori et al., 2023).            In this section, we evaluate DFlash against EAGLE-3 on
+For each task, we assess the performance of the draft models           Qwen3 models with thinking mode disabled, using the
+using average acceptance length (τ ) and end-to-end decod-             Transformers backend. For EAGLE-3, we consider two
+ing speedup over the autoregressive baseline. We conduct               settings: a tree size of 16, which matches DFlash with block
+all experiments on NVIDIA H200 GPUs unless otherwise                   size 16 for a fair drafting-budget comparison, and a tree size
+specified.                                                             of 60, as used in the EAGLE-3 paper to maximize accep-
+Datasets. To provide a diverse set of training data, we                tance length with higher verification cost. In both cases, the
+collect a mixture of around 800K samples from NVIDIA                   draft steps and top-k are set to 7 and 10, respectively.
+Nemotron Post-Training Dataset V2 (Nathawani et al., 2025)             As shown in Table 1, DFlash consistently outperforms
+and CodeAlpaca (Chaudhary, 2023). Instead of directly                  EAGLE-3 across all tasks and settings. Under greedy decod-
+using the original dataset, we construct our training set with         ing (temperature = 0), DFlash achieves an average speedup
+the responses generated by the target model for better target          of 4.9× over the autoregressive baseline, corresponding
+alignment.                                                             to a 2.4× improvement over EAGLE-3 (16). Under non-
+Implementation. For DFlash draft models, we set the                    greedy sampling (temperature = 1), DFlash maintains a
+number of layers to 5 (8 for Qwen3 Coder) and use a block              4.1× speedup over baseline and a 2.2× improvement over
+size of 16 (10 for LLaMA 3.1). The target hidden features              EAGLE-3. Notably, DFlash also surpasses EAGLE-3 with
+are extracted from 5 layers uniformly selected between the             tree size 60, achieving higher acceptance length while incur-
+second layer and the third-to-last layer of the target model.          ring substantially lower verification overhead. These results
+
+
+                                                                   6
+                                     DFlash : Block Diffusion for Flash Speculative Decoding
+
+demonstrate the effectiveness and efficiency of diffusion-              Table 3. Throughput (tok/s), speedup over baseline, and average
+                                                                        acceptance length τ on SGLang (FA4 backend).
+based drafting in DFlash.
+                                                                                                          Concurrency
+5.2. Reasoning Models                                                     Task      Method                                     Avg. τ
+                                                                                                1     4       8    16    32
+In this section, we evaluate DFlash for Qwen3 models with                 Qwen3-4B
+thinking mode enabled using Transformers. The draft mod-                            Baseline 316 1145 2201 4100 7136             –
+els are trained on target-model outputs with reasoning traces.            Math500          1531 4943 9066 14477 20417
+                                                                                    DFlash 4.8× 4.3× 4.1× 3.5× 2.9× 8.01
+As shown in Table 2, DFlash maintains the high acceptance
+length, achieving speedups of roughly 4.5× and 3.9× over                         Baseline 312 1162 2217 4184 7143    –
+                                                                          Human-
+the baseline. This efficiency gain is particularly valuable for           Eval            1247 4147 6997 11234 15703
+                                                                                 DFlash 4.0× 3.6× 3.2× 2.7× 2.2× 6.63
+the practical deployment of reasoning models, given their
+prolonged generation time.                                                Qwen3-8B
+                                                                                    Baseline 230 861 1666 3133 5694              –
+Table 2. Decoding speedup over baseline and average acceptance            Math500          1175 3884 7485 12268 16076
+length (τ ) with thinking mode enabled.                                             DFlash 5.1× 4.5× 4.5× 3.9× 2.8× 8.01
+
+                     GPQA          MATH-500          AIME25                      Baseline 229 868 1649 3253 5462   –
+  Model Temp.                                                             Human-
+                 Speedup    τ     Speedup    τ     Speedup    τ           Eval            955 3092 6010 9919 13116
+                                                                                 DFlash 4.2× 3.6× 3.6× 3.0× 2.4× 6.50
+            0     4.23×    5.23   4.59×     5.74   4.39×     5.54
+  Q3-4B     1     3.67×    4.55   3.93×     4.89   3.64×     4.68         Qwen3-Coder-30B-A3B
+            0     4.17×    5.17   4.64×     5.82   4.51×     5.74                Baseline 229 686 1068 1681 2713                 –
+  Q3-8B     1     3.75×    4.65   4.03×     5.06   3.70×     4.69         Human-
+                                                                          Eval            802 2078 3442 5429 8314
+                                                                                 DFlash 3.5× 3.0× 3.2× 3.2× 3.1×                8.09
+
+                                                                                    Baseline 220 681 1112 1733 2823              –
+5.3. Performance on Serving Frameworks
+                                                                          LCB               569 1621 2554 4160 6401
+                                                                                    DFlash 2.6× 2.4× 2.3× 2.4× 2.3×             6.42
+In this section, we evaluate the performance of DFlash on
+the popular open-source inference framework SGLang us-                              Baseline 228 682 1057 1697 2735              –
+ing Qwen3-4B, Qwen3-8B, and Qwen3-Coder-30B-A3B-                          MBPP              720 2052 3360 5522 8538
+                                                                                    DFlash 3.2× 3.0× 3.2× 3.3× 3.1×             7.23
+Instruct. All experiments are conducted on a single B200
+GPU with the FlashAttention-4 (FA4) backend. We en-
+able Spec-v2 scheduling overlap to maximize achievable
+throughput.                                                             This demonstrates that the extracted target features remain
+                                                                        representative at long contexts and the draft model can learn
+As shown in Table 3, DFlash consistently provides speedups
+                                                                        the longer-range patterns with lightweight adaptation.
+across all three models over concurrency levels ranging
+from 1 to 32, achieving up to a 5.1× speedup on Qwen3-
+                                                                        5.5. Ablation Study
+8B. These results demonstrate the practical value of DFlash
+in real-world serving scenarios, where it can substantially             In this section, we ablate the impact of training data and
+reduce serving cost.                                                    several key design choices of the DFlash draft model. Un-
+We report additional DFlash speedup results for more mod-               less otherwise specified, all ablation models are trained on
+els and for vLLM (Kwon et al., 2023) in Section A.4.                    100K samples randomly drawn from the full data mixture.
+                                                                        All experiments are conducted on a single H200 GPU with
+                                                                        greedy decoding, except those evaluated on SGLang.
+5.4. Long Context Adaptation
+In this section, we show that the base DFLash draft models              5.5.1. T RAINING DATA
+trained on 4K context can adapt to longer context with
+                                                                        We compare DFlash against EAGLE-3 on LLaMA-3.1-
+minimal fine-tuning. We fine-tune the base Qwen3.5-27B
+                                                                        8B-Instruct. DFlash is trained on UltraChat (Ding et al.,
+draft model with 1.6K samples from LongAlign-10K (Bai
+                                                                        2023) and ShareGPT, using the exactly same training data
+et al., 2024a) for 3 epochs and test the performance on
+                                                                        as EAGLE-3, and is evaluated against the official EAGLE-3
+several datasets from LongBench (Bai et al., 2024b).
+                                                                        checkpoints. The DFlash draft model uses a block size of
+As shown in Table 4, the base DFlash draft model degrades               10, with other configurations matching those of the DFlash
+as context length grows beyond 4K, while the fine-tuned                 Qwen3-8B draft model. All experiments are conducted us-
+model maintains or even improves the acceptance length.                 ing SGLang with Spec-v1 (without scheduling overlap), as
+
+                                                                    7
+                                            DFlash : Block Diffusion for Flash Speculative Decoding
+
+Table 4. Acceptance length of the base Qwen3.5-27B DFlash                       Table 6. 5-layer draft model has the best average speedup. All
+drafter (Base) and the drafter fine-tuned for long context (Long)               DFlash draft models are trained with block size 16 and hidden
+across various context lengths on LongBench.                                    features extracted from 5 layers of the target model.
+
+                 hotpotqa                 qasper             gov report                          Math500          HumanEval           MT-Bench
+   Context                                                                          Setting
+              Base    Long          Base        Long        Base   Long                       Speedup     τ     Speedup      τ       Speedup     τ
+     1K       4.91       4.99        5.27       5.38        4.53   4.53                 3-L     4.69×    5.64     3.90×     4.61     2.38×      3.18
+                                                                                        5-L     4.71×    5.99     3.96×     4.94     2.35×      3.37
+     2K       4.97       5.06        5.50       5.67        4.35   4.38                 8-L     4.64×    6.33     3.96×     5.29     2.23×      3.50
+     4K       4.91       5.41        5.17       5.80        3.93   4.25
+     8K       4.46       5.76        4.17       5.62        3.32   4.04         higher acceptance lengths, but they also incur higher draft-
+     16K      3.61       6.05        3.57       6.00        2.67   3.81         ing latency. As a result, the optimal number of layers de-
+     32K        –         –           –            –        2.09   3.56         pends on the deployment setting. As shown in Table 6,
+                                                                                while the 8-layer draft model achieves longer acceptance
+Table 5. Speedup over baseline and average acceptance length
+                                                                                lengths, the 5-layer model attains higher overall speedup
+τ for LLaMA-3.1-8B-Instruct on SGLang (Flashinfer backend,                      due to a better balance between drafting cost and quality.
+single B200 GPU). Baseline reports absolute throughput (TPS;
+tokens/s). EAGLE-3 uses 7 draft steps with top-k=10 and either                  5.5.3. N UMBER OF TARGET H IDDEN F EATURES
+10 or 60 draft tokens. DFlash uses block size 10.
+                                                                                Table 7. More hidden features from target model increases the
+                                    Concurrency                                 acceptance length. All DFlash draft models use 3 draft layers and
+ Method                                                            Avg. τ       are trained with block size 16.
+                     1          4           8          16    32
+ GSM8K                                                                                           Math500          HumanEval           MT-Bench
+                                                                                    Setting
+ Baseline (TPS) 249 923 1739                       3245     5349      –                       Speedup     τ     Speedup      τ       Speedup     τ
+ EAGLE-3 (10) 1.6× 1.5× 1.4×                       1.2×     1.0×    3.49              3-H       4.49×    5.38     3.80×     4.47     2.32×      3.07
+ EAGLE-3 (60) 1.9× 1.6× 1.3×                       0.9×     0.6×    4.55              5-H       4.69×    5.64     3.90×     4.61     2.38×      3.18
+ DFlash (10)    2.4× 2.2× 2.1×                     1.8×     1.6×    4.32
+ HumanEval                                                                      The number of target hidden features affects both accep-
+ Baseline (TPS) 245 922 1778                       3336     5854      –         tance length and end-to-end speedup. Extracting features
+ EAGLE-3 (10) 2.0× 1.9× 1.8×                       1.5×     1.2×    3.62        from more target layers provides richer semantic and future-
+ EAGLE-3 (60) 2.0× 1.7× 1.3×                       0.9×     0.6×    4.65        token information, improving draft quality. As shown in
+ DFlash (10)    2.8× 2.6× 2.5×                     2.1×     1.8×    4.91        Table 7, conditioning on five hidden features consistently
+ Alpaca                                                                         outperforms using three. However, this benefit comes at
+                                                                                higher training cost: in offline training, the storage required
+ Baseline (TPS) 245 906 1745                       3237     5434      –
+                                                                                to cache target hidden states increases linearly with the num-
+ EAGLE-3 (10) 1.5× 1.4× 1.4×                       1.1×     0.9×    3.11
+ EAGLE-3 (60) 1.8× 1.5× 1.2×                       0.8×     0.5×    4.07        ber of extracted features.
+ DFlash (10)    2.2× 2.0× 1.8×                     1.5×     1.4×    3.73
+                                                                                5.5.4. T RAINING -I NFERENCE T IME B LOCK S IZE
+                                                                                Table 8. Ablation study of training–inference block size (BS)
+Spec-v2 does not support tree-based drafting for EAGLE-3.                       mismatch. All draft models use 8 layers and 5 target hidden
+Evaluations are performed on a single B200 GPU.                                 features.
+
+As shown in Table 5, DFlash consistently outperforms                              Train Test Math500                HumanEval           MT-Bench
+EAGLE-3 across all tasks, concurrency levels, and EAGLE-                           BS BS Speedup τ                Speedup        τ     Speedup         τ
+3 tree-size configurations. This performance gap holds for
+                                                                                   b16    b16    4.64x     6.33     3.96x     5.29      2.23x        3.50
+math, code, and chat benchmarks, demonstrating the robust-                         b16     b8    3.87x     5.09     3.39x     4.44      2.12x        3.18
+ness and efficiency advantages of DFlash over autoregres-
+                                                                                   b8     b16    3.78x     5.02     3.24x     4.28      2.09x        3.09
+sive tree-based speculative decoding.                                              b8      b8    3.97x     5.21     3.53x     4.61      2.22x        3.29
+
+5.5.2. N UMBER OF D RAFT L AYERS
+                                                                                Block size is a critical design choice for the DFlash draft
+One advantage of DFlash is that acceptance length scales                        model. An equally important question is whether a pre-
+effectively with the depth of the draft model. However, this                    trained DFlash model can generalize from its training-time
+comes with a trade-off between drafting cost and draft qual-                    block size to different block sizes during inference. To study
+ity. Deeper draft models are more expressive and achieve                        this, we train two draft models with block sizes 8 and 16
+
+                                                                            8
+                                      DFlash : Block Diffusion for Flash Speculative Decoding
+
+on the same data and evaluate their inference-time scaling               on all tasks. This suggests that exposing every draft layer
+behavior, as shown in Table 8.                                           to target features through KV entries is more effective than
+                                                                         injecting target features only at the input layer.
+When training and inference block sizes match (8→8 and
+16→16), the block-size-16 model achieves substantially                   DFlash achieves acceptance length comparable to EAGLE-
+higher acceptance lengths on math and coding tasks. Accep-               3-5L, but obtains much higher speedup because block dif-
+tance histograms on Math500 reveal that the block-8 model                fusion drafts multiple tokens in parallel. Therefore, DFlash
+frequently fully accepts entire blocks (35.7%), suggesting               benefits from both stronger conditioning through KV injec-
+that block size 8 is often underutilized. In contrast, the               tion and faster parallel drafting.
+block-16 model exhibits a more spread-out acceptance dis-
+tribution with higher average acceptance length, indicating              6. Conclusion
+more effective use of larger blocks.
+                                                                         In this paper, we present DFlash, a diffusion-based specula-
+We further examine cross-block-size generalization at infer-
+                                                                         tive decoding framework that rethinks the role of diffusion
+ence time and observe a clear asymmetry. A model trained
+                                                                         language models in accelerating autoregressive LLM infer-
+with a larger block size generalizes well to smaller inference-
+                                                                         ence. By confining diffusion models to the drafting stage,
+time block sizes: using block size 8 with a model trained at
+                                                                         DFlash exploits their inherent parallelism while avoiding
+block size 16 yields acceptance lengths close to those of a
+                                                                         the quality degradation that has limited their standalone
+model trained and evaluated at block size 8. However, the
+                                                                         use. Conditioning the diffusion drafter on rich target-model
+reverse does not hold.
+                                                                         context enables high acceptance rates, allowing DFlash to
+Overall, DFlash models trained with larger block sizes gen-              significantly push inference speed beyond prior speculative
+eralize well to smaller inference-time block sizes. This                 decoding methods.
+property enables dynamic block-size scheduling during in-
+                                                                         Beyond empirical improvements, DFlash suggests a new
+ference to improve end-to-end efficiency. In practical serv-
+                                                                         development paradigm for diffusion LLMs. Rather than
+ing scenarios, large blocks can increase verification cost
+                                                                         competing with autoregressive models in end-to-end gen-
+under compute-bound settings (e.g., large batch sizes); re-
+                                                                         eration quality, diffusion models can serve as lightweight,
+ducing the block size in such cases can therefore yield better
+                                                                         specialized drafters optimized for fast and accurate block
+overall speedup. We leave adaptive block-size scheduling
+                                                                         prediction. This reframing permits aggressive reduction in
+to future work.
+                                                                         denoising steps to maximize parallelism, while speculative
+                                                                         verification provides a principled guarantee of output qual-
+5.5.5. KV I NJECTION VS . I NPUT F USION
+                                                                         ity. We hope DFlash establishes diffusion-based drafting as
+This ablation studies whether target features should be in-              a practical and scalable paradigm for speculative decoding,
+jected only once at the input layer, as in EAGLE-3 style                 advancing more efficient and accessible LLM deployment.
+input fusion, or injected into every draft layer as KV entries.
+We compare these two conditioning strategies under both                  Acknowledgements
+autoregressive drafting and block-diffusion drafting. Results
+are shown in Table 9.                                                    The authors would like to express their sincere gratitude to
+                                                                         David Wang for leading the fast and high-quality SGLang
+Table 9. Ablation of target-feature conditioning for Qwen3-4B            integration for DFlash, and to Richard Gong and other mem-
+with 5-layer draft models and draft block size 8. Each task column
+reports τ / speedup.                                                     bers of the Modal team for their strong engineering support.
+                                                                         Their efforts were truly instrumental in enabling the practi-
+Variant         Injection   GSM8K        HumanEval MT-Bench              cal, production-grade deployment of DFlash.
+ Autoregressive drafting                                                 We thank Qualcomm and Amazon for their support of this
+EAGLE-3-5L Input            4.2 / 2.1×   4.3 / 2.2×    3.1 / 1.4×        research. We also acknowledge Modal, Yotta Labs, Eigen
+DFlash-AR       KV          4.8 / 2.4×   4.6 / 2.3×    3.4 / 1.5×
+                                                                         AI, and InnoMatrix for providing the compute resources
+Block-diffusion drafting                                                 that made this work possible.
+DFlash         Input        3.5 / 2.9×   3.5 / 2.9×    2.6 / 2.0×
+DFlash         KV           4.2 / 3.3×   4.0 / 3.2×    3.0 / 2.2×
+                                                                         Impact Statement
+The results show that KV injection is more effective than in-            This paper presents work whose goal is to advance the ef-
+put fusion. In autoregressive drafting, DFlash-AR achieves               ficiency of LLM inference through improved speculative
+higher acceptance length than EAGLE-3-5L on all tasks.                   decoding. The proposed method is primarily a system- and
+In block-diffusion drafting, DFlash with KV injection also               algorithm-level optimization that reduces LLM inference
+improves acceptance length over DFlash with input fusion
+
+                                                                     9
+                                   DFlash : Block Diffusion for Flash Speculative Decoding
+
+and serving costs, without altering model capabilities or in-           Sdar: A synergistic diffusion-autoregression paradigm
+tended use cases. We do not foresee significant new ethical             for scalable sequence generation, 2025. URL https:
+risks beyond those already associated with large language               //arxiv.org/abs/2510.06303. 1, 3
+models in general. Potential societal impacts are therefore
+consistent with existing deployments of LLMs, including               Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H.,
+both their benefits and known limitations.                              Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano,
+                                                                        R., et al. Training verifiers to solve math word problems.
+                                                                        arXiv preprint arXiv:2110.14168, 2021. 6
+References
+                                                                      Ding, N., Chen, Y., Xu, B., Qin, Y., Zheng, Z., Hu, S., Liu,
+Agarwal, S., Ahmad, L., Ai, J., Altman, S., Applebaum, A.,              Z., Sun, M., and Zhou, B. Enhancing chat language mod-
+  Arbus, E., Arora, R. K., Bai, Y., Baker, B., Bao, H., et al.          els by scaling high-quality instructional conversations,
+  gpt-oss-120b & gpt-oss-20b model card. arXiv preprint                 2023. URL https://arxiv.org/abs/2305.14233. 7
+  arXiv:2508.10925, 2025. 12
+                                                                      Dong, J., Feng, B., Guessous, D., Liang, Y., and He, H.
+An, Z., Bai, H., Liu, Z., Li, D., and Barsoum, E. Pard: Accel-          Flex attention: A programming model for generating
+  erating llm inference with low-cost parallel draft model              optimized attention kernels, 2024. URL https://arxiv.
+  adaptation, 2025. URL https://arxiv.org/abs/2504.                     org/abs/2412.05496. 5
+  18583. 2, 4
+                                                                      Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., Kadian,
+Arriola, M., Gokaslan, A., Chiu, J. T., Yang, Z., Qi, Z.,               A., Al-Dahle, A., Letman, A., Mathur, A., Schelten, A.,
+  Han, J., Sahoo, S. S., and Kuleshov, V. Block diffusion:              Vaughan, A., et al. The llama 3 herd of models, 2024.
+  Interpolating between autoregressive and diffusion lan-               URL https://arxiv.org/abs/2407.21783. 3
+  guage models, 2025. URL https://arxiv.org/abs/
+  2503.09573. 1, 3, 5                                                 Guo, D., Yang, D., Zhang, H., Song, J., Wang, P.,
+                                                                        Zhu, Q., Xu, R., Zhang, R., Ma, S., Bi, X., et al.
+Austin, J., Odena, A., Nye, M., Bosma, M., Michalewski,                 Deepseek-r1 incentivizes reasoning in llms through
+  H., Dohan, D., Jiang, E., Cai, C., Terry, M., Le, Q., et al.          reinforcement learning. Nature, 645(8081):633–638,
+  Program synthesis with large language models. arXiv                   September 2025. ISSN 1476-4687. doi: 10.1038/
+  preprint arXiv:2108.07732, 2021. 6                                    s41586-025-09422-z. URL http://dx.doi.org/10.
+                                                                       1038/s41586-025-09422-z. 1
+Bai, Y., Lv, X., Zhang, J., He, Y., Qi, J., Hou, L., Tang, J.,
+  Dong, Y., and Li, J. Longalign: A recipe for long con-              Jain, N., Han, K., Gu, A., Li, W.-D., Yan, F., Zhang, T.,
+  text alignment of large language models. In Findings of               Wang, S., Solar-Lezama, A., Sen, K., and Stoica, I.
+  the Association for Computational Linguistics: EMNLP                   Livecodebench: Holistic and contamination free eval-
+  2024, pp. 1376–1395, 2024a. 7                                          uation of large language models for code. arXiv preprint
+                                                                         arXiv:2403.07974, 2024. 6
+Bai, Y., Lv, X., Zhang, J., Lyu, H., Tang, J., Huang, Z.,
+  Du, Z., Liu, X., Zeng, A., Hou, L., et al. Longbench: A             Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu,
+  bilingual, multitask benchmark for long context under-               C. H., Gonzalez, J., Zhang, H., and Stoica, I. Efficient
+  standing. In Proceedings of the 62nd annual meeting of               memory management for large language model serving
+  the association for computational linguistics (volume 1:             with pagedattention. In Proceedings of the 29th sympo-
+  Long papers), pp. 3119–3137, 2024b. 7                                sium on operating systems principles, pp. 611–626, 2023.
+                                                                       7
+Cai, T., Li, Y., Geng, Z., Peng, H., Lee, J. D., Chen, D.,
+  and Dao, T. Medusa: Simple llm inference acceleration               Leviathan, Y., Kalman, M., and Matias, Y. Fast inference
+  framework with multiple decoding heads, 2024. URL                     from transformers via speculative decoding, 2023. URL
+  https://arxiv.org/abs/2401.10774. 1, 2                                https://arxiv.org/abs/2211.17192. 1, 2
+
+Chaudhary, S. Code alpaca: An instruction-following                   Li, G., Fu, Z., Fang, M., Zhao, Q., Tang, M., Yuan, C.,
+  llama model for code generation. https://github.com/                  and Wang, J. Diffuspec: Unlocking diffusion language
+  sahil280114/codealpaca, 2023. 6                                       models for speculative decoding, 2025a. URL https:
+                                                                        //arxiv.org/abs/2510.02358. 2, 3, 6
+Chen, M. Evaluating large language models trained on code.
+  arXiv preprint arXiv:2107.03374, 2021. 6                            Li, Y., Wei, F., Zhang, C., and Zhang, H. Eagle-2: Faster
+                                                                        inference of language models with dynamic draft trees,
+Cheng, S., Bian, Y., Liu, D., Zhang, L., Yao, Q., Tian,                 2024. URL https://arxiv.org/abs/2406.16858. 1,
+  Z., Wang, W., Guo, Q., Chen, K., Qi, B., and Zhou, B.                 2
+
+                                                                 10
+                                    DFlash : Block Diffusion for Flash Speculative Decoding
+
+Li, Y., Wei, F., Zhang, C., and Zhang, H. Eagle-3: Scaling             Sandler, J., Christopher, J. K., Hartvigsen, T., and Fioretto,
+  up inference acceleration of large language models via                 F. Specdiff-2: Scaling diffusion drafter alignment for
+  training-time test, 2025b. URL https://arxiv.org/                      faster speculative decoding, 2025. URL https://arxiv.
+  abs/2503.01840. 1, 2, 6                                                org/abs/2511.00606. 2, 3, 6
+Li, Y., Wei, F., Zhang, C., and Zhang, H. Eagle: Speculative           Taori, R., Gulrajani, I., Zhang, T., Dubois, Y., Li, X.,
+   sampling requires rethinking feature uncertainty, 2025c.              Guestrin, C., Liang, P., and Hashimoto, T. B. Stanford
+   URL https://arxiv.org/abs/2401.15077. 1, 2                            alpaca: An instruction-following llama model. https:
+                                                                         //github.com/tatsu-lab/stanford alpaca, 2023. 6
+Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker,
+  B., Lee, T., Leike, J., Schulman, J., Sutskever, I., and             Tencent. AngelSlim, 6 2025. URL https://github.com/
+  Cobbe, K. Let’s verify step by step. arXiv preprint                    Tencent/AngelSlim. 6
+  arXiv:2305.20050, 2023. 6
+                                                                       Wu, C., Zhang, H., Xue, S., Diao, S., Fu, Y., Liu, Z.,
+Liu, J., Dong, X., Ye, Z., Mehta, R., Fu, Y., Singh, V.,                Molchanov, P., Luo, P., Han, S., and Xie, E. Fast-
+  Kautz, J., Zhang, C., and Molchanov, P. Tidar: Think                  dllm v2: Efficient block-diffusion llm, 2025. URL
+  in diffusion, talk in autoregression, 2025. URL https:                https://arxiv.org/abs/2509.26328. 1, 3
+  //arxiv.org/abs/2511.08923. 3, 6
+                                                            Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng,
+MAA.               American     Invitational   Mathemat-      B., Yu, B., Gao, C., Huang, C., Lv, C., et al. Qwen3
+  ics Examination - AIME, 2025.                       URL     technical report, 2025. URL https://arxiv.org/abs/
+  https://maa.org/math-competitions/                          2505.09388. 1, 2
+  american-invitational-mathematics-examination-aime.
+  6                                                         Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z.,
+                                                              Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E., et al. Judging
+Nathawani, D., Ding, S., Lavrukhin, V., Git-                  llm-as-a-judge with mt-bench and chatbot arena. Ad-
+  man, I., Majumdar, S., Bakhturina, E., Gins-                vances in neural information processing systems, 36:
+  burg, B., and Polak Scowcroft, J.            Nemotron-      46595–46623, 2023. 6
+  Post-Training-Dataset-v2, August 2025.              URL
+  https://huggingface.co/datasets/nvidia/                   Zheng, L., Yin, L., Xie, Z., Sun, C., Huang, J., Yu, C. H.,
+  Nemotron-Post-Training-Dataset-v2. 6                        Cao, S., Kozyrakis, C., Stoica, I., Gonzalez, J. E., Bar-
+                                                              rett, C., and Sheng, Y. Sglang: Efficient execution
+Nie, S., Zhu, F., You, Z., Zhang, X., Ou, J., Hu, J., Zhou,   of structured language model programs, 2024. URL
+  J., Lin, Y., Wen, J.-R., and Li, C. Large language dif-     https://arxiv.org/abs/2312.07104. 2
+  fusion models, 2025. URL https://arxiv.org/abs/
+  2502.09992. 1, 3
+OpenAI, Jaech, A., Kalai, A., Lerer, A., Richardson, A.,
+  El-Kishky, A., Low, A., Helyar, A., Madry, A., Beutel,
+ A., et al. Openai o1 system card, 2024. URL https:
+ //arxiv.org/abs/2412.16720. 1
+Qian, Y.-Y., Su, J., Hu, L., Zhang, P., Deng, Z., Zhao, P., and
+  Zhang, H. d3llm: Ultra-fast diffusion llm using pseudo-
+  trajectory distillation, 2026. URL https://arxiv.org/
+  abs/2601.07568. 1
+Sadhukhan, R., Chen, J., Chen, Z., Tiwari, V., Lai, R.,
+  Shi, J., Yen, I. E.-H., May, A., Chen, T., and Chen, B.
+  Magicdec: Breaking the latency-throughput tradeoff for
+  long context generation with speculative decoding, 2025.
+  URL https://arxiv.org/abs/2408.11049. 3
+Samragh, M., Kundu, A., Harrison, D., Nishu, K., Naik,
+  D., Cho, M., and Farajtabar, M. Your llm knows the
+  future: Uncovering its multi-token prediction potential,
+  2025. URL https://arxiv.org/abs/2507.11851. 2,
+  3, 4, 6
+
+                                                                  11
+                                        DFlash : Block Diffusion for Flash Speculative Decoding
+
+A. Appendix                                                              adds
+                                                                                        5 × 2048 × 2048 × 2 ≈ 42 MB,
+A.1. Training Implementation
+                                                                         which is negligible compared with the roughly 70 GB target
+The draft models are optimized for 6 epochs using AdamW
+                                                                         model. The activation overhead is also modest: for batch
+with a learning rate of 6 × 10−4 , a gradient clipping thresh-
+                                                                         size 1 and sequence length 2048, the projection input and
+old of 1.0, and a cosine schedule with a warmup ratio of
+                                                                         output require about 40 MB and 8 MB, respectively. During
+0.04. We train on our training data mixture with a maximum
+                                                                         decoding with block size 16, the temporary activation is
+sequence length of 3072 tokens (4096 for Qwen3-Coder);
+                                                                         below 400 KB.
+for each sequence, 512 anchor positions are randomly sam-
+pled. The hyperparameter γ for the loss decay in Equation 4
+is set to 7 for block size 16, 5 for block size 10, and 4 for            A.4. Results on More Models and vLLM
+block size 8 models.                                                     We further evaluate DFlash across more target models and
+Training can be performed either online or offline. In online            inference frameworks. Table 11 reports SGLang results on
+training, target hidden features are computed on the fly                 one B200 with concurrency 8. Each entry shows acceptance
+during each training step. In offline training, target hidden            length / speedup over autoregressive decoding. DFlash con-
+features are precomputed and cached, then loaded during                  sistently improves over native MTP when both are available,
+draft model optimization to reduce computational overhead.               and also scales to larger Qwen3.5, Qwen3-Coder, and GPT-
+                                                                         OSS (Agarwal et al., 2025) models.
+A.2. Diffusion Drafter without Target Feature                            Table 11. Results across more models on SGLang. Each cell
+                                                                         reports acceptance length / speedup.
+Table 10. A 5-layer block diffusion draft model without target
+context features. The draft model achieves only modest acceptance          Model              Method Math500 HumanEval MT-Bench
+length and speedup.
+                                                                           Qwen3.5-4B         MTP    6.5 / 1.5×     6.3 / 1.6×   5.3 / 1.3×
+                                                                                              DFlash 7.1 / 3.0×     7.3 / 2.9×   5.6 / 2.3×
+             GSM8K        Math500       AIME24        AIME25
+    Temp                                                                   Qwen3.5-9B         MTP    6.7 / 1.7×     6.6 / 1.7×   5.3 / 1.3×
+            Speedup / τ   Speedup / τ   Speedup / τ   Speedup / τ
+                                                                                              DFlash 7.3 / 3.5×     7.9 / 3.4×   5.5 / 2.5×
+      0    2.83 / 3.38 3.73 / 4.61 3.43 / 4.12 3.35 / 4.07
+      1    2.76 / 3.29 3.31 / 4.12 2.66 / 3.23 2.65 / 3.24                 Qwen3.5-35B-A3B MTP    6.9 / 1.7×        7.1 / 1.6×   5.2 / 1.2×
+                                                                                           DFlash 7.2 / 2.4×        7.9 / 2.3×   5.4 / 1.7×
+                                                                           Qwen3.5-27B      DFlash     7.7 / 3.8×   9.1 / 3.9×   5.5 / 2.5×
+                                                                           Qwen3-Coder-Next DFlash     6.0 / 1.9×   7.2 / 1.9×   3.9 / 1.2×
+A.3. KV Injection Mechanism and Memory Overhead                            GPT-OSS-20B      DFlash     5.1 / 2.2×   4.3 / 2.2×   4.2 / 2.0×
+                                                                           GPT-OSS-120B     DFlash     5.4 / 1.6×   4.4 / 1.7×   3.7 / 1.3×
+DFlash uses KV injection to condition the diffusion drafter
+on target-model features. We first concatenate hidden states
+from selected target layers and project them once into the               We also evaluate DFlash in vLLM on Qwen3.5-9B. Table 12
+draft hidden dimension:                                                  reports throughput and speedup over autoregressive decod-
+                                                                       ing under different concurrency levels. DFlash achieves
+        Ht = RMSNorm Wc [H(l1 ) ; . . . ; H(l5 ) ] .                     strong speedup at low and medium concurrency, while still
+                                                                         maintaining throughput gains at high concurrency.
+The projected target features are shared by all draft layers.
+At layer i, draft tokens produce queries, while both target              Table 12. vLLM results for Qwen3.5-9B. Each cell reports DFlash
+                                                                         throughput in tok/s, with speedup over autoregressive decoding in
+features and draft tokens are projected into keys and values:            parentheses.
+
+                 Qi = WiQ Hd ,                                             Concurrency       Math500       HumanEval         MT-Bench
+                 Ki = [WiK Ht ; WiK Hd ]seq ,                                     1         849 (4.0×)      969 (4.6×)       627 (3.0×)
+                                                                                  8        5096 (3.2×)     5434 (3.4×)      3536 (2.2×)
+                 Vi = [WiV Ht ; WiV Hd ]seq .                                    16        7669 (2.5×)     8131 (2.7×)      5297 (1.7×)
+                                                                                 32        9836 (1.9×)    10258 (2.1×)      6787 (1.3×)
+Thus, target features only serve as additional KV entries
+for the masked-block draft tokens. They bypass the draft
+model’s Q projection, output projection, self-attention up-              A.5. Further Ablations
+date, and FFN.
+                                                                         A.5.1. L OSS D ECAY
+The memory overhead is small. The only extra parameter-
+ized component is the shared projection Wc ∈ RD×5D . For                 We ablate the position-dependent loss decay introduced in
+Qwen3.5-35B-A3B with D = 2048 and BF16 weights, this                     Section 4.2. Specifically, we compare the default setting
+
+                                                                    12
+                                                                           DFlash : Block Diffusion for Flash Speculative Decoding
+
+with exponentially decaying token weights against a vari-
+ant trained with uniform token weighting within each draft
+block. This study isolates the effect of emphasizing early-
+token accuracy during training. Results in Figure 5 show
+that applying loss decay leads faster and better convergency.
+
+                                                 Acceptance Length vs. Training Epoch
+                                 6.5
+   Acceptance Length (Math500)
+
+
+
+
+                                 6.0
+
+                                 5.5
+
+                                 5.0
+
+                                 4.5                                                    With loss decay
+                                                                                        Without loss decay
+                                       1     2       3        4      5       6          7      8        9
+                                                                   Epoch
+
+Figure 5. The loss decay makes training converge faster and better.
+
+
+A.5.2. R ANDOM S AMPLING OF M ASKED B LOCKS
+Table 13. Randomly sample anchor tokens to construct masked
+blocks during training effectively augments the training data and
+leads to higher acceptance length and better speedup. Both draft
+models use three layers and extract five hidden features from the
+target model. The block size is 16. We use the 100K data intro-
+duced in Section 5.5 to train both models.
+
+  Setting                                    Math500               HumanEval                 MT-Bench
+                                           Speedup        τ       Speedup         τ         Speedup          τ
+  Standard                                  4.13x        4.94      3.29x         3.86        2.13x          2.80
+  Sample                                    4.69x        5.64      3.90x         4.61        2.38x          3.18
+
+
+
+
+                                                                                                                   13
+

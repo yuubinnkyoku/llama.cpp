@@ -1,0 +1,8 @@
+[Start thinking]
+
+We need to compute 17 * 23. That's straightforward multiplication: 17 * 20 = 340, plus 17 * 3 = 51, total 391. Alternatively, 10*23=230, 7*23=161, sum=391. So answer is 391.
+
+The instruction: "Answer with the number only." So just output 391.
+[End thinking]
+
+391

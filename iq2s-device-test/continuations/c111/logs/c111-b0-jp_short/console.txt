@@ -1,0 +1,84 @@
+C111C start tag c111-b0-jp_short model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c111/b0/jp_short.txt prompt_sha cf29c0fc65f099532dd073510cd07158fb7d52bc092a8c9bee42a58e45840bf6 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 2127.78 cap0 3628800 tz0 59200 tzmax 59700 mem_avail 8850740 swapfree 10118356 pswpout 1391698
+C111C end tag c111-b0-jp_short rc 0 wall_s 7 killed 0 guarded 0 peak_rss_kb 312180 cap0 3187200 cap0min 3033600 cap0maxsample 3398400 tz0 74200 tzmax 76100 tzmaxmaxsample 106200 mem_avail 8686264 swapfree 9902660 pswpout 1446152 swap_delta_pages 54454
+--- stdout ---
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13547-f47ac4510
+model      : /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf
+ftype      : Q4_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 日本の首都はどこですか？一言で答えてください。
+
+[Start thinking]
+
+The user asks: "日本の首都はどこですか？一言で答えてください。" Means "What is the capital of Japan? Answer in one word." So answer: "東京". That's it. Should be just one word. Possibly include punctuation? The instruction: "一言で答えてください" means "please answer in one sentence/one phrase"? Usually they want a single word. So I'll respond with "東京".
+[End thinking]
+
+東京
+
+[ Prompt: 163.7 t/s | Generation: 31.7 t/s ]
+
+
+Exiting...
+--- perf/acceptance ---
+0.05.202.974 I slot print_timing: id  0 | task 0 | prompt eval time =     152.71 ms /    25 tokens (    6.11 ms per token,   163.71 tokens per second)
+0.05.202.981 I slot print_timing: id  0 | task 0 |        eval time =    3025.98 ms /    97 tokens (   31.52 ms per token,    31.73 tokens per second)
+0.05.202.981 I slot print_timing: id  0 | task 0 |       total time =    3178.69 ms /   122 tokens
+0.05.202.987 I slot print_timing: id  0 | task 0 | draft acceptance = 0.05882 (   45 accepted /   765 generated), mean len =  1.88
+0.05.202.988 I slot print_timing: id  0 | task 0 |      acc per pos = (0.490, 0.216, 0.098, 0.020, 0.020, 0.020, 0.020, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000)
+0.05.202.999 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     51     51, #gen drafts =     51, #acc drafts =    25, #gen tokens =    765, #acc tokens =    45, #mean acc len = 1.88, #acc rate/pos = (0.490, 0.216, 0.098, 0.020, 0.020, 0.020, 0.020), dur(b,g,a) = 0.000, 729.960, 0.011 ms
+--- graph ---
+graph: nodes = 1050, splits = 27|graph: nodes = 1065, splits = 27|
+--- HTP0 buffers ---
+0.00.202.346 I sched_reserve:       HTP0 compute buffer size =    61.05 MiB
+0.00.202.355 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.01.537.259 I sched_reserve:       HTP0 compute buffer size =    61.05 MiB
+0.01.537.260 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.01.926.677 I sched_reserve:       HTP0 compute buffer size =   271.51 MiB
+0.01.926.681 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.01.932.238 I sched_reserve:       HTP0 compute buffer size =   271.51 MiB
+0.01.932.259 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.02.029.549 I sched_reserve:       HTP0 compute buffer size =   271.51 MiB
+0.02.029.550 I sched_reserve:  HTP0-HOST compute buffer size =    10.78 MiB
+0.05.204.216 D ~llama_context:       HTP0 compute buffer size is 271.5078 MiB, matches expectation of 271.5078 MiB
+0.05.204.219 D ~llama_context:  HTP0-HOST compute buffer size is  10.7795 MiB, shared with the parent or child contexts, expectation  10.7756 MiB
+0.05.237.636 D ~llama_context:       HTP0 compute buffer size is 271.5078 MiB, matches expectation of 271.5078 MiB
+0.05.237.643 D ~llama_context:  HTP0-HOST compute buffer size is  10.7795 MiB, matches expectation of  10.7795 MiB
+--- errors ---
+0
+
+
+0.05.203.284 D srv    operator(): http: stream ended
+0.05.203.295 D res  remove_waiti: remove task 0 from waiting list. current waiting = 1 (before remove)
+0.05.203.300 D srv          stop: all tasks already finished, no need to cancel
+0.05.203.431 D que    start_loop: processing new tasks
+0.05.203.448 D que  process_new_: terminate
+0.05.203.490 I srv    operator(): operator(): cleaning up before exit...
+0.05.203.772 I common_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+0.05.203.777 I common_memory_breakdown_print: |   - HTP0 (Hexagon)     |     0 =    0 + (1319 =  1006 +      41 +     271) +       -1319 |
+0.05.203.778 I common_memory_breakdown_print: |   - Host               |                  215 =   205 +       0 +      10                |
+0.05.204.216 D ~llama_context:       HTP0 compute buffer size is 271.5078 MiB, matches expectation of 271.5078 MiB
+0.05.204.219 D ~llama_context:  HTP0-HOST compute buffer size is  10.7795 MiB, shared with the parent or child contexts, expectation  10.7756 MiB
+0.05.237.636 D ~llama_context:       HTP0 compute buffer size is 271.5078 MiB, matches expectation of 271.5078 MiB
+0.05.237.643 D ~llama_context:  HTP0-HOST compute buffer size is  10.7795 MiB, matches expectation of  10.7795 MiB
+C111C_DONE tag c111-b0-jp_short rc 0

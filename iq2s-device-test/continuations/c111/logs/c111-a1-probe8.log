@@ -1,0 +1,20 @@
+---
+      4 D
+     34 I
+    306 I<
+      1 R
+    588 S
+     16 S<
+      1 S<L
+      4 SL
+      5 SN
+      1 STAT 
+      1 Ss
+---
+  159 D     [adci_thread]
+  549 D     [zram_comp]
+  948 D     [msm_hw_fence_soccp_listener]
+  973 D     [hfi_core_dbg_client_listener]
+---
+cpu  27629 79337 55948 1038408 1015 4838 485 29 0 0
+cpu0 10658 33767 25729 76965 334 1785 307 15 0 0

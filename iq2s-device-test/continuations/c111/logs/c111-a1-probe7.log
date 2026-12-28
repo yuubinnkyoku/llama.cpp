@@ -1,0 +1,12 @@
+Tue Dec 29 04:06:22 JST 2026
+ 04:06:22 up 25 min,  0 users,  load average: 4.89, 5.28, 4.61
+4.89 5.28 4.61 1/7915 16319
+MemAvailable:    8681788 kB
+Tasks: 958 total,   1 running, 957 sleeping,   0 stopped,   0 zombie
+  Mem:    15234M total,    14757M used,      477M free,        1M buffers
+ Swap:    12287M total,     2028M used,    10259M free,     8139M cached
+800%cpu  32%user   2%nice  37%sys 727%idle   0%iow   2%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+16321 shell        20   0  10G 5.8M 4.4M R 34.1   0.0   0:00.17 top -b -n 1
+ 7165 u0_a878      20   0  15G 248M 138M S 14.6   1.6   1:28.42 de.mm20.launcher2.nightly
+15068 root          0 -20    0    0    0 I  2.4   0.0   0:00.20 [kworker/u33:0-hal_register_write_wq]

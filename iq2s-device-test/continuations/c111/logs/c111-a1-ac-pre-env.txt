@@ -1,0 +1,59 @@
+Tue Dec 29 04:13:36 JST 2026
+ 04:13:36 up 32 min,  0 users,  load average: 6.49, 5.74, 5.02
+1943.24 13374.69
+6.49 5.74 5.02 5/8010 27467
+MemTotal:       15600624 kB
+MemAvailable:    8469764 kB
+SwapTotal:      12582908 kB
+SwapFree:       10251020 kB
+pswpout 1266939
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +5m36s365ms
+  Max charging voltage: 5000000
+  Charge counter: 4968000
+  status: 2
+  health: 2
+  present: true
+  level: 89
+  scale: 100
+  voltage: 4353
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +32m20s962ms
+ The last voltage value sent via the battery changed broadcast: 4353
+  temperature: 320
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+ 3152 801796 system_server
+14885 766132 com.twitter.android.piko
+ 4714 530440 com.google.android.gms
+22243 468416 com.google.android.googlequicksearchbox:search
+ 4079 427468 com.android.systemui
+12586 407476 com.google.android.apps.photos
+11202 368416 com.google.android.calendar
+ 7165 364380 de.mm20.launcher2.nightly
+ 5948 355920 com.google.android.gms
+23445 280168 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:14
+ 8092 268020 com.kazumaproject.markdownhelperkeyboard.npu
+ 4518 264476 com.zte.mifavor.launcher
+ 9306 263312 com.google.android.gms.unstable
+11415 258168 com.google.android.googlequicksearchbox:googleapp
+ 9449 257772 com.google.android.gms.unstable
+ 7139 252028 com.android.vending
+12224 251564 app.alextran.immich
+21402 233148 com.google.android.apps.messaging
+22606 231940 com.nikkei.newspaper
+ 8450 223272 app.morphe.android.youtube
+22155 221104 com.google.android.apps.maps
+ 9242 217272 org.mozilla.fenix
+ 6622 216476 com.google.android.googlequicksearchbox:interactor
+ 7855 211924 com.google.android.contacts
+ 7142 210416 com.android.vending:background
+cap0 2112000
+tz0 48400
+48800

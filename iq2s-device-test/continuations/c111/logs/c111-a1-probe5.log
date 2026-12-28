@@ -1,0 +1,14 @@
+Tue Dec 29 04:02:40 JST 2026
+ 04:02:40 up 21 min,  0 users,  load average: 5.05, 5.54, 4.49
+5.05 5.54 4.49 2/7195 15059
+MemAvailable:    8903384 kB
+Tasks: 929 total,   1 running, 928 sleeping,   0 stopped,   0 zombie
+  Mem:    15234M total,    14897M used,      337M free,        1M buffers
+ Swap:    12287M total,     1919M used,    10368M free,     8476M cached
+800%cpu  33%user   0%nice  28%sys 736%idle   0%iow   3%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+15061 shell        20   0  10G 5.6M 4.2M R 35.8   0.0   0:00.15 top -b -n 1
+ 7165 u0_a878      20   0  15G 256M 138M S 15.3   1.6   1:00.49 de.mm20.launcher2.nightly
+15062 shell        20   0  10G 4.8M 4.2M S  0.0   0.0   0:00.02 head -10
+15055 shell        20   0  10G 3.5M 2.8M S  0.0   0.0   0:00.02 sh -c date; uptime; cat /proc/loadavg; grep MemAvailable /proc/meminfo; top -b -n 1 | head -10
+15049 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/3:0]

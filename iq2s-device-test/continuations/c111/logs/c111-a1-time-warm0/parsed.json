@@ -1,0 +1,95 @@
+{
+  "tag": "c111-a1-time-warm0",
+  "rc": 0,
+  "wall_s": 9.2,
+  "pull_rc": 0,
+  "draft": true,
+  "extra": "--spec-type draft-dflash2 --spec-draft-n-max 15",
+  "profile": false,
+  "extra_env": "BIN=/data/local/tmp/c109/diag1/bin",
+  "local": "D:\\ghq\\github.com\\yuubinnkyoku\\llama.cpp-c111\\iq2s-device-test\\continuations\\c111\\logs\\c111-a1-time-warm0",
+  "response_sha256": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+  "response_chars": 305,
+  "matches_c103_c0": false,
+  "matches_c103_c2": true,
+  "response_head": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？都市名だけを日本語で答えてください。\" They want the answer in Japanese, only the city name. The capital of Japan is Tokyo (東京). So answer: \"東京\". Ensure it's just the city name in Japanese. Probably no extra punctuation or explanation.\n\nThus final answer: 東京.\n[End thinking]\n\n東京",
+  "response_tail": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？都市名だけを日本語で答えてください。\" They want the answer in Japanese, only the city name. The capital of Japan is Tokyo (東京). So answer: \"東京\". Ensure it's just the city name in Japanese. Probably no extra punctuation or explanation.\n\nThus final answer: 東京.\n[End thinking]\n\n東京",
+  "prompt_eval_ms": 241.78,
+  "prompt_eval_tokens": 27,
+  "prompt_eval_tps": 111.67,
+  "eval_ms": 2950.58,
+  "eval_tokens": 77,
+  "eval_tps": 25.76,
+  "slot_accepted": 34,
+  "slot_generated": 630,
+  "slot_mean_len": 1.81,
+  "common_mean_len": 1.81,
+  "common_acc_drafts": 19,
+  "common_gen_drafts": 42,
+  "common_gen_tokens": 630,
+  "common_acc_tokens": 34,
+  "eval_ms_per_token": 38.31922077922078,
+  "spec_impl_lines": [
+    "0.01.932.424 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+  ],
+  "spec_stats": {
+    "calls_b_g_a": [
+      1,
+      42,
+      42
+    ],
+    "gen_drafts": 42,
+    "acc_drafts": 19,
+    "gen_tokens": 630,
+    "acc_tokens": 34,
+    "mean_acc_len_printed": 1.81,
+    "mean_acc_len_unrounded": 1.8095238095238095,
+    "acc_rate_pos": [
+      0.452,
+      0.214,
+      0.071,
+      0.024,
+      0.024,
+      0.024
+    ],
+    "dur_b_g_a_ms": [
+      0.0,
+      551.233,
+      0.01
+    ],
+    "D_g_ms_per_call": 13.124595238095237,
+    "raw_line": "0.05.208.884 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     42     42, #gen drafts =     42, #acc drafts =    19, #gen tokens =    630, #acc tokens =    34, #mean acc len = 1.81, #acc rate/pos = (0.452, 0.214, 0.071, 0.024, 0.024, 0.024), dur(b,g,a) = 0.000, 551.233, 0.010 ms"
+  },
+  "sampler_echo_lists": [
+    [
+      "penalties",
+      "dry",
+      "top_n_sigma",
+      "top_k",
+      "typ_p",
+      "top_p",
+      "min_p",
+      "xtc",
+      "temperature"
+    ]
+  ],
+  "graph_lines": [
+    "graph: nodes = 1050, splits = 27",
+    "graph: nodes = 1065, splits = 27"
+  ],
+  "graph_nodes_counts": [],
+  "graph_count": 0,
+  "sync_count": 0,
+  "profile_op_lines": 0,
+  "opbatch_lines": 0,
+  "profile_any": false,
+  "sched_split_markers": 0,
+  "sched_node_lines": 0,
+  "sched_cpu_nodes": 0,
+  "sched_cpu_types": [],
+  "guarded": 0,
+  "killed": 0,
+  "peak_rss_kb": 312056,
+  "err_bytes": 626695,
+  "run_txt_tail": "C111C start tag c111-a1-time-warm0 model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c102/prompt-jp_capital.txt prompt_sha 6f43509f9f4b4a3784038a94141e170a479a194a4c8532ce4fd91d46041cb626 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 1885.51 cap0 3628800 tz0 41500 tzmax 65500 mem_avail 8758064 swapfree 10031716 pswpout 1249949\nC111C end tag c111-a1-time-warm0 rc 0 wall_s 7 killed 0 guarded 0 peak_rss_kb 312056 cap0 3033600 cap0min 3513600 cap0maxsample 3628800 tz0 75700 tzmax 78700 tzmaxmaxsample 105800 mem_avail 8355828 swapfree 10056172 pswpout 1266939 swap_delta_pages 16990\n"
+}

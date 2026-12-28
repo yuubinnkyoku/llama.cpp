@@ -1,0 +1,6 @@
+[Start thinking]
+
+The user asks: "日本の首都はどこですか？一言で答えてください。" Means "What is the capital of Japan? Answer in one word." So answer: "東京". That's it. Should be just one word. Possibly include punctuation? The instruction: "一言で答えてください" means "please answer in one sentence/one phrase"? Usually they want a single word. So I'll respond with "東京".
+[End thinking]
+
+東京

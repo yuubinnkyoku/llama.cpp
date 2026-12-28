@@ -1,0 +1,303 @@
+{
+  "started": "2026-12-29 04:12:33",
+  "status": "BAND_FAIL",
+  "serial": "324753221196",
+  "window": "time",
+  "stages": {
+    "c111-a1-time-warm0": {
+      "tag": "c111-a1-time-warm0",
+      "rc": 0,
+      "wall_s": 9.2,
+      "pull_rc": 0,
+      "draft": true,
+      "extra": "--spec-type draft-dflash2 --spec-draft-n-max 15",
+      "profile": false,
+      "extra_env": "BIN=/data/local/tmp/c109/diag1/bin",
+      "local": "D:\\ghq\\github.com\\yuubinnkyoku\\llama.cpp-c111\\iq2s-device-test\\continuations\\c111\\logs\\c111-a1-time-warm0",
+      "response_sha256": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "response_chars": 305,
+      "matches_c103_c0": false,
+      "matches_c103_c2": true,
+      "response_head": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？都市名だけを日本語で答えてください。\" They want the answer in Japanese, only the city name. The capital of Japan is Tokyo (東京). So answer: \"東京\". Ensure it's just the city name in Japanese. Probably no extra punctuation or explanation.\n\nThus final answer: 東京.\n[End thinking]\n\n東京",
+      "response_tail": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？都市名だけを日本語で答えてください。\" They want the answer in Japanese, only the city name. The capital of Japan is Tokyo (東京). So answer: \"東京\". Ensure it's just the city name in Japanese. Probably no extra punctuation or explanation.\n\nThus final answer: 東京.\n[End thinking]\n\n東京",
+      "prompt_eval_ms": 241.78,
+      "prompt_eval_tokens": 27,
+      "prompt_eval_tps": 111.67,
+      "eval_ms": 2950.58,
+      "eval_tokens": 77,
+      "eval_tps": 25.76,
+      "slot_accepted": 34,
+      "slot_generated": 630,
+      "slot_mean_len": 1.81,
+      "common_mean_len": 1.81,
+      "common_acc_drafts": 19,
+      "common_gen_drafts": 42,
+      "common_gen_tokens": 630,
+      "common_acc_tokens": 34,
+      "eval_ms_per_token": 38.31922077922078,
+      "spec_impl_lines": [
+        "0.01.932.424 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+      ],
+      "spec_stats": {
+        "calls_b_g_a": [
+          1,
+          42,
+          42
+        ],
+        "gen_drafts": 42,
+        "acc_drafts": 19,
+        "gen_tokens": 630,
+        "acc_tokens": 34,
+        "mean_acc_len_printed": 1.81,
+        "mean_acc_len_unrounded": 1.8095238095238095,
+        "acc_rate_pos": [
+          0.452,
+          0.214,
+          0.071,
+          0.024,
+          0.024,
+          0.024
+        ],
+        "dur_b_g_a_ms": [
+          0.0,
+          551.233,
+          0.01
+        ],
+        "D_g_ms_per_call": 13.124595238095237,
+        "raw_line": "0.05.208.884 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     42     42, #gen drafts =     42, #acc drafts =    19, #gen tokens =    630, #acc tokens =    34, #mean acc len = 1.81, #acc rate/pos = (0.452, 0.214, 0.071, 0.024, 0.024, 0.024), dur(b,g,a) = 0.000, 551.233, 0.010 ms"
+      },
+      "sampler_echo_lists": [
+        [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ]
+      ],
+      "graph_lines": [
+        "graph: nodes = 1050, splits = 27",
+        "graph: nodes = 1065, splits = 27"
+      ],
+      "graph_nodes_counts": [],
+      "graph_count": 0,
+      "sync_count": 0,
+      "profile_op_lines": 0,
+      "opbatch_lines": 0,
+      "profile_any": false,
+      "sched_split_markers": 0,
+      "sched_node_lines": 0,
+      "sched_cpu_nodes": 0,
+      "sched_cpu_types": [],
+      "guarded": 0,
+      "killed": 0,
+      "peak_rss_kb": 312056,
+      "err_bytes": 626695,
+      "run_txt_tail": "C111C start tag c111-a1-time-warm0 model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c102/prompt-jp_capital.txt prompt_sha 6f43509f9f4b4a3784038a94141e170a479a194a4c8532ce4fd91d46041cb626 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 1885.51 cap0 3628800 tz0 41500 tzmax 65500 mem_avail 8758064 swapfree 10031716 pswpout 1249949\nC111C end tag c111-a1-time-warm0 rc 0 wall_s 7 killed 0 guarded 0 peak_rss_kb 312056 cap0 3033600 cap0min 3513600 cap0maxsample 3628800 tz0 75700 tzmax 78700 tzmaxmaxsample 105800 mem_avail 8355828 swapfree 10056172 pswpout 1266939 swap_delta_pages 16990\n"
+    },
+    "c111-a1-time-warm1": {
+      "tag": "c111-a1-time-warm1",
+      "rc": 0,
+      "wall_s": 8.8,
+      "pull_rc": 0,
+      "draft": true,
+      "extra": "--spec-type draft-dflash2 --spec-draft-n-max 15",
+      "profile": false,
+      "extra_env": "BIN=/data/local/tmp/c109/diag1/bin",
+      "local": "D:\\ghq\\github.com\\yuubinnkyoku\\llama.cpp-c111\\iq2s-device-test\\continuations\\c111\\logs\\c111-a1-time-warm1",
+      "response_sha256": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "response_chars": 305,
+      "matches_c103_c0": false,
+      "matches_c103_c2": true,
+      "response_head": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？都市名だけを日本語で答えてください。\" They want the answer in Japanese, only the city name. The capital of Japan is Tokyo (東京). So answer: \"東京\". Ensure it's just the city name in Japanese. Probably no extra punctuation or explanation.\n\nThus final answer: 東京.\n[End thinking]\n\n東京",
+      "response_tail": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？都市名だけを日本語で答えてください。\" They want the answer in Japanese, only the city name. The capital of Japan is Tokyo (東京). So answer: \"東京\". Ensure it's just the city name in Japanese. Probably no extra punctuation or explanation.\n\nThus final answer: 東京.\n[End thinking]\n\n東京",
+      "prompt_eval_ms": 188.13,
+      "prompt_eval_tokens": 27,
+      "prompt_eval_tps": 143.52,
+      "eval_ms": 3195.76,
+      "eval_tokens": 77,
+      "eval_tps": 23.78,
+      "slot_accepted": 34,
+      "slot_generated": 630,
+      "slot_mean_len": 1.81,
+      "common_mean_len": 1.81,
+      "common_acc_drafts": 19,
+      "common_gen_drafts": 42,
+      "common_gen_tokens": 630,
+      "common_acc_tokens": 34,
+      "eval_ms_per_token": 41.503376623376624,
+      "spec_impl_lines": [
+        "0.02.151.747 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+      ],
+      "spec_stats": {
+        "calls_b_g_a": [
+          1,
+          42,
+          42
+        ],
+        "gen_drafts": 42,
+        "acc_drafts": 19,
+        "gen_tokens": 630,
+        "acc_tokens": 34,
+        "mean_acc_len_printed": 1.81,
+        "mean_acc_len_unrounded": 1.8095238095238095,
+        "acc_rate_pos": [
+          0.452,
+          0.214,
+          0.071,
+          0.024,
+          0.024,
+          0.024
+        ],
+        "dur_b_g_a_ms": [
+          0.001,
+          570.227,
+          0.007
+        ],
+        "D_g_ms_per_call": 13.576833333333333,
+        "raw_line": "0.05.610.934 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     42     42, #gen drafts =     42, #acc drafts =    19, #gen tokens =    630, #acc tokens =    34, #mean acc len = 1.81, #acc rate/pos = (0.452, 0.214, 0.071, 0.024, 0.024, 0.024), dur(b,g,a) = 0.001, 570.227, 0.007 ms"
+      },
+      "sampler_echo_lists": [
+        [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ]
+      ],
+      "graph_lines": [
+        "graph: nodes = 1050, splits = 27",
+        "graph: nodes = 1065, splits = 27"
+      ],
+      "graph_nodes_counts": [],
+      "graph_count": 0,
+      "sync_count": 0,
+      "profile_op_lines": 0,
+      "opbatch_lines": 0,
+      "profile_any": false,
+      "sched_split_markers": 0,
+      "sched_node_lines": 0,
+      "sched_cpu_nodes": 0,
+      "sched_cpu_types": [],
+      "guarded": 0,
+      "killed": 0,
+      "peak_rss_kb": 312328,
+      "err_bytes": 626904,
+      "run_txt_tail": "C111C start tag c111-a1-time-warm1 model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c102/prompt-jp_capital.txt prompt_sha 6f43509f9f4b4a3784038a94141e170a479a194a4c8532ce4fd91d46041cb626 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 1894.91 cap0 3628800 tz0 74200 tzmax 84900 mem_avail 8293940 swapfree 10056692 pswpout 1266939\nC111C end tag c111-a1-time-warm1 rc 0 wall_s 7 killed 0 guarded 0 peak_rss_kb 312328 cap0 3628800 cap0min 3033600 cap0maxsample 3628800 tz0 83800 tzmax 90700 tzmaxmaxsample 87600 mem_avail 8489624 swapfree 10140188 pswpout 1266939 swap_delta_pages 0\n"
+    },
+    "c111-a1-time-clean": {
+      "tag": "c111-a1-time-clean",
+      "rc": 0,
+      "wall_s": 7.6,
+      "pull_rc": 0,
+      "draft": true,
+      "extra": "--spec-type draft-dflash2 --spec-draft-n-max 15",
+      "profile": false,
+      "extra_env": "BIN=/data/local/tmp/c109/diag1/bin",
+      "local": "D:\\ghq\\github.com\\yuubinnkyoku\\llama.cpp-c111\\iq2s-device-test\\continuations\\c111\\logs\\c111-a1-time-clean",
+      "response_sha256": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "response_chars": 305,
+      "matches_c103_c0": false,
+      "matches_c103_c2": true,
+      "response_head": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？都市名だけを日本語で答えてください。\" They want the answer in Japanese, only the city name. The capital of Japan is Tokyo (東京). So answer: \"東京\". Ensure it's just the city name in Japanese. Probably no extra punctuation or explanation.\n\nThus final answer: 東京.\n[End thinking]\n\n東京",
+      "response_tail": "[Start thinking]\n\nThe user asks: \"日本の首都はどこですか？都市名だけを日本語で答えてください。\" They want the answer in Japanese, only the city name. The capital of Japan is Tokyo (東京). So answer: \"東京\". Ensure it's just the city name in Japanese. Probably no extra punctuation or explanation.\n\nThus final answer: 東京.\n[End thinking]\n\n東京",
+      "prompt_eval_ms": 103.4,
+      "prompt_eval_tokens": 27,
+      "prompt_eval_tps": 261.12,
+      "eval_ms": 2020.86,
+      "eval_tokens": 77,
+      "eval_tps": 37.61,
+      "slot_accepted": 34,
+      "slot_generated": 630,
+      "slot_mean_len": 1.81,
+      "common_mean_len": 1.81,
+      "common_acc_drafts": 19,
+      "common_gen_drafts": 42,
+      "common_gen_tokens": 630,
+      "common_acc_tokens": 34,
+      "eval_ms_per_token": 26.244935064935063,
+      "spec_impl_lines": [
+        "0.01.259.946 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+      ],
+      "spec_stats": {
+        "calls_b_g_a": [
+          1,
+          42,
+          42
+        ],
+        "gen_drafts": 42,
+        "acc_drafts": 19,
+        "gen_tokens": 630,
+        "acc_tokens": 34,
+        "mean_acc_len_printed": 1.81,
+        "mean_acc_len_unrounded": 1.8095238095238095,
+        "acc_rate_pos": [
+          0.452,
+          0.214,
+          0.071,
+          0.024,
+          0.024,
+          0.024
+        ],
+        "dur_b_g_a_ms": [
+          0.0,
+          579.774,
+          0.009
+        ],
+        "D_g_ms_per_call": 13.804142857142857,
+        "raw_line": "0.03.548.737 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     42     42, #gen drafts =     42, #acc drafts =    19, #gen tokens =    630, #acc tokens =    34, #mean acc len = 1.81, #acc rate/pos = (0.452, 0.214, 0.071, 0.024, 0.024, 0.024), dur(b,g,a) = 0.000, 579.774, 0.009 ms"
+      },
+      "sampler_echo_lists": [
+        [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ]
+      ],
+      "graph_lines": [
+        "graph: nodes = 1050, splits = 27",
+        "graph: nodes = 1065, splits = 27"
+      ],
+      "graph_nodes_counts": [],
+      "graph_count": 0,
+      "sync_count": 0,
+      "profile_op_lines": 0,
+      "opbatch_lines": 0,
+      "profile_any": false,
+      "sched_split_markers": 0,
+      "sched_node_lines": 0,
+      "sched_cpu_nodes": 0,
+      "sched_cpu_types": [],
+      "guarded": 0,
+      "killed": 0,
+      "peak_rss_kb": 312176,
+      "err_bytes": 626070,
+      "run_txt_tail": "C111C start tag c111-a1-time-clean model /data/local/tmp/c102/models/LFM3-1.7B-QAD-Q4_0.gguf prompt_file /data/local/tmp/c102/prompt-jp_capital.txt prompt_sha 6f43509f9f4b4a3784038a94141e170a479a194a4c8532ce4fd91d46041cb626 ctx 2048 np 128 draft /data/local/tmp/c102/models/LFM3-1.7B-DFlash2-Q4_0.gguf extra --spec-type draft-dflash2 --spec-draft-n-max 15 uptime 1903.86 cap0 3628800 tz0 61900 tzmax 64200 mem_avail 8494512 swapfree 10140700 pswpout 1266939\nC111C end tag c111-a1-time-clean rc 0 wall_s 5 killed 0 guarded 0 peak_rss_kb 312176 cap0 2112000 cap0min 2112000 cap0maxsample 3628800 tz0 56500 tzmax 58300 tzmaxmaxsample 84100 mem_avail 8437132 swapfree 10140708 pswpout 1266939 swap_delta_pages 0\n"
+    }
+  },
+  "pre_env": "Tue Dec 29 04:12:34 JST 2026\r\n 04:12:34 up 31 min,  0 users,  load average: 5.46, 5.34, 4.85\r\n1881.04 13028.74\r\n5.46 5.34 4.85 1/7995 23734\r\nMemTotal:       15600624 kB\r\nMemAvailable:    8851008 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:       10012904 kB\r\npswpout 1249949\r\nCurrent Battery Service state:\r\n  AC powered: true\r\n  USB powered: false\r\n  Wireless powered: false\r\n  Dock powered: false\r\n  Max charging current: 3000000\r\n Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +5m36s365ms\r\n  Max charging voltage: 5000000\r\n  Charge counter: 4968000\r\n  status: 2\r\n  health: 2\r\n  present: true\r\n  level: 90\r\n  scale: 100\r\n  voltage: 4294\r\n Time when the latest updated value of the voltage was sent via battery changed broadcast: +28m34s2ms\r\n The last voltage value sent via the battery changed broadcast: 4299\r\n  temperature: 300\r\n  technology: Li-ion\r\n  Charging state: 0\r\n  Charging policy: 0\r\n  Capacity level: -1\r\n 3152 808512 system_server\r\n14885 664360 com.twitter.android.piko\r\n 4714 550368 com.google.android.gms\r\n 4079 458256 com.android.systemui\r\n11202 372480 com.google.android.calendar\r\n 5948 343984 com.google.android.gms\r\n 7165 333676 de.mm20.launcher2.nightly\r\n22252 329148 com.google.android.youtube\r\n22243 311040 com.google.android.googlequicksearchbox:search\r\n23445 280740 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:14\r\n 4518 279388 com.zte.mifavor.launcher\r\n21402 277420 com.google.android.apps.messaging\r\n 9306 263696 com.google.android.gms.unstable\r\n11415 259064 com.google.android.googlequicksearchbox:googleapp\r\n 9449 256492 com.google.android.gms.unstable\r\n22155 254860 com.google.android.apps.maps\r\n 7139 250868 com.android.vending\r\n 8450 247176 app.morphe.android.youtube\r\n 8092 245596 com.kazumaproject.markdownhelperkeyboard.npu\r\n22606 231100 com.nikkei.newspaper\r\n 5466 229944 com.google.android.apps.wellbeing\r\n 9242 229048 org.mozilla.fenix\r\n 7142 213104 com.android.vending:background\r\n 7855 212180 com.google.android.contacts\r\n 6622 208936 com.google.android.googlequicksearchbox:interactor\r\ncap0 3628800\r\ntz0 39600\r\n39600",
+  "pre_env_ac_powered": true,
+  "binaries_match": true,
+  "clean_eval_ms_per_token": 26.244935064935063,
+  "clean_band_ok": false,
+  "clean_cycle_ms": 47.49083487940631,
+  "clean_D_g_ms": 13.804142857142857,
+  "clean_C16": 1.909856866045362,
+  "clean_sha_accept_ok": true,
+  "finished": "2026-12-29 04:13:05"
+}

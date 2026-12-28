@@ -1,0 +1,4 @@
+== NPU gate status 2026-12-29 04:18:50 ==
+lock:   free
+token:  (none)
+mem:    MemAvailable=7 GB (8368564 kB)
