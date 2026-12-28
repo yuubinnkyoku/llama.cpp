@@ -126,11 +126,19 @@ def main():
 
     # reboot effect: compare c110 initial window (before reboot) to c111 initial window
     result["A1"]["reboot_effect"] = {
-        "c110_initial": {"uptime_s": 462027.18, "loadavg_1": 6.87, "tz0_mc": 51500, "tzmax_mc": 52900,
-                         "C1_ms_per_token": 32.43961, "D_g_ms": 17.19162},
-        "c111_initial": {"uptime_s": 1553.84, "loadavg_1": 4.72, "tz0_mc": 32600, "tzmax_mc": 33200,
-                         "C1_ms_per_token": 22.104805194805195, "D_g_ms": 11.949428571428571},
-        "note": "reboot reset uptime to 25.9 min and cooled the device; C1 became faster than the frozen band (below 23.22)",
+        "c110_pre_env": {"uptime_s": 462027.18, "loadavg_1": 6.87, "mem_available_kb": 4917872},
+        "c110_clean_start": {"uptime_s": 462052.08, "tz0_mc": 51500, "tzmax_mc": 52900,
+                             "mem_available_kb": 5314784, "cap0_khz": 1785600,
+                             "C1_ms_per_token": 32.43961, "D_g_ms": 17.19162,
+                             "cycle_ms": 58.70025, "C16": 2.35332},
+        "c111_pre_env": {"uptime_s": 1553.84, "loadavg_1": 4.73, "mem_available_kb": 8581632,
+                         "tz0_mc": 32600, "tzmax_mc": 33200},
+        "c111_clean_start": {"uptime_s": 1574.06, "tz0_mc": 51500, "tzmax_mc": 62000,
+                             "mem_available_kb": 9906176, "cap0_khz": 3628800,
+                             "C1_ms_per_token": 22.104805194805195,
+                             "D_g_ms": 11.949428571428571,
+                             "cycle_ms": 39.99917130488559, "C16": 1.5902717225809517},
+        "note": "reboot reset uptime to 25.9 min and changed cap0 1.7856 -> 3.6288 GHz; C1 became faster than the frozen band (below 23.22). pre_env tz0 32600 rose to 51500 at clean start after two warmups.",
     }
 
     # A3 reference sensitivity (no c111 A2 measurement)
