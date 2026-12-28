@@ -14,6 +14,8 @@
 #include <algorithm>
 #include <cassert>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <iomanip>
@@ -1786,6 +1788,11 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
             std::vector<float>   probs;
             std::vector<int32_t> sorted_idx;
 
+            const char * c111_rec_path = getenv("GGML_C111_RECORD_PATH");
+            std::string c111_cand;
+            std::string c111_score;
+            int32_t c111_depth = 0;
+
             int32_t predecessor = 0;
             for (int32_t i = 1; i < n_block_tokens; ++i) {
                 const float * row = lattice + (size_t) (beg + i) * n_embd_dec;
@@ -1834,12 +1841,51 @@ struct common_speculative_impl_draft_dflash2 final : public common_speculative_i
                     }
                 }
                 result.push_back((llama_token) row[predecessor]);
+                if (c111_rec_path != nullptr) {
+                    char c111_buf[64];
+                    if (c111_depth > 0) c111_cand += ',';
+                    c111_cand += '[';
+                    for (int32_t k = 0; k < top_k; ++k) {
+                        if (k > 0) c111_cand += ',';
+                        c111_cand += std::to_string((int32_t) row[k]);
+                    }
+                    c111_cand += ']';
+                    if (c111_depth > 0) c111_score += ',';
+                    c111_score += '[';
+                    for (int32_t p = 0; p < top_k; ++p) {
+                        if (p > 0) c111_score += ',';
+                        c111_score += '[';
+                        for (int32_t k = 0; k < top_k; ++k) {
+                            if (k > 0) c111_score += ',';
+                            snprintf(c111_buf, sizeof(c111_buf), "%.9g", row[top_k + (size_t) p * top_k + k]);
+                            c111_score += c111_buf;
+                        }
+                        c111_score += ']';
+                    }
+                    c111_score += ']';
+                    ++c111_depth;
+                }
             }
 
             if (result.size() < (size_t) params.n_min) {
                 result.clear();
                 if (sample) {
                     dp.result_q->clear();
+                }
+            }
+
+            if (c111_rec_path != nullptr && !result.empty()) {
+                std::string c111_draft;
+                for (size_t i = 0; i < result.size(); ++i) {
+                    if (i > 0) c111_draft += ',';
+                    c111_draft += std::to_string((int32_t) result[i]);
+                }
+                FILE * c111_f = fopen(c111_rec_path, "a");
+                if (c111_f) {
+                    fprintf(c111_f, "{\"t\":\"d\",\"seq\":%d,\"pos0\":%d,\"anchor\":%d,\"k\":%d,\"nd\":%d,\"cand\":[%s],\"score\":[%s],\"draft\":[%s]}\n",
+                            (int) seq_id, (int) dp.pos0, (int) dp.id_last, (int) selector_top_k,
+                            (int) c111_depth, c111_cand.c_str(), c111_score.c_str(), c111_draft.c_str());
+                    fclose(c111_f);
                 }
             }
         }

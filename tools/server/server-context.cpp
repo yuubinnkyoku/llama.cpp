@@ -28,6 +28,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cinttypes>
+#include <cstdio>
 #include <cstdlib>
 #include <deque>
 #include <exception>
@@ -5410,6 +5411,20 @@ private:
                 }
 
                 GGML_ASSERT(accepted.size() >= 1);
+                if (const char * c111_rec_path = getenv("GGML_C111_RECORD_PATH")) {
+                    FILE * c111_f = fopen(c111_rec_path, "a");
+                    if (c111_f) {
+                        fprintf(c111_f, "{\"t\":\"a\",\"seq\":%d,\"pos0\":%d,\"anchor\":%d,\"n_draft\":%zu,\"accepted\":[",
+                                (int) slot.id,
+                                (int) (slot.prompt.tokens.pos_next() - (int) n_draft - 1),
+                                (int) slot.sampled, n_draft);
+                        for (size_t i = 0; i < accepted.size(); ++i) {
+                            fprintf(c111_f, "%s%d", i ? "," : "", (int) accepted[i]);
+                        }
+                        fprintf(c111_f, "]}\n");
+                        fclose(c111_f);
+                    }
+                }
                 if (c108_host_timing_enabled()) {
                     SRV_INF("C108_HST SAMPLE us=%" PRId64 " draft=%zu accepted=%zu\n",
                             ggml_time_us() - c108_sampler_t0, slot.spec_draft.size(), accepted.size() - 1);

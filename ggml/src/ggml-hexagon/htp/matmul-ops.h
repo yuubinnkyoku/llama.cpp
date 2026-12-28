@@ -3,6 +3,9 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#ifdef __cplusplus
+#include <cstdlib>
+#endif
 #include "htp-ops.h"
 #include "htp-tensor.h"
 #include "hex-fastdiv.h"
@@ -1268,7 +1271,22 @@ static inline bool htp_mm_hmx_solve_2d_params_core(
             nc_cap = hex_align_down(n_total / 2u, HTP_MM_HMX_TILE_N_COLS);
         }
         if (nc_cap > 512u && min_par_nc <= 512u) {
-            nc_cap = 512u;
+            size_t nc_cap_limit = 512u;
+#ifdef __cplusplus
+            // c111: env-gated N chunk cap override for the single Q6_K token_embd head only
+            if (wtype == HTP_TYPE_Q6_K && k == 2048u && n_total == 128000u && m_for_cost == 16u) {
+                const char * env = getenv("GGML_HEXAGON_C111_Q6_NC_CAP");
+                if (env) {
+                    const long v = strtol(env, NULL, 10);
+                    if (v > 512 && (size_t) v < nc_cap) {
+                        nc_cap_limit = (size_t) v;
+                    }
+                }
+            }
+#endif
+            if (nc_cap > nc_cap_limit) {
+                nc_cap = nc_cap_limit;
+            }
         }
     }
     const size_t nc_hi = hex_align_down(hex_smin(nc_cap, usable / per_n_approx), HTP_MM_HMX_TILE_N_COLS);

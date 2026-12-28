@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <cstring>
 
 #ifndef M_LOG2E
@@ -983,6 +984,14 @@ static bool htp_kparams_solve_hmx_mm(
     kparams->vtcm_scale_size    = (int32_t) scale_size;
     kparams->kernel_type        = kernel_type;
     kparams->vtcm_wtype         = (uint8_t) wtype;
+    if (wtype == GGML_TYPE_Q6_K && ne01_padded == 128000 && ne00_padded == 2048 && m_for_solver == 16) {
+        static bool c111_logged = false;
+        if (!c111_logged && getenv("GGML_HEXAGON_C111_Q6_LOG")) {
+            c111_logged = true;
+            GGML_LOG_INFO("c111 q6nc k=%d n=%d m=%d m_chunk=%zu n_chunk=%zu vtcm=%zu kernel_type=%d n_hvx=%d act_hvx=%d\n",
+                          ne00_padded, ne01_padded, m_for_solver, m_chunk, n_chunk, vtcm_size, (int) kernel_type, n_hvx, act_hvx_selected);
+        }
+    }
     return true;
 }
 
