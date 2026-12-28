@@ -1,0 +1,40 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13551-48d9bf606
+model      : D:\models\c112\LFM3-1.7B-Q8_0.gguf
+ftype      : Q8_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Write a short paragraph of about 50 words describing a quiet morning in Tokyo.
+
+[Start thinking]
+
+We need to write a short paragraph of about 50 words describing a quiet morning in Tokyo. The user asks for "about 50 words". So we should aim for roughly that length, maybe 45-55 words. We'll craft a vivid but concise description: early sunrise, silence, trains, streets, etc.
+
+Let's count words. I'll draft:
+
+"At dawn, Tokyo awakens in hushed stillness. The city’s neon glow is softened by mist as commuters step onto quiet side streets, and the distant hum of train tracks blends with birdsong. A single streetlamp flickers
+
+[ Prompt: 25.5 t/s | Generation: 3.4 t/s ]
+
+
+Exiting...

@@ -1,0 +1,59 @@
+Tue Dec 29 04:48:34 JST 2026
+ 04:48:34 up  1:07,  0 users,  load average: 4.88, 4.51, 4.62
+4041.10 29124.36
+4.88 4.51 4.62 2/7599 10905
+MemTotal:       15600624 kB
+MemAvailable:    8490568 kB
+SwapTotal:      12582908 kB
+SwapFree:        9296884 kB
+pswpout 1709372
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +5m36s365ms
+  Max charging voltage: 5000000
+  Charge counter: 4965000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4300
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +39m34s4ms
+ The last voltage value sent via the battery changed broadcast: 4300
+  temperature: 260
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+ 3152 836132 system_server
+ 4714 564724 com.google.android.gms
+11415 508544 com.google.android.googlequicksearchbox:googleapp
+22243 445664 com.google.android.googlequicksearchbox:search
+ 4079 433940 com.android.systemui
+ 5948 388188 com.google.android.gms
+ 7165 358992 de.mm20.launcher2.nightly
+11202 312012 com.google.android.calendar
+12586 309644 com.google.android.apps.photos
+12224 301032 app.alextran.immich
+ 4518 287936 com.zte.mifavor.launcher
+ 8092 278780 com.kazumaproject.markdownhelperkeyboard.npu
+14885 274540 com.twitter.android.piko
+ 9306 262548 com.google.android.gms.unstable
+ 9449 257080 com.google.android.gms.unstable
+23445 253416 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:14
+ 7139 250288 com.android.vending
+21402 240656 com.google.android.apps.messaging
+12250 240192 com.google.android.apps.paidtasks
+ 6622 221700 com.google.android.googlequicksearchbox:interactor
+ 7938 215436 md.obsidian
+13810 211740 com.facebook.aura
+22155 211020 com.google.android.apps.maps
+ 9093 209216 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:11
+16380 204756 com.google.android.gms:snet
+cap0 883200
+tz0 28400
+29700

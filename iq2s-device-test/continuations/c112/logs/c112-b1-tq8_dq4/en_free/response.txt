@@ -1,0 +1,7 @@
+[Start thinking]
+
+We need to write a short paragraph of about 50 words describing a quiet morning in Tokyo. The user asks for "about 50 words". So we should aim for roughly that length, maybe 45-55 words. We'll craft a vivid but concise description: early sunrise, silence, trains, streets, etc.
+
+Let's count words. I'll draft:
+
+"At dawn, Tokyo awakens in hushed stillness. The city’s neon glow is softened by mist as commuters step onto quiet side streets, and the distant hum of train tracks blends with birdsong. A single streetlamp flickers

@@ -1,0 +1,41 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13551-48d9bf606
+model      : D:\models\c97\LFM3-1.7B-QAD-Q4_0.gguf
+ftype      : Q4_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 日本の首都はどこですか？一言で答えてください。
+
+[Start thinking]
+
+The user asks: "日本の首都はどこですか？一言で答えてください。" Means "What is the capital of Japan? Answer in one sentence." So answer simply: "東京です。" or "日本の首都は東京です。" The instruction: "一言で答えてください" means just a single phrase. I'll give concise answer.
+
+Thus final: "東京です。"
+[End thinking]
+
+日本の首都は**東京**です。
+
+[ Prompt: 9.1 t/s | Generation: 1.7 t/s ]
+
+
+Exiting...

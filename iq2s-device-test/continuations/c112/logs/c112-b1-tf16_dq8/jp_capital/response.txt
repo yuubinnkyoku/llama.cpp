@@ -1,0 +1,10 @@
+[Start thinking]
+
+The user asks: "日本の首都はどこですか？都市名だけを日本語で答えてください。" Means: "What is the capital of Japan? Please answer only with the city name in Japanese."
+
+We need to respond with just the city name in Japanese. The capital of Japan is Tokyo, which in Japanese is "東京". So we should output "東京". Possibly also include no extra punctuation or explanation.
+
+Thus final answer: 東京.
+[End thinking]
+
+東京

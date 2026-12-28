@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\ghq\github.com\yuubinnkyoku\llama.cpp-c112\iq2s-device-test\continuations\c112\scripts\a2_wall.py", line 98, in <module>
+    rc = main()
+         ^^^^^^
+  File "D:\ghq\github.com\yuubinnkyoku\llama.cpp-c112\iq2s-device-test\continuations\c112\scripts\a2_wall.py", line 50, in main
+    assert sh("getprop ro.serialno") == m.SERIAL
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ghq\github.com\yuubinnkyoku\llama.cpp-c112\iq2s-device-test\continuations\c112\scripts\a2_wall.py", line 33, in sh
+    raise RuntimeError(out[:500])
+RuntimeError: adb.exe: device '324753221196' not found
+
+
+
+C112_A2_WALL_DONE status=EXCEPTION

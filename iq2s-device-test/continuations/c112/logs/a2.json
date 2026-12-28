@@ -1,0 +1,97 @@
+{
+  "started": "2026-12-29 05:02:03",
+  "status": "DONE",
+  "stages": {
+    "c112-a2-base-profile": {
+      "eval_ms_per_token": 24.161688311688312,
+      "eval_tps": 40.85,
+      "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "guarded": 0,
+      "killed": 0
+    },
+    "c112-a2-cap1024-profile": {
+      "eval_ms_per_token": 24.711038961038962,
+      "eval_tps": 39.94,
+      "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "guarded": 0,
+      "killed": 0
+    },
+    "c112-a2-cap2048-profile": {
+      "eval_ms_per_token": 29.053636363636365,
+      "eval_tps": 33.97,
+      "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "guarded": 0,
+      "killed": 0
+    },
+    "c112-a2-cap8192-profile": {
+      "eval_ms_per_token": 29.314805194805192,
+      "eval_tps": 33.67,
+      "sha": "ea655d7a7c0495c4d2f916461b35627829bc74a019809aaf6c25b380173a1e03",
+      "guarded": 0,
+      "killed": 0
+    }
+  },
+  "profiles": {
+    "base": {
+      "q6_calls": 42,
+      "q6_us_mean": 3660.6666666666665,
+      "q6_us_min": 3577,
+      "q6_us_max": 4837,
+      "q6_vtcm": [
+        4478976
+      ],
+      "solver_lines": [
+        "0.00.218.679 I c111 q6nc k=2048 n=128000 m=16 m_chunk=64 n_chunk=512 vtcm=4478976 kernel_type=3 n_hvx=8 act_hvx=8"
+      ],
+      "q6_GBs_WA": 61.01704753232563,
+      "audit_verify_op_ms": 22.434333333333335,
+      "audit_verify_mat_ms": 17.479309523809523
+    },
+    "cap1024": {
+      "q6_calls": 42,
+      "q6_us_mean": 3528.6666666666665,
+      "q6_us_min": 3492,
+      "q6_us_max": 3610,
+      "q6_vtcm": [
+        6653952
+      ],
+      "solver_lines": [
+        "0.00.328.744 I c111 q6nc k=2048 n=128000 m=16 m_chunk=64 n_chunk=768 vtcm=6653952 kernel_type=3 n_hvx=8 act_hvx=8"
+      ],
+      "q6_GBs_WA": 63.29956697525033,
+      "audit_verify_op_ms": 22.112785714285714,
+      "audit_verify_mat_ms": 17.221285714285713
+    },
+    "cap2048": {
+      "q6_calls": 42,
+      "q6_us_mean": 3583.2619047619046,
+      "q6_us_min": 3491,
+      "q6_us_max": 4484,
+      "q6_vtcm": [
+        6653952
+      ],
+      "solver_lines": [
+        "0.00.275.802 I c111 q6nc k=2048 n=128000 m=16 m_chunk=64 n_chunk=768 vtcm=6653952 kernel_type=3 n_hvx=8 act_hvx=8"
+      ],
+      "q6_GBs_WA": 62.335123118733264,
+      "audit_verify_op_ms": 22.547714285714285,
+      "audit_verify_mat_ms": 17.558357142857144
+    },
+    "cap8192": {
+      "q6_calls": 42,
+      "q6_us_mean": 3526.5,
+      "q6_us_min": 3495,
+      "q6_us_max": 3559,
+      "q6_vtcm": [
+        6653952
+      ],
+      "solver_lines": [
+        "0.00.357.358 I c111 q6nc k=2048 n=128000 m=16 m_chunk=64 n_chunk=768 vtcm=6653952 kernel_type=3 n_hvx=8 act_hvx=8"
+      ],
+      "q6_GBs_WA": 63.338457961151285,
+      "audit_verify_op_ms": 22.10240476190476,
+      "audit_verify_mat_ms": 17.23704761904762
+    }
+  },
+  "finished": "2026-12-29 05:03:30"
+}

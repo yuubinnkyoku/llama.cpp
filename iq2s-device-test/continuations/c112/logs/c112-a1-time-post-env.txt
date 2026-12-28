@@ -1,0 +1,59 @@
+Tue Dec 29 05:01:21 JST 2026
+ 05:01:21 up  1:20,  0 users,  load average: 5.84, 6.54, 5.92
+4807.58 34193.85
+5.84 6.54 5.92 1/8154 22977
+MemTotal:       15600624 kB
+MemAvailable:    8161072 kB
+SwapTotal:      12582908 kB
+SwapFree:        9387996 kB
+pswpout 2063516
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +5m36s365ms
+  Max charging voltage: 5000000
+  Charge counter: 4965000
+  status: 2
+  health: 2
+  present: true
+  level: 89
+  scale: 100
+  voltage: 4269
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +1h19m59s875ms
+ The last voltage value sent via the battery changed broadcast: 4130
+  temperature: 290
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+ 3152 810832 system_server
+14885 620200 com.twitter.android.piko
+ 4714 490352 com.google.android.gms
+22243 482612 com.google.android.googlequicksearchbox:search
+11415 415500 com.google.android.googlequicksearchbox:googleapp
+ 4079 411476 com.android.systemui
+17049 389648 com.zte.zftdoctor
+12586 369744 com.google.android.apps.photos
+17949 342960 com.google.android.youtube
+ 5948 321012 com.google.android.gms
+21402 313408 com.google.android.apps.messaging
+12224 297900 app.alextran.immich
+ 7165 297316 de.mm20.launcher2.nightly
+ 4518 289884 com.zte.mifavor.launcher
+ 8092 261496 com.kazumaproject.markdownhelperkeyboard.npu
+ 9449 251596 com.google.android.gms.unstable
+ 9242 248780 org.mozilla.fenix
+ 7139 238884 com.android.vending
+11202 234316 com.google.android.calendar
+ 8450 233316 app.morphe.android.youtube
+ 1818 227936 vendor.qti.camera.provider-service_64
+ 7938 223572 md.obsidian
+10764 219468 com.android.chrome
+12250 219300 com.google.android.apps.paidtasks
+ 8333 217432 com.zte.faceverify:service
+cap0 3628800
+tz0 49600
+50500

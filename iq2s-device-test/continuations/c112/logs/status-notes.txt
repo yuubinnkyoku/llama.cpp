@@ -1,0 +1,11 @@
+gate status observations (transcript copy; the live output at 05:16:10 is in status-final.log)
+
+== NPU gate status 2026-12-29 04:47:11 ==
+lock:   free
+token:  (none)
+mem:    MemAvailable=8 GB (8519268 kB)
+
+== NPU gate status 2026-12-29 05:16:10 ==
+lock:   free
+token:  (none)
+mem:    端末到達不能（adbを確認）

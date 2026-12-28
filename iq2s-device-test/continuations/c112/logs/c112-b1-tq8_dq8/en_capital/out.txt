@@ -1,0 +1,43 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13551-48d9bf606
+model      : D:\models\c112\LFM3-1.7B-Q8_0.gguf
+ftype      : Q8_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> What is the capital of Australia? Answer with the city name only.
+
+[Start thinking]
+
+The user asks: "What is the capital of Australia? Answer with the city name only."
+
+We need to provide just the city name, i.e., "Canberra". The capital of Australia is Canberra.
+
+Thus answer: "Canberra". Ensure no extra text.
+[End thinking]
+
+Canberra
+
+[ Prompt: 34.6 t/s | Generation: 8.6 t/s ]
+
+
+Exiting...

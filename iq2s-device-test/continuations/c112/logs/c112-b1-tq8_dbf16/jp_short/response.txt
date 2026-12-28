@@ -1,0 +1,8 @@
+[Start thinking]
+
+The user asks: "日本の首都はどこですか？一言で答えてください。" Means: "What is the capital of Japan? Answer in one sentence." So answer simply: "東京です。" or "東京". The user wants a single phrase. I'll respond in Japanese, as question is Japanese. Provide concise answer.
+
+Thus final: "日本の首都は東京です。"
+[End thinking]
+
+日本の首都は**東京**です。

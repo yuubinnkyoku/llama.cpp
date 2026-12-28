@@ -1,0 +1,63 @@
+{
+  "combo": "tq8_dq4",
+  "prompt": "jp_capital",
+  "rc": 0,
+  "wall_s": 20.7,
+  "target": "D:\\models\\c112\\LFM3-1.7B-Q8_0.gguf",
+  "draft": "D:\\models\\c99\\LFM3-1.7B-DFlash2-Q4_0.gguf",
+  "prompt_eval_ms": 1360.29,
+  "prompt_eval_tokens": 27,
+  "prompt_eval_tps": 19.85,
+  "eval_ms": 12767.7,
+  "eval_tokens": 92,
+  "eval_tps": 7.13,
+  "slot_accepted": 76,
+  "slot_generated": 225,
+  "slot_mean_len": 6.07,
+  "common_mean_len": 6.07,
+  "common_acc_drafts": 15,
+  "common_gen_drafts": 15,
+  "common_gen_tokens": 225,
+  "common_acc_tokens": 76,
+  "response_sha256": "681f99ce3d683321ee0a112f023bb959fdc1986e2e8680a3a5d8e6a8876193ef",
+  "response_chars": 369,
+  "spec_stats": {
+    "calls_b_g_a": [
+      1,
+      15,
+      15
+    ],
+    "gen_drafts": 15,
+    "acc_drafts": 15,
+    "gen_tokens": 225,
+    "acc_tokens": 76,
+    "mean_acc_len_printed": 6.07,
+    "mean_acc_len_unrounded": 6.066666666666666,
+    "acc_rate_pos": [
+      1.0,
+      0.8,
+      0.733,
+      0.6,
+      0.6,
+      0.4,
+      0.267,
+      0.2,
+      0.067,
+      0.067,
+      0.067,
+      0.067,
+      0.067,
+      0.067,
+      0.067
+    ],
+    "dur_b_g_a_ms": [
+      0.005,
+      2502.418,
+      0.023
+    ],
+    "D_g_ms_per_call": 166.82786666666667,
+    "raw_line": "0.19.470.798 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     15     15, #gen drafts =     15, #acc drafts =    15, #gen tokens =    225, #acc tokens =    76, #mean acc len = 6.07, #acc rate/pos = (1.000, 0.800, 0.733, 0.600, 0.600, 0.400, 0.267, 0.200, 0.067, 0.067, 0.067, 0.067, 0.067, 0.067, 0.067), dur(b,g,a) = 0.005, 2502.418, 0.023 ms"
+  },
+  "record_bytes": 656958,
+  "record_lines": 30
+}

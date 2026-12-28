@@ -1,0 +1,59 @@
+Tue Dec 29 05:00:58 JST 2026
+ 05:00:58 up  1:19,  0 users,  load average: 4.67, 6.41, 5.86
+4785.33 34062.09
+4.66 6.41 5.86 1/8155 19669
+MemTotal:       15600624 kB
+MemAvailable:    8130496 kB
+SwapTotal:      12582908 kB
+SwapFree:        9503948 kB
+pswpout 2035072
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +5m36s365ms
+  Max charging voltage: 5000000
+  Charge counter: 4965000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4299
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +1h17m33s961ms
+ The last voltage value sent via the battery changed broadcast: 4299
+  temperature: 290
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+ 3152 788592 system_server
+14885 620200 com.twitter.android.piko
+ 4714 498564 com.google.android.gms
+22243 482484 com.google.android.googlequicksearchbox:search
+11415 416268 com.google.android.googlequicksearchbox:googleapp
+ 4079 406356 com.android.systemui
+17049 391952 com.zte.zftdoctor
+12586 369744 com.google.android.apps.photos
+17949 342960 com.google.android.youtube
+ 5948 326260 com.google.android.gms
+21402 323136 com.google.android.apps.messaging
+ 7165 298984 de.mm20.launcher2.nightly
+12224 298412 app.alextran.immich
+ 4518 272348 com.zte.mifavor.launcher
+ 8092 261496 com.kazumaproject.markdownhelperkeyboard.npu
+ 9449 252492 com.google.android.gms.unstable
+ 9242 248908 org.mozilla.fenix
+ 7139 244004 com.android.vending
+11202 236492 com.google.android.calendar
+ 8450 233188 app.morphe.android.youtube
+ 1818 231988 vendor.qti.camera.provider-service_64
+ 7938 223572 md.obsidian
+10764 219596 com.android.chrome
+12250 219300 com.google.android.apps.paidtasks
+12144 218008 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:14
+cap0 3628800
+tz0 33400
+34900

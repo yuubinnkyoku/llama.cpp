@@ -1,0 +1,43 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13551-48d9bf606
+model      : D:\models\c112\LFM3-1.7B-Q8_0.gguf
+ftype      : Q8_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 17 * 23 = ? Answer with the number only.
+
+[Start thinking]
+
+We need to compute 17 * 23. The user asks: "17 * 23 = ? Answer with the number only." So we just need to output the product.
+
+Compute 17 * 23. 17*20 = 340, 17*3 = 51, total = 391. Alternatively, 23*10=230, 23*7=161, sum=391. Yes, 391.
+
+Thus answer: 391.
+[End thinking]
+
+391
+
+[ Prompt: 33.2 t/s | Generation: 10.0 t/s ]
+
+
+Exiting...

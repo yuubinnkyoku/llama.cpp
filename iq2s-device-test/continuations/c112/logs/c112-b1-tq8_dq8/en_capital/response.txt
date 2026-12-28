@@ -1,0 +1,10 @@
+[Start thinking]
+
+The user asks: "What is the capital of Australia? Answer with the city name only."
+
+We need to provide just the city name, i.e., "Canberra". The capital of Australia is Canberra.
+
+Thus answer: "Canberra". Ensure no extra text.
+[End thinking]
+
+Canberra

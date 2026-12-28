@@ -1,0 +1,59 @@
+Tue Dec 29 04:50:08 JST 2026
+ 04:50:08 up  1:08,  0 users,  load average: 7.12, 5.31, 4.89
+4135.06 29676.93
+7.12 5.31 4.89 1/7296 15386
+MemTotal:       15600624 kB
+MemAvailable:    9430288 kB
+SwapTotal:      12582908 kB
+SwapFree:        8465040 kB
+pswpout 1962400
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3000000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +5m36s365ms
+  Max charging voltage: 5000000
+  Charge counter: 4966000
+  status: 2
+  health: 2
+  present: true
+  level: 90
+  scale: 100
+  voltage: 4299
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +39m34s4ms
+ The last voltage value sent via the battery changed broadcast: 4300
+  temperature: 260
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+ 3152 774556 system_server
+ 4714 498400 com.google.android.gms
+11415 417536 com.google.android.googlequicksearchbox:googleapp
+22243 385632 com.google.android.googlequicksearchbox:search
+ 4079 366996 com.android.systemui
+ 5948 358020 com.google.android.gms
+ 7165 331164 de.mm20.launcher2.nightly
+14885 278572 com.twitter.android.piko
+12586 272652 com.google.android.apps.photos
+11202 263500 com.google.android.calendar
+ 4518 263360 com.zte.mifavor.launcher
+ 8092 252412 com.kazumaproject.markdownhelperkeyboard.npu
+ 9449 251576 com.google.android.gms.unstable
+12224 235624 app.alextran.immich
+ 7139 230192 com.android.vending
+21402 220048 com.google.android.apps.messaging
+ 6622 219012 com.google.android.googlequicksearchbox:interactor
+ 7938 215180 md.obsidian
+12250 210496 com.google.android.apps.paidtasks
+ 9093 207936 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:11
+ 8051 200148 com.google.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:79
+22155 186080 com.google.android.apps.maps
+19793 182548 com.sameerasw.overcast
+ 8770 182164 com.google.android.apps.tasks
+ 9242 181636 org.mozilla.fenix
+cap0 883200
+tz0 29900
+31600

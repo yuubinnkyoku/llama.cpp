@@ -1,0 +1,12 @@
+[Start thinking]
+
+We need to compute 17 * 23. The user asks: "17 * 23 = ? Answer with the number only." So we just need to output the product.
+
+Compute 17 * 23. 17 * 20 = 340, 17 * 3 = 51, sum = 391. Alternatively, 23*10=230, 23*7=161, total 391. Yes, 391.
+
+Thus answer: 391.
+
+We must output only the number. So just "391".
+[End thinking]
+
+391
